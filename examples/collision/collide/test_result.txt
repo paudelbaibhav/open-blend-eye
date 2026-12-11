@@ -1,0 +1,40 @@
+Collision test: apart pair 0.5 m, touching pair face to face, Poker into Wall (0.2 m gap on frame 1, touching on 12, 0.3 m deep on 24)
+
+frame  pair              check           true                                measured
+1      ApartA vs ApartB  status, gap     apart, 0.500 m                      apart, 0.500 m                      ok
+1      TouchA vs TouchB  status, gap     touching, 0.000 m                   touching, 0.000 m                   ok
+1      Wall vs Poker     status          apart, gap 0.200 m                  apart, gap 0.200 m                  ok
+2      Wall vs Poker     status          apart, gap 0.182 m                  apart, gap 0.182 m                  ok
+3      Wall vs Poker     status          apart, gap 0.164 m                  apart, gap 0.164 m                  ok
+4      Wall vs Poker     status          apart, gap 0.145 m                  apart, gap 0.145 m                  ok
+5      Wall vs Poker     status          apart, gap 0.127 m                  apart, gap 0.127 m                  ok
+6      Wall vs Poker     status          apart, gap 0.109 m                  apart, gap 0.109 m                  ok
+7      Wall vs Poker     status          apart, gap 0.091 m                  apart, gap 0.091 m                  ok
+8      Wall vs Poker     status          apart, gap 0.073 m                  apart, gap 0.073 m                  ok
+9      Wall vs Poker     status          apart, gap 0.055 m                  apart, gap 0.055 m                  ok
+10     Wall vs Poker     status          apart, gap 0.036 m                  apart, gap 0.036 m                  ok
+11     Wall vs Poker     status          apart, gap 0.018 m                  apart, gap 0.018 m                  ok
+12     Wall vs Poker     status          touching                            touching, gap 0.000 m               ok
+13     Wall vs Poker     status          poke-through, 0.025 m deep          poke-through, 0.025 m deep          ok
+14     Wall vs Poker     status          poke-through, 0.050 m deep          poke-through, 0.050 m deep          ok
+15     Wall vs Poker     status          poke-through, 0.075 m deep          poke-through, 0.075 m deep          ok
+16     Wall vs Poker     status          poke-through, 0.100 m deep          poke-through, 0.100 m deep          ok
+17     Wall vs Poker     status          poke-through, 0.125 m deep          poke-through, 0.125 m deep          ok
+18     Wall vs Poker     status          poke-through, 0.150 m deep          poke-through, 0.150 m deep          ok
+19     Wall vs Poker     status          poke-through, 0.175 m deep          poke-through, 0.175 m deep          ok
+20     Wall vs Poker     status          poke-through, 0.200 m deep          poke-through, 0.200 m deep          ok
+21     Wall vs Poker     status          poke-through, 0.225 m deep          poke-through, 0.225 m deep          ok
+22     Wall vs Poker     status          poke-through, 0.250 m deep          poke-through, 0.250 m deep          ok
+23     Wall vs Poker     status          poke-through, 0.275 m deep          poke-through, 0.275 m deep          ok
+24     ApartA vs ApartB  status, gap     apart, 0.500 m                      apart, 0.500 m                      ok
+24     TouchA vs TouchB  status, gap     touching, 0.000 m                   touching, 0.000 m                   ok
+24     Wall vs Poker     status          poke-through, 0.300 m deep          poke-through, 0.300 m deep          ok
+24     Wall vs Poker     overlap volume  0.300 m3                            0.3000 m3                           ok
+24     Wall vs Poker     overlap box     (0.0, 2.5, 0.5) to (0.3, 3.5, 1.5)  (0.0, 2.5, 0.5) to (0.3, 3.5, 1.5)  ok
+all    other 12 pairs    false alarms    0                                   0                                   ok
+
+Check: 0.011 s for 24 frames (0.5 ms per frame); marked images: 0.92 s
+Whole run incl. loading Blender: 1.35 s
+Blender 5.3.1, Workbench, CPU only
+
+RESULT: PASS

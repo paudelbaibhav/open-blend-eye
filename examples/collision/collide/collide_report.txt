@@ -1,0 +1,13 @@
+OpenBlendEye contact and collision report, frames 1-24
+Blender 5.3.1, tolerance 1 mm, source: generated collision test
+
+TouchA vs TouchB:
+  touching on frames 1-24
+Wall vs Poker:
+  poke-through on frames 13-24, deepest 0.300 m on frame 24 (Poker pokes into Wall, deepest point (0.3, 2.5, 0.5))
+  overlap on frame 24: volume 0.3000 m3, box (0.0, 2.5, 0.5) to (0.3, 3.5, 1.5)
+  touching on frames 12
+  apart on frames 1-11
+
+15 pairs per frame: 13 never touch. Box check skipped 14 of them on frame 1.
+Check took 0.01 s for 24 frames (0 ms per frame); images 0.92 s (frame 24).

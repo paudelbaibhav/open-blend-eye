@@ -63,3 +63,26 @@ python tests/test_moving_box.py
 ```
 
 The 1.37 m cube starts at (2.11, -0.93, 0.685) on frame 1 and is keyframed to (-0.84, 1.27, 1.185), turned 30 degrees about Z, on frame 24. The test passes when the move on every axis is within one pixel and the turn within one degree. The latest run measured X -2.949 m (true -2.950), Y +2.200 m, Z +0.500 m and a 30.0 degree turn; both frames and the compare took about 1.5 seconds on CPU. Results: [examples/moving_box/diff/0001_0024](examples/moving_box/diff/0001_0024), see [test_result.txt](examples/moving_box/diff/0001_0024/test_result.txt).
+
+## Contact and collision: what touches, what pokes through
+
+`openblendeye/collide.py` checks every pair of mesh objects on every frame:
+
+1. **Box check:** pairs whose bounding boxes are further apart than the tolerance (1 mm by default) are skipped.
+2. **Face check:** the rest get a BVH tree of each evaluated mesh. Points on one object (its corners and points along its edges) are tested inside or outside the other, which gives how deep it pokes in, and their nearest distance gives the gap.
+
+Each pair is reported as **apart**, **touching** (surfaces meet within the tolerance) or **poke-through**, per frame, with the depth and the deepest point. For the frame with the deepest poke-through it draws front, top and camera views with a grid: objects see-through grey, touching objects amber, and the overlap volume in solid red, with its volume and box in the report.
+
+```bash
+python -m openblendeye.collide --blend myscene.blend --frames 1 24 --out out
+```
+
+Output: `out/collide/collide_report.txt`, `collide.json` and `out/collide/<frame>/{front,top,camera}.png`.
+
+### Test
+
+```bash
+python tests/test_collision.py
+```
+
+Three pairs of boxes: two 0.5 m apart, two touching face to face, and a 1 m Poker sliding into a 2 m Wall (0.2 m gap on frame 1, touching on frame 12, 0.3 m deep on frame 24). The latest run found the poke-through on frames 13 to 24 with every depth within 1 mm (0.300 m on frame 24, overlap volume 0.300 m³), called the face-to-face pair touching, and raised no false alarms on the other 12 pairs. The check took about 0.5 ms per frame and the marked images about 1 second. Results: [examples/collision/collide](examples/collision/collide), see [test_result.txt](examples/collision/collide/test_result.txt).

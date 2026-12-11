@@ -1,0 +1,3699 @@
+{
+  "tool": "OpenBlendEye collide",
+  "blender": "5.3.1",
+  "source": "generated collision test",
+  "tolerance": 0.001,
+  "frames": {
+    "1": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.003998,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.2,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "2": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.003305,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.181818,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "3": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.002677,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.163636,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "4": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.002115,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.145455,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "5": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.00162,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.127273,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "6": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.00119,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.109091,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "7": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.000826,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.090909,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "8": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.000529,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.072727,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "9": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.000298,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.054545,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "10": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.000132,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.036364,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "11": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.000033,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.018182,
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 14,
+      "face_checked": 1
+    },
+    "12": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 3,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "13": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.025,
+          "gap": 0.025,
+          "status": "poke-through",
+          "deepest_point": [
+            0.025,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "14": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.05,
+          "gap": 0.05,
+          "status": "poke-through",
+          "deepest_point": [
+            0.05,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "15": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.075,
+          "gap": 0.05,
+          "status": "poke-through",
+          "deepest_point": [
+            0.075,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "16": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.1,
+          "gap": 0.025,
+          "status": "poke-through",
+          "deepest_point": [
+            0.1,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "17": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.125,
+          "gap": 0.0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.125,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "18": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.15,
+          "gap": 0.025,
+          "status": "poke-through",
+          "deepest_point": [
+            0.15,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "19": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.175,
+          "gap": 0.05,
+          "status": "poke-through",
+          "deepest_point": [
+            0.175,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "20": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.2,
+          "gap": 0.05,
+          "status": "poke-through",
+          "deepest_point": [
+            0.2,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "21": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.225,
+          "gap": 0.025,
+          "status": "poke-through",
+          "deepest_point": [
+            0.225,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "22": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.25,
+          "gap": 0.0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.25,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "23": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.275,
+          "gap": 0.025,
+          "status": "poke-through",
+          "deepest_point": [
+            0.275,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ]
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    },
+    "24": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5,
+          "objects": [
+            "ApartA",
+            "ApartB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.527693,
+          "objects": [
+            "ApartA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.061553,
+          "objects": [
+            "ApartB",
+            "TouchA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "ApartB",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.5,
+          "objects": [
+            "ApartB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.0,
+          "objects": [
+            "ApartB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "status": "touching",
+          "objects": [
+            "TouchA",
+            "TouchB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.581139,
+          "objects": [
+            "TouchA",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchA",
+            "Poker"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.5,
+          "objects": [
+            "TouchB",
+            "Wall"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.0,
+          "objects": [
+            "TouchB",
+            "Poker"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.3,
+          "gap": 0.05,
+          "status": "poke-through",
+          "deepest_point": [
+            0.3,
+            2.5,
+            0.5
+          ],
+          "inside": "Poker",
+          "objects": [
+            "Wall",
+            "Poker"
+          ],
+          "overlap_volume": 0.3,
+          "overlap_box": {
+            "min": [
+              0.0,
+              2.5,
+              0.5
+            ],
+            "max": [
+              0.3,
+              3.5,
+              1.5
+            ]
+          }
+        }
+      ],
+      "box_skipped": 13,
+      "face_checked": 2
+    }
+  },
+  "image_frame": 24,
+  "images": {
+    "front": "collide/0024/front.png",
+    "top": "collide/0024/top.png",
+    "camera": "collide/0024/camera.png"
+  },
+  "seconds": {
+    "check": 0.011,
+    "check_per_frame": 0.0005,
+    "images": 0.92
+  },
+  "summary": {
+    "ApartA vs ApartB": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartA vs TouchA": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartA vs TouchB": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartA vs Wall": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartA vs Poker": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartB vs TouchA": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartB vs TouchB": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartB vs Wall": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "ApartB vs Poker": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "TouchA vs TouchB": {
+      "apart": "",
+      "touching": "1-24",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "TouchA vs Wall": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "TouchA vs Poker": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "TouchB vs Wall": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "TouchB vs Poker": {
+      "apart": "1-24",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Wall vs Poker": {
+      "apart": "1-11",
+      "touching": "12",
+      "poke_through": "13-24",
+      "deepest": {
+        "depth": 0.3,
+        "frame": 24
+      }
+    }
+  }
+}
