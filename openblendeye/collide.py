@@ -40,6 +40,7 @@ from openblendeye import layout  # noqa: E402
 from openblendeye.grid import draw_grid  # noqa: E402
 
 EDGE_SAMPLES = 8
+NEAR = 0.05  # gaps are measured up to 5 cm; beyond that a pair is simply apart
 RAY_DIRS = [Vector((1, 0.0137, 0.0071)).normalized(), Vector((-0.0093, 1, 0.0119)).normalized(),
             Vector((0.0111, -0.0067, 1)).normalized()]  # slightly off-axis so rays miss edges
 GREY, AMBER, RED = (0.6, 0.6, 0.6, 1), (0.95, 0.65, 0.15, 1), (1.0, 0.02, 0.01, 1)
@@ -60,9 +61,71 @@ def world_mesh(ob, depsgraph):
             samples.append(verts[a].lerp(verts[b], k / EDGE_SAMPLES))
     lo = Vector([min(v[i] for v in verts) for i in range(3)])
     hi = Vector([max(v[i] for v in verts) for i in range(3)])
-    return {"name": ob.name, "bvh": BVHTree.FromPolygons(verts, tris, all_triangles=True),
-            "samples": samples, "min": lo, "max": hi, "tris": len(tris),
-            "edges": [(verts[a], verts[b]) for a, b in edges]}
+    res = {"name": ob.name, "bvh": BVHTree.FromPolygons(verts, tris, all_triangles=True),
+           "samples": samples, "min": lo, "max": hi, "tris": len(tris),
+           "edges": [(verts[a], verts[b]) for a, b in edges]}
+    shells = _shells(verts, tris)
+    if len(shells) > 1:
+        res["shells"], res["grid"] = shells, _shell_grid(shells)
+    return res
+
+
+SHELL_CELL = 0.01
+
+
+def _shells(verts, tris):
+    """Split a mesh into its closed pieces (a chain is hundreds of rollers, pins and plates).
+    Counting ray crossings only works piece by piece where pieces overlap or share faces."""
+    parent = list(range(len(verts)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for a, b, c in tris:
+        ra, rb, rc = find(a), find(b), find(c)
+        parent[rb] = ra
+        parent[find(rc)] = ra
+    groups = {}
+    for t in tris:
+        groups.setdefault(find(t[0]), []).append(t)
+    shells = []
+    for ts in groups.values():
+        idx = sorted({i for t in ts for i in t})
+        remap = {i: k for k, i in enumerate(idx)}
+        vs = [verts[i] for i in idx]
+        shells.append({"bvh": BVHTree.FromPolygons(vs, [tuple(remap[i] for i in t) for t in ts], all_triangles=True),
+                       "min": Vector([min(v[i] for v in vs) for i in range(3)]),
+                       "max": Vector([max(v[i] for v in vs) for i in range(3)])})
+    return shells
+
+
+def _cell(p):
+    return tuple(int(math.floor(p[i] / SHELL_CELL)) for i in range(3))
+
+
+def _shell_grid(shells):
+    grid = {}
+    for k, sh in enumerate(shells):
+        lo, hi = _cell(sh["min"]), _cell(sh["max"])
+        for i in range(lo[0], hi[0] + 1):
+            for j in range(lo[1], hi[1] + 1):
+                for m in range(lo[2], hi[2] + 1):
+                    grid.setdefault((i, j, m), []).append(k)
+    return grid
+
+
+def inside_obj(b, p, reach):
+    """Point inside object b: inside any one of its closed pieces."""
+    if "shells" not in b:
+        return inside(b["bvh"], p, reach)
+    for k in b["grid"].get(_cell(p), ()):
+        sh = b["shells"][k]
+        if all(sh["min"][i] <= p[i] <= sh["max"][i] for i in range(3)) and \
+                inside(sh["bvh"], p, (sh["max"] - sh["min"]).length * 2 + 1):
+            return True
+    return False
 
 
 def box_gap(a, b):
@@ -92,16 +155,21 @@ def depth_and_gap(a, b, tol):
     """Deepest sample of a inside b, and the smallest sample distance from a to b's surface."""
     reach = (b["max"] - b["min"]).length * 2 + 1
     depth, gap, deepest = 0.0, math.inf, None
+    lo = [b["min"][i] - NEAR for i in range(3)]
+    hi = [b["max"][i] + NEAR for i in range(3)]
     for p in a["samples"]:
+        # Only points near b's box matter: farther ones can't be inside and can't set a gap under NEAR.
+        if not (lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1] and lo[2] <= p[2] <= hi[2]):
+            continue
         hit = b["bvh"].find_nearest(p)
         if hit[0] is None:
             continue
         dist = hit[3]
         gap = min(gap, dist)
         if dist > tol and all(b["min"][i] - tol <= p[i] <= b["max"][i] + tol for i in range(3)) \
-                and inside(b["bvh"], p, reach) and dist > depth:
+                and dist > depth and inside_obj(b, p, reach):
             depth, deepest = dist, p
-    return depth, gap, deepest
+    return depth, min(gap, NEAR), deepest
 
 
 def segment_closest(p1, q1, p2, q2):
@@ -168,7 +236,7 @@ def edge_inside_parts(a, b, tol):
             hit = b["bvh"].find_nearest(mid)
             if hit[0] is None or hit[3] <= tol:
                 continue
-            if inside(b["bvh"], mid, reach):
+            if inside_obj(b, mid, reach):
                 parts.append((p + u * t0, p + u * t1, hit[3], mid))
     return parts
 

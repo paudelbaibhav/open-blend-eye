@@ -1,0 +1,74 @@
+OpenBlendEye contact and collision report, frames 1-1
+Blender 5.3.1, tolerance 0.5 mm, source: models/bicycle.py
+
+Frame vs Headset_Lower:
+  touching on frames 1
+Frame vs Headset_Upper:
+  touching on frames 1
+Frame vs Seatpost:
+  touching on frames 1
+Frame vs Hub_R:
+  touching on frames 1
+Frame vs BB:
+  touching on frames 1
+Fork vs Headset_Lower:
+  touching on frames 1
+Fork vs Headset_Upper:
+  touching on frames 1
+Fork vs Stem:
+  touching on frames 1
+Fork vs Hub_F:
+  touching on frames 1
+Headset_Upper vs Stem:
+  touching on frames 1
+Stem vs Handlebar:
+  touching on frames 1
+Seatpost vs Saddle:
+  touching on frames 1
+Tyre_F vs Rim_F:
+  touching on frames 1
+Rim_F vs Spokes_F_L:
+  touching on frames 1
+Rim_F vs Spokes_F_R:
+  touching on frames 1
+Hub_F vs Spokes_F_L:
+  touching on frames 1
+Hub_F vs Spokes_F_R:
+  touching on frames 1
+Tyre_R vs Rim_R:
+  touching on frames 1
+Rim_R vs Spokes_R_L_out:
+  touching on frames 1
+Rim_R vs Spokes_R_L_in:
+  touching on frames 1
+Rim_R vs Spokes_R_R_out:
+  touching on frames 1
+Rim_R vs Spokes_R_R_in:
+  touching on frames 1
+Hub_R vs Spokes_R_L_out:
+  touching on frames 1
+Hub_R vs Spokes_R_L_in:
+  touching on frames 1
+Hub_R vs Spokes_R_R_out:
+  touching on frames 1
+Hub_R vs Spokes_R_R_in:
+  touching on frames 1
+Hub_R vs Cog:
+  touching on frames 1
+BB vs Crank_R:
+  touching on frames 1
+BB vs Crank_L:
+  touching on frames 1
+Crank_R vs Chainring:
+  touching on frames 1
+Crank_R vs Pedal_R:
+  touching on frames 1
+Crank_L vs Pedal_L:
+  touching on frames 1
+Chainring vs Chain:
+  touching on frames 1
+Cog vs Chain:
+  touching on frames 1
+
+378 pairs per frame: 344 never touch. Box check skipped 297 of them on frame 1.
+Check took 104.41 s for 1 frames (104411 ms per frame); images 1.40 s (frame 1).

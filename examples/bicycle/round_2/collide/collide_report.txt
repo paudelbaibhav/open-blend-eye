@@ -1,0 +1,79 @@
+OpenBlendEye contact and collision report, frames 1-1
+Blender 5.3.1, tolerance 0.5 mm, source: models/bicycle.py
+
+Frame vs Headset_Lower:
+  touching on frames 1
+Frame vs Headset_Upper:
+  touching on frames 1
+Frame vs Seatpost:
+  touching on frames 1
+Frame vs Hub_R:
+  touching on frames 1
+Frame vs BB:
+  touching on frames 1
+Fork vs Headset_Lower:
+  touching on frames 1
+Fork vs Headset_Upper:
+  touching on frames 1
+Fork vs Stem:
+  touching on frames 1
+Fork vs Hub_F:
+  touching on frames 1
+Headset_Upper vs Stem:
+  touching on frames 1
+Stem vs Handlebar:
+  touching on frames 1
+Seatpost vs Saddle:
+  touching on frames 1
+Tyre_F vs Rim_F:
+  poke-through on frames 1, deepest 0.020 m on frame 1 (Rim_F pokes into Tyre_F, found by points, deepest point (0.3457, -0.007, 0.171))
+  overlap on frame 1: volume 0.000716386 m3, box (0.274, -0.0095, 0.0221) to (0.906, 0.0095, 0.6541)
+Rim_F vs Spokes_F_L:
+  touching on frames 1
+Rim_F vs Spokes_F_R:
+  touching on frames 1
+Hub_F vs Spokes_F_L:
+  touching on frames 1
+Hub_F vs Spokes_F_R:
+  touching on frames 1
+Tyre_R vs Rim_R:
+  poke-through on frames 1, deepest 0.020 m on frame 1 (Rim_R pokes into Tyre_R, found by points, deepest point (-0.6536, -0.007, 0.171))
+  overlap on frame 1: volume 0.000716386 m3, box (-0.7253, -0.0095, 0.0221) to (-0.0933, 0.0095, 0.6541)
+Tyre_R vs Spokes_R_R_in:
+  poke-through on frames 1, deepest 0.066 m on frame 1 (Spokes_R_R_in pokes into Tyre_R, found by points, deepest point (-0.6537, -0.0077, 0.285))
+  overlap on frame 1: volume 7.873e-06 m3, box (-0.6999, -0.035, 0.0475) to (-0.1187, -0.0, 0.6287)
+Rim_R vs Spokes_R_L_out:
+  touching on frames 1
+Rim_R vs Spokes_R_L_in:
+  touching on frames 1
+Rim_R vs Spokes_R_R_out:
+  touching on frames 1
+Rim_R vs Spokes_R_R_in:
+  touching on frames 1
+Hub_R vs Spokes_R_L_out:
+  touching on frames 1
+Hub_R vs Spokes_R_L_in:
+  touching on frames 1
+Hub_R vs Spokes_R_R_out:
+  touching on frames 1
+Hub_R vs Spokes_R_R_in:
+  touching on frames 1
+Hub_R vs Cog:
+  touching on frames 1
+BB vs Crank_R:
+  touching on frames 1
+BB vs Crank_L:
+  touching on frames 1
+Crank_R vs Chainring:
+  touching on frames 1
+Crank_R vs Pedal_R:
+  touching on frames 1
+Crank_L vs Pedal_L:
+  touching on frames 1
+Chainring vs Chain:
+  touching on frames 1
+Cog vs Chain:
+  touching on frames 1
+
+378 pairs per frame: 343 never touch. Box check skipped 297 of them on frame 1.
+Check took 90.48 s for 1 frames (90481 ms per frame); images 3.57 s (frame 1).

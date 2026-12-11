@@ -1,0 +1,32 @@
+Bicycle check: 5 problem(s)
+
+- POKE-THROUGH Tyre_F / Rim_F: 20.0 mm deep at (346, -7, 171) mm
+- POKE-THROUGH Tyre_R / Rim_R: 20.0 mm deep at (-654, -7, 171) mm
+- POKE-THROUGH Tyre_R / Spokes_R_R_in: 65.8 mm deep at (-654, -8, 285) mm
+- TOO CLOSE Tyre_F / Fork: 2.6 mm gap, needs at least 4 mm
+- TOO CLOSE Tyre_R / Frame: 2.3 mm gap, needs at least 4 mm
+
+Passed:
+- all 34 joints touch (tyres on rims, spokes in hubs and rims, chain on both sprockets, cranks, pedals, headset, stem, bar, seatpost, saddle)
+- all 28 parts join into one piece
+- both tyres stand on the floor (within 0.5 mm), nothing below it
+- wheels: Tyre_F round within 0.00 mm, true within 0.00 mm, Tyre_R round within 0.00 mm, true within 0.00 mm
+- 13 centre parts mirror left to right within 0.5 mm
+- wheel diameter, front tyre: 676.2 mm (target 676.2)
+- wheelbase: 999.3 mm (target 985 to 1000)
+- chainstay: 415.2 mm (target 395 to 420)
+- bottom bracket drop: 70.0 mm (target 70)
+- bottom bracket height: 268.1 mm (target 268.1)
+- head angle: 73.0 deg (target 73)
+- seat angle: 73.5 deg (target 73.5)
+- fork rake: 45.0 mm (target 45)
+- trail: 56.3 mm (target 55 to 62)
+- saddle height: 730.7 mm (target 730)
+- bar width, centre to centre: 420.0 mm (target 420)
+- crank length: 175.0 mm (target 175)
+- chainline, chainring: 42.0 mm (target 42)
+- chainline, cog: 42.0 mm (target 42)
+- pedal clearance at the bottom of the stroke: 81.1 mm (target at least 70)
+- overall from the front view: 1677 mm long, 973 mm tall; chain 96 links (even)
+
+28 parts, 378 part pairs checked (297 skipped by box check). Build 3.2 s, eye run 111.7 s.

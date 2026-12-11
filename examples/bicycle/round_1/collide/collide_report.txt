@@ -1,0 +1,94 @@
+OpenBlendEye contact and collision report, frames 1-1
+Blender 5.3.1, tolerance 0.5 mm, source: models/bicycle.py
+
+Frame vs Headset_Lower:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Headset_Lower pokes into Frame, found by points, deepest point (0.4155, 0.0, 0.6831))
+  overlap on frame 1: volume 1.572e-05 m3, box (0.4161, -0.0175, 0.6812) to (0.4521, 0.0175, 0.6943)
+Frame vs Headset_Upper:
+  touching on frames 1
+Frame vs Seatpost:
+  touching on frames 1
+Frame vs Hub_R:
+  touching on frames 1
+Frame vs BB:
+  poke-through on frames 1, deepest 0.006 m on frame 1 (Frame pokes into BB, found by edges, deepest point (-0.0101, 0.034, 0.2622))
+  overlap on frame 1: volume 9.518e-06 m3, box (-0.02, -0.034, 0.2481) to (0.02, 0.034, 0.2881)
+Fork vs Headset_Lower:
+  touching on frames 1
+Fork vs Headset_Upper:
+  touching on frames 1
+Fork vs Stem:
+  touching on frames 1
+Fork vs Hub_F:
+  poke-through on frames 1, deepest 0.006 m on frame 1 (Hub_F pokes into Fork, found by points, deepest point (0.5829, -0.05, 0.3452))
+  overlap on frame 1: volume 8.99e-07 m3, box (0.58, -0.05, 0.3343) to (0.5944, 0.05, 0.3481)
+Headset_Upper vs Stem:
+  touching on frames 1
+Stem vs Handlebar:
+  touching on frames 1
+Seatpost vs Saddle:
+  touching on frames 1
+Tyre_F vs Rim_F:
+  poke-through on frames 1, deepest 0.017 m on frame 1 (Rim_F pokes into Tyre_F, found by points, deepest point (0.3421, -0.007, 0.1764))
+  overlap on frame 1: volume 8.8027e-05 m3, box (0.274, -0.0095, 0.0221) to (0.906, 0.0095, 0.6541)
+Tyre_F vs Spokes_F_L:
+  poke-through on frames 1, deepest 0.028 m on frame 1 (Spokes_F_L pokes into Tyre_F, found by points, deepest point (0.3898, 0.0029, 0.1366))
+  overlap on frame 1: volume 1.51e-05 m3, box (0.2938, 0.0, 0.0419) to (0.8862, 0.0378, 0.6343)
+Tyre_F vs Spokes_F_R:
+  poke-through on frames 1, deepest 0.061 m on frame 1 (Spokes_F_R pokes into Tyre_F, found by points, deepest point (0.3803, -0.0068, 0.1991))
+  overlap on frame 1: volume 1.51e-05 m3, box (0.2992, -0.0378, 0.0473) to (0.8808, -0.0, 0.6288)
+Rim_F vs Spokes_F_L:
+  touching on frames 1
+Rim_F vs Spokes_F_R:
+  touching on frames 1
+Hub_F vs Spokes_F_L:
+  touching on frames 1
+Hub_F vs Spokes_F_R:
+  touching on frames 1
+Tyre_R vs Rim_R:
+  poke-through on frames 1, deepest 0.017 m on frame 1 (Rim_R pokes into Tyre_R, found by points, deepest point (-0.6563, -0.007, 0.175))
+  overlap on frame 1: volume 8.8027e-05 m3, box (-0.7253, -0.0095, 0.0221) to (-0.0933, 0.0095, 0.6541)
+Tyre_R vs Spokes_R_L_in:
+  poke-through on frames 1, deepest 0.028 m on frame 1 (Spokes_R_L_in pokes into Tyre_R, found by points, deepest point (-0.6108, 0.003, 0.138))
+  overlap on frame 1: volume 7.873e-06 m3, box (-0.7056, 0.0, 0.0418) to (-0.113, 0.035, 0.6344)
+Tyre_R vs Spokes_R_R_out:
+  poke-through on frames 1, deepest 0.062 m on frame 1 (Spokes_R_R_out pokes into Tyre_R, found by points, deepest point (-0.6189, -0.0067, 0.2018))
+  overlap on frame 1: volume 7.858e-06 m3, box (-0.6999, -0.0329, 0.0475) to (-0.1187, -0.0, 0.6287)
+Tyre_R vs Spokes_R_R_in:
+  poke-through on frames 1, deepest 0.062 m on frame 1 (Spokes_R_R_in pokes into Tyre_R, found by points, deepest point (-0.6537, -0.0077, 0.285))
+  overlap on frame 1: volume 7.873e-06 m3, box (-0.6999, -0.035, 0.0475) to (-0.1187, -0.0, 0.6287)
+Rim_R vs Spokes_R_L_out:
+  touching on frames 1
+Rim_R vs Spokes_R_L_in:
+  touching on frames 1
+Rim_R vs Spokes_R_R_out:
+  touching on frames 1
+Rim_R vs Spokes_R_R_in:
+  touching on frames 1
+Hub_R vs Spokes_R_L_out:
+  touching on frames 1
+Hub_R vs Spokes_R_L_in:
+  touching on frames 1
+Hub_R vs Spokes_R_R_out:
+  touching on frames 1
+Hub_R vs Spokes_R_R_in:
+  touching on frames 1
+Hub_R vs Cog:
+  touching on frames 1
+BB vs Crank_R:
+  touching on frames 1
+BB vs Crank_L:
+  touching on frames 1
+Crank_R vs Chainring:
+  touching on frames 1
+Crank_R vs Pedal_R:
+  touching on frames 1
+Crank_L vs Pedal_L:
+  touching on frames 1
+Chainring vs Chain:
+  touching on frames 1
+Cog vs Chain:
+  touching on frames 1
+
+378 pairs per frame: 339 never touch. Box check skipped 299 of them on frame 1.
+Check took 59.15 s for 1 frames (59149 ms per frame); images 7.20 s (frame 1).

@@ -1,0 +1,267 @@
+{
+ "problems": [],
+ "passed": [
+  "all 34 joints touch (tyres on rims, spokes in hubs and rims, chain on both sprockets, cranks, pedals, headset, stem, bar, seatpost, saddle)",
+  "all 28 parts join into one piece",
+  "all 24 clearances kept (tyres to frame and fork, chain, cranks, pedals, spokes)",
+  "both tyres stand on the floor (within 0.5 mm), nothing below it",
+  "wheels: Tyre_F round within 0.00 mm, true within 0.00 mm, Tyre_R round within 0.00 mm, true within 0.00 mm",
+  "13 centre parts mirror left to right within 0.5 mm",
+  "wheel diameter, front tyre: 676.2 mm (target 676.2)",
+  "wheelbase: 999.3 mm (target 985 to 1000)",
+  "chainstay: 415.2 mm (target 395 to 420)",
+  "bottom bracket drop: 70.0 mm (target 70)",
+  "bottom bracket height: 268.1 mm (target 268.1)",
+  "head angle: 73.0 deg (target 73)",
+  "seat angle: 73.5 deg (target 73.5)",
+  "fork rake: 45.0 mm (target 45)",
+  "trail: 56.3 mm (target 55 to 62)",
+  "saddle height: 730.7 mm (target 730)",
+  "bar width, centre to centre: 420.0 mm (target 420)",
+  "crank length: 175.0 mm (target 175)",
+  "chainline, chainring: 42.0 mm (target 42)",
+  "chainline, cog: 42.0 mm (target 42)",
+  "pedal clearance at the bottom of the stroke: 81.1 mm (target at least 70)",
+  "overall from the front view: 1677 mm long, 973 mm tall; chain 96 links (even)"
+ ],
+ "clearances_mm": [
+  [
+   "Tyre_F",
+   "Fork",
+   4,
+   5.607
+  ],
+  [
+   "Tyre_R",
+   "Frame",
+   4,
+   6.862
+  ],
+  [
+   "Tyre_F",
+   "Frame",
+   10,
+   32.190999999999995
+  ],
+  [
+   "Rim_R",
+   "Frame",
+   3,
+   11.586
+  ],
+  [
+   "Chain",
+   "Frame",
+   2,
+   8.09
+  ],
+  [
+   "Chainring",
+   "Frame",
+   2,
+   3.44
+  ],
+  [
+   "Crank_R",
+   "Frame",
+   3,
+   9.5
+  ],
+  [
+   "Crank_L",
+   "Frame",
+   3,
+   12.559000000000001
+  ],
+  [
+   "Pedal_R",
+   "Frame",
+   3,
+   55.5
+  ],
+  [
+   "Pedal_L",
+   "Frame",
+   3,
+   38.175
+  ],
+  [
+   "Pedal_R",
+   "Tyre_F",
+   5,
+   60.718
+  ],
+  [
+   "Chain",
+   "Tyre_R",
+   3,
+   24.93
+  ],
+  [
+   "Chain",
+   "Crank_R",
+   1,
+   1.01
+  ],
+  [
+   "Cog",
+   "Frame",
+   2,
+   12.762
+  ],
+  [
+   "Spokes_F_L",
+   "Fork",
+   2,
+   11.189
+  ],
+  [
+   "Spokes_F_R",
+   "Fork",
+   2,
+   11.109
+  ],
+  [
+   "Spokes_R_L_out",
+   "Frame",
+   2,
+   25.981
+  ],
+  [
+   "Spokes_R_L_in",
+   "Frame",
+   2,
+   22.82
+  ],
+  [
+   "Spokes_R_R_out",
+   "Frame",
+   2,
+   20.736
+  ],
+  [
+   "Spokes_R_R_in",
+   "Frame",
+   2,
+   21.479000000000003
+  ],
+  [
+   "Chain",
+   "Spokes_R_R_out",
+   2,
+   5.159999999999999
+  ],
+  [
+   "Chain",
+   "Spokes_R_R_in",
+   2,
+   2.997
+  ],
+  [
+   "Cog",
+   "Spokes_R_R_out",
+   2,
+   7.7
+  ],
+  [
+   "Cog",
+   "Spokes_R_R_in",
+   2,
+   5.537
+  ]
+ ],
+ "wheels": {
+  "Rim_F": {
+   "centre": [
+    0.59,
+    0.0,
+    0.338086
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "radius": 0.316,
+   "out_of_round": 0.0,
+   "wobble": 0.0
+  },
+  "Rim_R": {
+   "centre": [
+    -0.409298,
+    0.0,
+    0.338086
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 0.316,
+   "out_of_round": 0.0,
+   "wobble": 0.0
+  },
+  "Tyre_F": {
+   "centre": [
+    0.59,
+    0.0,
+    0.338086
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "radius": 0.338086,
+   "out_of_round": 0.0,
+   "wobble": 0.0
+  },
+  "Tyre_R": {
+   "centre": [
+    -0.409298,
+    0.0,
+    0.338086
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "radius": 0.338086,
+   "out_of_round": 0.0,
+   "wobble": 0.0
+  }
+ },
+ "symmetry_m": {
+  "Frame": 0.0,
+  "Fork": 1e-06,
+  "Handlebar": 4.3e-05,
+  "Stem": 0.0,
+  "Seatpost": 0.0,
+  "Saddle": 0.000395,
+  "Rim_F": 0.0,
+  "Rim_R": 0.0,
+  "Tyre_F": 0.0,
+  "Tyre_R": 0.0,
+  "Headset_Lower": 0.0,
+  "Headset_Upper": 0.0,
+  "BB": 0.0
+ },
+ "measured": {
+  "wheel diameter, front tyre": 676.172524690628,
+  "wheelbase": 999.2979764938354,
+  "chainstay": 415.24065942174263,
+  "bottom bracket drop": 69.99999284744263,
+  "bottom bracket height": 268.0862545967102,
+  "head angle": 72.99994899074714,
+  "seat angle": 73.49999524989089,
+  "fork rake": 44.99945310491707,
+  "trail": 56.30809760930233,
+  "saddle height": 730.7045499897251,
+  "bar width, centre to centre": 419.99520416259764,
+  "crank length": 175.00000707691896,
+  "chainline, chainring": 42.00000315904617,
+  "chainline, cog": 42.00000315904617,
+  "pedal clearance at the bottom of the stroke": 81.08625300341856
+ }
+}

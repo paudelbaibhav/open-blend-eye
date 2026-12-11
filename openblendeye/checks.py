@@ -87,3 +87,62 @@ def overall_size(scene):
     lo = Vector([min(b[0][i] for b in boxes) for i in range(3)])
     hi = Vector([max(b[1][i] for b in boxes) for i in range(3)])
     return lo, hi
+
+
+def world_verts(ob, depsgraph=None):
+    dg = depsgraph or bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    me = ev.to_mesh()
+    me.calc_loop_triangles()
+    m = ev.matrix_world
+    vs = [m @ v.co for v in me.vertices]
+    tris = [tuple(t.vertices) for t in me.loop_triangles]
+    ev.to_mesh_clear()
+    return vs, tris
+
+
+def mirror_self(scene, names, axis=1, tol=0.001):
+    """Each named part mirrored across its axis = 0 plane must land on its own surface.
+    Returns {name: largest distance of a mirrored point from the surface}."""
+    from mathutils.bvhtree import BVHTree
+    out = {}
+    for n in names:
+        vs, tris = world_verts(scene.objects[n])
+        bvh = BVHTree.FromPolygons(vs, tris, all_triangles=True)
+        worst = 0.0
+        for v in vs:
+            m = v.copy()
+            m[axis] = -m[axis]
+            hit = bvh.find_nearest(m)
+            worst = max(worst, hit[3])
+        out[n] = round(worst, 6)
+    return {"ok": all(v <= tol for v in out.values()), "parts": out}
+
+
+def wheel_fit(ob, bins=72):
+    """How round and true a wheel part is: plane and centre fitted to its vertices, then the
+    outermost radius and its sideways position in every 5 degree slice."""
+    import numpy as np
+    vs, _ = world_verts(ob)
+    a = np.array([tuple(v) for v in vs])
+    c = a.mean(axis=0)
+    _, _, vt = np.linalg.svd(a - c, full_matrices=False)
+    n = vt[2]
+    e1 = vt[0]
+    e2 = np.cross(n, e1)
+    d = a - c
+    x, y, h = d @ e1, d @ e2, d @ n
+    r = np.hypot(x, y)
+    ang = ((np.degrees(np.arctan2(y, x)) + 360) % 360 * bins / 360).astype(int) % bins
+    outer, side = np.zeros(bins), np.zeros(bins)
+    for b in range(bins):
+        sel = ang == b
+        if sel.any():
+            outer[b] = r[sel].max()
+            rim = sel & (r >= outer[b] - 1e-4)
+            side[b] = h[rim].mean()   # middle of the outermost edge (a flat rim top has two)
+    got = outer > 0
+    return {"centre": [round(float(v), 6) for v in c], "normal": [round(float(v), 6) for v in n],
+            "radius": round(float(outer[got].mean()), 6),
+            "out_of_round": round(float(outer[got].max() - outer[got].min()), 6),
+            "wobble": round(float(side[got].max() - side[got].min()), 6)}

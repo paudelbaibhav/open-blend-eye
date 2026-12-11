@@ -131,3 +131,16 @@ python tests/test_chair.py                         # clean chair passes, planted
 ```
 
 It took three loops. Loop 1 found both back posts 12.5 mm inside a plain rectangle seat, so the seat was notched around them. Loop 2 found the seat's rounded inside corners pushing 0.6 mm into a post, so only outside edges are rounded now. Loop 3 came back clean. The first run also showed the eye a mistake of its own (a ray crossing a triangle seam counted twice), fixed in `collide.py`. The full log is [examples/chair/LOG.md](examples/chair/LOG.md), with each loop's output beside it and a [before and after](examples/chair/before_after.png).
+
+## Second model: a bicycle, gray, checked by the eye in rounds
+
+![Bicycle preview](examples/bicycle/preview.png)
+
+`models/bicycle.py` builds a realistic adult bicycle as a gray model from 28 parts: welded diamond frame, fork, headset, stem, drop bar, seatpost, saddle, 700c wheels with hubs, rims, tyres and laced spokes (front radial, rear 3-cross), bottom bracket, cranks, chainring, cog, a 96-link chain that closes exactly on both sprockets, and pedals. `models/check_bicycle.py` checks alignment (tyres on the floor, wheels round, true and in the frame plane), collisions on all 378 part pairs, 34 joints that must touch, 24 minimum clearances, symmetry, and 16 sizes against real bike geometry.
+
+```
+python models/check_bicycle.py --out out/bicycle     # exit code 0 when nothing is flagged, about 2 min
+python models/render_bicycle.py --out out/bike.png   # gray Workbench preview, a few seconds
+```
+
+It took three rounds. Round 1 found the tyres built inside out (sitting inside the rims, off the floor, wheel 632 mm instead of 676), three tube ends poking into the headset, bottom bracket and front hub, a thin leftover disk that broke the frame's symmetry, and a bar 0.7 mm too wide. Round 2 found the tyre profile still crossing itself and both tyres too close to the fork crown and chainstays. Round 3 came back clean. The bike also showed the eye four mistakes of its own (overlapping chain pieces, too fine roundness slices, axis read from box centres, a seatpost with too few rings), fixed in the tools. The full log is [examples/bicycle/LOG.md](examples/bicycle/LOG.md), with each round's output beside it and a [before and after](examples/bicycle/before_after.png).

@@ -1,0 +1,7268 @@
+{
+  "tool": "OpenBlendEye collide",
+  "blender": "5.3.1",
+  "source": "models/bicycle.py",
+  "tolerance": 0.0005,
+  "frames": {
+    "1": {
+      "pairs": [
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.000698,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Fork"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 467,
+          "depth": 0.00178,
+          "gap": 0.0,
+          "edges_inside": 8,
+          "status": "poke-through",
+          "deepest_point": [
+            0.4155,
+            0.0,
+            0.6831
+          ],
+          "inside": "Headset_Lower",
+          "found_by": "points",
+          "objects": [
+            "Frame",
+            "Headset_Lower"
+          ],
+          "overlap_volume": 1.572e-05,
+          "overlap_box": {
+            "min": [
+              0.4161,
+              -0.0175,
+              0.6812
+            ],
+            "max": [
+              0.4521,
+              0.0175,
+              0.6943
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 439,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Frame",
+            "Headset_Upper"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.015813,
+          "objects": [
+            "Frame",
+            "Stem"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Handlebar"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 5e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Frame",
+            "Seatpost"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.084743,
+          "objects": [
+            "Frame",
+            "Saddle"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.04673,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Tyre_F"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.04673,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.109692,
+          "objects": [
+            "Frame",
+            "Hub_F"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.008494,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Tyre_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.008494,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Rim_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 256,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Frame",
+            "Hub_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.025981,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.02282,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.018409,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.021479,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 857,
+          "depth": 0.005693,
+          "gap": 0.0,
+          "edges_inside": 48,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0101,
+            0.034,
+            0.2622
+          ],
+          "inside": "Frame",
+          "found_by": "edges",
+          "objects": [
+            "Frame",
+            "BB"
+          ],
+          "overlap_volume": 9.518e-06,
+          "overlap_box": {
+            "min": [
+              -0.02,
+              -0.034,
+              0.2481
+            ],
+            "max": [
+              0.02,
+              0.034,
+              0.2881
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.0095,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Crank_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.013,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Crank_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.003804,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Chainring"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.012762,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Cog"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00809,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0555,
+          "objects": [
+            "Frame",
+            "Pedal_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.036456,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Frame",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 705,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Fork",
+            "Headset_Lower"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 406,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Fork",
+            "Headset_Upper"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 250,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Fork",
+            "Stem"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Fork",
+            "Handlebar"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.462444,
+          "objects": [
+            "Fork",
+            "Seatpost"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.400768,
+          "objects": [
+            "Fork",
+            "Saddle"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.020323,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Fork",
+            "Tyre_F"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.020323,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Fork",
+            "Rim_F"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 522,
+          "depth": 0.005812,
+          "gap": 0.0,
+          "edges_inside": 111,
+          "status": "poke-through",
+          "deepest_point": [
+            0.5829,
+            -0.05,
+            0.3452
+          ],
+          "inside": "Hub_F",
+          "found_by": "points",
+          "objects": [
+            "Fork",
+            "Hub_F"
+          ],
+          "overlap_volume": 8.99e-07,
+          "overlap_box": {
+            "min": [
+              0.58,
+              -0.05,
+              0.3343
+            ],
+            "max": [
+              0.5944,
+              0.05,
+              0.3481
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004855,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Fork",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.005168,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Fork",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.452336,
+          "objects": [
+            "Fork",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.452336,
+          "objects": [
+            "Fork",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.738336,
+          "objects": [
+            "Fork",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.493954,
+          "objects": [
+            "Fork",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.472076,
+          "objects": [
+            "Fork",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.477735,
+          "objects": [
+            "Fork",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.477699,
+          "objects": [
+            "Fork",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.339964,
+          "objects": [
+            "Fork",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.193985,
+          "objects": [
+            "Fork",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.337053,
+          "objects": [
+            "Fork",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.266619,
+          "objects": [
+            "Fork",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.732703,
+          "objects": [
+            "Fork",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.265034,
+          "objects": [
+            "Fork",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.205896,
+          "objects": [
+            "Fork",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.460592,
+          "objects": [
+            "Fork",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.131218,
+          "objects": [
+            "Headset_Lower",
+            "Headset_Upper"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.158235,
+          "objects": [
+            "Headset_Lower",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.05443,
+          "objects": [
+            "Headset_Lower",
+            "Handlebar"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.518897,
+          "objects": [
+            "Headset_Lower",
+            "Seatpost"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.509925,
+          "objects": [
+            "Headset_Lower",
+            "Saddle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.016623,
+          "objects": [
+            "Headset_Lower",
+            "Tyre_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.016623,
+          "objects": [
+            "Headset_Lower",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.32142,
+          "objects": [
+            "Headset_Lower",
+            "Hub_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.036415,
+          "objects": [
+            "Headset_Lower",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04188,
+          "objects": [
+            "Headset_Lower",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.50906,
+          "objects": [
+            "Headset_Lower",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.50906,
+          "objects": [
+            "Headset_Lower",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.850452,
+          "objects": [
+            "Headset_Lower",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.553481,
+          "objects": [
+            "Headset_Lower",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.529777,
+          "objects": [
+            "Headset_Lower",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.535839,
+          "objects": [
+            "Headset_Lower",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.5358,
+          "objects": [
+            "Headset_Lower",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.548871,
+          "objects": [
+            "Headset_Lower",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.415746,
+          "objects": [
+            "Headset_Lower",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.49651,
+          "objects": [
+            "Headset_Lower",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.448313,
+          "objects": [
+            "Headset_Lower",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.843417,
+          "objects": [
+            "Headset_Lower",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.436808,
+          "objects": [
+            "Headset_Lower",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.524449,
+          "objects": [
+            "Headset_Lower",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.599913,
+          "objects": [
+            "Headset_Lower",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 509,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Headset_Upper",
+            "Stem"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Headset_Upper",
+            "Handlebar"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.47068,
+          "objects": [
+            "Headset_Upper",
+            "Seatpost"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.412428,
+          "objects": [
+            "Headset_Upper",
+            "Saddle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.172501,
+          "objects": [
+            "Headset_Upper",
+            "Tyre_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.172501,
+          "objects": [
+            "Headset_Upper",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.484378,
+          "objects": [
+            "Headset_Upper",
+            "Hub_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.192293,
+          "objects": [
+            "Headset_Upper",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.197758,
+          "objects": [
+            "Headset_Upper",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.491816,
+          "objects": [
+            "Headset_Upper",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.491816,
+          "objects": [
+            "Headset_Upper",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.876123,
+          "objects": [
+            "Headset_Upper",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.545938,
+          "objects": [
+            "Headset_Upper",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.517351,
+          "objects": [
+            "Headset_Upper",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.524723,
+          "objects": [
+            "Headset_Upper",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.524678,
+          "objects": [
+            "Headset_Upper",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.639385,
+          "objects": [
+            "Headset_Upper",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.527764,
+          "objects": [
+            "Headset_Upper",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.573797,
+          "objects": [
+            "Headset_Upper",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.541443,
+          "objects": [
+            "Headset_Upper",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.868598,
+          "objects": [
+            "Headset_Upper",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.527693,
+          "objects": [
+            "Headset_Upper",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.655817,
+          "objects": [
+            "Headset_Upper",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.656626,
+          "objects": [
+            "Headset_Upper",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 672,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Stem",
+            "Handlebar"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.456116,
+          "objects": [
+            "Stem",
+            "Seatpost"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.393768,
+          "objects": [
+            "Stem",
+            "Saddle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.19957,
+          "objects": [
+            "Stem",
+            "Tyre_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.19957,
+          "objects": [
+            "Stem",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.491904,
+          "objects": [
+            "Stem",
+            "Hub_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.219361,
+          "objects": [
+            "Stem",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.224827,
+          "objects": [
+            "Stem",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.488621,
+          "objects": [
+            "Stem",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.488621,
+          "objects": [
+            "Stem",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.878415,
+          "objects": [
+            "Stem",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.54402,
+          "objects": [
+            "Stem",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.514795,
+          "objects": [
+            "Stem",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.522339,
+          "objects": [
+            "Stem",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.522293,
+          "objects": [
+            "Stem",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.654806,
+          "objects": [
+            "Stem",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.547721,
+          "objects": [
+            "Stem",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.587327,
+          "objects": [
+            "Stem",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.558007,
+          "objects": [
+            "Stem",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.870852,
+          "objects": [
+            "Stem",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.543969,
+          "objects": [
+            "Stem",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.678668,
+          "objects": [
+            "Stem",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.665845,
+          "objects": [
+            "Stem",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.507644,
+          "objects": [
+            "Handlebar",
+            "Seatpost"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.445368,
+          "objects": [
+            "Handlebar",
+            "Saddle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.095765,
+          "objects": [
+            "Handlebar",
+            "Tyre_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.095765,
+          "objects": [
+            "Handlebar",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.383765,
+          "objects": [
+            "Handlebar",
+            "Hub_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.115556,
+          "objects": [
+            "Handlebar",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.121022,
+          "objects": [
+            "Handlebar",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.506668,
+          "objects": [
+            "Handlebar",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.506668,
+          "objects": [
+            "Handlebar",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.871592,
+          "objects": [
+            "Handlebar",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.556386,
+          "objects": [
+            "Handlebar",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.530013,
+          "objects": [
+            "Handlebar",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.53679,
+          "objects": [
+            "Handlebar",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.536748,
+          "objects": [
+            "Handlebar",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.599313,
+          "objects": [
+            "Handlebar",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.474866,
+          "objects": [
+            "Handlebar",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.539563,
+          "objects": [
+            "Handlebar",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.498821,
+          "objects": [
+            "Handlebar",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.864065,
+          "objects": [
+            "Handlebar",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.486206,
+          "objects": [
+            "Handlebar",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.592979,
+          "objects": [
+            "Handlebar",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.633997,
+          "objects": [
+            "Handlebar",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Seatpost",
+            "Saddle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37742,
+          "objects": [
+            "Seatpost",
+            "Tyre_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37742,
+          "objects": [
+            "Seatpost",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.726357,
+          "objects": [
+            "Seatpost",
+            "Hub_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.397876,
+          "objects": [
+            "Seatpost",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.403661,
+          "objects": [
+            "Seatpost",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003253,
+          "objects": [
+            "Seatpost",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003253,
+          "objects": [
+            "Seatpost",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.330682,
+          "objects": [
+            "Seatpost",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.044887,
+          "objects": [
+            "Seatpost",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.022984,
+          "objects": [
+            "Seatpost",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.028658,
+          "objects": [
+            "Seatpost",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.028628,
+          "objects": [
+            "Seatpost",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.377361,
+          "objects": [
+            "Seatpost",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.320983,
+          "objects": [
+            "Seatpost",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.289554,
+          "objects": [
+            "Seatpost",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.297748,
+          "objects": [
+            "Seatpost",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.323685,
+          "objects": [
+            "Seatpost",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.282431,
+          "objects": [
+            "Seatpost",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.508659,
+          "objects": [
+            "Seatpost",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.291009,
+          "objects": [
+            "Seatpost",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.413935,
+          "objects": [
+            "Saddle",
+            "Tyre_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.413935,
+          "objects": [
+            "Saddle",
+            "Rim_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.820579,
+          "objects": [
+            "Saddle",
+            "Hub_F"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.441849,
+          "objects": [
+            "Saddle",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.449542,
+          "objects": [
+            "Saddle",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.2685,
+          "objects": [
+            "Saddle",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.2685,
+          "objects": [
+            "Saddle",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.557553,
+          "objects": [
+            "Saddle",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.310134,
+          "objects": [
+            "Saddle",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.288231,
+          "objects": [
+            "Saddle",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.293905,
+          "objects": [
+            "Saddle",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.293875,
+          "objects": [
+            "Saddle",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.633817,
+          "objects": [
+            "Saddle",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.582965,
+          "objects": [
+            "Saddle",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.553539,
+          "objects": [
+            "Saddle",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.562082,
+          "objects": [
+            "Saddle",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.551385,
+          "objects": [
+            "Saddle",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.547103,
+          "objects": [
+            "Saddle",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.743797,
+          "objects": [
+            "Saddle",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.555,
+          "objects": [
+            "Saddle",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 163,
+          "depth": 0.016746,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.3421,
+            -0.007,
+            0.1764
+          ],
+          "inside": "Rim_F",
+          "found_by": "points",
+          "objects": [
+            "Tyre_F",
+            "Rim_F"
+          ],
+          "overlap_volume": 8.8027e-05,
+          "overlap_box": {
+            "min": [
+              0.274,
+              -0.0095,
+              0.0221
+            ],
+            "max": [
+              0.906,
+              0.0095,
+              0.6541
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tyre_F",
+            "Hub_F"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.027965,
+          "gap": 0.015922,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.3898,
+            0.0029,
+            0.1366
+          ],
+          "inside": "Spokes_F_L",
+          "found_by": "points",
+          "objects": [
+            "Tyre_F",
+            "Spokes_F_L"
+          ],
+          "overlap_volume": 1.51e-05,
+          "overlap_box": {
+            "min": [
+              0.2938,
+              0.0,
+              0.0419
+            ],
+            "max": [
+              0.8862,
+              0.0378,
+              0.6343
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.060583,
+          "gap": 0.01589,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.3803,
+            -0.0068,
+            0.1991
+          ],
+          "inside": "Spokes_F_R",
+          "found_by": "points",
+          "objects": [
+            "Tyre_F",
+            "Spokes_F_R"
+          ],
+          "overlap_volume": 1.51e-05,
+          "overlap_box": {
+            "min": [
+              0.2992,
+              -0.0378,
+              0.0473
+            ],
+            "max": [
+              0.8808,
+              -0.0,
+              0.6288
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.367298,
+          "objects": [
+            "Tyre_F",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.367298,
+          "objects": [
+            "Tyre_F",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.653298,
+          "objects": [
+            "Tyre_F",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.408916,
+          "objects": [
+            "Tyre_F",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.387038,
+          "objects": [
+            "Tyre_F",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392698,
+          "objects": [
+            "Tyre_F",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392661,
+          "objects": [
+            "Tyre_F",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.253,
+          "objects": [
+            "Tyre_F",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.114129,
+          "objects": [
+            "Tyre_F",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.25479,
+          "objects": [
+            "Tyre_F",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.184217,
+          "objects": [
+            "Tyre_F",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.648409,
+          "objects": [
+            "Tyre_F",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.18224,
+          "objects": [
+            "Tyre_F",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.081576,
+          "objects": [
+            "Tyre_F",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.377422,
+          "objects": [
+            "Tyre_F",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Rim_F",
+            "Hub_F"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 268,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rim_F",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 320,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rim_F",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.367298,
+          "objects": [
+            "Rim_F",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.367298,
+          "objects": [
+            "Rim_F",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.653298,
+          "objects": [
+            "Rim_F",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.408916,
+          "objects": [
+            "Rim_F",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.387038,
+          "objects": [
+            "Rim_F",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392698,
+          "objects": [
+            "Rim_F",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392661,
+          "objects": [
+            "Rim_F",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.253,
+          "objects": [
+            "Rim_F",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.114129,
+          "objects": [
+            "Rim_F",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.25479,
+          "objects": [
+            "Rim_F",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.184217,
+          "objects": [
+            "Rim_F",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.648409,
+          "objects": [
+            "Rim_F",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.18224,
+          "objects": [
+            "Rim_F",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.081576,
+          "objects": [
+            "Rim_F",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.377422,
+          "objects": [
+            "Rim_F",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1341,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_F",
+            "Spokes_F_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1375,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_F",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.655298,
+          "objects": [
+            "Hub_F",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.655298,
+          "objects": [
+            "Hub_F",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.941298,
+          "objects": [
+            "Hub_F",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.696916,
+          "objects": [
+            "Hub_F",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.675038,
+          "objects": [
+            "Hub_F",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.680698,
+          "objects": [
+            "Hub_F",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.680661,
+          "objects": [
+            "Hub_F",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.541407,
+          "objects": [
+            "Hub_F",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.396947,
+          "objects": [
+            "Hub_F",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.540015,
+          "objects": [
+            "Hub_F",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.469582,
+          "objects": [
+            "Hub_F",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.935665,
+          "objects": [
+            "Hub_F",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.467996,
+          "objects": [
+            "Hub_F",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.379114,
+          "objects": [
+            "Hub_F",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.663554,
+          "objects": [
+            "Hub_F",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.043137,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_F_L",
+            "Spokes_F_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.387099,
+          "objects": [
+            "Spokes_F_L",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.387099,
+          "objects": [
+            "Spokes_F_L",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.673099,
+          "objects": [
+            "Spokes_F_L",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.428718,
+          "objects": [
+            "Spokes_F_L",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.40684,
+          "objects": [
+            "Spokes_F_L",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.412499,
+          "objects": [
+            "Spokes_F_L",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.412462,
+          "objects": [
+            "Spokes_F_L",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.272802,
+          "objects": [
+            "Spokes_F_L",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.135902,
+          "objects": [
+            "Spokes_F_L",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.271971,
+          "objects": [
+            "Spokes_F_L",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.205427,
+          "objects": [
+            "Spokes_F_L",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.668698,
+          "objects": [
+            "Spokes_F_L",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.203383,
+          "objects": [
+            "Spokes_F_L",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.103535,
+          "objects": [
+            "Spokes_F_L",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.395462,
+          "objects": [
+            "Spokes_F_L",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392545,
+          "objects": [
+            "Spokes_F_R",
+            "Tyre_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392545,
+          "objects": [
+            "Spokes_F_R",
+            "Rim_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.678545,
+          "objects": [
+            "Spokes_F_R",
+            "Hub_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.434163,
+          "objects": [
+            "Spokes_F_R",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.412285,
+          "objects": [
+            "Spokes_F_R",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.417945,
+          "objects": [
+            "Spokes_F_R",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.417908,
+          "objects": [
+            "Spokes_F_R",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.278247,
+          "objects": [
+            "Spokes_F_R",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.134313,
+          "objects": [
+            "Spokes_F_R",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.28122,
+          "objects": [
+            "Spokes_F_R",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.206846,
+          "objects": [
+            "Spokes_F_R",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.672918,
+          "objects": [
+            "Spokes_F_R",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.205243,
+          "objects": [
+            "Spokes_F_R",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.09812,
+          "objects": [
+            "Spokes_F_R",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.40355,
+          "objects": [
+            "Spokes_F_R",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 173,
+          "depth": 0.016746,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.6563,
+            -0.007,
+            0.175
+          ],
+          "inside": "Rim_R",
+          "found_by": "points",
+          "objects": [
+            "Tyre_R",
+            "Rim_R"
+          ],
+          "overlap_volume": 8.8027e-05,
+          "overlap_box": {
+            "min": [
+              -0.7253,
+              -0.0095,
+              0.0221
+            ],
+            "max": [
+              -0.0933,
+              0.0095,
+              0.6541
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tyre_R",
+            "Hub_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.015785,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tyre_R",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.028065,
+          "gap": 0.015776,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.6108,
+            0.003,
+            0.138
+          ],
+          "inside": "Spokes_R_L_in",
+          "found_by": "points",
+          "objects": [
+            "Tyre_R",
+            "Spokes_R_L_in"
+          ],
+          "overlap_volume": 7.873e-06,
+          "overlap_box": {
+            "min": [
+              -0.7056,
+              0.0,
+              0.0418
+            ],
+            "max": [
+              -0.113,
+              0.035,
+              0.6344
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.062125,
+          "gap": 0.015758,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.6189,
+            -0.0067,
+            0.2018
+          ],
+          "inside": "Spokes_R_R_out",
+          "found_by": "points",
+          "objects": [
+            "Tyre_R",
+            "Spokes_R_R_out"
+          ],
+          "overlap_volume": 7.858e-06,
+          "overlap_box": {
+            "min": [
+              -0.6999,
+              -0.0329,
+              0.0475
+            ],
+            "max": [
+              -0.1187,
+              -0.0,
+              0.6287
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.062123,
+          "gap": 0.01575,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.6537,
+            -0.0077,
+            0.285
+          ],
+          "inside": "Spokes_R_R_in",
+          "found_by": "points",
+          "objects": [
+            "Tyre_R",
+            "Spokes_R_R_in"
+          ],
+          "overlap_volume": 7.873e-06,
+          "overlap_box": {
+            "min": [
+              -0.6999,
+              -0.035,
+              0.0475
+            ],
+            "max": [
+              -0.1187,
+              -0.0,
+              0.6287
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.072298,
+          "objects": [
+            "Tyre_R",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04472,
+          "objects": [
+            "Tyre_R",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0375,
+          "objects": [
+            "Tyre_R",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.031062,
+          "objects": [
+            "Tyre_R",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.03105,
+          "objects": [
+            "Tyre_R",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02851,
+          "objects": [
+            "Tyre_R",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.198428,
+          "objects": [
+            "Tyre_R",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0375,
+          "objects": [
+            "Tyre_R",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Rim_R",
+            "Hub_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 123,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rim_R",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 127,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rim_R",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 144,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rim_R",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 160,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rim_R",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.072298,
+          "objects": [
+            "Rim_R",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04472,
+          "objects": [
+            "Rim_R",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0375,
+          "objects": [
+            "Rim_R",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.031062,
+          "objects": [
+            "Rim_R",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.03105,
+          "objects": [
+            "Rim_R",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02851,
+          "objects": [
+            "Rim_R",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.198428,
+          "objects": [
+            "Rim_R",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0375,
+          "objects": [
+            "Rim_R",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 656,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_R",
+            "Spokes_R_L_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 687,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_R",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 688,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_R",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 688,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_R",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.358801,
+          "objects": [
+            "Hub_R",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.31505,
+          "objects": [
+            "Hub_R",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.214245,
+          "objects": [
+            "Hub_R",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.286879,
+          "objects": [
+            "Hub_R",
+            "Chainring"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 544,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Hub_R",
+            "Cog"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00557,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Hub_R",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.494529,
+          "objects": [
+            "Hub_R",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.177743,
+          "objects": [
+            "Hub_R",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001837,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_R_L_out",
+            "Spokes_R_L_in"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.038348,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_R_L_out",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.029782,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_R_L_out",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.113916,
+          "objects": [
+            "Spokes_R_L_out",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.082988,
+          "objects": [
+            "Spokes_R_L_out",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.01415,
+          "objects": [
+            "Spokes_R_L_out",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.058746,
+          "objects": [
+            "Spokes_R_L_out",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.040559,
+          "objects": [
+            "Spokes_R_L_out",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.038019,
+          "objects": [
+            "Spokes_R_L_out",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.241098,
+          "objects": [
+            "Spokes_R_L_out",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.01415,
+          "objects": [
+            "Spokes_R_L_out",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.046364,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_R_L_in",
+            "Spokes_R_R_out"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.044195,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_R_L_in",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.092038,
+          "objects": [
+            "Spokes_R_L_in",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.065382,
+          "objects": [
+            "Spokes_R_L_in",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.011979,
+          "objects": [
+            "Spokes_R_L_in",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045513,
+          "objects": [
+            "Spokes_R_L_in",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.040574,
+          "objects": [
+            "Spokes_R_L_in",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.038034,
+          "objects": [
+            "Spokes_R_L_in",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.219684,
+          "objects": [
+            "Spokes_R_L_in",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.011979,
+          "objects": [
+            "Spokes_R_L_in",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00187,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Spokes_R_R_out",
+            "Spokes_R_R_in"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.097698,
+          "objects": [
+            "Spokes_R_R_out",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.055482,
+          "objects": [
+            "Spokes_R_R_out",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04703,
+          "objects": [
+            "Spokes_R_R_out",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.027384,
+          "objects": [
+            "Spokes_R_R_out",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0077,
+          "objects": [
+            "Spokes_R_R_out",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.00516,
+          "objects": [
+            "Spokes_R_R_out",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.220706,
+          "objects": [
+            "Spokes_R_R_out",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04703,
+          "objects": [
+            "Spokes_R_R_out",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.097661,
+          "objects": [
+            "Spokes_R_R_in",
+            "BB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.055071,
+          "objects": [
+            "Spokes_R_R_in",
+            "Crank_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04704,
+          "objects": [
+            "Spokes_R_R_in",
+            "Crank_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02682,
+          "objects": [
+            "Spokes_R_R_in",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005537,
+          "objects": [
+            "Spokes_R_R_in",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002997,
+          "objects": [
+            "Spokes_R_R_in",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.220541,
+          "objects": [
+            "Spokes_R_R_in",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04704,
+          "objects": [
+            "Spokes_R_R_in",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 572,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "BB",
+            "Crank_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 513,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "BB",
+            "Crank_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.037001,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "BB",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.352919,
+          "objects": [
+            "BB",
+            "Cog"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.05,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "BB",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.097259,
+          "objects": [
+            "BB",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.097259,
+          "objects": [
+            "BB",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0905,
+          "objects": [
+            "Crank_R",
+            "Crank_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 5e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Crank_R",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.309418,
+          "objects": [
+            "Crank_R",
+            "Cog"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00101,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Crank_R",
+            "Chain"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 7e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Crank_R",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.097968,
+          "objects": [
+            "Crank_R",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.08755,
+          "objects": [
+            "Crank_L",
+            "Chainring"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.226239,
+          "objects": [
+            "Crank_L",
+            "Cog"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.08501,
+          "objects": [
+            "Crank_L",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.134274,
+          "objects": [
+            "Crank_L",
+            "Pedal_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 7e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Crank_L",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.281247,
+          "objects": [
+            "Chainring",
+            "Cog"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 8.5e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Chainring",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009801,
+          "objects": [
+            "Chainring",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.088025,
+          "objects": [
+            "Chainring",
+            "Pedal_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 8.5e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Cog",
+            "Chain"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.487768,
+          "objects": [
+            "Cog",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.193099,
+          "objects": [
+            "Cog",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007618,
+          "objects": [
+            "Chain",
+            "Pedal_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.08501,
+          "objects": [
+            "Chain",
+            "Pedal_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.269982,
+          "objects": [
+            "Pedal_R",
+            "Pedal_L"
+          ]
+        }
+      ],
+      "box_skipped": 299,
+      "face_checked": 79
+    }
+  },
+  "image_frame": 1,
+  "images": {
+    "front": "collide/0001/front.png",
+    "top": "collide/0001/top.png",
+    "camera": "collide/0001/camera.png"
+  },
+  "seconds": {
+    "check": 59.149,
+    "check_per_frame": 59.1489,
+    "images": 7.196
+  },
+  "summary": {
+    "Frame vs Fork": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Headset_Lower": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.00178,
+        "frame": 1
+      }
+    },
+    "Frame vs Headset_Upper": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Handlebar": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Seatpost": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Saddle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Hub_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs BB": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.005693,
+        "frame": 1
+      }
+    },
+    "Frame vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Frame vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Headset_Lower": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Headset_Upper": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Stem": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Handlebar": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Seatpost": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Saddle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Hub_F": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.005812,
+        "frame": 1
+      }
+    },
+    "Fork vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Fork vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Headset_Upper": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Handlebar": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Seatpost": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Saddle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Lower vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Stem": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Handlebar": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Seatpost": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Saddle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Headset_Upper vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Handlebar": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Seatpost": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Saddle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Seatpost": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Saddle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Handlebar vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Saddle": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seatpost vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Tyre_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Rim_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Spokes_F_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Saddle vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Rim_F": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.016746,
+        "frame": 1
+      }
+    },
+    "Tyre_F vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Spokes_F_L": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.027965,
+        "frame": 1
+      }
+    },
+    "Tyre_F vs Spokes_F_R": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.060583,
+        "frame": 1
+      }
+    },
+    "Tyre_F vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_F vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Hub_F": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Spokes_F_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Spokes_F_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_F vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Spokes_F_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Spokes_F_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_F vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Spokes_F_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_L vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Tyre_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Rim_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_F_R vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Rim_R": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.016746,
+        "frame": 1
+      }
+    },
+    "Tyre_R vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Spokes_R_L_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Spokes_R_L_in": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.028065,
+        "frame": 1
+      }
+    },
+    "Tyre_R vs Spokes_R_R_out": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.062125,
+        "frame": 1
+      }
+    },
+    "Tyre_R vs Spokes_R_R_in": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.062123,
+        "frame": 1
+      }
+    },
+    "Tyre_R vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tyre_R vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Hub_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Spokes_R_L_out": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Spokes_R_L_in": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Spokes_R_R_out": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Spokes_R_R_in": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rim_R vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Spokes_R_L_out": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Spokes_R_L_in": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Spokes_R_R_out": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Spokes_R_R_in": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Cog": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Hub_R vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Spokes_R_L_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_out vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Spokes_R_R_out": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_L_in vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Spokes_R_R_in": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_out vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs BB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Crank_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Spokes_R_R_in vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Crank_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Crank_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BB vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_R vs Crank_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_R vs Chainring": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_R vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_R vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_R vs Pedal_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_R vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_L vs Chainring": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_L vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_L vs Chain": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_L vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Crank_L vs Pedal_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Chainring vs Cog": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Chainring vs Chain": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Chainring vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Chainring vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Cog vs Chain": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Cog vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Cog vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Chain vs Pedal_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Chain vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Pedal_R vs Pedal_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    }
+  }
+}

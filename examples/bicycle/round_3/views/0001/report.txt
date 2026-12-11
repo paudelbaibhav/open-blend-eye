@@ -1,0 +1,102 @@
+OpenBlendEye layout report, frame 1
+Blender 5.3.1, Workbench, source: (unsaved scene)
+
+Views:
+  front  ortho, looks +Y, right=+X up=+Z, 484x484 px, 2.2 m across, cell 0.2 m = 44 px (11x11), A1 top-left corner at X=-1 Z=1.6, render 0.58 s
+  side   ortho, looks -X, right=+Y up=+Z, 483x483 px, 1.4 m across, cell 0.2 m = 69 px (7x7), A1 top-left corner at Y=-0.6 Z=1.2, render 0.22 s
+  top    ortho, looks -Z, right=+X up=+Y, 484x484 px, 2.2 m across, cell 0.2 m = 44 px (11x11), A1 top-left corner at X=-1 Y=1.2, render 0.19 s
+  camera ShotCamera, 35 mm, 640x450 px, cell 40 px, render 0.24 s
+
+Objects (from scene data, box = axis-aligned bounds):
+  Frame: location (0.013, 0, 0.543), rotation (0, 0, 0) deg, box centre (0.013, 0, 0.543), box size 0.879 x 0.138 x 0.59
+    cells: front C4 to H7; side C2 to D5; top C6 to H7; camera F4 to J8
+    camera pixels: x 234.4 to 386.8, y 146.6 to 284.1
+  Fork: location (0.481, 0, 0.612), rotation (0, 0, 0) deg, box centre (0.481, 0, 0.612), box size 0.245 x 0.116 x 0.574
+    cells: front G4 to I7; side C2 to D5; top G6 to I7; camera I4 to K7
+    camera pixels: x 355.4 to 414.1, y 150.2 to 275.5
+  Headset_Lower: location (0.437, 0, 0.683), rotation (0, 0, 0) deg, box centre (0.437, 0, 0.683), box size 0.044 x 0.042 x 0.025
+    cells: front H5; side C3 to D3; top H6 to H7; camera J5 to J6
+    camera pixels: x 370.3 to 382.4, y 193.1 to 201.0
+  Headset_Upper: location (0.39, 0, 0.846), rotation (0, 0, 0) deg, box centre (0.39, 0, 0.846), box size 0.045 x 0.042 x 0.038
+    cells: front G4 to H4; side C2 to D2; top G6 to H7; camera J4 to J5
+    camera pixels: x 362.5 to 374.9, y 158.4 to 168.5
+  Stem: location (0.425, 0, 0.886), rotation (0, 0, 0) deg, box centre (0.425, 0, 0.886), box size 0.144 x 0.04 x 0.065
+    cells: front G4 to H4; side C2 to D2; top G6 to H7; camera J4 to J5
+    camera pixels: x 360.1 to 390.5, y 147.2 to 165.0
+  Handlebar: location (0.493, 0, 0.832), rotation (0, 0, 0) deg, box centre (0.493, 0, 0.832), box size 0.179 x 0.444 x 0.164
+    cells: front H4 to H5; side B2 to E3; top H5 to H8; camera I4 to K5
+    camera pixels: x 346.7 to 425.3, y 143.6 to 197.4
+  Seatpost: location (-0.161, 0, 0.79), rotation (0, 0, 0) deg, box centre (-0.161, 0, 0.79), box size 0.116 x 0.04 x 0.266
+    cells: front D4 to E5; side C2 to D3; top D6 to E7; camera G4 to H5
+    camera pixels: x 268.9 to 291.3, y 136.0 to 188.1
+  Saddle: location (-0.181, 0, 0.947), rotation (0, 0, 0) deg, box centre (-0.181, 0, 0.947), box size 0.28 x 0.14 x 0.048
+    cells: front D4 to E4; side C2 to D2; top D6 to E7; camera G4 to H4
+    camera pixels: x 248.1 to 305.7, y 124.6 to 141.4
+  Tyre_F: location (0.59, 0, 0.338), rotation (0, 0, 0) deg, box centre (0.59, 0, 0.338), box size 0.676 x 0.026 x 0.676
+    cells: front G5 to J8; side C3 to D6; top G6 to J7; camera I5 to L9
+    camera pixels: x 341.8 to 472.4, y 192.6 to 350.0
+  Rim_F: location (0.59, 0, 0.338), rotation (0, 0, 0) deg, box centre (0.59, 0, 0.338), box size 0.632 x 0.019 x 0.632
+    cells: front G5 to J8; side C3 to D6; top G6 to J7; camera I5 to L9
+    camera pixels: x 345.6 to 467.1, y 197.6 to 344.3
+  Hub_F: location (0.59, 0, 0.338), rotation (0, 0, 0) deg, box centre (0.59, 0, 0.338), box size 0.056 x 0.1 x 0.056
+    cells: front H7 to I7; side C5 to D5; top H6 to I7; camera J7 to K7
+    camera pixels: x 391.3 to 411.2, y 259.6 to 278.5
+  Spokes_F_L: location (0.59, 0.019, 0.338), rotation (0, 0, 0) deg, box centre (0.59, 0.019, 0.338), box size 0.592 x 0.038 x 0.592
+    cells: front G5 to J8; side D3 to D6; top G6 to J6; camera I6 to L9
+    camera pixels: x 349.8 to 465.1, y 200.7 to 338.8
+  Spokes_F_R: location (0.59, -0.019, 0.338), rotation (0, 0, 0) deg, box centre (0.59, -0.019, 0.338), box size 0.582 x 0.038 x 0.581
+    cells: front G5 to J8; side C3 to C6; top G7 to J7; camera I6 to L9
+    camera pixels: x 346.9 to 460.7, y 203.5 to 340.5
+  Tyre_R: location (-0.409, 0, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, 0, 0.338), box size 0.676 x 0.026 x 0.676
+    cells: front B5 to E8; side C3 to D6; top B6 to E7; camera F5 to H8
+    camera pixels: x 201.6 to 296.6, y 169.5 to 301.4
+  Rim_R: location (-0.409, 0, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, 0, 0.338), box size 0.632 x 0.019 x 0.632
+    cells: front B5 to E8; side C3 to D6; top B6 to E7; camera F5 to H8
+    camera pixels: x 204.9 to 293.1, y 173.6 to 296.7
+  Hub_R: location (-0.409, 0, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, 0, 0.338), box size 0.06 x 0.12 x 0.06
+    cells: front C7 to D7; side C5 to D5; top C6 to D7; camera F6 to G7
+    camera pixels: x 237.2 to 258.9, y 225.4 to 242.2
+  Spokes_R_L_out: location (-0.409, 0.016, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, 0.016, 0.338), box size 0.549 x 0.033 x 0.549
+    cells: front B5 to E8; side D3 to D6; top B6 to E6; camera F5 to H8
+    camera pixels: x 211.5 to 289.7, y 180.6 to 287.8
+  Spokes_R_L_in: location (-0.409, 0.018, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, 0.018, 0.338), box size 0.593 x 0.035 x 0.593
+    cells: front B5 to E8; side D3 to D6; top B6 to E6; camera F5 to H8
+    camera pixels: x 208.7 to 293.0, y 176.5 to 292.1
+  Spokes_R_R_out: location (-0.409, -0.016, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, -0.016, 0.338), box size 0.581 x 0.033 x 0.581
+    cells: front B5 to E8; side C3 to C6; top B7 to E7; camera F5 to H8
+    camera pixels: x 205.4 to 288.5, y 178.6 to 292.9
+  Spokes_R_R_in: location (-0.409, -0.018, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, -0.018, 0.338), box size 0.581 x 0.035 x 0.581
+    cells: front B5 to E8; side C3 to C6; top B7 to E7; camera F5 to H8
+    camera pixels: x 205.2 to 288.5, y 178.6 to 293.0
+  BB: location (0, 0, 0.268), rotation (0, 0, 0) deg, box centre (0, 0, 0.268), box size 0.042 x 0.118 x 0.042
+    cells: front E7 to F7; side C5 to D5; top E6 to F7; camera H7
+    camera pixels: x 295.5 to 314.4, y 251.5 to 266.3
+  Crank_R: location (0.05, -0.051, 0.253), rotation (0, 0, 0) deg, box centre (0.05, -0.051, 0.253), box size 0.229 x 0.015 x 0.172
+    cells: front E7 to F8; side C5 to C6; top E7 to F7; camera H7 to I8
+    camera pixels: x 289.1 to 325.4, y 246.4 to 285.8
+  Crank_L: location (-0.072, 0.053, 0.308), rotation (0, 0, 0) deg, box centre (-0.072, 0.053, 0.308), box size 0.187 x 0.012 x 0.123
+    cells: front E7 to F7; side D5; top E6 to F6; camera H6 to H7
+    camera pixels: x 286.2 to 314.5, y 233.4 to 260.9
+  Chainring: location (0, -0.042, 0.268), rotation (0, 0, 0) deg, box centre (0, -0.042, 0.268), box size 0.185 x 0.003 x 0.185
+    cells: front E7 to F8; side C5 to C6; top E7 to F7; camera H7 to H8
+    camera pixels: x 286.6 to 314.6, y 241.7 to 280.5
+  Cog: location (-0.409, -0.042, 0.338), rotation (0, 0, 0) deg, box centre (-0.409, -0.042, 0.338), box size 0.071 x 0.003 x 0.071
+    cells: front C7 to D7; side C5; top C7 to D7; camera F6 to G7
+    camera pixels: x 238.3 to 248.4, y 228.5 to 242.6
+  Chain: location (-0.176, -0.042, 0.275), rotation (0, 0, 0) deg, box centre (-0.176, -0.042, 0.275), box size 0.541 x 0.008 x 0.201
+    cells: front C7 to F8; side C5 to C6; top C7 to F7; camera F6 to H8
+    camera pixels: x 237.8 to 315.1, y 228.1 to 280.9
+  Pedal_R: location (0.152, -0.099, 0.181), rotation (0, 0, 0) deg, box centre (0.152, -0.099, 0.181), box size 0.1 x 0.103 x 0.024
+    cells: front F8 to G8; side C6; top F7 to G7; camera H7 to I8
+    camera pixels: x 304.0 to 330.7, y 278.1 to 292.7
+  Pedal_L: location (-0.152, 0.099, 0.356), rotation (0, 0, 0) deg, box centre (-0.152, 0.099, 0.356), box size 0.1 x 0.103 x 0.024
+    cells: front D7 to E7; side D5; top D6 to E6; camera H6 to H7
+    camera pixels: x 281.1 to 306.0, y 228.6 to 240.2
+
+Seen in the images (from pixels, everything drawn):
+  front: X -0.75 to 0.927 (size 1.677), Z 0 to 0.973 (size 0.973), cells B4 to J8, +-0.005
+  side: Y -0.223 to 0.223 (size 0.446), Z 0 to 0.971 (size 0.971), cells B2 to E6, +-0.003
+  top: X -0.75 to 0.927 (size 1.677), Y -0.223 to 0.223 (size 0.445), cells B5 to J8, +-0.005
+  camera: pixels x 205 to 466, y 125 to 332, cells F4 to L9
+
+Total time 1.47 s
