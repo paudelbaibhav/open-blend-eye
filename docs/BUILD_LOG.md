@@ -343,6 +343,8 @@ cut-out finding nothing on a non-convex shape and filling the real gap between t
 (both fixed); and a flag rule that took a view for wrong when it was simply the only one looking
 from its side (fixed: such a view is noted, not flagged).
 
+**Commit:** 17e39a5 (with step 11).
+
 ## Step 11: the turnaround eye on a real macaw
 
 **Goal:** run the eye on 11 screenshots going round a museum scan of a blue-and-yellow macaw
@@ -372,6 +374,7 @@ held steady (the viewer can't tilt) and every view allowed to cut, the overlap w
 - Lens held at 35 mm: the outline match is the same within 1% from 30 to 55 mm, so these views
   can't pin it. No real size: no length on the bird or stand is known.
 
+**Commit:** 17e39a5.
 **Images:** `examples/bird/` (contact_sheet.png, cameras_top.png, hull_views.png, run.txt,
 cameras.json, hull.obj) and `/mnt/project-files/open-blend-eye/bird/` (turnaround_contact_sheet.png,
 turnaround_cameras_top.png, turnaround_shape_views.png).
