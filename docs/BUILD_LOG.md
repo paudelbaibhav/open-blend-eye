@@ -253,7 +253,7 @@ way round, so the gray render sat off to one side of the photo. Fixed; the lily'
 change. With the camera right, the lily's stem ran off the left edge of the frame and the layout
 report's grid naming hung on a column left of A; that is fixed too.
 
-**Commit:** see step 9 (same commit).
+**Commit:** 288a113 (with step 9).
 
 ## Step 9: the lily from a real photo
 
@@ -278,6 +278,6 @@ photo and checked like the other models.
    of the photo and the stigma within 0. Tepals 63 to 81 mm long, 112 mm across, filaments 65 mm,
    anthers 17 mm, pistil 70 mm, bud 70 mm.
 
-**Commit:** this step's commit on `claude/project-thread-hwt7vy` (see `git log`).
+**Commit:** 288a113.
 **Images:** `/mnt/project-files/open-blend-eye/flower/` (lily_preview.png, lily_side_by_side.png,
 lily_before_after.png, lily_reference.png), and `examples/lily/`. Full log: `examples/lily/LOG.md`.
