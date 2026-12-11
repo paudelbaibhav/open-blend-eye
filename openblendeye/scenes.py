@@ -144,3 +144,74 @@ def build_collision_scene():
     scene.frame_start, scene.frame_end = c["frames"]
     scene.frame_set(1)
     return scene
+
+
+# Motion test: an armature with three free bones, keyed on every frame (linear) from formulas,
+# so every position is known exactly. 24 fps, frames 1-60.
+MOTION = {
+    "frames": (1, 60), "fps": 24,
+    "rest": {"Foot": ((0.0, 0.0, 0.02), (0.0, 0.2, 0.02)),
+             "Hand": ((0.6, 0.0, 1.2), (0.6, 0.25, 1.2)),
+             "Head": ((0.0, 0.0, 1.6), (0.0, 0.0, 1.85))},
+    "slide": {"bone": "Foot", "frames": (30, 34), "per_frame": 0.01},  # 1 cm a frame while planted
+    "pop": {"bone": "Hand", "frame": 45, "offset": (0.0, 0.0, 0.08)},  # 8 cm off its path for one frame
+    "plant_height": 0.05,
+}
+
+
+def _smooth(t):
+    return 0.5 * (1 - math.cos(math.pi * min(max(t, 0.0), 1.0)))
+
+
+def motion_offsets(frame):
+    """Known offset of each bone from its rest position on a frame."""
+    f = frame
+    # Foot: planted 1-12, swing 12-24 (forward 0.6 m, lifted up to 0.25 m), planted 24-40 with a
+    # 5 cm slide on frames 30-34, swing 40-52 (forward 0.6 m), planted 52-60.
+    y, z = 0.0, 0.0
+    for start, end, base in ((12, 24, 0.0), (40, 52, 0.6)):
+        if f >= start:
+            t = (f - start) / (end - start)
+            y = base + 0.6 * _smooth(t)
+            z = 0.125 * (1 - math.cos(2 * math.pi * t)) if f <= end else 0.0
+    s0, s1 = MOTION["slide"]["frames"]
+    if f >= s0:
+        y += MOTION["slide"]["per_frame"] * (min(f, s1) - s0 + 1)
+    foot = (0.0, y, z)
+    # Hand: a smooth wave, with a one-frame pop.
+    hand = [0.15 * math.sin(2 * math.pi * f / 48), 0.1 * math.sin(2 * math.pi * f / 32),
+            0.05 * math.cos(2 * math.pi * f / 40)]
+    if f == MOTION["pop"]["frame"]:
+        hand = [a + b for a, b in zip(hand, MOTION["pop"]["offset"])]
+    # Head: a gentle bob, the clean control.
+    head = (0.02 * math.sin(2 * math.pi * f / 30), 0.0, 0.015 * math.sin(2 * math.pi * f / 12))
+    return {"Foot": foot, "Hand": tuple(hand), "Head": head}
+
+
+def build_motion_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.fps = MOTION["fps"]
+    arm_data = bpy.data.armatures.new("Rig")
+    rig = bpy.data.objects.new("Rig", arm_data)
+    scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for name, (head, tail) in MOTION["rest"].items():
+        b = arm_data.edit_bones.new(name)
+        b.head, b.tail, b.roll = head, tail, 0.0
+    bpy.ops.object.mode_set(mode="OBJECT")
+    f0, f1 = MOTION["frames"]
+    for f in range(f0, f1 + 1):
+        offs = motion_offsets(f)
+        for name, off in offs.items():
+            pb = rig.pose.bones[name]
+            # Bone axes match the armature axes for these bones (along +Y or +Z with roll 0), so
+            # set the offset in armature space through the bone's rest matrix.
+            rest = pb.bone.matrix_local.to_3x3()
+            pb.location = rest.inverted() @ Vector(off)
+            pb.keyframe_insert("location", frame=f)
+    _make_linear(rig)
+    scene.frame_start, scene.frame_end = f0, f1
+    scene.frame_set(f0)
+    return scene

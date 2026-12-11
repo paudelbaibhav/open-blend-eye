@@ -1,0 +1,19 @@
+Motion test: Foot slides 1 cm a frame on frames 30-34 while planted, Hand pops 8 cm on frame 45, Head is clean
+
+bone  check                                 true                measured
+Foot  speed, 59 frames                      known               worst error 0.005 mm/s      ok
+Hand  speed, 59 frames                      known               worst error 0.005 mm/s      ok
+Head  speed, 59 frames                      known               worst error 0.006 mm/s      ok
+Foot  slide frames                          30-34               30-34                       ok
+Foot  slide per frame                       1.0 cm              1.0, 1.0, 1.0, 1.0, 1.0 cm  ok
+Foot  slide total                           5.0 cm              5.0 cm                      ok
+Hand  pop frame                             45                  45                          ok
+Hand  pop size                              8.0 cm              8.0 cm                      ok
+all   false alarms (clean stretches, Head)  none                none                        ok
+Foot  planted frames found                  1-12, 25-40, 53-60  1-12, 25-40, 53-60          ok
+
+Motion eye: 0.04 s for 60 frames (record 0.00 s, analysis 2 ms, graph 0.04 s)
+Whole run incl. loading Blender and building the rig: 0.46 s
+Blender 5.3.1, CPU only
+
+RESULT: PASS

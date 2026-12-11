@@ -86,3 +86,25 @@ python tests/test_collision.py
 ```
 
 Three pairs of boxes: two 0.5 m apart, two touching face to face, and a 1 m Poker sliding into a 2 m Wall (0.2 m gap on frame 1, touching on frame 12, 0.3 m deep on frame 24). The latest run found the poke-through on frames 13 to 24 with every depth within 1 mm (0.300 m on frame 24, overlap volume 0.300 m³), called the face-to-face pair touching, and raised no false alarms on the other 12 pairs. The check took about 0.5 ms per frame and the marked images about 1 second. Results: [examples/collision/collide](examples/collision/collide), see [test_result.txt](examples/collision/collide/test_result.txt).
+
+## Motion: speed, pops and foot sliding
+
+`openblendeye/motion.py` records every bone's head and tail in world space on every frame and works out:
+
+- **speed** per bone per frame (metres per second), drawn as a speed graph;
+- **pops**: a frame where a point jumps off its own path. Each position is compared with the smooth curve through the two frames on each side; a big miss is flagged on that exact frame, with roughly how far it jumped (default threshold 1 cm);
+- **foot sliding**: bones named foot, toe, heel or ball (or `--feet`) count as planted when they are within 5 cm of the floor and not lifting or landing. Any sideways movement while planted is flagged per frame, with the amount (default threshold 2 mm a frame).
+
+```bash
+python -m openblendeye.motion --blend myscene.blend --frames 1 60 --out out
+```
+
+Output: `out/motion/motion_report.txt`, `motion.json` (tracks, speeds, flags) and `speed_graph.png` (planted frames grey, sliding orange, pops red).
+
+### Test
+
+```bash
+python tests/test_motion.py
+```
+
+A rig with three bones keyed on every frame from formulas: a Foot that is planted, swings, slides 1 cm a frame on frames 30 to 34 while planted, swings and plants again; a Hand waving with an 8 cm pop on frame 45; and a Head with a gentle bob as the clean control. The latest run flagged the slide on frames 30 to 34 (5.0 cm in total) and the pop on frame 45 (8.0 cm), matched the known speed on every frame to within 0.01 mm/s, and raised no false alarms. The motion eye took about 0.05 seconds for 60 frames. Results: [examples/motion/motion](examples/motion/motion), see [test_result.txt](examples/motion/motion/test_result.txt).

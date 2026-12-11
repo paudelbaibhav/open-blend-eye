@@ -1,0 +1,12 @@
+OpenBlendEye motion report, frames 1-60 at 24 fps
+Blender 5.3.1, source: generated motion test
+Pop = off its own path by more than 1 cm for a frame. Slide = planted foot (within 5 cm of floor z=0) moving more than 2 mm sideways in a frame.
+
+Rig:Foot: top speed 2.12 m/s on frame 16; planted on frames 1-12, 25-40, 53-60
+  SLIDE on frames 30-34: planted foot moved 5.0 cm sideways
+Rig:Hand: top speed 2.15 m/s on frame 46
+  POP on frame 45: jumped about 8.0 cm off its path
+Rig:Head: top speed 0.21 m/s on frame 30
+  clean: no pops
+
+Recording 0.00 s, analysis 2 ms, graph 0.04 s, total 0.04 s for 60 frames
