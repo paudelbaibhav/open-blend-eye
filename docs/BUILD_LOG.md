@@ -144,6 +144,46 @@ python tests/test_photo_ref.py
 outline score can't see shapes inside the outline or hidden parts; small parts need landmarks;
 the cut-out uses simple colour rules (no scipy or OpenCV).
 
+## 7. Turnaround eye (360 views into one shape)
+
+**What it does:** takes photos from all round a subject (a turntable, a walk-around, frames of a
+turning video) and puts them together into one 3D picture, so each side of the photo set is
+mapped to where it belongs. Photo sets are never perfect, so it:
+
+1. **cuts the subject out** of every photo (a smooth backdrop is fitted and whatever stands out
+   from it is the subject);
+2. **uses landmarks**, the same points marked in every view where they show (beak tip, an eye,
+   the ends of a perch), with a gridded sheet and close-ups to read their pixels by eye;
+3. **finds every camera**: turn, height, distance, tilt and framing per view, one shared lens, and
+   every landmark's 3D position, all together (bundle adjustment). Where each camera stood is
+   reported from the subject's middle;
+4. **fixes imperfect shots**: tilt, zoom and off-centre framing are part of each camera (framing as
+   a cropped photo, or as a pan for screenshots of a 3D viewer). A view whose points still
+   disagree with the rest (the subject moved, a bad frame) is flagged and left out, a view whose
+   turn is out of order is flagged, and a view with too few points is left out;
+5. **carves the shape** the outlines allow (a visual hull of small cubes). A view cuts past the edge
+   of its frame only where the subject doesn't reach that edge. While carving it counts how much
+   each view alone would cut away; a view that cuts far more than the rest, with another view
+   close by that keeps it, has a wrong outline or a moved subject and is flagged too;
+6. **checks all round**: the carved shape is drawn from every solved camera and its outline
+   compared with each photo (overlap per view and overall), on a contact sheet, a map of the
+   cameras from above, and gray renders of the shape from new angles, top included.
+
+**Run it:**
+
+```bash
+python tests/test_turnaround.py
+python examples/bird/run_bird.py
+```
+
+**Outputs:** `cameras.json` (cameras, stations, 3D landmarks, flagged views, scores), `hull.obj`,
+`contact_sheet.png`, `cameras_top.png`, `hull_views.png`, `run.txt`.
+
+**Limits:** a carved shape is always a little too big: it can't see into hollows or under the
+subject when every camera is above it, and a side no photo looks at stays uncut. Landmarks are
+marked by hand. The lens can't be read from a set where the zoom changes and the points are few,
+so it can be held at a known value. No scipy or OpenCV, only numpy and Pillow.
+
 ---
 
 # Part 2: Steps, in order
@@ -281,3 +321,58 @@ photo and checked like the other models.
 **Commit:** 288a113.
 **Images:** `/mnt/project-files/open-blend-eye/flower/` (lily_preview.png, lily_side_by_side.png,
 lily_before_after.png, lily_reference.png), and `examples/lily/`. Full log: `examples/lily/LOG.md`.
+
+## Step 10: the turnaround eye
+
+**Goal:** turn a set of photos from all round a subject into one consistent 3D picture, so each
+side is mapped to where it belongs even when the shots are tilted, zoomed, off centre or the
+subject moved (feature 7 above). The bird model itself waits for its own go.
+
+**What happened:** built `openblendeye/turnaround.py` and its test (`tests/test_turnaround.py`). The
+test renders a bird-like figure on a perch from 12 cameras going round it, each a few degrees
+off, one tilted 6 degrees, zoom changing by up to 25% and the subject drifting off centre. In
+frame 7 the bird turns its head and tail; in frame 10 the cut-out loses the tail. The eye flags
+frame 7 by its landmarks and frame 10 by its outline and nothing else, finds every other camera
+within 0.6 degrees of turn, 0.7 of height, 0.7 of tilt and 0.5% of distance, finds the lens
+within 1 mm, carves a shape that holds 99.7% of the true figure (within one cube) and covers
+every good view at 86% to 91% overlap, and gets the real size from the perch within 1%.
+Along the way the eye's own mistakes were: camera turns 5 to 8 degrees off at first, because a
+framing shift and a move of the whole set look alike in the raw numbers (fixed by measuring
+where cameras stood from the subject's middle and marking points off the middle line); the
+cut-out finding nothing on a non-convex shape and filling the real gap between tail and stand
+(both fixed); and a flag rule that took a view for wrong when it was simply the only one looking
+from its side (fixed: such a view is noted, not flagged).
+
+## Step 11: the turnaround eye on a real macaw
+
+**Goal:** run the eye on 11 screenshots going round a museum scan of a blue-and-yellow macaw
+("Blue and Yellow Macaw (Ara ararauna)" by The Watt Institution, CC BY 4.0, via Sketchfab), with
+no top view and the tail running off the bottom of the back views.
+
+**What happened:** 53 points marked by eye (perch ends, the stand's knob and foot ring, the white
+museum tag, beak tip, eyes, wing tips). Two things only the real photos showed: the viewer frames
+by panning, not by cropping, so pan framing was added (worked out for the most off-centre view,
+cropped framing would put the bird's edges up to about 27 pixels off); and outside a frame's
+edge the eye had been keeping cubes that only one or two views could see, so a view now cuts
+past its frame's edge wherever the bird doesn't reach that edge. With that, the tilt and height
+held steady (the viewer can't tilt) and every view allowed to cut, the overlap went from 72% to
+89%.
+
+**Result:**
+- Cameras: 8 views solved and used, landmarks within 1.3 to 4 px. The views are not 30 degrees
+  apart as the file names say: the second photo is already about 85 degrees round, and the rest
+  follow in order.
+- Flagged: turn_07 (its outline disagrees with turn_06, ten degrees away, so one of the two is
+  off; their only points are on the stand and one wing tip). Left out: turn_04 (one point) and
+  turn_05 (two points, checked only), because from behind the tail hides the stand and the head
+  shows no clear point.
+- Shape: 89% outline overlap on average over the used views, worst 83% (turn_06, alone on the
+  back right). The views it didn't use match at 73%. Side views are close; the back is the weak
+  part, carved by few views.
+- Lens held at 35 mm: the outline match is the same within 1% from 30 to 55 mm, so these views
+  can't pin it. No real size: no length on the bird or stand is known.
+
+**Images:** `examples/bird/` (contact_sheet.png, cameras_top.png, hull_views.png, run.txt,
+cameras.json, hull.obj) and `/mnt/project-files/open-blend-eye/bird/` (turnaround_contact_sheet.png,
+turnaround_cameras_top.png, turnaround_shape_views.png).
+

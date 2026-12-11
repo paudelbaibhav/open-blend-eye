@@ -187,4 +187,37 @@ python models/render_lily.py                        # gray preview from a new an
 
 It took nine rounds, from a 62% outline match to 81% (flower head 82%) with nothing flagged. The eye caught filaments poking into the tepal bases, neighbouring tepals cutting into each other, a loose bud, crossing stamens, filaments and pistil too long for a real lily, and stamens that didn't hang like the photo's. The full log is [examples/lily/LOG.md](examples/lily/LOG.md), with each round's output beside it and a [before and after](examples/lily/before_after.png).
 
+## Turnaround eye: 360 views into one shape
+
+![Macaw turnaround: every view with the carved outline](examples/bird/contact_sheet.png)
+
+`openblendeye/turnaround.py` puts photos from all round a subject (a turntable, a walk-around, frames of a turning video) together into one 3D picture, and says which photos don't fit. It cuts the subject out of each photo, takes landmarks marked in every view where they show, finds every camera together (turn, height, distance, tilt, framing and a shared lens) with the landmarks' 3D positions, flags views whose points or outline disagree with the rest (the subject moved, a bad frame, a part missing from the cut-out), carves the shape all the outlines allow, and checks it from every solved camera.
+
+```python
+from openblendeye import turnaround
+views = turnaround.load_views(paths, "landmarks.json")          # {view: {point: [x, y]}}
+sol, hull, scores, tot = turnaround.run(views, rough_turns, lens=35.0, pan=True)
+turnaround.contact_sheet(views, sol, hull, "contact_sheet.png", scores=scores)
+turnaround.top_down(sol, "cameras_top.png", hull=hull)
+turnaround.save_obj(hull, "hull.obj")
+```
+
+`turnaround.landmark_sheet(photo, out)` draws a photo with a labelled pixel grid and close-ups for reading landmark positions by eye. Framing is a cropped photo by default, or a pan (`pan=True`) for screenshots of a 3D viewer or a camera slid sideways. Where each camera stood is read with `sol.stations()`, measured from the subject's middle.
+
+**On a real macaw** ([examples/bird](examples/bird), 11 screenshots of a museum scan, "Blue and Yellow Macaw (Ara ararauna)" by The Watt Institution, CC BY 4.0, via Sketchfab): 8 views solved and used, one flagged (turn_07, whose outline disagrees with its neighbour), two back views left out because the tail hides every point there. The carved shape matches the used views at 89% outline overlap on average, worst 83%. The photos turned out not to be 30 degrees apart: the second is already about 85 degrees round. See [hull_views.png](examples/bird/hull_views.png) for the shape from new angles and [run.txt](examples/bird/run.txt) for every view.
+
+```bash
+python examples/bird/run_bird.py      # about 30 s, photos in /mnt/project-files/open-blend-eye/bird
+```
+
+Limits: the carved shape is always a little too big (no camera sees into hollows or under the subject, and a side no photo looks at stays uncut); landmarks are marked by hand; with few points and changing zoom the lens can't be read, so it can be held at a known value.
+
+### Test
+
+```bash
+python tests/test_turnaround.py
+```
+
+A bird-like figure on a perch is rendered from 12 cameras going round it, each a few degrees off, one tilted 6 degrees, zoom changing by up to 25%, the subject drifting off centre. In frame 7 it turns its head and tail; in frame 10 the cut-out loses the tail. The eye must flag frame 7 by its landmarks and frame 10 by its outline and nothing else (it does), find the other cameras within 2 degrees and 3% (0.6 degrees, 0.5%), find the lens (34.3 mm, true 35), carve a shape that holds the true figure (99.7% within one cube) and covers each good view (86% to 91%), and get real size from the perch length (1% off). It runs in about 25 seconds.
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

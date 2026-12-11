@@ -1,0 +1,20 @@
+{
+  "_about": "Landmarks marked by eye on each turn_XX photo (pixels, origin top left, 1065 x 824). Names are the bird's own left and right. perch_R / perch_L: middle of the perch's end face. knob: middle of the round knob under the perch (on the stand's axis). stand_foot: middle of the small ring where the post meets the disc. tag: middle of the white museum label on the disc. beak_tip: tip of the hooked upper beak. eye_R / eye_L: the eye. wing_R / wing_L: tip of the folded wing. turn_04 and turn_05 show the back, where the tail hides the stand and the head shows no clear point.",
+  "turn_00": {"perch_R": [364, 492], "perch_L": [649, 495], "knob": [505, 583], "stand_foot": [508, 637],
+              "tag": [555, 658], "beak_tip": [521, 282]},
+  "turn_01": {"perch_R": [737, 536], "knob": [735, 594], "stand_foot": [740, 656], "eye_R": [1052, 118],
+              "beak_tip": [992, 277], "wing_R": [383, 503]},
+  "turn_02": {"perch_R": [877, 514], "knob": [795, 581], "stand_foot": [791, 637], "eye_R": [1046, 135],
+              "beak_tip": [999, 274], "wing_R": [455, 530]},
+  "turn_03": {"perch_R": [940, 494], "knob": [827, 563], "stand_foot": [827, 612], "wing_R": [578, 555]},
+  "turn_04": {"perch_R": [947, 465]},
+  "turn_05": {"perch_L": [683, 456], "perch_R": [914, 444]},
+  "turn_06": {"perch_L": [653, 453], "knob": [740, 515], "stand_foot": [745, 558], "wing_L": [943, 497]},
+  "turn_07": {"perch_L": [609, 458], "knob": [693, 503], "stand_foot": [695, 541], "wing_L": [940, 470]},
+  "turn_08": {"perch_L": [568, 472], "knob": [521, 522], "stand_foot": [527, 560], "tag": [503, 585],
+              "eye_L": [315, 148], "beak_tip": [322, 275], "wing_L": [745, 452]},
+  "turn_09": {"perch_L": [570, 482], "knob": [488, 532], "stand_foot": [486, 582], "tag": [489, 617],
+              "eye_L": [337, 133], "beak_tip": [306, 277], "wing_L": [668, 452]},
+  "turn_10": {"perch_R": [350, 466], "perch_L": [606, 488], "knob": [480, 557], "stand_foot": [480, 610],
+              "tag": [506, 637], "beak_tip": [376, 281]}
+}
