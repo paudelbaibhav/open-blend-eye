@@ -67,6 +67,32 @@ Each check reports frame numbers, object or bone names and an amount, so the fix
 
 A target is a JSON file: for example "frame 48, fire dragon head at camera pixel (900, 300) ± 10 px, wing span 6 m ± 0.2".
 
+## The full eye: what Claude can see
+
+The eye is built in three layers. Every item works for any scene (a person walking, a car, a cup on a table), not only dragons. Each image comes with a short text report holding the exact numbers, so Claude never has to read values off a picture.
+
+### See: what the scene looks like
+
+- **Four views**: front, side, top and the shot camera, each with a numbered grid (see pillar 1).
+- **Silhouette**: the shot in pure black and white. If a pose doesn't read as a clear shape, it doesn't work.
+- **Onion skin and motion trails**: faint copies of the frames before and after, plus lines tracing the path of hands, feet or wing tips, so you can see how smoothly something moves.
+- **Contact sheet**: many frames of the whole shot laid out on one image, so the eye sees time, not just one moment.
+- **Camera guides**: safe areas (the part of the frame that won't get cut off), rule-of-thirds lines and the lens size, so framing is measured.
+
+### Measure: the numbers behind the picture
+
+- **Grid**: every point can be named by its cell, like a map.
+- **Data under every pixel**: how far away it is, which way the surface faces, and which object and bone it belongs to (see pillar 2).
+- **Scale reference**: a human-sized dummy or ruler in the scene, so Claude knows how big things really are.
+- **Contact and collision map**: red where things pass through each other, green where a foot or object truly touches the ground.
+- **Stretch heatmap**: colours showing where a mesh stretches or squashes too much when it moves, such as a bad elbow or knee.
+- **Curve graphs**: the animation curves drawn as images, showing speed over time: where something speeds up, slows down or holds still.
+
+### Compare: what changed
+
+- **Before and after**: a difference image showing exactly what changed since the last version, so every fix can be checked.
+- **Number report**: the same comparison as numbers, for the loop in pillar 4.
+
 ## Handling context and version drift
 
 - Prefer `bpy.data` and direct property access over `bpy.ops`. Most scene building can be done without operators.
