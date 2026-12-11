@@ -192,14 +192,12 @@ def render_marked(scene, frame, frame_result, out_dir, size, cells, cam_width, c
     for ob in meshes:
         ob.color = AMBER if ob.name in touching else GREY
     extra = []
-    t_bool = time.perf_counter()
     for p in frame_result["pairs"]:
         if p["status"] == "poke-through":
             ob, vol, box = intersection_object(scene, *p["objects"])
             p["overlap_volume"] = round(vol, 6)
             p["overlap_box"] = box
             extra.append(ob)
-    print(f"overlap volumes: {time.perf_counter() - t_bool:.2f} s")
     dg = bpy.context.evaluated_depsgraph_get()
     lo = Vector([min((ob.evaluated_get(dg).matrix_world @ Vector(c))[i] for ob in meshes for c in ob.bound_box)
                  for i in range(3)])
