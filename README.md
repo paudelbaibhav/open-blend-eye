@@ -220,4 +220,19 @@ python tests/test_turnaround.py
 
 A bird-like figure on a perch is rendered from 12 cameras going round it, each a few degrees off, one tilted 6 degrees, zoom changing by up to 25%, the subject drifting off centre. In frame 7 it turns its head and tail; in frame 10 the cut-out loses the tail. The eye must flag frame 7 by its landmarks and frame 10 by its outline and nothing else (it does), find the other cameras within 2 degrees and 3% (0.6 degrees, 0.5%), find the lens (34.3 mm, true 35), carve a shape that holds the true figure (99.7% within one cube) and covers each good view (86% to 91%), and get real size from the perch length (1% off). It runs in about 25 seconds.
 
+## Fourth model: a gray macaw from the 360 eye
+
+![Gray macaw on its stand](examples/macaw/macaw_preview.png)
+
+A blue-and-yellow macaw on its turned wooden stand, gray, geometry only, built against the 8 photos the turnaround eye solved a camera for ([examples/macaw](examples/macaw)). `models/fit_macaw.py` reads the body's cross-sections off the eye's carved shape; `models/macaw.py` builds the parts (stand and perch, body with head and neck, hooked upper and lower beak, eyes, folded wings with primaries, 11-feather tail, legs with zygodactyl feet gripping the perch); `models/check_macaw.py` runs a round: draws the model from every solved camera and scores its outline against each photo's cut-out, optionally fits about 40 shape numbers to the outlines (`--fit N`), then runs the eye's checks (pokes between parts, every attachment touching, one piece, feet on the perch, left/right symmetry) and renders the pictures.
+
+```bash
+python models/check_macaw.py            # check the saved numbers, about 80 s
+python models/check_macaw.py --fit 1    # refit to the outlines first, about 3 minutes
+```
+
+**Result after 4 rounds:** 85.5% outline overlap over the 8 used photos, worst 77.7% (the back right, which only one photo shows), no problems from the eye: no pokes, all attachments touching, one piece, every toe 0.2 mm from the wood, wings and legs mirror images. Scaled to the species' length, 87.5 cm beak tip to tail tip. The eye caught: the back too low and the tail too short at first, plate-like wings, wing-tip landmarks that sat behind the bird (bad points), a beak hidden in the face, toes like hoops, and two faults in the checks themselves. Round by round in [LOG.md](examples/macaw/LOG.md); every view in [macaw_views.png](examples/macaw/macaw_views.png); [macaw_before_after.png](examples/macaw/macaw_before_after.png).
+
+Limits: the back is the weak part (few photos look at it), there is no top view, and the specimen's tail is short for the species, so at the species' length its body and head come out large.
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

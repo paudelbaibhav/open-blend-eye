@@ -184,6 +184,31 @@ subject when every camera is above it, and a side no photo looks at stays uncut.
 marked by hand. The lens can't be read from a set where the zoom changes and the points are few,
 so it can be held at a known value. No scipy or OpenCV, only numpy and Pillow.
 
+## 8. Model rounds against a turnaround (the gray macaw)
+
+**What it does:** checks a model built from photos taken all round a subject, using the cameras the
+turnaround eye solved. Each round it:
+
+1. **draws the model from every solved camera** and compares its outline with the photo's cut-out:
+   overlap per view and overall, and where the model is too big (red) or too small (blue);
+2. **fits the shape numbers to the outlines** if asked (a coordinate search over about 40 numbers:
+   body thickness by side, neck, head size and turn, beak, wings, tail, how the bird sits on the
+   perch, stand sizes), with the views the eye left out counted lightly as a check;
+3. **runs the eye's checks**: pokes between parts that should only lie side by side, every
+   attachment touching (beak and eyes in the head, wings, tail and legs in the body), one piece,
+   each foot's toes on the perch, and left/right symmetry (stand as built; wings and legs built
+   square on the perch, since the real bird sits a little turned and leaning);
+4. **sets real size** from a known length (here the species' length, beak tip to tail tip).
+
+**Run it:** `python models/check_macaw.py [--fit N]`.
+
+**Outputs:** `checks.txt`, `checks.json`, `macaw.blend`, `macaw_preview.png`, `macaw_views.png`,
+and the refit numbers in `examples/macaw/params.json`.
+
+**Limits:** outlines can't see hollows or anything inside the silhouette (the wing's lie on the
+body, the face), so those come from plain anatomy and close-up gray renders checked by eye; and
+a side no photo looks at is only as good as its neighbours.
+
 ---
 
 # Part 2: Steps, in order
@@ -379,3 +404,35 @@ held steady (the viewer can't tilt) and every view allowed to cut, the overlap w
 cameras.json, hull.obj) and `/mnt/project-files/open-blend-eye/bird/` (turnaround_contact_sheet.png,
 turnaround_cameras_top.png, turnaround_shape_views.png).
 
+## Step 12: the gray macaw
+
+**Goal:** build the macaw from the turnaround photos as a gray 3D model, geometry only: head, hooked
+beak, eye, cheek area, neck, body, folded wings with primary tips, long tapered tail, legs and
+zygodactyl feet gripping the perch, and the stand. Look at the photos every round, use the solved
+cameras for the 8 good views and the carved shape only as a guide, and set real size from the
+species (85 to 90 cm).
+
+**What happened:** four rounds (see `examples/macaw/LOG.md`).
+- Round 1, first build from the carved sections and plain anatomy: 77.8% overlap, worst 66%. Back
+  too low in the side views, head small, tail short and thin, wing tips sticking out.
+- Round 2, fit to the outlines: 84.1%. Gray renders showed plate-like wings, a faceted body and
+  primaries forking out behind the bird; the wing-tip landmarks sat behind the carved shape, so
+  they were bad points and the real tips lie on the tail.
+- Round 3, wings rebuilt as feathers lying on the body, smoother body, refit: 84.2%, worst 73.5%.
+  The eye caught wing tips poking the body by 0.3 mm and a symmetry check fooled by the spine
+  sitting off the stand's middle.
+- Round 4: the photos behind the bird asked for it to sit 1.8 degrees turned and 1.2 degrees
+  leaning; stand sizes, bigger head; close-ups showed the beak's deep base hidden in the face and
+  toes like thin hoops, so the beak stays deep further out and the toes are thicker and splay
+  apart. Two faults in the checks were fixed: saved numbers overriding new geometry, and leg
+  symmetry counting the bird's lean. Also gray renders after a collision pass came out x-ray
+  (fixed in `photo_ref.render_gray`).
+
+**Result:** 85.5% outline overlap over the 8 used photos, worst 77.7% (turn_06, back right);
+check-only views 80.5% and 71.9%. No problems: no pokes, all 10 attachments touching, one piece,
+every toe 0.17 mm from the wood, stand, wings and legs mirror images. 87.5 cm beak tip to tail
+tip, 61.9 cm tall, 21.2 cm across the folded wings, on a 22 cm disc. The back is the weak part;
+the specimen's tail is short for the species, so at that length its body and head are large.
+
+**Images:** `examples/macaw/` (macaw_preview.png, macaw_views.png, macaw_before_after.png,
+checks.txt, LOG.md) and `/mnt/project-files/open-blend-eye/bird/` (the same three pictures).

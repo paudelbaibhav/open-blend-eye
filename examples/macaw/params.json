@@ -1,0 +1,57 @@
+{
+ "about": "macaw shape numbers after the outline rounds (models/check_macaw.py --fit)",
+ "P": {
+  "disc_r": 0.132,
+  "disc_bottom": -0.046,
+  "rim_top": -0.037000000000000005,
+  "knob_r": 0.054000000000000006,
+  "perch_r": 0.039,
+  "k_belly": 1.064,
+  "k_side": 1.0608,
+  "k_back": 0.9900000000000001,
+  "neck_ext": 0.09,
+  "vent_ext": 0.08,
+  "head_c": [
+   0.004800000000000004,
+   -0.15420000000000003,
+   0.488
+  ],
+  "head_yaw": -10.0,
+  "head_pitch": 17.76,
+  "head_front": 0.08,
+  "head_back": 0.062,
+  "head_top": 0.064,
+  "head_bottom": 0.06,
+  "head_w": 0.0684,
+  "beak_c": [
+   0.04,
+   -0.046
+  ],
+  "beak_R": 0.08900000000000001,
+  "beak_a0": 124.0,
+  "beak_a1": -100,
+  "beak_depth": 0.08,
+  "beak_w": 0.03,
+  "wing_lo": 87.0,
+  "wing_hi": 175.0,
+  "wing_tip": [
+   0.029399999999999996,
+   0.28,
+   0.14
+  ],
+  "wing_t": 0.0102,
+  "tail_root": [
+   0.034199999999999994,
+   0.12,
+   0.194
+  ],
+  "tail_tip": [
+   0.018000000000000002,
+   0.35803999999999997,
+   -0.18624000000000004
+  ],
+  "tail_w": 0.07,
+  "bird_yaw": -1.7999999999999998,
+  "bird_lean": -1.2
+ }
+}

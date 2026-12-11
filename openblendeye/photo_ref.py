@@ -339,6 +339,7 @@ def render_gray(scene, cam, size, path, color=(0.62, 0.62, 0.62), background=(0.
     scene.display.render_aa = "16"
     sh = scene.display.shading
     sh.light = "STUDIO"
+    sh.show_xray = False                     # solid, even after a collision pass left x-ray on
     sh.color_type = "SINGLE"
     sh.single_color = color
     sh.show_cavity = True

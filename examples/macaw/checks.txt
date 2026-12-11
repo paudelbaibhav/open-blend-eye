@@ -1,0 +1,33 @@
+Macaw check: 0 problem(s)
+
+- none
+
+Passed and measured:
+- turn_00: outline overlap 90.6% (photo missed 5%, model extra 5%)
+- turn_01: outline overlap 80.5% (photo missed 16%, model extra 5%)
+- turn_02: outline overlap 84.2% (photo missed 9%, model extra 8%)
+- turn_03: outline overlap 82.4% (photo missed 10%, model extra 9%)
+- turn_06: outline overlap 77.7% (photo missed 11%, model extra 14%)
+- turn_08: outline overlap 88.2% (photo missed 7%, model extra 5%)
+- turn_09: outline overlap 89.8% (photo missed 6%, model extra 5%)
+- turn_10: outline overlap 90.9% (photo missed 3%, model extra 6%)
+- turn_05: outline overlap 80.5% (photo missed 9%, model extra 13%) (check only: the eye left this photo out)
+- turn_07: outline overlap 71.9% (photo missed 10%, model extra 22%) (check only: the eye left this photo out)
+- photo match over the 8 used photos: mean 85.5%, worst 77.7% (needs 85% / 75%)
+- all 10 attachments touch (beak and eyes in the head, wings, tail and legs in the body, stand post in the perch)
+- no pokes between parts that should only lie side by side (55 pairs checked)
+- all 11 parts join into one piece
+- both feet grip the perch: closest toe point L +0.17 mm, R +0.17 mm from the wood (4 toes each, 2 forward, 2 back)
+- stand: left and right agree within 0.00 mm (allowed 1.5)
+- wing: left and right agree within 0.00 mm (allowed 0.5)
+- leg: left and right agree within 0.00 mm (allowed 0.5)
+- beak tip to tail tip along the spine: 87.5 cm
+- bird top to tail tip (height): 61.9 cm
+- bird across the folded wings: 21.2 cm
+- stand and bird, total height: 61.9 cm
+- perch length: 23.2 cm
+- perch thickness: 6.5 cm
+- stand disc across: 22.0 cm
+- head turned 10 deg to its right and tipped 18 deg down, as the photos show (so the head is not mirrored)
+
+11 parts, scale 0.8350 m per eye unit, whole check 80 s.
