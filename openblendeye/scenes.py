@@ -215,3 +215,72 @@ def build_motion_scene():
     scene.frame_start, scene.frame_end = f0, f1
     scene.frame_set(f0)
     return scene
+
+
+# Edge-only crossings. Thin square bars (0.1 m thick, 2 m long) turned 45 degrees about their
+# length, so a sharp edge runs along the top and bottom. Their middles are 0.13 m off the
+# crossing point, so no corner or sampled edge point sits inside the other bar.
+EDGE_CROSS = {
+    "thick": 0.1, "length": 2.0, "offset": 0.13,
+    "cross": {"y": 0.0, "z": 0.5, "depth": 0.02},     # bottom edge of B 2 cm below top edge of A
+    "miss": {"y": 3.0, "z": 0.5, "clear": 0.005, "tilt_deg": 20.0},  # B tilted, edges 5 mm apart vertically
+    "touch": {"y": -3.0},                              # two 0.5 m boxes face to face
+}
+
+
+def _bar(scene, name, matrix):
+    ob = _box(scene, name, 1.0, (0, 0, 0))
+    ob.matrix_world = matrix
+    return ob
+
+
+def edge_cross_truth():
+    e = EDGE_CROSS
+    d = e["cross"]["depth"]
+    m = e["miss"]
+    return {"cross_depth": d, "cross_volume": 2 * d ** 3 / 3,
+            "miss_gap": m["clear"] * math.cos(math.radians(m["tilt_deg"]))}
+
+
+def build_edge_cross_scene():
+    from mathutils import Matrix
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    e = EDGE_CROSS
+    half_diag = e["thick"] / math.sqrt(2)
+    s_along_x = Matrix.Diagonal((e["length"], e["thick"], e["thick"], 1.0))
+    s_along_y = Matrix.Diagonal((e["thick"], e["length"], e["thick"], 1.0))
+    r_ax = Matrix.Rotation(math.radians(45), 4, "X")  # diamond section, edge on top
+    r_ay = Matrix.Rotation(math.radians(45), 4, "Y")
+    for key in ("cross", "miss"):
+        row = e[key]
+        top_a = row["z"] + half_diag
+        # Bar A along X, its top edge at height top_a, passing over (0, row y).
+        _bar(scene, f"{key.title()}A", Matrix.Translation((e["offset"], row["y"], row["z"])) @ r_ax @ s_along_x)
+        if key == "cross":
+            tilt = Matrix.Identity(4)
+            target = Vector((0.0, row["y"], top_a - row["depth"]))
+        else:
+            tilt = Matrix.Rotation(math.radians(row["tilt_deg"]), 4, "X")
+            target = Vector((0.0, row["y"], top_a + row["clear"]))
+        rot = tilt @ r_ay
+        # After the 45 degree turn a corner points straight down; the tilt then turns it.
+        down = tilt.to_3x3() @ Vector((0, 0, -half_diag))  # centre to bottom edge
+        along = (rot.to_3x3() @ Vector((0, 1, 0))).normalized()
+        centre = target - down + along * e["offset"]
+        _bar(scene, f"{key.title()}B", Matrix.Translation(centre) @ rot @ s_along_y)
+    _box(scene, "TouchFaceA", 0.5, (-0.25, e["touch"]["y"], 0.25))
+    _box(scene, "TouchFaceB", 0.5, (0.25, e["touch"]["y"], 0.25))
+
+    cam_data = bpy.data.cameras.new("ShotCamera")
+    cam_data.lens = 50
+    cam = bpy.data.objects.new("ShotCamera", cam_data)
+    look = Vector((0.0, 0.0, e["cross"]["z"] + half_diag - e["cross"]["depth"] / 2))
+    cam.location = look + Vector((0.45, -0.55, 0.35))
+    cam.rotation_euler = (look - cam.location).to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+    scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
+    scene.frame_start = scene.frame_end = 1
+    scene.frame_set(1)
+    return scene

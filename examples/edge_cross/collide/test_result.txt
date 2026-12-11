@@ -1,0 +1,19 @@
+Edge crossing test: thin bars in an X (edges 2 cm into each other, no corner inside), a near-miss X (4.7 mm clear), two boxes face to face
+
+pair                      check                          true                   measured
+CrossA vs CrossB          status                         poke-through           poke-through       ok
+CrossA vs CrossB          depth                          20.0 mm                20.0 mm            ok
+CrossA vs CrossB          found by                       edges                  edge against edge  ok
+CrossA vs CrossB          overlap volume                 5.33 cm3               5.33 cm3           ok
+CrossA vs CrossB          points-only depth (old check)  misses it (0)          0.0 mm             ok
+MissA vs MissB            status                         apart                  apart              ok
+MissA vs MissB            gap                            4.70 mm                4.70 mm            ok
+MissA vs MissB            checked                        faces (boxes overlap)  faces              ok
+TouchFaceA vs TouchFaceB  status                         touching               touching           ok
+other 12 pairs            false alarms                   none                   none               ok
+
+Check: 1.0 ms for all 15 pairs; marked images: 1.27 s
+Whole run incl. loading Blender: 1.77 s
+Blender 5.3.1, Workbench, CPU only
+
+RESULT: PASS

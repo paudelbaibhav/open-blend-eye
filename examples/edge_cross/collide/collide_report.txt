@@ -1,0 +1,11 @@
+OpenBlendEye contact and collision report, frames 1-1
+Blender 5.3.1, tolerance 1 mm, source: generated edge crossing test
+
+CrossA vs CrossB:
+  poke-through on frames 1, deepest 0.020 m on frame 1 (edges cross inside each other, found by edge against edge, deepest point (-0.0, -0.0, 0.5607))
+  overlap on frame 1: volume 5.333e-06 m3, box (-0.02, -0.02, 0.5507) to (0.02, 0.02, 0.5707)
+TouchFaceA vs TouchFaceB:
+  touching on frames 1
+
+15 pairs per frame: 13 never touch. Box check skipped 12 of them on frame 1.
+Check took 0.00 s for 1 frames (1 ms per frame); images 1.27 s (frame 1).

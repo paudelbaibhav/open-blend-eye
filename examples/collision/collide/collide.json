@@ -92,6 +92,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -235,6 +236,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -378,6 +380,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -521,6 +524,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -664,6 +668,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -807,6 +812,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -950,6 +956,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1093,6 +1100,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1236,6 +1244,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1379,6 +1388,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1522,6 +1532,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1665,6 +1676,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1712,6 +1724,7 @@
           "triangle_crossings": 3,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "Wall",
@@ -1810,6 +1823,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -1857,6 +1871,7 @@
           "triangle_crossings": 8,
           "depth": 0.025,
           "gap": 0.025,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.025,
@@ -1864,6 +1879,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -1961,6 +1977,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2008,6 +2025,7 @@
           "triangle_crossings": 8,
           "depth": 0.05,
           "gap": 0.05,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.05,
@@ -2015,6 +2033,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -2112,6 +2131,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2159,6 +2179,7 @@
           "triangle_crossings": 8,
           "depth": 0.075,
           "gap": 0.05,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.075,
@@ -2166,6 +2187,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -2263,6 +2285,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2310,6 +2333,7 @@
           "triangle_crossings": 8,
           "depth": 0.1,
           "gap": 0.025,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.1,
@@ -2317,6 +2341,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -2414,6 +2439,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2461,6 +2487,7 @@
           "triangle_crossings": 8,
           "depth": 0.125,
           "gap": 0.0,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.125,
@@ -2468,6 +2495,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -2565,6 +2593,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2612,6 +2641,7 @@
           "triangle_crossings": 8,
           "depth": 0.15,
           "gap": 0.025,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.15,
@@ -2619,6 +2649,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -2716,6 +2747,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2763,6 +2795,7 @@
           "triangle_crossings": 8,
           "depth": 0.175,
           "gap": 0.05,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.175,
@@ -2770,6 +2803,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -2867,6 +2901,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -2914,6 +2949,7 @@
           "triangle_crossings": 8,
           "depth": 0.2,
           "gap": 0.05,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.2,
@@ -2921,6 +2957,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -3018,6 +3055,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -3065,6 +3103,7 @@
           "triangle_crossings": 8,
           "depth": 0.225,
           "gap": 0.025,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.225,
@@ -3072,6 +3111,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -3169,6 +3209,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -3216,6 +3257,7 @@
           "triangle_crossings": 8,
           "depth": 0.25,
           "gap": 0.0,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.25,
@@ -3223,6 +3265,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -3320,6 +3363,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -3367,6 +3411,7 @@
           "triangle_crossings": 8,
           "depth": 0.275,
           "gap": 0.025,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.275,
@@ -3374,6 +3419,7 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
@@ -3471,6 +3517,7 @@
           "triangle_crossings": 1,
           "depth": 0.0,
           "gap": 0.0,
+          "edges_inside": 0,
           "status": "touching",
           "objects": [
             "TouchA",
@@ -3518,6 +3565,7 @@
           "triangle_crossings": 8,
           "depth": 0.3,
           "gap": 0.05,
+          "edges_inside": 4,
           "status": "poke-through",
           "deepest_point": [
             0.3,
@@ -3525,11 +3573,12 @@
             0.5
           ],
           "inside": "Poker",
+          "found_by": "points",
           "objects": [
             "Wall",
             "Poker"
           ],
-          "overlap_volume": 0.3,
+          "overlap_volume": 0.300000012,
           "overlap_box": {
             "min": [
               0.0,
@@ -3555,9 +3604,9 @@
     "camera": "collide/0024/camera.png"
   },
   "seconds": {
-    "check": 0.011,
-    "check_per_frame": 0.0005,
-    "images": 0.92
+    "check": 0.013,
+    "check_per_frame": 0.0006,
+    "images": 0.952
   },
   "summary": {
     "ApartA vs ApartB": {

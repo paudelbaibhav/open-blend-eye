@@ -5,6 +5,11 @@ Two steps per frame:
 2. Face check: for the rest, a BVH tree of each evaluated mesh in world space. Triangle
    overlap tells if surfaces cross; sample points (vertices and points along edges) tested
    inside/outside the other mesh give the depth, and their nearest distances give the gap.
+3. Edge check: each edge of one mesh is cast against the other's faces, so parts of edges
+   running inside the other object are found even when no corner is inside (two bars
+   crossing in an X). Where edges of both objects run inside each other, the depth is the
+   distance between those edges, which is how far one must move to clear the other.
+   Edge-to-edge distances also refine the gap for pairs that are close but apart.
 
 A pair is "poke-through" when something is inside the other object deeper than the
 tolerance, "touching" when the surfaces meet within the tolerance, otherwise "apart".
@@ -56,7 +61,8 @@ def world_mesh(ob, depsgraph):
     lo = Vector([min(v[i] for v in verts) for i in range(3)])
     hi = Vector([max(v[i] for v in verts) for i in range(3)])
     return {"name": ob.name, "bvh": BVHTree.FromPolygons(verts, tris, all_triangles=True),
-            "samples": samples, "min": lo, "max": hi, "tris": len(tris)}
+            "samples": samples, "min": lo, "max": hi, "tris": len(tris),
+            "edges": [(verts[a], verts[b]) for a, b in edges]}
 
 
 def box_gap(a, b):
@@ -95,6 +101,86 @@ def depth_and_gap(a, b, tol):
     return depth, gap, deepest
 
 
+def segment_closest(p1, q1, p2, q2):
+    """Closest points between segments p1-q1 and p2-q2: (point on 1, point on 2, distance)."""
+    d1, d2, r = q1 - p1, q2 - p2, p1 - p2
+    a, e, f = d1.dot(d1), d2.dot(d2), d2.dot(r)
+    if a < 1e-15 and e < 1e-15:
+        return p1, p2, (p1 - p2).length
+    if a < 1e-15:
+        s, t = 0.0, min(max(f / e, 0.0), 1.0)
+    else:
+        c = d1.dot(r)
+        if e < 1e-15:
+            s, t = min(max(-c / a, 0.0), 1.0), 0.0
+        else:
+            b = d1.dot(d2)
+            den = a * e - b * b
+            s = min(max((b * f - c * e) / den, 0.0), 1.0) if den > 1e-15 else 0.0
+            t = (b * s + f) / e
+            if t < 0.0:
+                s, t = min(max(-c / a, 0.0), 1.0), 0.0
+            elif t > 1.0:
+                s, t = min(max((b - c) / a, 0.0), 1.0), 1.0
+    c1, c2 = p1 + d1 * s, p2 + d2 * t
+    return c1, c2, (c1 - c2).length
+
+
+def _seg_near_box(p, q, lo, hi, margin):
+    return all(min(p[i], q[i]) <= hi[i] + margin and max(p[i], q[i]) >= lo[i] - margin for i in range(3))
+
+
+def edge_inside_parts(a, b, tol):
+    """Parts of a's edges that run inside b, found by casting each edge against b's faces.
+
+    This catches crossings where no corner or sampled point of a is inside b, such as two
+    bars crossing in an X along their edges. Returns [(start, end, depth of the middle)].
+    """
+    reach = (b["max"] - b["min"]).length * 2 + 1
+    parts = []
+    for p, q in a["edges"]:
+        if not _seg_near_box(p, q, b["min"], b["max"], tol):
+            continue
+        d = q - p
+        length = d.length
+        if length < 1e-9:
+            continue
+        u = d / length
+        ts, travelled, origin = [], 0.0, p.copy()
+        for _ in range(64):
+            loc, _n, _i, dist = b["bvh"].ray_cast(origin, u, length - travelled)
+            if loc is None:
+                break
+            travelled += dist
+            ts.append(travelled)
+            travelled += 1e-7
+            origin = p + u * travelled
+        if not ts:
+            continue  # wholly inside or outside: the point samples cover that case
+        bounds = [0.0] + ts + [length]
+        for t0, t1 in zip(bounds, bounds[1:]):
+            if t1 - t0 < 1e-6:
+                continue
+            mid = p + u * ((t0 + t1) / 2)
+            hit = b["bvh"].find_nearest(mid)
+            if hit[0] is None or hit[3] <= tol:
+                continue
+            if inside(b["bvh"], mid, reach):
+                parts.append((p + u * t0, p + u * t1, hit[3], mid))
+    return parts
+
+
+def edge_gap(a, b, limit):
+    """Smallest distance between any edge of a and any edge of b (only edges near each other)."""
+    best = limit
+    ea = [e for e in a["edges"] if _seg_near_box(e[0], e[1], b["min"], b["max"], best)]
+    eb = [e for e in b["edges"] if _seg_near_box(e[0], e[1], a["min"], a["max"], best)]
+    for p1, q1 in ea:
+        for p2, q2 in eb:
+            best = min(best, segment_closest(p1, q1, p2, q2)[2])
+    return best
+
+
 def check_pair(a, b, tol):
     bg = box_gap(a, b)
     if bg > tol:
@@ -103,12 +189,36 @@ def check_pair(a, b, tol):
     da, ga, pa = depth_and_gap(a, b, tol)
     db, gb, pb = depth_and_gap(b, a, tol)
     depth, gap = max(da, db), min(ga, gb)
-    res = {"checked": "faces", "triangle_crossings": crossings, "depth": round(depth, 6), "gap": round(gap, 6)}
+    found_by = "points"
+    inside_name = a["name"] if da >= db else b["name"]
+    deepest = pa if da >= db else pb
+    # Edge check: parts of edges running inside the other object.
+    parts_a = edge_inside_parts(a, b, tol)
+    parts_b = edge_inside_parts(b, a, tol)
+    for parts, name in ((parts_a, a["name"]), (parts_b, b["name"])):
+        for _s, _e, dmid, mid in parts:
+            if dmid > depth:
+                depth, deepest, inside_name, found_by = dmid, mid, name, "edges"
+    # Edge against edge: where edges of both objects run inside each other (an X crossing),
+    # the depth is how far apart the two edges are, which is how far one must move to clear.
+    ee = None
+    for s1, e1, _d1, _m1 in parts_a:
+        for s2, e2, _d2, _m2 in parts_b:
+            c1, c2, dd = segment_closest(s1, e1, s2, e2)
+            if ee is None or dd < ee[0]:
+                ee = (dd, (c1 + c2) / 2)
+    if ee and ee[0] > depth:
+        depth, deepest, found_by = ee[0], ee[1], "edge against edge"
+        inside_name = "both"
+    if depth <= tol and gap > tol:
+        gap = min(gap, edge_gap(a, b, gap))
+    res = {"checked": "faces", "triangle_crossings": crossings, "depth": round(depth, 6), "gap": round(gap, 6),
+           "edges_inside": len(parts_a) + len(parts_b)}
     if depth > tol:
         res["status"] = "poke-through"
-        p = pa if da >= db else pb
-        res["deepest_point"] = [round(x, 4) for x in p]
-        res["inside"] = a["name"] if da >= db else b["name"]
+        res["deepest_point"] = [round(x, 4) for x in deepest]
+        res["inside"] = inside_name
+        res["found_by"] = found_by
     elif gap <= tol or crossings:
         res["status"] = "touching"
     else:
@@ -195,7 +305,7 @@ def render_marked(scene, frame, frame_result, out_dir, size, cells, cam_width, c
     for p in frame_result["pairs"]:
         if p["status"] == "poke-through":
             ob, vol, box = intersection_object(scene, *p["objects"])
-            p["overlap_volume"] = round(vol, 6)
+            p["overlap_volume"] = round(vol, 9)
             p["overlap_box"] = box
             extra.append(ob)
     dg = bpy.context.evaluated_depsgraph_get()
@@ -306,11 +416,14 @@ def run(scene, frames, out, tol=0.001, image_frame=None, size=480, cells=12, cam
             d, df = s["deepest"]
             fr = result["frames"][df]
             p = next(p for p in fr["pairs"] if " vs ".join(p["objects"]) == key)
-            other = [n for n in p["objects"] if n != p["inside"]][0]
+            if p["inside"] == "both":
+                how = "edges cross inside each other"
+            else:
+                how = f"{p['inside']} pokes into {[n for n in p['objects'] if n != p['inside']][0]}"
             lines.append(f"  poke-through on frames {ranges(s['poke-through'])}, deepest {d:.3f} m on frame {df}"
-                         f" ({p['inside']} pokes into {other}, deepest point {tuple(p['deepest_point'])})")
+                         f" ({how}, found by {p['found_by']}, deepest point {tuple(p['deepest_point'])})")
             if "overlap_volume" in p:
-                lines.append(f"  overlap on frame {df}: volume {p['overlap_volume']:.4f} m3, box "
+                lines.append(f"  overlap on frame {df}: volume {p['overlap_volume']:.6g} m3, box "
                              f"{tuple(p['overlap_box']['min'])} to {tuple(p['overlap_box']['max'])}")
         if s["touching"]:
             lines.append(f"  touching on frames {ranges(s['touching'])}")

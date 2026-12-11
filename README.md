@@ -70,6 +70,7 @@ The 1.37 m cube starts at (2.11, -0.93, 0.685) on frame 1 and is keyframed to (-
 
 1. **Box check:** pairs whose bounding boxes are further apart than the tolerance (1 mm by default) are skipped.
 2. **Face check:** the rest get a BVH tree of each evaluated mesh. Points on one object (its corners and points along its edges) are tested inside or outside the other, which gives how deep it pokes in, and their nearest distance gives the gap.
+3. **Edge check:** every edge of one object is cast against the other's faces, so an edge running inside the other object is caught even when no corner is inside, such as two thin bars crossing in an X. Where edges of both objects run inside each other, the depth is the distance between those two edges (how far one must move to clear the other). Edge-to-edge distances also give the exact gap for pairs that are close but apart.
 
 Each pair is reported as **apart**, **touching** (surfaces meet within the tolerance) or **poke-through**, per frame, with the depth and the deepest point. For the frame with the deepest poke-through it draws front, top and camera views with a grid: objects see-through grey, touching objects amber, and the overlap volume in solid red, with its volume and box in the report.
 
@@ -108,3 +109,11 @@ python tests/test_motion.py
 ```
 
 A rig with three bones keyed on every frame from formulas: a Foot that is planted, swings, slides 1 cm a frame on frames 30 to 34 while planted, swings and plants again; a Hand waving with an 8 cm pop on frame 45; and a Head with a gentle bob as the clean control. The latest run flagged the slide on frames 30 to 34 (5.0 cm in total) and the pop on frame 45 (8.0 cm), matched the known speed on every frame to within 0.01 mm/s, and raised no false alarms. The motion eye took about 0.05 seconds for 60 frames. Results: [examples/motion/motion](examples/motion/motion), see [test_result.txt](examples/motion/motion/test_result.txt).
+
+### Edge crossing test
+
+```bash
+python tests/test_edge_cross.py
+```
+
+Two thin bars turned 45 degrees about their length cross in an X, with the bottom edge of one 2 cm below the top edge of the other and no corner inside the other bar. A second X is tilted so the edges clear by 4.7 mm, and two boxes touch face to face. The latest run found the X as a poke-through 20.0 mm deep (overlap 5.33 cm³, matching the true 5.33), called the near miss apart with a 4.70 mm gap and the boxes touching, with no false alarms; the point check alone, before this fix, read the X as 0 mm. Checking all 15 pairs took about 1 ms. Results: [examples/edge_cross/collide](examples/edge_cross/collide), see [test_result.txt](examples/edge_cross/collide/test_result.txt).

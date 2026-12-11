@@ -33,8 +33,8 @@ frame  pair              check           true                                mea
 24     Wall vs Poker     overlap box     (0.0, 2.5, 0.5) to (0.3, 3.5, 1.5)  (0.0, 2.5, 0.5) to (0.3, 3.5, 1.5)  ok
 all    other 12 pairs    false alarms    0                                   0                                   ok
 
-Check: 0.011 s for 24 frames (0.5 ms per frame); marked images: 0.92 s
-Whole run incl. loading Blender: 1.35 s
+Check: 0.013 s for 24 frames (0.6 ms per frame); marked images: 0.95 s
+Whole run incl. loading Blender: 1.40 s
 Blender 5.3.1, Workbench, CPU only
 
 RESULT: PASS

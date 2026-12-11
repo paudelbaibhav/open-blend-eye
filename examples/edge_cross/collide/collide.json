@@ -1,0 +1,326 @@
+{
+  "tool": "OpenBlendEye collide",
+  "blender": "5.3.1",
+  "source": "generated edge crossing test",
+  "tolerance": 0.001,
+  "frames": {
+    "1": {
+      "pairs": [
+        {
+          "checked": "faces",
+          "triangle_crossings": 4,
+          "depth": 0.02,
+          "gap": 0.070711,
+          "edges_inside": 2,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0,
+            -0.0,
+            0.5607
+          ],
+          "inside": "both",
+          "found_by": "edge against edge",
+          "objects": [
+            "CrossA",
+            "CrossB"
+          ],
+          "overlap_volume": 5.333e-06,
+          "overlap_box": {
+            "min": [
+              -0.02,
+              -0.02,
+              0.5507
+            ],
+            "max": [
+              0.02,
+              0.02,
+              0.5707
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.858579,
+          "objects": [
+            "CrossA",
+            "MissA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.063388,
+          "objects": [
+            "CrossA",
+            "MissB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.679289,
+          "objects": [
+            "CrossA",
+            "TouchFaceA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 2.679289,
+          "objects": [
+            "CrossA",
+            "TouchFaceB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.799289,
+          "objects": [
+            "CrossB",
+            "MissA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.004099,
+          "objects": [
+            "CrossB",
+            "MissB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.880684,
+          "objects": [
+            "CrossB",
+            "TouchFaceA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 1.880684,
+          "objects": [
+            "CrossB",
+            "TouchFaceB"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004698,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "MissA",
+            "MissB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.679289,
+          "objects": [
+            "MissA",
+            "TouchFaceA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 5.679289,
+          "objects": [
+            "MissA",
+            "TouchFaceB"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.884099,
+          "objects": [
+            "MissB",
+            "TouchFaceA"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 4.884099,
+          "objects": [
+            "MissB",
+            "TouchFaceB"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 1,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "TouchFaceA",
+            "TouchFaceB"
+          ]
+        }
+      ],
+      "box_skipped": 12,
+      "face_checked": 3
+    }
+  },
+  "image_frame": 1,
+  "images": {
+    "front": "collide/0001/front.png",
+    "top": "collide/0001/top.png",
+    "camera": "collide/0001/camera.png"
+  },
+  "seconds": {
+    "check": 0.001,
+    "check_per_frame": 0.0011,
+    "images": 1.269
+  },
+  "summary": {
+    "CrossA vs CrossB": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.02,
+        "frame": 1
+      }
+    },
+    "CrossA vs MissA": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossA vs MissB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossA vs TouchFaceA": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossA vs TouchFaceB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossB vs MissA": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossB vs MissB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossB vs TouchFaceA": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "CrossB vs TouchFaceB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "MissA vs MissB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "MissA vs TouchFaceA": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "MissA vs TouchFaceB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "MissB vs TouchFaceA": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "MissB vs TouchFaceB": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "TouchFaceA vs TouchFaceB": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    }
+  }
+}
