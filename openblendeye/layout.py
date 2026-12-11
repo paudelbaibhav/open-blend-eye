@@ -121,6 +121,9 @@ def mask_extent(rgba):
 
 
 def cells_text(c0, r0, c1, r1):
+    # A part can run past the left or top edge of the camera frame (negative cells): clamp to the
+    # first cell, since col_label never ends on a negative number.
+    c0, r0, c1, r1 = (max(0, int(v)) for v in (c0, r0, c1, r1))
     a = f"{col_label(c0)}{row_label(r0)}"
     b = f"{col_label(c1)}{row_label(r1)}"
     return a if a == b else f"{a} to {b}"

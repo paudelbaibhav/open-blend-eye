@@ -1,0 +1,27 @@
+Lily check: 2 problem(s)
+
+- PHOTO MATCH anthers: outline overlap 34%, needs 35% (photo missed 50%, model extra 49%)
+- POKE-THROUGH Tepal_4 / Tepal_5: 0.69 mm deep at (-21.9, 6.8, -17.2) mm
+
+Passed:
+- photo landmarks anthers: within 11 px of the photo (allowed 18)
+- photo landmarks stigma: within 1 px of the photo (allowed 18)
+- photo match all: 82% (needs 80%)
+- photo match head: 83% (needs 82%)
+- photo match stalks: 60% (needs 55%)
+- all 27 attachments touch (tepals, stamens and pistil on the receptacle, anthers on filaments, stalks, bud and leaf)
+- all 27 parts join into one piece
+- tepal length: 63.0 to 81.3 mm (a real lily: 60 to 85)
+- tepal width: 28.8 to 35.3 mm (a real lily: 15 to 36)
+- flower across: 111.9 mm (a real lily: 85 to 140)
+- filament length: 65.0 mm (a real lily: 40 to 65)
+- anther length: 17.0 mm (a real lily: 10 to 18)
+- pistil length: 67.3 mm (a real lily: 50 to 80)
+- bud length: 70.0 mm (a real lily: 45 to 75)
+- bud thickness: 21.2 mm (a real lily: 14 to 22)
+- stem thickness: 6.8 mm (a real lily: 4 to 9)
+- 6 tepals round the centre, gaps 36, 75, 55, 56, 65, 74 deg
+- 6 stamens the same length within 0.00 mm
+- pistil on the axis: 0.00 mm
+
+27 parts, photo reference.png, build 0.5 s, whole check 80.2 s.

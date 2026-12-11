@@ -1,0 +1,7233 @@
+{
+  "tool": "OpenBlendEye collide",
+  "blender": "5.3.1",
+  "source": "models/lily.py",
+  "tolerance": 0.0002,
+  "frames": {
+    "1": {
+      "pairs": [
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001787,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_1",
+            "Tepal_2"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004265,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_1",
+            "Tepal_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007887,
+          "objects": [
+            "Tepal_1",
+            "Tepal_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001884,
+          "objects": [
+            "Tepal_1",
+            "Tepal_5"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.003387,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_1",
+            "Tepal_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 10,
+          "depth": 0.0,
+          "gap": 1e-05,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Tepal_1",
+            "Filament_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.021511,
+          "objects": [
+            "Tepal_1",
+            "Anther_1"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 12,
+          "depth": 0.0,
+          "gap": 9e-06,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Tepal_1",
+            "Filament_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.021503,
+          "objects": [
+            "Tepal_1",
+            "Anther_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004012,
+          "objects": [
+            "Tepal_1",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.023494,
+          "objects": [
+            "Tepal_1",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005673,
+          "objects": [
+            "Tepal_1",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.026992,
+          "objects": [
+            "Tepal_1",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005677,
+          "objects": [
+            "Tepal_1",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.025491,
+          "objects": [
+            "Tepal_1",
+            "Anther_5"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.000531,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_1",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.01872,
+          "objects": [
+            "Tepal_1",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000439,
+          "objects": [
+            "Tepal_1",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000769,
+          "objects": [
+            "Tepal_1",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.039389,
+          "objects": [
+            "Tepal_1",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 78,
+          "depth": 0.000921,
+          "gap": 0.0,
+          "edges_inside": 23,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0046,
+            0.0006,
+            -0.0002
+          ],
+          "inside": "Tepal_1",
+          "found_by": "points",
+          "objects": [
+            "Tepal_1",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              0.0035,
+              -0.0014,
+              -0.0012
+            ],
+            "max": [
+              0.0053,
+              0.0021,
+              -0.0001
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.005397,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_1",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.081275,
+          "objects": [
+            "Tepal_1",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.046082,
+          "objects": [
+            "Tepal_1",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.043897,
+          "objects": [
+            "Tepal_1",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.048942,
+          "objects": [
+            "Tepal_1",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004182,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_2",
+            "Tepal_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007816,
+          "objects": [
+            "Tepal_2",
+            "Tepal_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001819,
+          "objects": [
+            "Tepal_2",
+            "Tepal_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005723,
+          "objects": [
+            "Tepal_2",
+            "Tepal_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001686,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_2",
+            "Filament_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042216,
+          "objects": [
+            "Tepal_2",
+            "Anther_1"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.0017,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_2",
+            "Filament_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042209,
+          "objects": [
+            "Tepal_2",
+            "Anther_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003941,
+          "objects": [
+            "Tepal_2",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.044036,
+          "objects": [
+            "Tepal_2",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005602,
+          "objects": [
+            "Tepal_2",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045442,
+          "objects": [
+            "Tepal_2",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005792,
+          "objects": [
+            "Tepal_2",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045335,
+          "objects": [
+            "Tepal_2",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002917,
+          "objects": [
+            "Tepal_2",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042387,
+          "objects": [
+            "Tepal_2",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000368,
+          "objects": [
+            "Tepal_2",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.008977,
+          "objects": [
+            "Tepal_2",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.060093,
+          "objects": [
+            "Tepal_2",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 68,
+          "depth": 0.000685,
+          "gap": 1e-06,
+          "edges_inside": 11,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0042,
+            -0.0025,
+            0.0008
+          ],
+          "inside": "Tepal_2",
+          "found_by": "points",
+          "objects": [
+            "Tepal_2",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              0.0035,
+              -0.004,
+              0.0005
+            ],
+            "max": [
+              0.0052,
+              -0.0013,
+              0.0017
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004119,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_2",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.081315,
+          "objects": [
+            "Tepal_2",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.047152,
+          "objects": [
+            "Tepal_2",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.053868,
+          "objects": [
+            "Tepal_2",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.046948,
+          "objects": [
+            "Tepal_2",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.000338,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_3",
+            "Tepal_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001671,
+          "objects": [
+            "Tepal_3",
+            "Tepal_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007236,
+          "objects": [
+            "Tepal_3",
+            "Tepal_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.003345,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_3",
+            "Filament_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.023226,
+          "objects": [
+            "Tepal_3",
+            "Anther_1"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.003393,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_3",
+            "Filament_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.023227,
+          "objects": [
+            "Tepal_3",
+            "Anther_2"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.000298,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_3",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024757,
+          "objects": [
+            "Tepal_3",
+            "Anther_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.000871,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_3",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.023568,
+          "objects": [
+            "Tepal_3",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002969,
+          "objects": [
+            "Tepal_3",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02537,
+          "objects": [
+            "Tepal_3",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.00443,
+          "objects": [
+            "Tepal_3",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.026946,
+          "objects": [
+            "Tepal_3",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000408,
+          "objects": [
+            "Tepal_3",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001375,
+          "objects": [
+            "Tepal_3",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.040984,
+          "objects": [
+            "Tepal_3",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 79,
+          "depth": 0.000955,
+          "gap": 5e-06,
+          "edges_inside": 21,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0019,
+            -0.0041,
+            -0.0008
+          ],
+          "inside": "Tepal_3",
+          "found_by": "points",
+          "objects": [
+            "Tepal_3",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.003,
+              -0.005,
+              -0.0019
+            ],
+            "max": [
+              0.0004,
+              -0.0028,
+              -0.0008
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004989,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_3",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.050751,
+          "objects": [
+            "Tepal_3",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.019283,
+          "objects": [
+            "Tepal_3",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.036332,
+          "objects": [
+            "Tepal_3",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02202,
+          "objects": [
+            "Tepal_3",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 136,
+          "depth": 0.000248,
+          "gap": 0.0,
+          "edges_inside": 9,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0218,
+            0.0057,
+            -0.0185
+          ],
+          "inside": "both",
+          "found_by": "edge against edge",
+          "objects": [
+            "Tepal_4",
+            "Tepal_5"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              -0.0252,
+              -0.001,
+              -0.0207
+            ],
+            "max": [
+              -0.0162,
+              0.0058,
+              -0.0119
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.008011,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_4",
+            "Tepal_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.006819,
+          "objects": [
+            "Tepal_4",
+            "Filament_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024617,
+          "objects": [
+            "Tepal_4",
+            "Anther_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.006838,
+          "objects": [
+            "Tepal_4",
+            "Filament_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024673,
+          "objects": [
+            "Tepal_4",
+            "Anther_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.00119,
+          "objects": [
+            "Tepal_4",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.019661,
+          "objects": [
+            "Tepal_4",
+            "Anther_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001513,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_4",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.018473,
+          "objects": [
+            "Tepal_4",
+            "Anther_4"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.002499,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_4",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.020014,
+          "objects": [
+            "Tepal_4",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005933,
+          "objects": [
+            "Tepal_4",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.025895,
+          "objects": [
+            "Tepal_4",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002871,
+          "objects": [
+            "Tepal_4",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003345,
+          "objects": [
+            "Tepal_4",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.035946,
+          "objects": [
+            "Tepal_4",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 62,
+          "depth": 0.000779,
+          "gap": 0.0,
+          "edges_inside": 11,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0045,
+            -0.0016,
+            -0.0001
+          ],
+          "inside": "Tepal_4",
+          "found_by": "points",
+          "objects": [
+            "Tepal_4",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.0058,
+              -0.0032,
+              -0.0012
+            ],
+            "max": [
+              -0.0044,
+              -0.0004,
+              0.0005
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004074,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_4",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.019548,
+          "objects": [
+            "Tepal_4",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003367,
+          "objects": [
+            "Tepal_4",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.026089,
+          "objects": [
+            "Tepal_4",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.015399,
+          "objects": [
+            "Tepal_4",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.000546,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_5",
+            "Tepal_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000815,
+          "objects": [
+            "Tepal_5",
+            "Filament_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.025576,
+          "objects": [
+            "Tepal_5",
+            "Anther_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000834,
+          "objects": [
+            "Tepal_5",
+            "Filament_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.025599,
+          "objects": [
+            "Tepal_5",
+            "Anther_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001127,
+          "objects": [
+            "Tepal_5",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.025646,
+          "objects": [
+            "Tepal_5",
+            "Anther_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001723,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_5",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.023769,
+          "objects": [
+            "Tepal_5",
+            "Anther_4"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 19,
+          "depth": 0.000207,
+          "gap": 2e-06,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0036,
+            0.0013,
+            -0.0023
+          ],
+          "inside": "Tepal_5",
+          "found_by": "points",
+          "objects": [
+            "Tepal_5",
+            "Filament_5"
+          ],
+          "overlap_volume": 0.0,
+          "overlap_box": {
+            "min": [
+              -0.0041,
+              0.0012,
+              -0.0038
+            ],
+            "max": [
+              -0.0036,
+              0.0019,
+              -0.0018
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02517,
+          "objects": [
+            "Tepal_5",
+            "Anther_5"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.003064,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_5",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02422,
+          "objects": [
+            "Tepal_5",
+            "Anther_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.002531,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_5",
+            "Ovary"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.009279,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_5",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.041045,
+          "objects": [
+            "Tepal_5",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 79,
+          "depth": 0.000934,
+          "gap": 1e-06,
+          "edges_inside": 24,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.003,
+            0.0034,
+            -0.001
+          ],
+          "inside": "Tepal_5",
+          "found_by": "points",
+          "objects": [
+            "Tepal_5",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.0041,
+              0.0012,
+              -0.002
+            ],
+            "max": [
+              -0.0013,
+              0.0042,
+              -0.001
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00507,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_5",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.039854,
+          "objects": [
+            "Tepal_5",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004661,
+          "objects": [
+            "Tepal_5",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000669,
+          "objects": [
+            "Tepal_5",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.021512,
+          "objects": [
+            "Tepal_5",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004904,
+          "objects": [
+            "Tepal_6",
+            "Filament_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024954,
+          "objects": [
+            "Tepal_6",
+            "Anther_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004852,
+          "objects": [
+            "Tepal_6",
+            "Filament_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024891,
+          "objects": [
+            "Tepal_6",
+            "Anther_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.006693,
+          "objects": [
+            "Tepal_6",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.028368,
+          "objects": [
+            "Tepal_6",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004907,
+          "objects": [
+            "Tepal_6",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.026516,
+          "objects": [
+            "Tepal_6",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000813,
+          "objects": [
+            "Tepal_6",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.026041,
+          "objects": [
+            "Tepal_6",
+            "Anther_5"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00195,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_6",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.021249,
+          "objects": [
+            "Tepal_6",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002235,
+          "objects": [
+            "Tepal_6",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003202,
+          "objects": [
+            "Tepal_6",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.041973,
+          "objects": [
+            "Tepal_6",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 62,
+          "depth": 0.000766,
+          "gap": 2e-06,
+          "edges_inside": 12,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0013,
+            0.0046,
+            0.0005
+          ],
+          "inside": "Tepal_6",
+          "found_by": "points",
+          "objects": [
+            "Tepal_6",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.0,
+              0.0045,
+              -0.0004
+            ],
+            "max": [
+              0.0027,
+              0.0059,
+              0.0012
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004438,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Tepal_6",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.071631,
+          "objects": [
+            "Tepal_6",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.036438,
+          "objects": [
+            "Tepal_6",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.032447,
+          "objects": [
+            "Tepal_6",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.038505,
+          "objects": [
+            "Tepal_6",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001615,
+          "gap": 4e-06,
+          "edges_inside": 26,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0141,
+            -0.0044,
+            -0.0521
+          ],
+          "inside": "Filament_1",
+          "found_by": "points",
+          "objects": [
+            "Filament_1",
+            "Anther_1"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              0.0137,
+              -0.0049,
+              -0.0521
+            ],
+            "max": [
+              0.0146,
+              -0.0039,
+              -0.0456
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 220,
+          "depth": 0.000222,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0142,
+            -0.0047,
+            -0.0454
+          ],
+          "inside": "Filament_2",
+          "found_by": "points",
+          "objects": [
+            "Filament_1",
+            "Filament_2"
+          ],
+          "overlap_volume": 4.5e-08,
+          "overlap_box": {
+            "min": [
+              0.0024,
+              -0.0047,
+              -0.0521
+            ],
+            "max": [
+              0.0146,
+              -0.0004,
+              -0.0003
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001591,
+          "gap": 0.0,
+          "edges_inside": 17,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0142,
+            -0.0043,
+            -0.0521
+          ],
+          "inside": "Filament_1",
+          "found_by": "points",
+          "objects": [
+            "Filament_1",
+            "Anther_2"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              0.0137,
+              -0.0049,
+              -0.0521
+            ],
+            "max": [
+              0.0146,
+              -0.0039,
+              -0.0456
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002944,
+          "objects": [
+            "Filament_1",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003887,
+          "objects": [
+            "Filament_1",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004605,
+          "objects": [
+            "Filament_1",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014612,
+          "objects": [
+            "Filament_1",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004653,
+          "objects": [
+            "Filament_1",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.008874,
+          "objects": [
+            "Filament_1",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002098,
+          "objects": [
+            "Filament_1",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014746,
+          "objects": [
+            "Filament_1",
+            "Anther_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001228,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_1",
+            "Ovary"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.005572,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_1",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.011416,
+          "objects": [
+            "Filament_1",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 28,
+          "depth": 0.000888,
+          "gap": 2.8e-05,
+          "edges_inside": 9,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0036,
+            -0.0012,
+            -0.0003
+          ],
+          "inside": "Filament_1",
+          "found_by": "points",
+          "objects": [
+            "Filament_1",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              0.0024,
+              -0.0019,
+              -0.0013
+            ],
+            "max": [
+              0.0041,
+              -0.0004,
+              -0.0003
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.005082,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_1",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.08028,
+          "objects": [
+            "Filament_1",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.046004,
+          "objects": [
+            "Filament_1",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.052161,
+          "objects": [
+            "Filament_1",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.050485,
+          "objects": [
+            "Filament_1",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001588,
+          "gap": 1e-06,
+          "edges_inside": 17,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0142,
+            -0.0042,
+            -0.0521
+          ],
+          "inside": "Filament_2",
+          "found_by": "points",
+          "objects": [
+            "Anther_1",
+            "Filament_2"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              0.0137,
+              -0.0047,
+              -0.0521
+            ],
+            "max": [
+              0.0147,
+              -0.0037,
+              -0.0456
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 128,
+          "depth": 0.000228,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0134,
+            -0.0063,
+            -0.0553
+          ],
+          "inside": "Anther_2",
+          "found_by": "points",
+          "objects": [
+            "Anther_1",
+            "Anther_2"
+          ],
+          "overlap_volume": 1.18e-07,
+          "overlap_box": {
+            "min": [
+              0.0125,
+              -0.0064,
+              -0.0625
+            ],
+            "max": [
+              0.0159,
+              -0.0022,
+              -0.0457
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.012904,
+          "objects": [
+            "Anther_1",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.012876,
+          "objects": [
+            "Anther_1",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014564,
+          "objects": [
+            "Anther_1",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024572,
+          "objects": [
+            "Anther_1",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014769,
+          "objects": [
+            "Anther_1",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.018991,
+          "objects": [
+            "Anther_1",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003886,
+          "objects": [
+            "Anther_1",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.016534,
+          "objects": [
+            "Anther_1",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.032849,
+          "objects": [
+            "Anther_1",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009696,
+          "objects": [
+            "Anther_1",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009314,
+          "objects": [
+            "Anther_1",
+            "Stigma"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.043969,
+          "objects": [
+            "Anther_1",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.043839,
+          "objects": [
+            "Anther_1",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.099398,
+          "objects": [
+            "Anther_1",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.063873,
+          "objects": [
+            "Anther_1",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.061282,
+          "objects": [
+            "Anther_1",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.086643,
+          "objects": [
+            "Anther_1",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001615,
+          "gap": 2e-06,
+          "edges_inside": 26,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0142,
+            -0.0042,
+            -0.0521
+          ],
+          "inside": "Filament_2",
+          "found_by": "points",
+          "objects": [
+            "Filament_2",
+            "Anther_2"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              0.0137,
+              -0.0047,
+              -0.0521
+            ],
+            "max": [
+              0.0147,
+              -0.0037,
+              -0.0456
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002963,
+          "objects": [
+            "Filament_2",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004042,
+          "objects": [
+            "Filament_2",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004623,
+          "objects": [
+            "Filament_2",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014631,
+          "objects": [
+            "Filament_2",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004664,
+          "objects": [
+            "Filament_2",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.008885,
+          "objects": [
+            "Filament_2",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002046,
+          "objects": [
+            "Filament_2",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014694,
+          "objects": [
+            "Filament_2",
+            "Anther_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001231,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_2",
+            "Ovary"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.005566,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_2",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.011424,
+          "objects": [
+            "Filament_2",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 28,
+          "depth": 0.000888,
+          "gap": 2.4e-05,
+          "edges_inside": 9,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0036,
+            -0.0012,
+            -0.0003
+          ],
+          "inside": "Filament_2",
+          "found_by": "points",
+          "objects": [
+            "Filament_2",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              0.0024,
+              -0.0018,
+              -0.0013
+            ],
+            "max": [
+              0.0041,
+              -0.0003,
+              -0.0003
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.005084,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_2",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.080296,
+          "objects": [
+            "Filament_2",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.046012,
+          "objects": [
+            "Filament_2",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.052143,
+          "objects": [
+            "Filament_2",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.050501,
+          "objects": [
+            "Filament_2",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.012995,
+          "objects": [
+            "Anther_2",
+            "Filament_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.012983,
+          "objects": [
+            "Anther_2",
+            "Anther_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014655,
+          "objects": [
+            "Anther_2",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024663,
+          "objects": [
+            "Anther_2",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014826,
+          "objects": [
+            "Anther_2",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.019048,
+          "objects": [
+            "Anther_2",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003677,
+          "objects": [
+            "Anther_2",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.016325,
+          "objects": [
+            "Anther_2",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.032868,
+          "objects": [
+            "Anther_2",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009771,
+          "objects": [
+            "Anther_2",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009405,
+          "objects": [
+            "Anther_2",
+            "Stigma"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.043974,
+          "objects": [
+            "Anther_2",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.043845,
+          "objects": [
+            "Anther_2",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.099467,
+          "objects": [
+            "Anther_2",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.063911,
+          "objects": [
+            "Anther_2",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.061242,
+          "objects": [
+            "Anther_2",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.086696,
+          "objects": [
+            "Anther_2",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001615,
+          "gap": 1.4e-05,
+          "edges_inside": 26,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0027,
+            -0.0093,
+            -0.0537
+          ],
+          "inside": "Filament_3",
+          "found_by": "points",
+          "objects": [
+            "Filament_3",
+            "Anther_3"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              -0.0032,
+              -0.0098,
+              -0.0537
+            ],
+            "max": [
+              -0.0022,
+              -0.0088,
+              -0.0473
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00102,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_3",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.008983,
+          "objects": [
+            "Filament_3",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.002426,
+          "objects": [
+            "Filament_3",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004409,
+          "objects": [
+            "Filament_3",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004398,
+          "objects": [
+            "Filament_3",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.022473,
+          "objects": [
+            "Filament_3",
+            "Anther_6"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001217,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_3",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000831,
+          "objects": [
+            "Filament_3",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009768,
+          "objects": [
+            "Filament_3",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 32,
+          "depth": 0.000885,
+          "gap": 1e-05,
+          "edges_inside": 9,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0016,
+            -0.0033,
+            -0.0009
+          ],
+          "inside": "Filament_3",
+          "found_by": "points",
+          "objects": [
+            "Filament_3",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.0019,
+              -0.0038,
+              -0.0018
+            ],
+            "max": [
+              -0.0005,
+              -0.0022,
+              -0.0009
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.00476,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_3",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.07476,
+          "objects": [
+            "Filament_3",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.040969,
+          "objects": [
+            "Filament_3",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.049082,
+          "objects": [
+            "Filament_3",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045667,
+          "objects": [
+            "Filament_3",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001149,
+          "objects": [
+            "Anther_3",
+            "Filament_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007325,
+          "objects": [
+            "Anther_3",
+            "Anther_4"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007768,
+          "objects": [
+            "Anther_3",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.008559,
+          "objects": [
+            "Anther_3",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009443,
+          "objects": [
+            "Anther_3",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.026617,
+          "objects": [
+            "Anther_3",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.033551,
+          "objects": [
+            "Anther_3",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.006174,
+          "objects": [
+            "Anther_3",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004476,
+          "objects": [
+            "Anther_3",
+            "Stigma"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045179,
+          "objects": [
+            "Anther_3",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045274,
+          "objects": [
+            "Anther_3",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.085389,
+          "objects": [
+            "Anther_3",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.052282,
+          "objects": [
+            "Anther_3",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.05183,
+          "objects": [
+            "Anther_3",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.078083,
+          "objects": [
+            "Anther_3",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001615,
+          "gap": 0.0,
+          "edges_inside": 26,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.014,
+            -0.0058,
+            -0.0525
+          ],
+          "inside": "Filament_4",
+          "found_by": "points",
+          "objects": [
+            "Filament_4",
+            "Anther_4"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              -0.0145,
+              -0.0063,
+              -0.0525
+            ],
+            "max": [
+              -0.0135,
+              -0.0053,
+              -0.0461
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.00064,
+          "objects": [
+            "Filament_4",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001299,
+          "objects": [
+            "Filament_4",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.004271,
+          "objects": [
+            "Filament_4",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.022416,
+          "objects": [
+            "Filament_4",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000656,
+          "objects": [
+            "Filament_4",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.00113,
+          "objects": [
+            "Filament_4",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.010956,
+          "objects": [
+            "Filament_4",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 32,
+          "depth": 0.001016,
+          "gap": 2.2e-05,
+          "edges_inside": 8,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0034,
+            -0.0013,
+            -0.0009
+          ],
+          "inside": "Filament_4",
+          "found_by": "points",
+          "objects": [
+            "Filament_4",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.004,
+              -0.0019,
+              -0.002
+            ],
+            "max": [
+              -0.0022,
+              -0.0004,
+              -0.0009
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004554,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_4",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.063416,
+          "objects": [
+            "Filament_4",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.02969,
+          "objects": [
+            "Filament_4",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.040259,
+          "objects": [
+            "Filament_4",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.036161,
+          "objects": [
+            "Filament_4",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005242,
+          "objects": [
+            "Anther_4",
+            "Filament_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005092,
+          "objects": [
+            "Anther_4",
+            "Anther_5"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014729,
+          "objects": [
+            "Anther_4",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.032352,
+          "objects": [
+            "Anther_4",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.033714,
+          "objects": [
+            "Anther_4",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.01137,
+          "objects": [
+            "Anther_4",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009836,
+          "objects": [
+            "Anther_4",
+            "Stigma"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.044411,
+          "objects": [
+            "Anther_4",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.043845,
+          "objects": [
+            "Anther_4",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.075198,
+          "objects": [
+            "Anther_4",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042915,
+          "objects": [
+            "Anther_4",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.04219,
+          "objects": [
+            "Anther_4",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.072209,
+          "objects": [
+            "Anther_4",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 36,
+          "depth": 0.001615,
+          "gap": 0.0,
+          "edges_inside": 26,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0081,
+            0.0031,
+            -0.0541
+          ],
+          "inside": "Filament_5",
+          "found_by": "points",
+          "objects": [
+            "Filament_5",
+            "Anther_5"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              -0.0086,
+              0.0026,
+              -0.0541
+            ],
+            "max": [
+              -0.0077,
+              0.0037,
+              -0.0476
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003722,
+          "objects": [
+            "Filament_5",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.019965,
+          "objects": [
+            "Filament_5",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.00066,
+          "objects": [
+            "Filament_5",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.001134,
+          "objects": [
+            "Filament_5",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.009415,
+          "objects": [
+            "Filament_5",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 28,
+          "depth": 0.000912,
+          "gap": 5e-06,
+          "edges_inside": 9,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0035,
+            0.0011,
+            -0.0011
+          ],
+          "inside": "Filament_5",
+          "found_by": "points",
+          "objects": [
+            "Filament_5",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              -0.0038,
+              0.0003,
+              -0.002
+            ],
+            "max": [
+              -0.0022,
+              0.0018,
+              -0.0011
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004746,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_5",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.069115,
+          "objects": [
+            "Filament_5",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.03435,
+          "objects": [
+            "Filament_5",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.041072,
+          "objects": [
+            "Filament_5",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.041023,
+          "objects": [
+            "Filament_5",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.007893,
+          "objects": [
+            "Anther_5",
+            "Filament_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0229,
+          "objects": [
+            "Anther_5",
+            "Anther_6"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.033844,
+          "objects": [
+            "Anther_5",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.005305,
+          "objects": [
+            "Anther_5",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.003977,
+          "objects": [
+            "Anther_5",
+            "Stigma"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045508,
+          "objects": [
+            "Anther_5",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.045377,
+          "objects": [
+            "Anther_5",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.080639,
+          "objects": [
+            "Anther_5",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.046259,
+          "objects": [
+            "Anther_5",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.039055,
+          "objects": [
+            "Anther_5",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.076037,
+          "objects": [
+            "Anther_5",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 32,
+          "depth": 0.001615,
+          "gap": 3e-06,
+          "edges_inside": 7,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0167,
+            0.0163,
+            -0.0493
+          ],
+          "inside": "Filament_6",
+          "found_by": "points",
+          "objects": [
+            "Filament_6",
+            "Anther_6"
+          ],
+          "overlap_volume": 4e-09,
+          "overlap_box": {
+            "min": [
+              0.0159,
+              0.0155,
+              -0.0493
+            ],
+            "max": [
+              0.0172,
+              0.0168,
+              -0.0431
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.001308,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_6",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.000396,
+          "objects": [
+            "Filament_6",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014168,
+          "objects": [
+            "Filament_6",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 28,
+          "depth": 0.001016,
+          "gap": 2.4e-05,
+          "edges_inside": 9,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0024,
+            0.0028,
+            -0.0003
+          ],
+          "inside": "Filament_6",
+          "found_by": "points",
+          "objects": [
+            "Filament_6",
+            "Receptacle"
+          ],
+          "overlap_volume": 1e-09,
+          "overlap_box": {
+            "min": [
+              0.0015,
+              0.0017,
+              -0.0014
+            ],
+            "max": [
+              0.0032,
+              0.0035,
+              -0.0003
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004999,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Filament_6",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.07932,
+          "objects": [
+            "Filament_6",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.044127,
+          "objects": [
+            "Filament_6",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042854,
+          "objects": [
+            "Filament_6",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.049675,
+          "objects": [
+            "Filament_6",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.033249,
+          "objects": [
+            "Anther_6",
+            "Ovary"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.017708,
+          "objects": [
+            "Anther_6",
+            "Style"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.017097,
+          "objects": [
+            "Anther_6",
+            "Stigma"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042465,
+          "objects": [
+            "Anther_6",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.041501,
+          "objects": [
+            "Anther_6",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.100258,
+          "objects": [
+            "Anther_6",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.063639,
+          "objects": [
+            "Anther_6",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.054986,
+          "objects": [
+            "Anther_6",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.086192,
+          "objects": [
+            "Anther_6",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 48,
+          "depth": 0.001229,
+          "gap": 0.0,
+          "edges_inside": 30,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0013,
+            -0.0,
+            -0.0124
+          ],
+          "inside": "Style",
+          "found_by": "points",
+          "objects": [
+            "Ovary",
+            "Style"
+          ],
+          "overlap_volume": 3e-09,
+          "overlap_box": {
+            "min": [
+              0.0003,
+              -0.001,
+              -0.0141
+            ],
+            "max": [
+              0.0023,
+              0.001,
+              -0.0124
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.049372,
+          "objects": [
+            "Ovary",
+            "Stigma"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 197,
+          "depth": 0.001009,
+          "gap": 9e-06,
+          "edges_inside": 111,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0002,
+            0.0,
+            -0.0016
+          ],
+          "inside": "Receptacle",
+          "found_by": "points",
+          "objects": [
+            "Ovary",
+            "Receptacle"
+          ],
+          "overlap_volume": 3e-09,
+          "overlap_box": {
+            "min": [
+              -0.0011,
+              -0.0013,
+              -0.0017
+            ],
+            "max": [
+              0.0014,
+              0.0013,
+              -0.0002
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.004191,
+          "edges_inside": 0,
+          "status": "apart",
+          "objects": [
+            "Ovary",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.076262,
+          "objects": [
+            "Ovary",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.041629,
+          "objects": [
+            "Ovary",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.047409,
+          "objects": [
+            "Ovary",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.046857,
+          "objects": [
+            "Ovary",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 72,
+          "depth": 0.0009,
+          "gap": 9e-06,
+          "edges_inside": 18,
+          "status": "poke-through",
+          "deepest_point": [
+            0.0003,
+            -0.0,
+            -0.0635
+          ],
+          "inside": "Stigma",
+          "found_by": "points",
+          "objects": [
+            "Style",
+            "Stigma"
+          ],
+          "overlap_volume": 3e-09,
+          "overlap_box": {
+            "min": [
+              -0.0011,
+              -0.0013,
+              -0.0644
+            ],
+            "max": [
+              0.0016,
+              0.0013,
+              -0.0635
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.010239,
+          "objects": [
+            "Style",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.01011,
+          "objects": [
+            "Style",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.077193,
+          "objects": [
+            "Style",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042264,
+          "objects": [
+            "Style",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.048384,
+          "objects": [
+            "Style",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.053742,
+          "objects": [
+            "Style",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.061381,
+          "objects": [
+            "Stigma",
+            "Receptacle"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.061253,
+          "objects": [
+            "Stigma",
+            "Pedicel"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.095982,
+          "objects": [
+            "Stigma",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.063271,
+          "objects": [
+            "Stigma",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.047693,
+          "objects": [
+            "Stigma",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.093596,
+          "objects": [
+            "Stigma",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 162,
+          "depth": 0.002153,
+          "gap": 1e-06,
+          "edges_inside": 65,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0012,
+            -0.0003,
+            0.0069
+          ],
+          "inside": "Receptacle",
+          "found_by": "points",
+          "objects": [
+            "Receptacle",
+            "Pedicel"
+          ],
+          "overlap_volume": 4.9e-08,
+          "overlap_box": {
+            "min": [
+              -0.0033,
+              -0.0025,
+              0.0035
+            ],
+            "max": [
+              0.0017,
+              0.0022,
+              0.0072
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.071875,
+          "objects": [
+            "Receptacle",
+            "Stem"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.036815,
+          "objects": [
+            "Receptacle",
+            "BudStalk"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.042433,
+          "objects": [
+            "Receptacle",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.03992,
+          "objects": [
+            "Receptacle",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 41,
+          "depth": 0.001407,
+          "gap": 0.0,
+          "edges_inside": 14,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0798,
+            0.0092,
+            0.001
+          ],
+          "inside": "Pedicel",
+          "found_by": "points",
+          "objects": [
+            "Pedicel",
+            "Stem"
+          ],
+          "overlap_volume": 1.3e-08,
+          "overlap_box": {
+            "min": [
+              -0.0802,
+              0.008,
+              -0.0019
+            ],
+            "max": [
+              -0.0778,
+              0.013,
+              0.0035
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 52,
+          "depth": 0.002547,
+          "gap": 0.0,
+          "edges_inside": 24,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0764,
+            0.0103,
+            0.0017
+          ],
+          "inside": "BudStalk",
+          "found_by": "points",
+          "objects": [
+            "Pedicel",
+            "BudStalk"
+          ],
+          "overlap_volume": 3.5e-08,
+          "overlap_box": {
+            "min": [
+              -0.0789,
+              0.0091,
+              -0.0022
+            ],
+            "max": [
+              -0.0739,
+              0.014,
+              0.0028
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.017148,
+          "objects": [
+            "Pedicel",
+            "Bud"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 46,
+          "depth": 0.002408,
+          "gap": 1e-06,
+          "edges_inside": 11,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.044,
+            0.0096,
+            0.0209
+          ],
+          "inside": "Leaf",
+          "found_by": "points",
+          "objects": [
+            "Pedicel",
+            "Leaf"
+          ],
+          "overlap_volume": 2e-09,
+          "overlap_box": {
+            "min": [
+              -0.0464,
+              0.007,
+              0.0206
+            ],
+            "max": [
+              -0.0435,
+              0.01,
+              0.0227
+            ]
+          }
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 25,
+          "depth": 0.00115,
+          "gap": 0.0,
+          "edges_inside": 14,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.08,
+            0.0126,
+            -0.0014
+          ],
+          "inside": "BudStalk",
+          "found_by": "points",
+          "objects": [
+            "Stem",
+            "BudStalk"
+          ],
+          "overlap_volume": 6e-09,
+          "overlap_box": {
+            "min": [
+              -0.0801,
+              0.0096,
+              -0.0024
+            ],
+            "max": [
+              -0.078,
+              0.014,
+              0.0021
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.024906,
+          "objects": [
+            "Stem",
+            "Bud"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.03094,
+          "objects": [
+            "Stem",
+            "Leaf"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 66,
+          "depth": 0.00253,
+          "gap": 3e-06,
+          "edges_inside": 38,
+          "status": "poke-through",
+          "deepest_point": [
+            -0.0447,
+            0.0354,
+            -0.0135
+          ],
+          "inside": "BudStalk",
+          "found_by": "points",
+          "objects": [
+            "BudStalk",
+            "Bud"
+          ],
+          "overlap_volume": 3.3e-08,
+          "overlap_box": {
+            "min": [
+              -0.0473,
+              0.0325,
+              -0.0151
+            ],
+            "max": [
+              -0.0426,
+              0.0369,
+              -0.0107
+            ]
+          }
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.017739,
+          "objects": [
+            "BudStalk",
+            "Leaf"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.03767,
+          "objects": [
+            "Bud",
+            "Leaf"
+          ]
+        }
+      ],
+      "box_skipped": 275,
+      "face_checked": 76
+    }
+  },
+  "image_frame": 1,
+  "images": {
+    "front": "collide/0001/front.png",
+    "top": "collide/0001/top.png",
+    "camera": "collide/0001/camera.png"
+  },
+  "seconds": {
+    "check": 8.683,
+    "check_per_frame": 8.6829,
+    "images": 3.378
+  },
+  "summary": {
+    "Tepal_1 vs Tepal_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Tepal_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Tepal_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Tepal_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Tepal_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Filament_1": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Anther_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Filament_2": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Anther_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000921,
+        "frame": 1
+      }
+    },
+    "Tepal_1 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_1 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Tepal_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Tepal_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Tepal_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Tepal_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Filament_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Anther_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Filament_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Anther_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000685,
+        "frame": 1
+      }
+    },
+    "Tepal_2 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_2 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Tepal_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Tepal_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Tepal_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Filament_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Anther_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Filament_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Anther_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000955,
+        "frame": 1
+      }
+    },
+    "Tepal_3 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_3 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Tepal_5": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000248,
+        "frame": 1
+      }
+    },
+    "Tepal_4 vs Tepal_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Filament_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Anther_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Filament_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Anther_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000779,
+        "frame": 1
+      }
+    },
+    "Tepal_4 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_4 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Tepal_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Filament_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Anther_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Filament_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Anther_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Filament_5": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000207,
+        "frame": 1
+      }
+    },
+    "Tepal_5 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000934,
+        "frame": 1
+      }
+    },
+    "Tepal_5 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_5 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Filament_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Anther_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Filament_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Anther_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000766,
+        "frame": 1
+      }
+    },
+    "Tepal_6 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Tepal_6 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Anther_1": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001615,
+        "frame": 1
+      }
+    },
+    "Filament_1 vs Filament_2": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000222,
+        "frame": 1
+      }
+    },
+    "Filament_1 vs Anther_2": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001591,
+        "frame": 1
+      }
+    },
+    "Filament_1 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000888,
+        "frame": 1
+      }
+    },
+    "Filament_1 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_1 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Filament_2": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001588,
+        "frame": 1
+      }
+    },
+    "Anther_1 vs Anther_2": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000228,
+        "frame": 1
+      }
+    },
+    "Anther_1 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_1 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Anther_2": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001615,
+        "frame": 1
+      }
+    },
+    "Filament_2 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000888,
+        "frame": 1
+      }
+    },
+    "Filament_2 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_2 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Filament_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Anther_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_2 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Anther_3": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001615,
+        "frame": 1
+      }
+    },
+    "Filament_3 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000885,
+        "frame": 1
+      }
+    },
+    "Filament_3 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_3 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Filament_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Anther_4": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_3 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Anther_4": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001615,
+        "frame": 1
+      }
+    },
+    "Filament_4 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001016,
+        "frame": 1
+      }
+    },
+    "Filament_4 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_4 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Filament_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Anther_5": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_4 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Anther_5": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001615,
+        "frame": 1
+      }
+    },
+    "Filament_5 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.000912,
+        "frame": 1
+      }
+    },
+    "Filament_5 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_5 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Filament_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Anther_6": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_5 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Anther_6": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001615,
+        "frame": 1
+      }
+    },
+    "Filament_6 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001016,
+        "frame": 1
+      }
+    },
+    "Filament_6 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Filament_6 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Ovary": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Style": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Anther_6 vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Ovary vs Style": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001229,
+        "frame": 1
+      }
+    },
+    "Ovary vs Stigma": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Ovary vs Receptacle": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001009,
+        "frame": 1
+      }
+    },
+    "Ovary vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Ovary vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Ovary vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Ovary vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Ovary vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Style vs Stigma": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.0009,
+        "frame": 1
+      }
+    },
+    "Style vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Style vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Style vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Style vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Style vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Style vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stigma vs Receptacle": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stigma vs Pedicel": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stigma vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stigma vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stigma vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stigma vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Receptacle vs Pedicel": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.002153,
+        "frame": 1
+      }
+    },
+    "Receptacle vs Stem": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Receptacle vs BudStalk": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Receptacle vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Receptacle vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Pedicel vs Stem": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.001407,
+        "frame": 1
+      }
+    },
+    "Pedicel vs BudStalk": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.002547,
+        "frame": 1
+      }
+    },
+    "Pedicel vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Pedicel vs Leaf": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.002408,
+        "frame": 1
+      }
+    },
+    "Stem vs BudStalk": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.00115,
+        "frame": 1
+      }
+    },
+    "Stem vs Bud": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stem vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "BudStalk vs Bud": {
+      "apart": "",
+      "touching": "",
+      "poke_through": "1",
+      "deepest": {
+        "depth": 0.00253,
+        "frame": 1
+      }
+    },
+    "BudStalk vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Bud vs Leaf": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    }
+  }
+}

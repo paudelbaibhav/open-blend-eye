@@ -1,0 +1,102 @@
+OpenBlendEye contact and collision report, frames 1-1
+Blender 5.3.1, tolerance 0.2 mm, source: models/lily.py
+
+Tepal_1 vs Filament_1:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_1 pokes into Filament_1, found by points, deepest point (0.0039, 0.0003, -0.0008))
+  overlap on frame 1: volume 0 m3, box (0.0039, -0.0002, -0.0025) to (0.0059, 0.001, -0.0002)
+Tepal_1 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_1 pokes into Receptacle, found by points, deepest point (0.0045, 0.0008, -0.0001))
+  overlap on frame 1: volume 2e-09 m3, box (0.0039, -0.0014, -0.001) to (0.0054, 0.0021, 0.0)
+Tepal_2 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_2 pokes into Receptacle, found by points, deepest point (0.0039, -0.0026, 0.0004))
+  overlap on frame 1: volume 1e-09 m3, box (0.003, -0.0045, 0.0001) to (0.0054, -0.0013, 0.0016)
+Tepal_3 vs Tepal_4:
+  poke-through on frames 1, deepest 0.000 m on frame 1 (Tepal_3 pokes into Tepal_4, found by edges, deepest point (-0.0168, -0.0115, -0.014))
+  overlap on frame 1: volume 5e-09 m3, box (-0.022, -0.018, -0.0174) to (-0.0159, -0.0097, -0.0136)
+Tepal_3 vs Filament_3:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_3 pokes into Filament_3, found by points, deepest point (-0.0011, -0.0037, -0.0015))
+  overlap on frame 1: volume 0 m3, box (-0.0018, -0.0049, -0.0027) to (-0.0007, -0.0037, -0.001)
+Tepal_3 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_3 pokes into Receptacle, found by points, deepest point (-0.0018, -0.0041, -0.0009))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0031, -0.0053, -0.0019) to (0.0004, -0.0034, -0.0006)
+Tepal_4 vs Tepal_5:
+  poke-through on frames 1, deepest 0.000 m on frame 1 (Tepal_5 pokes into Tepal_4, found by points, deepest point (-0.0145, -0.0003, -0.0112))
+  overlap on frame 1: volume 1.1e-08 m3, box (-0.0248, -0.0033, -0.021) to (-0.011, 0.0054, -0.0083)
+Tepal_4 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_4 pokes into Receptacle, found by points, deepest point (-0.0042, -0.0015, -0.0006))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0058, -0.0035, -0.0016) to (-0.004, -0.0, 0.0002)
+Tepal_5 vs Tepal_6:
+  poke-through on frames 1, deepest 0.000 m on frame 1 (Tepal_5 pokes into Tepal_6, found by points, deepest point (-0.0008, 0.0259, -0.0139))
+  overlap on frame 1: volume 0 m3, box (-0.0027, 0.0248, -0.0156) to (-0.0001, 0.0287, -0.0136)
+Tepal_5 vs Filament_5:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_5 pokes into Filament_5, found by points, deepest point (-0.0027, 0.0025, -0.0017))
+  overlap on frame 1: volume 0 m3, box (-0.0037, 0.0023, -0.0034) to (-0.0027, 0.0035, -0.0013)
+Tepal_5 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_5 pokes into Receptacle, found by points, deepest point (-0.0036, 0.0026, -0.0012))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0046, 0.0014, -0.0022) to (-0.002, 0.0046, -0.0009)
+Tepal_6 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Tepal_6 pokes into Receptacle, found by points, deepest point (0.0012, 0.0043, 0.0002))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0004, 0.0042, -0.0007) to (0.0032, 0.006, 0.0012)
+Filament_1 vs Anther_1:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Filament_1 pokes into Anther_1, found by points, deepest point (0.0302, 0.0021, -0.0675))
+  overlap on frame 1: volume 4e-09 m3, box (0.0287, 0.0015, -0.0676) to (0.0307, 0.0026, -0.0617)
+Filament_1 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Filament_1 pokes into Receptacle, found by points, deepest point (0.0041, 0.0006, 0.0004))
+  overlap on frame 1: volume 2e-09 m3, box (0.0029, -0.0004, -0.0011) to (0.0049, 0.0011, 0.0004)
+Filament_2 vs Anther_2:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Filament_2 pokes into Anther_2, found by points, deepest point (0.0262, -0.0137, -0.068))
+  overlap on frame 1: volume 4e-09 m3, box (0.0247, -0.0142, -0.0682) to (0.0266, -0.0127, -0.0622)
+Filament_2 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Filament_2 pokes into Receptacle, found by points, deepest point (0.0033, -0.0025, 0.0003))
+  overlap on frame 1: volume 2e-09 m3, box (0.0023, -0.003, -0.0012) to (0.0043, -0.0012, 0.0003)
+Filament_3 vs Anther_3:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Filament_3 pokes into Anther_3, found by points, deepest point (-0.0018, -0.0232, -0.072))
+  overlap on frame 1: volume 4e-09 m3, box (-0.0023, -0.0236, -0.0721) to (-0.0013, -0.0218, -0.0657)
+Filament_3 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Filament_3 pokes into Receptacle, found by points, deepest point (-0.0015, -0.0038, -0.0004))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0018, -0.0046, -0.0019) to (-0.0003, -0.0026, -0.0003)
+Filament_4 vs Anther_4:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Filament_4 pokes into Anther_4, found by points, deepest point (-0.0167, -0.0084, -0.0741))
+  overlap on frame 1: volume 4e-09 m3, box (-0.0172, -0.0089, -0.0741) to (-0.0156, -0.0075, -0.0675)
+Filament_4 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Filament_4 pokes into Receptacle, found by points, deepest point (-0.0038, -0.0014, -0.0007))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0042, -0.0021, -0.0022) to (-0.0024, -0.0004, -0.0007)
+Filament_5 vs Anther_5:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Filament_5 pokes into Anther_5, found by points, deepest point (-0.0125, 0.0157, -0.0735))
+  overlap on frame 1: volume 4e-09 m3, box (-0.013, 0.0146, -0.0736) to (-0.0115, 0.0162, -0.067)
+Filament_5 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Filament_5 pokes into Receptacle, found by points, deepest point (-0.003, 0.0027, -0.0006))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0036, 0.0015, -0.0021) to (-0.0018, 0.0033, -0.0006)
+Filament_6 vs Anther_6:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Filament_6 pokes into Anther_6, found by points, deepest point (0.0128, 0.0235, -0.0699))
+  overlap on frame 1: volume 4e-09 m3, box (0.0117, 0.0222, -0.07) to (0.0132, 0.024, -0.0639)
+Filament_6 vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Filament_6 pokes into Receptacle, found by points, deepest point (0.001, 0.004, -0.0001))
+  overlap on frame 1: volume 2e-09 m3, box (0.0003, 0.0026, -0.0015) to (0.002, 0.0046, -0.0)
+Ovary vs Style:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Style pokes into Ovary, found by points, deepest point (0.0017, 0.0, -0.0124))
+  overlap on frame 1: volume 4e-09 m3, box (0.0007, -0.001, -0.0141) to (0.0029, 0.001, -0.0122)
+Ovary vs Receptacle:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Receptacle pokes into Ovary, found by points, deepest point (0.0002, -0.0, -0.0016))
+  overlap on frame 1: volume 4e-09 m3, box (-0.0012, -0.0015, -0.0018) to (0.0016, 0.0015, -0.0002)
+Style vs Stigma:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Stigma pokes into Style, found by points, deepest point (0.0097, 0.0, -0.0801))
+  overlap on frame 1: volume 3e-09 m3, box (0.0084, -0.0014, -0.0812) to (0.0112, 0.0014, -0.0801)
+Receptacle vs Pedicel:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Receptacle pokes into Pedicel, found by points, deepest point (-0.0012, -0.0002, 0.0069))
+  overlap on frame 1: volume 4.9e-08 m3, box (-0.0034, -0.0025, 0.0035) to (0.0017, 0.0022, 0.0072)
+Pedicel vs Stem:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (Pedicel pokes into Stem, found by points, deepest point (-0.0798, 0.0092, 0.001))
+  overlap on frame 1: volume 1.3e-08 m3, box (-0.0802, 0.008, -0.0019) to (-0.0778, 0.013, 0.0035)
+Pedicel vs BudStalk:
+  poke-through on frames 1, deepest 0.003 m on frame 1 (BudStalk pokes into Pedicel, found by points, deepest point (-0.0764, 0.0103, 0.0017))
+  overlap on frame 1: volume 3.5e-08 m3, box (-0.0789, 0.0091, -0.0022) to (-0.0739, 0.014, 0.0028)
+Pedicel vs Leaf:
+  poke-through on frames 1, deepest 0.002 m on frame 1 (Leaf pokes into Pedicel, found by points, deepest point (-0.044, 0.0096, 0.0209))
+  overlap on frame 1: volume 2e-09 m3, box (-0.0464, 0.007, 0.0206) to (-0.0435, 0.01, 0.0227)
+Stem vs BudStalk:
+  poke-through on frames 1, deepest 0.001 m on frame 1 (BudStalk pokes into Stem, found by points, deepest point (-0.08, 0.0126, -0.0014))
+  overlap on frame 1: volume 6e-09 m3, box (-0.0801, 0.0096, -0.0024) to (-0.078, 0.014, 0.0021)
+
+351 pairs per frame: 319 never touch. Box check skipped 276 of them on frame 1.
+Check took 5.48 s for 1 frames (5478 ms per frame); images 2.79 s (frame 1).

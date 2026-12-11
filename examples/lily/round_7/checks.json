@@ -1,0 +1,115 @@
+{
+  "problems": [
+    "POKE-THROUGH Tepal_1 / Tepal_2: 0.21 mm deep at (36.7, -10.0, -8.5) mm",
+    "POKE-THROUGH Tepal_4 / Tepal_5: 0.22 mm deep at (-24.4, 4.4, -18.3) mm"
+  ],
+  "passed": [
+    "photo landmarks anthers: within 9 px of the photo (allowed 18)",
+    "photo landmarks stigma: within 2 px of the photo (allowed 18)",
+    "photo match all: 82% (needs 80%)",
+    "photo match head: 83% (needs 82%)",
+    "photo match stalks: 61% (needs 55%)",
+    "photo match anthers: 36% (needs 35%)",
+    "all 27 attachments touch (tepals, stamens and pistil on the receptacle, anthers on filaments, stalks, bud and leaf)",
+    "all 27 parts join into one piece",
+    "tepal length: 62.9 to 81.3 mm (a real lily: 60 to 85)",
+    "tepal width: 27.3 to 35.3 mm (a real lily: 15 to 36)",
+    "flower across: 110.0 mm (a real lily: 85 to 140)",
+    "filament length: 65.0 mm (a real lily: 40 to 65)",
+    "anther length: 17.0 mm (a real lily: 10 to 18)",
+    "pistil length: 69.6 mm (a real lily: 50 to 80)",
+    "bud length: 70.0 mm (a real lily: 45 to 75)",
+    "bud thickness: 21.2 mm (a real lily: 14 to 22)",
+    "stem thickness: 6.8 mm (a real lily: 4 to 9)",
+    "6 tepals round the centre, gaps 42, 75, 56, 59, 62, 68 deg",
+    "6 stamens the same length within 0.00 mm",
+    "pistil on the axis: 0.00 mm"
+  ],
+  "scores": {
+    "all": {
+      "overlap": 0.8194095238945879,
+      "photo_missed": 0.12516330208740595,
+      "model_extra": 0.07177113370769464,
+      "photo_px": 209734,
+      "model_px": 197670
+    },
+    "head": {
+      "overlap": 0.8347959643944022,
+      "photo_missed": 0.10684919791323046,
+      "model_extra": 0.0725848398350777,
+      "photo_px": 163698,
+      "model_px": 157650
+    },
+    "anthers": {
+      "overlap": 0.363128003494976,
+      "photo_missed": 0.4466045272969374,
+      "model_extra": 0.4863428500803362,
+      "photo_px": 7510,
+      "model_px": 8091
+    },
+    "stalks": {
+      "overlap": 0.6112429615151939,
+      "photo_missed": 0.3154575776526996,
+      "model_extra": 0.14906711583311738,
+      "photo_px": 38376,
+      "model_px": 30872
+    },
+    "leaf": {
+      "overlap": 0.03398926654740608,
+      "photo_missed": 0.62,
+      "model_extra": 0.9640151515151515,
+      "photo_px": 150,
+      "model_px": 1584
+    }
+  },
+  "sizes": {
+    "tepal length": [
+      62.9187673330307,
+      81.33644610643387
+    ],
+    "tepal width": [
+      27.25678062438965,
+      35.311519622802734
+    ],
+    "flower across": [
+      110.00837707519531,
+      110.00837707519531
+    ],
+    "filament length": [
+      64.99999761581421,
+      65.0000125169754
+    ],
+    "anther length": [
+      16.999990463256836,
+      17.0000057220459
+    ],
+    "pistil length": [
+      69.61534881591797,
+      69.61534881591797
+    ],
+    "bud length": [
+      70.0,
+      70.0
+    ],
+    "bud thickness": [
+      21.19999885559082,
+      21.19999885559082
+    ],
+    "stem thickness": [
+      6.8,
+      6.8
+    ]
+  },
+  "tepal_gaps_deg": [
+    41.89214647634205,
+    74.64894080899407,
+    55.513573900735665,
+    58.51343155663588,
+    61.75215184869174,
+    67.67975540860061
+  ],
+  "fit_log": [
+    "fit pass 1: camera 0.588, tepals 0.835, landmarks 9.1 px",
+    "fit pass 2: camera 0.597, tepals 0.838, landmarks 9.7 px"
+  ]
+}

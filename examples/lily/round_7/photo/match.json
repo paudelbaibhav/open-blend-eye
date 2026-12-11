@@ -1,0 +1,79 @@
+{
+  "photo": "reference.png",
+  "size": [
+    1017,
+    789
+  ],
+  "scores": {
+    "all": {
+      "overlap": 0.8194095238945879,
+      "photo_missed": 0.12516330208740595,
+      "model_extra": 0.07177113370769464,
+      "photo_px": 209734,
+      "model_px": 197670
+    },
+    "head": {
+      "overlap": 0.8347959643944022,
+      "photo_missed": 0.10684919791323046,
+      "model_extra": 0.0725848398350777,
+      "photo_px": 163698,
+      "model_px": 157650
+    },
+    "anthers": {
+      "overlap": 0.363128003494976,
+      "photo_missed": 0.4466045272969374,
+      "model_extra": 0.4863428500803362,
+      "photo_px": 7510,
+      "model_px": 8091
+    },
+    "stalks": {
+      "overlap": 0.6112429615151939,
+      "photo_missed": 0.3154575776526996,
+      "model_extra": 0.14906711583311738,
+      "photo_px": 38376,
+      "model_px": 30872
+    },
+    "leaf": {
+      "overlap": 0.03398926654740608,
+      "photo_missed": 0.62,
+      "model_extra": 0.9640151515151515,
+      "photo_px": 150,
+      "model_px": 1584
+    }
+  },
+  "camera": {
+    "location": [
+      0.11220129579305649,
+      -0.3145432472229004,
+      -0.3050655126571655
+    ],
+    "rotation_euler": [
+      2.2672667503356934,
+      0.08045273274183273,
+      0.3812662661075592
+    ],
+    "lens": 85.0,
+    "shift": [
+      -0.06750000268220901,
+      -0.02250000089406967
+    ]
+  },
+  "camera_params": {
+    "target": [
+      0.01,
+      0,
+      -0.03
+    ],
+    "azimuth": 18.0,
+    "elevation": -39.75,
+    "distance": 0.43016695312500003,
+    "roll": -6.0,
+    "lens": 85,
+    "shift_x": -0.0675,
+    "shift_y": -0.0225
+  },
+  "notes": [
+    "fit pass 1: camera 0.588, tepals 0.835, landmarks 9.1 px",
+    "fit pass 2: camera 0.597, tepals 0.838, landmarks 9.7 px"
+  ]
+}

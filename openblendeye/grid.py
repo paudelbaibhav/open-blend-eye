@@ -10,6 +10,8 @@ MARGIN = 26
 
 def col_label(i):
     """0 -> A, 25 -> Z, 26 -> AA, like spreadsheet columns."""
+    if i < 0:
+        raise ValueError(f"column {i} is left of the grid")
     s = ""
     i += 1
     while i:

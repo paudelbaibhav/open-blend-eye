@@ -144,3 +144,47 @@ python models/render_bicycle.py --out out/bike.png   # gray Workbench preview, a
 ```
 
 It took three rounds. Round 1 found the tyres built inside out (sitting inside the rims, off the floor, wheel 632 mm instead of 676), three tube ends poking into the headset, bottom bracket and front hub, a thin leftover disk that broke the frame's symmetry, and a bar 0.7 mm too wide. Round 2 found the tyre profile still crossing itself and both tyres too close to the fork crown and chainstays. Round 3 came back clean. The bike also showed the eye four mistakes of its own (overlapping chain pieces, too fine roundness slices, axis read from box centres, a seatpost with too few rings), fixed in the tools. The full log is [examples/bicycle/LOG.md](examples/bicycle/LOG.md), with each round's output beside it and a [before and after](examples/bicycle/before_after.png).
+
+## Photo reference loop: picture to 3D model
+
+`openblendeye/photo_ref.py` lets the builder keep looking at a real photo while making the model, instead of working from a written description of it. Each round it:
+
+1. cuts the subject out of the photo's background (`load_reference`, keys for blue sky, white or whatever fills the border), with optional colour groups so parts can be scored one by one (for a flower: petals, anthers, stalks);
+2. matches a Blender camera to the photo (`fit_camera`): it searches the view direction, distance, roll and framing, and optionally model knobs such as a turn of the model or a petal's curl, until the model's outline sits on the photo's. The outline is drawn by projecting the mesh through the camera, so a search step needs no render;
+3. renders the gray model from that camera at the photo's size and writes the round (`write_round`): `side_by_side.png` (photo, gray model, overlap), `overlap.png` (green both, red photo only, blue model only), one overlap per group, and `match.json` with the scores (overlap = both / either, plus how much of the photo the model misses and how much it adds) and the camera.
+
+It also has `lift` (turn points traced on the photo into 3D at a chosen depth, for stems and other parts you trace by hand), landmarks (`blobs`, `match_points`, `fit_knobs`: fit small parts to points marked on the photo when their outline is too small to score), and leave-out masks for parts the photo can't show because something covers them. The scores and pictures are for looking at every round: the score says how close, the overlap says where.
+
+```python
+from openblendeye import photo_ref
+ref = photo_ref.load_reference("photo.png", key="blue_sky")
+cam = photo_ref.make_camera(scene, photo_ref.CamParams(distance=0.4, lens=85))
+params, s = photo_ref.fit_camera(scene, cam, photo_ref.CamParams(distance=0.4, lens=85), ref, {"all": names})
+photo_ref.write_round(scene, cam, ref, {"all": names}, "out/round_1", params=params)
+```
+
+Limits: one photo, so depth comes from what you know about the subject and from parts you place by hand; the outline score can't see bumps inside the outline or anything hidden; very small parts need landmarks; no scipy or OpenCV, only numpy and Pillow, so masks are simple colour rules.
+
+### Test
+
+```bash
+python tests/test_photo_ref.py
+```
+
+It renders a box, a tilted cylinder and a cone from a known camera and uses that as the photo. The cut-out must match the true outline (98.6%), the camera search must get from a camera turned 14 degrees, raised 10, rolled 8, shifted and 20% too far back to over 95% overlap (96.9%) and within 3 degrees and 5% of the true camera, lifting pixels to 3D and back must land on the same pixels, and the landmark tools must find and pair three blobs. It runs in about 2 seconds. Its first run caught a real bug: the camera's framing shift was drawn the wrong way round, so the gray render sat off to one side of the photo.
+
+## Third model: a lily from a real photo
+
+![Lily: photo, gray model, overlap](examples/lily/round_9/photo/side_by_side.png)
+
+`models/lily.py` builds a Citronella lily from the photo in [examples/lily/reference.png](examples/lily/reference.png) (Derek Ramsey / Chanticleer Garden, CC BY-SA 3.0, see [REFERENCE.md](examples/lily/REFERENCE.md); the images built from it share that license). It is gray, 27 parts: six curled, wavy, twisted tepals, six stamens hanging under their own weight, the pistil, the stalks, a bud and a leaf. `models/check_lily.py` runs the photo reference loop and the rest of the eye: pokes, every part attached, sizes against a real lily, tepals spread evenly round the axis, stamens alike, pistil on the axis, and the outline and landmark match to the photo.
+
+```bash
+python models/check_lily.py --out out/lily          # check the saved shape, about 30 s
+python models/check_lily.py --out out/lily --fit    # fit camera, tepals and stamens to the photo first
+python models/render_lily.py                        # gray preview from a new angle
+```
+
+It took nine rounds, from a 62% outline match to 81% (flower head 82%) with nothing flagged. The eye caught filaments poking into the tepal bases, neighbouring tepals cutting into each other, a loose bud, crossing stamens, filaments and pistil too long for a real lily, and stamens that didn't hang like the photo's. The full log is [examples/lily/LOG.md](examples/lily/LOG.md), with each round's output beside it and a [before and after](examples/lily/before_after.png).
+
+The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
