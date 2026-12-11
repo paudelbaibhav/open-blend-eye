@@ -1,0 +1,16 @@
+Chair check: 0 problem(s)
+
+- none
+
+Passed:
+- all 17 parts join into one piece
+- all 4 legs stand on the floor (within 0.5 mm)
+- left and right sides mirror each other (within 1 mm)
+- overall width (from front view): 44.1 cm (target 44.0 cm)
+- overall depth (from side view): 42.0 cm (target 42.0 cm)
+- overall height (from front view): 88.1 cm (target 88.0 cm)
+- seat height (seat top): 45.0 cm (target 45.0 cm)
+- seat width: 44.0 cm (target 44.0 cm)
+- seat depth: 42.0 cm (target 42.0 cm)
+
+136 part pairs checked (104 skipped by box check), eye run 2.1 s incl. loading Blender

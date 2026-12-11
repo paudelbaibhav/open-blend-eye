@@ -1,0 +1,2571 @@
+{
+  "tool": "OpenBlendEye collide",
+  "blender": "5.3.1",
+  "source": "models/chair.py",
+  "tolerance": 0.0005,
+  "frames": {
+    "1": {
+      "pairs": [
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.34,
+          "objects": [
+            "Leg_Front_L",
+            "Leg_Back_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.36,
+          "objects": [
+            "Leg_Front_L",
+            "Leg_Front_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.495177,
+          "objects": [
+            "Leg_Front_L",
+            "Leg_Back_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 7,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_L",
+            "Seat"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_L",
+            "Apron_Front"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.35,
+          "objects": [
+            "Leg_Front_L",
+            "Apron_Back"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_L",
+            "Apron_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37,
+          "objects": [
+            "Leg_Front_L",
+            "Apron_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_L",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.369,
+          "objects": [
+            "Leg_Front_L",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.159,
+          "objects": [
+            "Leg_Front_L",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.505001,
+          "objects": [
+            "Leg_Front_L",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37071,
+          "objects": [
+            "Leg_Front_L",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392731,
+          "objects": [
+            "Leg_Front_L",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.418935,
+          "objects": [
+            "Leg_Front_L",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.466677,
+          "objects": [
+            "Leg_Front_L",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.495177,
+          "objects": [
+            "Leg_Back_L",
+            "Leg_Front_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.36,
+          "objects": [
+            "Leg_Back_L",
+            "Leg_Back_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 5,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_L",
+            "Seat"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.35,
+          "objects": [
+            "Leg_Back_L",
+            "Apron_Front"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_L",
+            "Apron_Back"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_L",
+            "Apron_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37,
+          "objects": [
+            "Leg_Back_L",
+            "Apron_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_L",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.369,
+          "objects": [
+            "Leg_Back_L",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.159,
+          "objects": [
+            "Leg_Back_L",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_L",
+            "Rail_Top"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_L",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0525,
+          "objects": [
+            "Leg_Back_L",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.155,
+          "objects": [
+            "Leg_Back_L",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.2575,
+          "objects": [
+            "Leg_Back_L",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.34,
+          "objects": [
+            "Leg_Front_R",
+            "Leg_Back_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 5,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_R",
+            "Seat"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 10,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_R",
+            "Apron_Front"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.35,
+          "objects": [
+            "Leg_Front_R",
+            "Apron_Back"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37,
+          "objects": [
+            "Leg_Front_R",
+            "Apron_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_R",
+            "Apron_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.369,
+          "objects": [
+            "Leg_Front_R",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Front_R",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.159,
+          "objects": [
+            "Leg_Front_R",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.505001,
+          "objects": [
+            "Leg_Front_R",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37071,
+          "objects": [
+            "Leg_Front_R",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.466677,
+          "objects": [
+            "Leg_Front_R",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.418935,
+          "objects": [
+            "Leg_Front_R",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.392731,
+          "objects": [
+            "Leg_Front_R",
+            "Slat_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 6,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_R",
+            "Seat"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.35,
+          "objects": [
+            "Leg_Back_R",
+            "Apron_Front"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_R",
+            "Apron_Back"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.37,
+          "objects": [
+            "Leg_Back_R",
+            "Apron_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_R",
+            "Apron_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.369,
+          "objects": [
+            "Leg_Back_R",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_R",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.159,
+          "objects": [
+            "Leg_Back_R",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_R",
+            "Rail_Top"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Leg_Back_R",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.2575,
+          "objects": [
+            "Leg_Back_R",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.155,
+          "objects": [
+            "Leg_Back_R",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0525,
+          "objects": [
+            "Leg_Back_R",
+            "Slat_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Seat",
+            "Apron_Front"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 3,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Seat",
+            "Apron_Back"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Seat",
+            "Apron_L"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 8,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Seat",
+            "Apron_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.264,
+          "objects": [
+            "Seat",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.264,
+          "objects": [
+            "Seat",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.264,
+          "objects": [
+            "Seat",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.34,
+          "objects": [
+            "Seat",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.1,
+          "objects": [
+            "Seat",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.14,
+          "objects": [
+            "Seat",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.14,
+          "objects": [
+            "Seat",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.14,
+          "objects": [
+            "Seat",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.36,
+          "objects": [
+            "Apron_Front",
+            "Apron_Back"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014142,
+          "objects": [
+            "Apron_Front",
+            "Apron_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014142,
+          "objects": [
+            "Apron_Front",
+            "Apron_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194466,
+          "objects": [
+            "Apron_Front",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194466,
+          "objects": [
+            "Apron_Front",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.257288,
+          "objects": [
+            "Apron_Front",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.511963,
+          "objects": [
+            "Apron_Front",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.380139,
+          "objects": [
+            "Apron_Front",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.398285,
+          "objects": [
+            "Apron_Front",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.398285,
+          "objects": [
+            "Apron_Front",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.398285,
+          "objects": [
+            "Apron_Front",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014142,
+          "objects": [
+            "Apron_Back",
+            "Apron_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.014142,
+          "objects": [
+            "Apron_Back",
+            "Apron_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194466,
+          "objects": [
+            "Apron_Back",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194466,
+          "objects": [
+            "Apron_Back",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.257288,
+          "objects": [
+            "Apron_Back",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.365,
+          "objects": [
+            "Apron_Back",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.125,
+          "objects": [
+            "Apron_Back",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.165,
+          "objects": [
+            "Apron_Back",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.165,
+          "objects": [
+            "Apron_Back",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.165,
+          "objects": [
+            "Apron_Back",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.38,
+          "objects": [
+            "Apron_L",
+            "Apron_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194,
+          "objects": [
+            "Apron_L",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.425766,
+          "objects": [
+            "Apron_L",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194003,
+          "objects": [
+            "Apron_L",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.365248,
+          "objects": [
+            "Apron_L",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.125722,
+          "objects": [
+            "Apron_L",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.176883,
+          "objects": [
+            "Apron_L",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.23368,
+          "objects": [
+            "Apron_L",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.314543,
+          "objects": [
+            "Apron_L",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.425766,
+          "objects": [
+            "Apron_R",
+            "Stretcher_L"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194,
+          "objects": [
+            "Apron_R",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.194003,
+          "objects": [
+            "Apron_R",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.365248,
+          "objects": [
+            "Apron_R",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.125722,
+          "objects": [
+            "Apron_R",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.314543,
+          "objects": [
+            "Apron_R",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.23368,
+          "objects": [
+            "Apron_R",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.176883,
+          "objects": [
+            "Apron_R",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.378,
+          "objects": [
+            "Stretcher_L",
+            "Stretcher_R"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 18,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Stretcher_L",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.629129,
+          "objects": [
+            "Stretcher_L",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.389208,
+          "objects": [
+            "Stretcher_L",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.433566,
+          "objects": [
+            "Stretcher_L",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.459449,
+          "objects": [
+            "Stretcher_L",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.505192,
+          "objects": [
+            "Stretcher_L",
+            "Slat_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 18,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Stretcher_R",
+            "Stretcher_Mid"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.629129,
+          "objects": [
+            "Stretcher_R",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.389208,
+          "objects": [
+            "Stretcher_R",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.505192,
+          "objects": [
+            "Stretcher_R",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.459449,
+          "objects": [
+            "Stretcher_R",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.433566,
+          "objects": [
+            "Stretcher_R",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.651049,
+          "objects": [
+            "Stretcher_Mid",
+            "Rail_Top"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.423728,
+          "objects": [
+            "Stretcher_Mid",
+            "Rail_Low"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.46201,
+          "objects": [
+            "Stretcher_Mid",
+            "Slat_1"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.46201,
+          "objects": [
+            "Stretcher_Mid",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.46201,
+          "objects": [
+            "Stretcher_Mid",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.2,
+          "objects": [
+            "Rail_Top",
+            "Rail_Low"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rail_Top",
+            "Slat_1"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rail_Top",
+            "Slat_2"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 0,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rail_Top",
+            "Slat_3"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rail_Low",
+            "Slat_1"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rail_Low",
+            "Slat_2"
+          ]
+        },
+        {
+          "checked": "faces",
+          "triangle_crossings": 16,
+          "depth": 0.0,
+          "gap": 0.0,
+          "edges_inside": 0,
+          "status": "touching",
+          "objects": [
+            "Rail_Low",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0525,
+          "objects": [
+            "Slat_1",
+            "Slat_2"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.155,
+          "objects": [
+            "Slat_1",
+            "Slat_3"
+          ]
+        },
+        {
+          "status": "apart",
+          "checked": "box",
+          "gap_at_least": 0.0525,
+          "objects": [
+            "Slat_2",
+            "Slat_3"
+          ]
+        }
+      ],
+      "box_skipped": 104,
+      "face_checked": 32
+    }
+  },
+  "image_frame": 1,
+  "images": {
+    "front": "collide/0001/front.png",
+    "top": "collide/0001/top.png",
+    "camera": "collide/0001/camera.png"
+  },
+  "seconds": {
+    "check": 0.053,
+    "check_per_frame": 0.0526,
+    "images": 0.7
+  },
+  "summary": {
+    "Leg_Front_L vs Leg_Back_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Leg_Front_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Leg_Back_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Seat": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Apron_Front": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Apron_Back": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Apron_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Apron_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Stretcher_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_L vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Leg_Front_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Leg_Back_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Seat": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Apron_Front": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Apron_Back": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Apron_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Apron_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Stretcher_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Rail_Top": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Rail_Low": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_L vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Leg_Back_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Seat": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Apron_Front": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Apron_Back": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Apron_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Apron_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Stretcher_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Front_R vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Seat": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Apron_Front": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Apron_Back": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Apron_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Apron_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Stretcher_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Rail_Top": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Rail_Low": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Leg_Back_R vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Apron_Front": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Apron_Back": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Apron_L": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Apron_R": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Seat vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Apron_Back": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Apron_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Apron_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Front vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Apron_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Apron_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_Back vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Apron_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_L vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Stretcher_L": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Stretcher_Mid": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Apron_R vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Stretcher_R": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Stretcher_Mid": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_L vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_R vs Stretcher_Mid": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_R vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_R vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_R vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_R vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_R vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_Mid vs Rail_Top": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_Mid vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_Mid vs Slat_1": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_Mid vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Stretcher_Mid vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Top vs Rail_Low": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Top vs Slat_1": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Top vs Slat_2": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Top vs Slat_3": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Low vs Slat_1": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Low vs Slat_2": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Rail_Low vs Slat_3": {
+      "apart": "",
+      "touching": "1",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Slat_1 vs Slat_2": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Slat_1 vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    },
+    "Slat_2 vs Slat_3": {
+      "apart": "1",
+      "touching": "",
+      "poke_through": "",
+      "deepest": {
+        "depth": 0,
+        "frame": null
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+ "problems": [
+  "POKE-THROUGH Leg_Back_L / Seat: 12.5 mm deep at (-0.1809, 0.1709, 0.4375)",
+  "POKE-THROUGH Leg_Back_R / Seat: 12.5 mm deep at (0.183, 0.17, 0.4375)"
+ ],
+ "passed": [
+  "all 17 parts join into one piece",
+  "all 4 legs stand on the floor (within 0.5 mm)",
+  "left and right sides mirror each other (within 1 mm)",
+  "overall width (from front view): 44.1 cm (target 44.0 cm)",
+  "overall depth (from side view): 42.0 cm (target 42.0 cm)",
+  "overall height (from front view): 88.1 cm (target 88.0 cm)",
+  "seat height (seat top): 45.0 cm (target 45.0 cm)",
+  "seat width: 44.0 cm (target 44.0 cm)",
+  "seat depth: 42.0 cm (target 42.0 cm)"
+ ],
+ "connections": {
+  "groups": [
+   [
+    "Apron_Back",
+    "Apron_Front",
+    "Apron_L",
+    "Apron_R",
+    "Leg_Back_L",
+    "Leg_Back_R",
+    "Leg_Front_L",
+    "Leg_Front_R",
+    "Rail_Low",
+    "Rail_Top",
+    "Seat",
+    "Slat_1",
+    "Slat_2",
+    "Slat_3",
+    "Stretcher_L",
+    "Stretcher_Mid",
+    "Stretcher_R"
+   ]
+  ],
+  "loose": [],
+  "links": {
+   "Leg_Front_L": [
+    "Apron_Front",
+    "Apron_L",
+    "Seat",
+    "Stretcher_L"
+   ],
+   "Seat": [
+    "Apron_Back",
+    "Apron_Front",
+    "Apron_L",
+    "Apron_R",
+    "Leg_Back_L",
+    "Leg_Back_R",
+    "Leg_Front_L",
+    "Leg_Front_R"
+   ],
+   "Apron_Front": [
+    "Leg_Front_L",
+    "Leg_Front_R",
+    "Seat"
+   ],
+   "Apron_L": [
+    "Leg_Back_L",
+    "Leg_Front_L",
+    "Seat"
+   ],
+   "Stretcher_L": [
+    "Leg_Back_L",
+    "Leg_Front_L",
+    "Stretcher_Mid"
+   ],
+   "Leg_Back_L": [
+    "Apron_Back",
+    "Apron_L",
+    "Rail_Low",
+    "Rail_Top",
+    "Seat",
+    "Stretcher_L"
+   ],
+   "Apron_Back": [
+    "Leg_Back_L",
+    "Leg_Back_R",
+    "Seat"
+   ],
+   "Rail_Top": [
+    "Leg_Back_L",
+    "Leg_Back_R",
+    "Slat_1",
+    "Slat_2",
+    "Slat_3"
+   ],
+   "Rail_Low": [
+    "Leg_Back_L",
+    "Leg_Back_R",
+    "Slat_1",
+    "Slat_2",
+    "Slat_3"
+   ],
+   "Leg_Front_R": [
+    "Apron_Front",
+    "Apron_R",
+    "Seat",
+    "Stretcher_R"
+   ],
+   "Apron_R": [
+    "Leg_Back_R",
+    "Leg_Front_R",
+    "Seat"
+   ],
+   "Stretcher_R": [
+    "Leg_Back_R",
+    "Leg_Front_R",
+    "Stretcher_Mid"
+   ],
+   "Leg_Back_R": [
+    "Apron_Back",
+    "Apron_R",
+    "Rail_Low",
+    "Rail_Top",
+    "Seat",
+    "Stretcher_R"
+   ],
+   "Stretcher_Mid": [
+    "Stretcher_L",
+    "Stretcher_R"
+   ],
+   "Slat_1": [
+    "Rail_Low",
+    "Rail_Top"
+   ],
+   "Slat_2": [
+    "Rail_Low",
+    "Rail_Top"
+   ],
+   "Slat_3": [
+    "Rail_Low",
+    "Rail_Top"
+   ]
+  }
+ },
+ "floor": {
+  "feet": {
+   "Leg_Front_L": 0.0,
+   "Leg_Back_L": 0.0,
+   "Leg_Front_R": 0.0,
+   "Leg_Back_R": 0.0
+  },
+  "below_floor": [],
+  "ok": true
+ },
+ "mirror": {
+  "ok": true,
+  "unmatched": []
+ }
+}

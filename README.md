@@ -117,3 +117,17 @@ python tests/test_edge_cross.py
 ```
 
 Two thin bars turned 45 degrees about their length cross in an X, with the bottom edge of one 2 cm below the top edge of the other and no corner inside the other bar. A second X is tilted so the edges clear by 4.7 mm, and two boxes touch face to face. The latest run found the X as a poke-through 20.0 mm deep (overlap 5.33 cm³, matching the true 5.33), called the near miss apart with a 4.70 mm gap and the boxes touching, with no false alarms; the point check alone, before this fix, read the X as 0 mm. Checking all 15 pairs took about 1 ms. Results: [examples/edge_cross/collide](examples/edge_cross/collide), see [test_result.txt](examples/edge_cross/collide/test_result.txt).
+
+## First model: a wooden chair, checked by the eye in a loop
+
+![Chair preview](examples/chair/preview.png)
+
+`models/chair.py` builds a simple wooden chair from 17 parts (legs running up into back posts, seat, aprons, stretchers, back rails and slats) to target sizes: seat height 45 cm, seat 44 x 42 cm, overall height 88 cm. `models/check_chair.py` runs the eye on it and lists every problem: parts poking through each other, parts that float or don't join the rest, legs off the floor, left and right not mirroring, and sizes off target (overall size read from the gridded images).
+
+```bash
+python models/check_chair.py --out out/chair      # exit code 0 when nothing is flagged
+python models/render_chair.py --out out/chair.png  # Cycles on the CPU, about 40 s at 1200 x 900
+python tests/test_chair.py                         # clean chair passes, planted mistakes are caught
+```
+
+It took three loops. Loop 1 found both back posts 12.5 mm inside a plain rectangle seat, so the seat was notched around them. Loop 2 found the seat's rounded inside corners pushing 0.6 mm into a post, so only outside edges are rounded now. Loop 3 came back clean. The first run also showed the eye a mistake of its own (a ray crossing a triangle seam counted twice), fixed in `collide.py`. The full log is [examples/chair/LOG.md](examples/chair/LOG.md), with each loop's output beside it and a [before and after](examples/chair/before_after.png).

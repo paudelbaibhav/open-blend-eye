@@ -1,0 +1,991 @@
+{
+  "tool": "OpenBlendEye layout",
+  "blender": "5.3.1",
+  "engine": "BLENDER_WORKBENCH",
+  "source": "(unsaved scene)",
+  "frame": 1,
+  "units": "Blender units (metres)",
+  "views": {
+    "front": {
+      "type": "ORTHO",
+      "image": "front.png",
+      "mask": "front_mask.png",
+      "camera_location": [
+        0.1,
+        -11.97,
+        0.5
+      ],
+      "camera_rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "looks_along": "+Y",
+      "image_right": "+X",
+      "image_up": "+Z",
+      "ortho_scale": 1.4000000000000001,
+      "resolution": [
+        483,
+        483
+      ],
+      "units_per_pixel": 0.0028985507246376816,
+      "grid": {
+        "cell_units": 0.2,
+        "cell_px": 69,
+        "columns": 7,
+        "rows": 7,
+        "columns_labels": "A..G left to right",
+        "rows_labels": "1..7 top to bottom",
+        "left": -0.6000000000000001,
+        "right": 0.8,
+        "top": 1.2000000000000002,
+        "bottom": -0.2
+      },
+      "pixel_to_world": "X = -0.6 + (px + 0.5) * 0.00289855; Z = 1.2 - (py + 0.5) * 0.00289855",
+      "render_seconds": 0.405
+    },
+    "side": {
+      "type": "ORTHO",
+      "image": "side.png",
+      "mask": "side_mask.png",
+      "camera_location": [
+        11.98,
+        0.1,
+        0.5
+      ],
+      "camera_rotation_deg": [
+        90,
+        0,
+        90
+      ],
+      "looks_along": "-X",
+      "image_right": "+Y",
+      "image_up": "+Z",
+      "ortho_scale": 1.4000000000000001,
+      "resolution": [
+        483,
+        483
+      ],
+      "units_per_pixel": 0.0028985507246376816,
+      "grid": {
+        "cell_units": 0.2,
+        "cell_px": 69,
+        "columns": 7,
+        "rows": 7,
+        "columns_labels": "A..G left to right",
+        "rows_labels": "1..7 top to bottom",
+        "left": -0.6000000000000001,
+        "right": 0.8,
+        "top": 1.2000000000000002,
+        "bottom": -0.2
+      },
+      "pixel_to_world": "Y = -0.6 + (px + 0.5) * 0.00289855; Z = 1.2 - (py + 0.5) * 0.00289855",
+      "render_seconds": 0.087
+    },
+    "top": {
+      "type": "ORTHO",
+      "image": "top.png",
+      "mask": "top_mask.png",
+      "camera_location": [
+        0.0,
+        0.0,
+        12.64
+      ],
+      "camera_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "looks_along": "-Z",
+      "image_right": "+X",
+      "image_up": "+Y",
+      "ortho_scale": 1.2000000000000002,
+      "resolution": [
+        480,
+        480
+      ],
+      "units_per_pixel": 0.0025000000000000005,
+      "grid": {
+        "cell_units": 0.2,
+        "cell_px": 80,
+        "columns": 6,
+        "rows": 6,
+        "columns_labels": "A..F left to right",
+        "rows_labels": "1..6 top to bottom",
+        "left": -0.6000000000000001,
+        "right": 0.6000000000000001,
+        "top": 0.6000000000000001,
+        "bottom": -0.6000000000000001
+      },
+      "pixel_to_world": "X = -0.6 + (px + 0.5) * 0.0025; Y = 0.6 - (py + 0.5) * 0.0025",
+      "render_seconds": 0.095
+    },
+    "camera": {
+      "type": "PERSP",
+      "image": "camera.png",
+      "mask": "camera_mask.png",
+      "camera": "ShotCamera",
+      "camera_location": [
+        1.35,
+        -1.55,
+        1.15
+      ],
+      "camera_rotation_deg": [
+        70.4476,
+        -0.0,
+        41.0548
+      ],
+      "lens_mm": 40.0,
+      "sensor_width_mm": 36.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        640,
+        480
+      ],
+      "scene_resolution": [
+        1280,
+        960
+      ],
+      "grid": {
+        "cell_px": 40,
+        "columns": 16,
+        "rows": 12,
+        "columns_labels": "A.. left to right",
+        "rows_labels": "1.. top to bottom"
+      },
+      "render_seconds": 0.124
+    }
+  },
+  "objects": {
+    "Leg_Front_L": {
+      "location": [
+        -0.2,
+        -0.19,
+        0.2125
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.22,
+        -0.21,
+        0.0
+      ],
+      "max": [
+        -0.18,
+        -0.17,
+        0.425
+      ],
+      "center": [
+        -0.2,
+        -0.19,
+        0.2125
+      ],
+      "size": [
+        0.04,
+        0.04,
+        0.425
+      ],
+      "cells": {
+        "front": "B4 to C6",
+        "side": "B4 to C6",
+        "top": "B4 to C5",
+        "camera": "F6 to G10"
+      },
+      "camera_px": [
+        220.28,
+        236.71,
+        243.92,
+        367.41
+      ]
+    },
+    "Leg_Back_L": {
+      "location": [
+        -0.2,
+        0.19,
+        0.44
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.22,
+        0.17,
+        0.0
+      ],
+      "max": [
+        -0.18,
+        0.21,
+        0.88
+      ],
+      "center": [
+        -0.2,
+        0.19,
+        0.44
+      ],
+      "size": [
+        0.04,
+        0.04,
+        0.88
+      ],
+      "cells": {
+        "front": "B2 to C6",
+        "side": "D2 to E6",
+        "top": "B2 to C3",
+        "camera": "H2 to I9"
+      },
+      "camera_px": [
+        303.11,
+        75.55,
+        320.68,
+        327.24
+      ]
+    },
+    "Leg_Front_R": {
+      "location": [
+        0.2,
+        -0.19,
+        0.2125
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        0.18,
+        -0.21,
+        0.0
+      ],
+      "max": [
+        0.22,
+        -0.17,
+        0.425
+      ],
+      "center": [
+        0.2,
+        -0.19,
+        0.2125
+      ],
+      "size": [
+        0.04,
+        0.04,
+        0.425
+      ],
+      "cells": {
+        "front": "D4 to E6",
+        "side": "B4 to C6",
+        "top": "D4 to E5",
+        "camera": "H7 to I11"
+      },
+      "camera_px": [
+        319.19,
+        268.39,
+        340.06,
+        413.6
+      ]
+    },
+    "Leg_Back_R": {
+      "location": [
+        0.2,
+        0.19,
+        0.44
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        0.18,
+        0.17,
+        0.0
+      ],
+      "max": [
+        0.22,
+        0.21,
+        0.88
+      ],
+      "center": [
+        0.2,
+        0.19,
+        0.44
+      ],
+      "size": [
+        0.04,
+        0.04,
+        0.88
+      ],
+      "cells": {
+        "front": "D2 to E6",
+        "side": "D2 to E6",
+        "top": "D2 to E3",
+        "camera": "J3 to K10"
+      },
+      "camera_px": [
+        395.46,
+        86.11,
+        425.89,
+        363.71
+      ]
+    },
+    "Seat": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.22,
+        -0.21,
+        0.425
+      ],
+      "max": [
+        0.22,
+        0.21,
+        0.45
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.4375
+      ],
+      "size": [
+        0.44,
+        0.42,
+        0.025
+      ],
+      "cells": {
+        "front": "B4 to E4",
+        "side": "B4 to E4",
+        "top": "B2 to E5",
+        "camera": "F6 to K7"
+      },
+      "camera_px": [
+        219.89,
+        202.48,
+        418.91,
+        276.28
+      ]
+    },
+    "Apron_Front": {
+      "location": [
+        0.0,
+        -0.19,
+        0.39
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.18,
+        -0.2,
+        0.355
+      ],
+      "max": [
+        0.18,
+        -0.18,
+        0.425
+      ],
+      "center": [
+        0.0,
+        -0.19,
+        0.39
+      ],
+      "size": [
+        0.36,
+        0.02,
+        0.07
+      ],
+      "cells": {
+        "front": "C4 to D5",
+        "side": "C4 to C5",
+        "top": "C4 to D4",
+        "camera": "F7 to I8"
+      },
+      "camera_px": [
+        231.61,
+        240.38,
+        326.42,
+        295.19
+      ]
+    },
+    "Apron_Back": {
+      "location": [
+        0.0,
+        0.19,
+        0.39
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.18,
+        0.18,
+        0.355
+      ],
+      "max": [
+        0.18,
+        0.2,
+        0.425
+      ],
+      "center": [
+        0.0,
+        0.19,
+        0.39
+      ],
+      "size": [
+        0.36,
+        0.02,
+        0.07
+      ],
+      "cells": {
+        "front": "C4 to D5",
+        "side": "D4 to D5",
+        "top": "C3 to D3",
+        "camera": "H6 to K7"
+      },
+      "camera_px": [
+        314.85,
+        212.31,
+        405.93,
+        257.75
+      ]
+    },
+    "Apron_L": {
+      "location": [
+        -0.2,
+        0.0,
+        0.39
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.21,
+        -0.17,
+        0.355
+      ],
+      "max": [
+        -0.19,
+        0.17,
+        0.425
+      ],
+      "center": [
+        -0.2,
+        0.0,
+        0.39
+      ],
+      "size": [
+        0.02,
+        0.34,
+        0.07
+      ],
+      "cells": {
+        "front": "B4 to C5",
+        "side": "C4 to D5",
+        "top": "B3 to C4",
+        "camera": "F6 to H7"
+      },
+      "camera_px": [
+        232.28,
+        212.56,
+        310.79,
+        260.17
+      ]
+    },
+    "Apron_R": {
+      "location": [
+        0.2,
+        0.0,
+        0.39
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        0.19,
+        -0.17,
+        0.355
+      ],
+      "max": [
+        0.21,
+        0.17,
+        0.425
+      ],
+      "center": [
+        0.2,
+        0.0,
+        0.39
+      ],
+      "size": [
+        0.02,
+        0.34,
+        0.07
+      ],
+      "cells": {
+        "front": "D4 to E5",
+        "side": "C4 to D5",
+        "top": "D3 to E4",
+        "camera": "I6 to K8"
+      },
+      "camera_px": [
+        331.45,
+        238.09,
+        408.47,
+        294.75
+      ]
+    },
+    "Stretcher_L": {
+      "location": [
+        -0.2,
+        0.0,
+        0.15
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.211,
+        -0.17,
+        0.139
+      ],
+      "max": [
+        -0.189,
+        0.17,
+        0.161
+      ],
+      "center": [
+        -0.2,
+        0.0,
+        0.15
+      ],
+      "size": [
+        0.022,
+        0.34,
+        0.022
+      ],
+      "cells": {
+        "front": "B6 to C6",
+        "side": "C6 to D6",
+        "top": "B3 to C4",
+        "camera": "F8 to H9"
+      },
+      "camera_px": [
+        235.47,
+        283.69,
+        311.27,
+        323.32
+      ]
+    },
+    "Stretcher_R": {
+      "location": [
+        0.2,
+        0.0,
+        0.15
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        0.189,
+        -0.17,
+        0.139
+      ],
+      "max": [
+        0.211,
+        0.17,
+        0.161
+      ],
+      "center": [
+        0.2,
+        0.0,
+        0.15
+      ],
+      "size": [
+        0.022,
+        0.34,
+        0.022
+      ],
+      "cells": {
+        "front": "D6 to E6",
+        "side": "C6 to D6",
+        "top": "D3 to E4",
+        "camera": "I8 to K10"
+      },
+      "camera_px": [
+        330.77,
+        315.97,
+        405.27,
+        364.41
+      ]
+    },
+    "Stretcher_Mid": {
+      "location": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.189,
+        -0.011,
+        0.139
+      ],
+      "max": [
+        0.189,
+        0.011,
+        0.161
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "size": [
+        0.378,
+        0.022,
+        0.022
+      ],
+      "cells": {
+        "front": "C6 to D6",
+        "side": "C6 to D6",
+        "top": "C3 to D4",
+        "camera": "G8 to J9"
+      },
+      "camera_px": [
+        275.2,
+        299.36,
+        369.33,
+        342.22
+      ]
+    },
+    "Rail_Top": {
+      "location": [
+        0.0,
+        0.19,
+        0.825
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.18,
+        0.179,
+        0.79
+      ],
+      "max": [
+        0.18,
+        0.201,
+        0.86
+      ],
+      "center": [
+        0.0,
+        0.19,
+        0.825
+      ],
+      "size": [
+        0.36,
+        0.022,
+        0.07
+      ],
+      "cells": {
+        "front": "C2 to D3",
+        "side": "D2 to E3",
+        "top": "C2 to D3",
+        "camera": "H3 to K3"
+      },
+      "camera_px": [
+        314.31,
+        83.09,
+        412.18,
+        118.49
+      ]
+    },
+    "Rail_Low": {
+      "location": [
+        0.0,
+        0.19,
+        0.57
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.18,
+        0.179,
+        0.55
+      ],
+      "max": [
+        0.18,
+        0.201,
+        0.59
+      ],
+      "center": [
+        0.0,
+        0.19,
+        0.57
+      ],
+      "size": [
+        0.36,
+        0.022,
+        0.04
+      ],
+      "cells": {
+        "front": "C4 to D4",
+        "side": "D4 to E4",
+        "top": "C2 to D3",
+        "camera": "H5 to K5"
+      },
+      "camera_px": [
+        314.53,
+        165.11,
+        408.32,
+        197.7
+      ]
+    },
+    "Slat_1": {
+      "location": [
+        -0.1025,
+        0.19,
+        0.69
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.1275,
+        0.1825,
+        0.59
+      ],
+      "max": [
+        -0.0775,
+        0.1975,
+        0.79
+      ],
+      "center": [
+        -0.1025,
+        0.19,
+        0.69
+      ],
+      "size": [
+        0.05,
+        0.015,
+        0.2
+      ],
+      "cells": {
+        "front": "C3 to C4",
+        "side": "D3 to D4",
+        "top": "C3",
+        "camera": "I3 to I5"
+      },
+      "camera_px": [
+        327.23,
+        106.78,
+        342.57,
+        171.02
+      ]
+    },
+    "Slat_2": {
+      "location": [
+        0.0,
+        0.19,
+        0.69
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        -0.025,
+        0.1825,
+        0.59
+      ],
+      "max": [
+        0.025,
+        0.1975,
+        0.79
+      ],
+      "center": [
+        0.0,
+        0.19,
+        0.69
+      ],
+      "size": [
+        0.05,
+        0.015,
+        0.2
+      ],
+      "cells": {
+        "front": "C3 to D4",
+        "side": "D3 to D4",
+        "top": "C3 to D3",
+        "camera": "I3 to J5"
+      },
+      "camera_px": [
+        351.65,
+        110.2,
+        368.41,
+        176.23
+      ]
+    },
+    "Slat_3": {
+      "location": [
+        0.1025,
+        0.19,
+        0.69
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "min": [
+        0.0775,
+        0.1825,
+        0.59
+      ],
+      "max": [
+        0.1275,
+        0.1975,
+        0.79
+      ],
+      "center": [
+        0.1025,
+        0.19,
+        0.69
+      ],
+      "size": [
+        0.05,
+        0.015,
+        0.2
+      ],
+      "cells": {
+        "front": "D3 to D4",
+        "side": "D3 to D4",
+        "top": "D3",
+        "camera": "J3 to J5"
+      },
+      "camera_px": [
+        377.47,
+        113.82,
+        395.8,
+        181.73
+      ]
+    }
+  },
+  "seen": {
+    "front": {
+      "pixels": [
+        131,
+        110,
+        282,
+        413
+      ],
+      "X": [
+        -0.2202898550724638,
+        0.2202898550724638
+      ],
+      "Z": [
+        0.0,
+        0.8811594202898552
+      ],
+      "shape_centre": {
+        "X": -0.00032081512096615583,
+        "Z": 0.5240301448393703
+      },
+      "cells": "B2 to E6",
+      "accuracy_units": 0.0028985507246376816
+    },
+    "side": {
+      "pixels": [
+        134,
+        110,
+        278,
+        413
+      ],
+      "Y": [
+        -0.21159420289855074,
+        0.20869565217391306
+      ],
+      "Z": [
+        0.0,
+        0.8811594202898552
+      ],
+      "shape_centre": {
+        "Y": 0.03478047793121364,
+        "Z": 0.36134436214206356
+      },
+      "cells": "B2 to E6",
+      "accuracy_units": 0.0028985507246376816
+    },
+    "top": {
+      "pixels": [
+        152,
+        156,
+        327,
+        323
+      ],
+      "X": [
+        -0.22000000000000003,
+        0.22000000000000008
+      ],
+      "Y": [
+        -0.21000000000000008,
+        0.21000000000000002
+      ],
+      "shape_centre": {
+        "X": -0.000559440732384231,
+        "Y": 0.0005269406407149013
+      },
+      "cells": "B2 to E5",
+      "accuracy_units": 0.0025000000000000005
+    },
+    "camera": {
+      "pixels": [
+        220,
+        75,
+        424,
+        412
+      ],
+      "shape_centre_px": [
+        335.92544520733486,
+        230.629839357729
+      ],
+      "cells": "F2 to K11"
+    }
+  },
+  "total_seconds": 1.009
+}

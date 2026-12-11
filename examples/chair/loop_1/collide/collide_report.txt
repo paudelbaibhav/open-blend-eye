@@ -1,0 +1,72 @@
+OpenBlendEye contact and collision report, frames 1-1
+Blender 5.3.1, tolerance 0.5 mm, source: models/chair.py
+
+Leg_Front_L vs Seat:
+  touching on frames 1
+Leg_Front_L vs Apron_Front:
+  touching on frames 1
+Leg_Front_L vs Apron_L:
+  touching on frames 1
+Leg_Front_L vs Stretcher_L:
+  touching on frames 1
+Leg_Back_L vs Seat:
+  poke-through on frames 1, deepest 0.013 m on frame 1 (Leg_Back_L pokes into Seat, found by edges, deepest point (-0.1809, 0.1709, 0.4375))
+  overlap on frame 1: volume 3.9346e-05 m3, box (-0.22, 0.17, 0.425) to (-0.18, 0.21, 0.45)
+Leg_Back_L vs Apron_Back:
+  touching on frames 1
+Leg_Back_L vs Apron_L:
+  touching on frames 1
+Leg_Back_L vs Stretcher_L:
+  touching on frames 1
+Leg_Back_L vs Rail_Top:
+  touching on frames 1
+Leg_Back_L vs Rail_Low:
+  touching on frames 1
+Leg_Front_R vs Seat:
+  touching on frames 1
+Leg_Front_R vs Apron_Front:
+  touching on frames 1
+Leg_Front_R vs Apron_R:
+  touching on frames 1
+Leg_Front_R vs Stretcher_R:
+  touching on frames 1
+Leg_Back_R vs Seat:
+  poke-through on frames 1, deepest 0.013 m on frame 1 (Leg_Back_R pokes into Seat, found by edges, deepest point (0.183, 0.17, 0.4375))
+  overlap on frame 1: volume 3.9346e-05 m3, box (0.18, 0.17, 0.425) to (0.22, 0.21, 0.45)
+Leg_Back_R vs Apron_Back:
+  touching on frames 1
+Leg_Back_R vs Apron_R:
+  touching on frames 1
+Leg_Back_R vs Stretcher_R:
+  touching on frames 1
+Leg_Back_R vs Rail_Top:
+  touching on frames 1
+Leg_Back_R vs Rail_Low:
+  touching on frames 1
+Seat vs Apron_Front:
+  touching on frames 1
+Seat vs Apron_Back:
+  touching on frames 1
+Seat vs Apron_L:
+  touching on frames 1
+Seat vs Apron_R:
+  touching on frames 1
+Stretcher_L vs Stretcher_Mid:
+  touching on frames 1
+Stretcher_R vs Stretcher_Mid:
+  touching on frames 1
+Rail_Top vs Slat_1:
+  touching on frames 1
+Rail_Top vs Slat_2:
+  touching on frames 1
+Rail_Top vs Slat_3:
+  touching on frames 1
+Rail_Low vs Slat_1:
+  touching on frames 1
+Rail_Low vs Slat_2:
+  touching on frames 1
+Rail_Low vs Slat_3:
+  touching on frames 1
+
+136 pairs per frame: 104 never touch. Box check skipped 104 of them on frame 1.
+Check took 0.05 s for 1 frames (50 ms per frame); images 1.13 s (frame 1).

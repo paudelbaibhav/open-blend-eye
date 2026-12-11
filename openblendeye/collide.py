@@ -75,11 +75,14 @@ def inside(bvh, p, reach):
     votes = 0
     for d in RAY_DIRS:
         hits, origin = 0, p.copy()
-        for _ in range(64):
+        for k in range(64):
             loc, _n, _i, dist = bvh.ray_cast(origin, d, reach)
             if loc is None:
                 break
-            hits += 1
+            if k == 0 and dist <= 1e-5:
+                return False  # the point lies on the surface itself: touching, not inside
+            if dist > 1e-5:  # a ray crossing a shared edge reports the same spot twice: count it once
+                hits += 1
             origin = loc + d * 1e-6
         votes += hits % 2
     return votes >= 2
@@ -239,13 +242,22 @@ def intersection_object(scene, a_name, b_name):
     mod.operation = "INTERSECT"
     mod.solver = "EXACT"
     mod.object = b
-    dg = bpy.context.evaluated_depsgraph_get()
-    ev = ob.evaluated_get(dg)
-    bm = bmesh.new()
-    bm.from_object(ob, dg)
-    volume = abs(bm.calc_volume())
-    verts = [v.co.copy() for v in bm.verts]
-    bm.free()
+    volume, verts = 0.0, []
+    # EXACT can return nothing when faces of the two parts lie flush in one plane
+    # (a leg flush with a seat edge); MANIFOLD handles that, so try it next.
+    for solver in ("EXACT", "MANIFOLD"):
+        try:
+            mod.solver = solver
+        except TypeError:
+            continue
+        dg = bpy.context.evaluated_depsgraph_get()
+        bm = bmesh.new()
+        bm.from_object(ob, dg)
+        volume = abs(bm.calc_volume())
+        verts = [v.co.copy() for v in bm.verts]
+        bm.free()
+        if verts:
+            break
     box = None
     if verts:
         box = {"min": [round(min(v[i] for v in verts), 4) for i in range(3)],
@@ -422,7 +434,7 @@ def run(scene, frames, out, tol=0.001, image_frame=None, size=480, cells=12, cam
                 how = f"{p['inside']} pokes into {[n for n in p['objects'] if n != p['inside']][0]}"
             lines.append(f"  poke-through on frames {ranges(s['poke-through'])}, deepest {d:.3f} m on frame {df}"
                          f" ({how}, found by {p['found_by']}, deepest point {tuple(p['deepest_point'])})")
-            if "overlap_volume" in p:
+            if p.get("overlap_box"):
                 lines.append(f"  overlap on frame {df}: volume {p['overlap_volume']:.6g} m3, box "
                              f"{tuple(p['overlap_box']['min'])} to {tuple(p['overlap_box']['max'])}")
         if s["touching"]:
