@@ -1,0 +1,287 @@
+{
+  "tool": "OpenBlendEye layout",
+  "blender": "5.3.1",
+  "engine": "BLENDER_WORKBENCH",
+  "source": "generated moving box",
+  "frame": 24,
+  "units": "Blender units (metres)",
+  "views": {
+    "front": {
+      "type": "ORTHO",
+      "image": "front.png",
+      "mask": "front_mask.png",
+      "camera_location": [
+        0.5,
+        -20.756454,
+        1.0
+      ],
+      "camera_rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "looks_along": "+Y",
+      "image_right": "+X",
+      "image_up": "+Z",
+      "ortho_scale": 6.0,
+      "resolution": [
+        480,
+        480
+      ],
+      "units_per_pixel": 0.0125,
+      "grid": {
+        "cell_units": 0.5,
+        "cell_px": 40,
+        "columns": 12,
+        "rows": 12,
+        "columns_labels": "A..L left to right",
+        "rows_labels": "1..12 top to bottom",
+        "left": -2.5,
+        "right": 3.5,
+        "top": 4.0,
+        "bottom": -2.0
+      },
+      "pixel_to_world": "X = -2.5 + (px + 0.5) * 0.0125; Z = 4 - (py + 0.5) * 0.0125",
+      "render_seconds": 0.072
+    },
+    "side": {
+      "type": "ORTHO",
+      "image": "side.png",
+      "mask": "side_mask.png",
+      "camera_location": [
+        21.936455,
+        0.25,
+        1.25
+      ],
+      "camera_rotation_deg": [
+        90,
+        0,
+        90
+      ],
+      "looks_along": "-X",
+      "image_right": "+Y",
+      "image_up": "+Z",
+      "ortho_scale": 5.5,
+      "resolution": [
+        484,
+        484
+      ],
+      "units_per_pixel": 0.011363636363636364,
+      "grid": {
+        "cell_units": 0.5,
+        "cell_px": 44,
+        "columns": 11,
+        "rows": 11,
+        "columns_labels": "A..K left to right",
+        "rows_labels": "1..11 top to bottom",
+        "left": -2.5,
+        "right": 3.0,
+        "top": 4.0,
+        "bottom": -1.5
+      },
+      "pixel_to_world": "Y = -2.5 + (px + 0.5) * 0.0113636; Z = 4 - (py + 0.5) * 0.0113636",
+      "render_seconds": 0.068
+    },
+    "top": {
+      "type": "ORTHO",
+      "image": "top.png",
+      "mask": "top_mask.png",
+      "camera_location": [
+        0.5,
+        0.5,
+        21.011456
+      ],
+      "camera_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "looks_along": "-Z",
+      "image_right": "+X",
+      "image_up": "+Y",
+      "ortho_scale": 6.0,
+      "resolution": [
+        480,
+        480
+      ],
+      "units_per_pixel": 0.0125,
+      "grid": {
+        "cell_units": 0.5,
+        "cell_px": 40,
+        "columns": 12,
+        "rows": 12,
+        "columns_labels": "A..L left to right",
+        "rows_labels": "1..12 top to bottom",
+        "left": -2.5,
+        "right": 3.5,
+        "top": 3.5,
+        "bottom": -2.5
+      },
+      "pixel_to_world": "X = -2.5 + (px + 0.5) * 0.0125; Y = 3.5 - (py + 0.5) * 0.0125",
+      "render_seconds": 0.067
+    },
+    "camera": {
+      "type": "PERSP",
+      "image": "camera.png",
+      "mask": "camera_mask.png",
+      "camera": "ShotCamera",
+      "camera_location": [
+        9.0,
+        -11.0,
+        7.0
+      ],
+      "camera_rotation_deg": [
+        66.5097,
+        0.0,
+        36.8288
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        640,
+        360
+      ],
+      "scene_resolution": [
+        1920,
+        1080
+      ],
+      "grid": {
+        "cell_px": 40,
+        "columns": 16,
+        "rows": 9,
+        "columns_labels": "A.. left to right",
+        "rows_labels": "1.. top to bottom"
+      },
+      "render_seconds": 0.066
+    }
+  },
+  "objects": {
+    "MovingBox": {
+      "location": [
+        -0.84,
+        1.27,
+        1.185
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        30.0
+      ],
+      "min": [
+        -1.775727,
+        0.334273,
+        0.5
+      ],
+      "max": [
+        0.095727,
+        2.205727,
+        1.87
+      ],
+      "center": [
+        -0.84,
+        1.27,
+        1.185
+      ],
+      "size": [
+        1.871455,
+        1.871455,
+        1.37
+      ],
+      "cells": {
+        "front": "B5 to F7",
+        "side": "F5 to J7",
+        "top": "B3 to F7",
+        "camera": "G3 to I5"
+      },
+      "camera_px": [
+        269.84,
+        112.4,
+        328.79,
+        179.97
+      ]
+    }
+  },
+  "seen": {
+    "front": {
+      "pixels": [
+        58,
+        170,
+        207,
+        279
+      ],
+      "X": [
+        -1.775,
+        0.10000000000000009
+      ],
+      "Z": [
+        0.5,
+        1.875
+      ],
+      "shape_centre": {
+        "X": -0.8413022662543543,
+        "Z": 1.1871727904820402
+      },
+      "cells": "B5 to F7",
+      "accuracy_units": 0.0125
+    },
+    "side": {
+      "pixels": [
+        249,
+        187,
+        413,
+        307
+      ],
+      "Y": [
+        0.3295454545454546,
+        2.204545454545455
+      ],
+      "Z": [
+        0.5,
+        1.875
+      ],
+      "shape_centre": {
+        "Y": 1.268647205652928,
+        "Z": 1.1872060499764925
+      },
+      "cells": "F5 to J7",
+      "accuracy_units": 0.011363636363636364
+    },
+    "top": {
+      "pixels": [
+        58,
+        103,
+        206,
+        252
+      ],
+      "X": [
+        -1.775,
+        0.08750000000000036
+      ],
+      "Y": [
+        0.3374999999999999,
+        2.2125
+      ],
+      "shape_centre": {
+        "X": -0.8414425168670632,
+        "Y": 1.2714004677179789
+      },
+      "cells": "B3 to F7",
+      "accuracy_units": 0.0125
+    },
+    "camera": {
+      "pixels": [
+        269,
+        112,
+        328,
+        179
+      ],
+      "shape_centre_px": [
+        299.6426497649169,
+        145.86860727660843
+      ],
+      "cells": "G3 to I5"
+    }
+  },
+  "total_seconds": 0.473
+}

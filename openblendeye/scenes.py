@@ -37,3 +37,34 @@ def build_test_cube():
     scene.render.resolution_y = 1080
     scene.frame_set(1)
     return scene
+
+
+# The box starts where the test cube sits, then moves and turns by a known amount.
+MOVING_BOX = {
+    "name": "MovingBox", "size": 1.37,
+    "start": {"frame": 1, "center": (2.11, -0.93, 0.685), "turn_z_deg": 0.0},
+    "end": {"frame": 24, "center": (-0.84, 1.27, 1.185), "turn_z_deg": 30.0},
+}
+
+
+def build_moving_box():
+    """The test cube keyframed at two known poses: moved in X, Y and Z and turned about Z."""
+    build_test_cube()
+    scene = bpy.context.scene
+    obj = scene.objects[TEST_CUBE["name"]]
+    obj.name = obj.data.name = MOVING_BOX["name"]
+    for key in ("start", "end"):
+        pose = MOVING_BOX[key]
+        obj.location = pose["center"]
+        obj.rotation_euler = (0.0, 0.0, math.radians(pose["turn_z_deg"]))
+        obj.keyframe_insert("location", frame=pose["frame"])
+        obj.keyframe_insert("rotation_euler", frame=pose["frame"])
+    # Aim the shot camera between the two poses so both are in the picture.
+    cam = scene.camera
+    a = Vector(MOVING_BOX["start"]["center"])
+    b = Vector(MOVING_BOX["end"]["center"])
+    cam.location = (9.0, -11.0, 7.0)
+    cam.rotation_euler = (((a + b) / 2) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    scene.frame_start, scene.frame_end = MOVING_BOX["start"]["frame"], MOVING_BOX["end"]["frame"]
+    scene.frame_set(MOVING_BOX["start"]["frame"])
+    return scene

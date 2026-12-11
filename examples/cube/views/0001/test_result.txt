@@ -34,9 +34,9 @@ camera  right px    373.5     374.0     +0.5 px  ok
 camera  bottom px   240.8     241.0     +0.2 px  ok
 camera  grid cells  G4 to J7  G4 to J7           ok
 
-Render times (s): front 0.39, side 0.08, top 0.08, camera 0.08
-Four views incl. scene setup and grids: 0.96 s
-Whole run incl. loading Blender: 1.56 s
+Render times (s): front 0.27, side 0.08, top 0.07, camera 0.07
+Four views incl. grids: 0.80 s
+Whole run incl. loading Blender: 1.20 s
 Blender 5.3.1, Workbench, CPU only
 
 RESULT: PASS

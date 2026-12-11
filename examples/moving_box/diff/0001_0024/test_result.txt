@@ -1,0 +1,28 @@
+Moving box: 1.37 m cube, frame 1 at (2.11, -0.93, 0.685) turned 0.0 deg, frame 24 at (-0.84, 1.27, 1.185) turned 30.0 deg about Z
+
+view        check         true                  measured              error
+front       move X        -2.950 m              -2.949 m              +0.7 mm    ok
+front       move Z        +0.500 m              +0.500 m              +0.0 mm    ok
+side        move Y        +2.200 m              +2.200 m              +0.2 mm    ok
+side        move Z        +0.500 m              +0.500 m              +0.0 mm    ok
+top         move X        -2.950 m              -2.949 m              +0.6 mm    ok
+top         move Y        +2.200 m              +2.200 m              +0.4 mm    ok
+all         turn about X  +0.0 deg              +0.0 deg              +0.00 deg  ok
+all         turn about Y  +0.0 deg              -0.0 deg              -0.00 deg  ok
+all         turn about Z  +30.0 deg             +30.0 deg             +0.00 deg  ok
+all         distance      3.714 m               3.714 m               -0.3 mm    ok
+camera f1   left px       299.5                 299.0                 -0.5 px    ok
+camera f1   top px        176.6                 176.0                 -0.6 px    ok
+camera f1   right px      388.0                 388.0                 +0.0 px    ok
+camera f1   bottom px     272.4                 272.0                 -0.4 px    ok
+camera f24  left px       269.8                 269.0                 -0.8 px    ok
+camera f24  top px        112.4                 112.0                 -0.4 px    ok
+camera f24  right px      328.8                 329.0                 +0.2 px    ok
+camera f24  bottom px     180.0                 180.0                 +0.0 px    ok
+data        move          -2.950 +2.200 +0.500  -2.950 +2.200 +0.500             ok
+
+Both frames, four views each: 1.28 s; compare step: 0.19 s
+Whole run incl. loading Blender: 2.05 s
+Blender 5.3.1, Workbench, CPU only
+
+RESULT: PASS

@@ -16,7 +16,7 @@ Every image gets a numbered grid like a map (columns A, B, C left to right, rows
 - `layout.json`: each camera's position, rotation, scale, units per pixel, grid spacing and where cell A1 sits, plus each object's box and the cells it covers, and what was measured from the pixels;
 - `report.txt`: the same numbers as short text.
 
-Output goes to `<out>/views/<frame>/{front,side,top,camera}.png`, `layout.json` and `report.txt`.
+Output goes to `<out>/views/<frame>/{front,side,top,camera}.png`, `layout.json` and `report.txt`, plus a small `<view>_mask.png` per view (white where something is drawn) used for comparing. When you pass several frames, every frame uses the same cameras and grid.
 
 ### Run it
 
@@ -28,6 +28,7 @@ sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 libsm
 
 python -m openblendeye.layout --blend myscene.blend --frame 1 --out out
 python -m openblendeye.layout --test-cube --out out      # built-in test scene
+python -m openblendeye.layout --blend myscene.blend --frame 1 24 --out out   # two frames, same grid
 ```
 
 Inside a normal Blender install it also runs as `blender -b myscene.blend -P openblendeye/layout.py -- --out out`.
@@ -42,4 +43,23 @@ python tests/test_cube.py
 
 It builds a 1.37 m cube centred at (2.11, -0.93, 0.685), renders the four views and checks what the eye measured from the pixels against the true numbers. Every edge must be within one pixel (about 8 mm here) and the grid cells read from the images must match the cells worked out from the scene. The latest result, images and JSON are in [examples/cube/views/0001](examples/cube/views/0001), see [test_result.txt](examples/cube/views/0001/test_result.txt).
 
-On the cloud test machine (4 CPU cores, no GPU, Blender 5.3.1) all four previews took about 1 second, and the whole run including loading Blender about 1.6 seconds.
+On the cloud test machine (4 CPU cores, no GPU, Blender 5.3.1) all four previews took about 1 second, and the whole run including loading Blender under 2 seconds.
+
+## Before and after: did something move?
+
+`openblendeye/compare.py` compares two frames from the same run:
+
+```bash
+python -m openblendeye.layout --blend myscene.blend --frame 1 24 --out out
+python -m openblendeye.compare out/views/0001 out/views/0024 --out out/diff/0001_0024
+```
+
+For each view it writes a difference image (red = only before, green = only after, grey = both, with an arrow from the old centre to the new one), plus `diff.json` and `diff_report.txt` with the move in metres and the turn in degrees measured from the pixels, and the same move from the scene data as a check. A square shape can't show turns that are 90 degrees apart.
+
+### Test
+
+```bash
+python tests/test_moving_box.py
+```
+
+The 1.37 m cube starts at (2.11, -0.93, 0.685) on frame 1 and is keyframed to (-0.84, 1.27, 1.185), turned 30 degrees about Z, on frame 24. The test passes when the move on every axis is within one pixel and the turn within one degree. The latest run measured X -2.949 m (true -2.950), Y +2.200 m, Z +0.500 m and a 30.0 degree turn; both frames and the compare took about 1.5 seconds on CPU. Results: [examples/moving_box/diff/0001_0024](examples/moving_box/diff/0001_0024), see [test_result.txt](examples/moving_box/diff/0001_0024/test_result.txt).

@@ -7,6 +7,7 @@ are rendered with Workbench at low resolution, which runs on a plain CPU.
 Run with the pip ``bpy`` module:
     python -m openblendeye.layout --blend scene.blend --frame 1 --out out/
     python -m openblendeye.layout --test-cube --out out/
+    python -m openblendeye.layout --blend scene.blend --frame 1 24 --out out/   # same grid on both
 or inside Blender:
     blender -b scene.blend -P openblendeye/layout.py -- --out out/
 """
@@ -48,7 +49,9 @@ def parse_args(argv):
     p = argparse.ArgumentParser(description="Render gridded front/side/top/camera views of one frame.")
     p.add_argument("--blend", help=".blend file to open (skip when run inside Blender with the file open)")
     p.add_argument("--test-cube", action="store_true", help="build the known test cube scene instead")
-    p.add_argument("--frame", type=int, default=None, help="frame to look at (default: current frame)")
+    p.add_argument("--moving-box", action="store_true", help="build the moving box test scene instead")
+    p.add_argument("--frame", type=int, nargs="+", default=None,
+                   help="frame(s) to look at (default: current frame); several frames share one framing")
     p.add_argument("--out", default="out", help="output folder; views go to <out>/views/<frame>/")
     p.add_argument("--size", type=int, default=480, help="target pixel size of each orthographic view")
     p.add_argument("--cells", type=int, default=12, help="about how many grid cells across a view")
@@ -127,38 +130,61 @@ def fmt(x):
     return f"{x:.3f}".rstrip("0").rstrip(".") if abs(x) >= 1e-9 else "0"
 
 
-def run(args):
-    t_start = time.perf_counter()
-    if args.test_cube:
-        from openblendeye.scenes import build_test_cube
-        scene = build_test_cube()
-        source = "generated test cube"
-    else:
-        if args.blend:
-            bpy.ops.wm.open_mainfile(filepath=os.path.abspath(args.blend))
-        scene = bpy.context.scene
-        source = bpy.data.filepath or "(unsaved scene)"
-    frame = args.frame if args.frame is not None else scene.frame_current
-    scene.frame_set(frame)
-    shot_cam = scene.camera
-    r = scene.render
-    shot_aspect = (r.resolution_x * r.pixel_aspect_x) / (r.resolution_y * r.pixel_aspect_y)
-    shot_res = [r.resolution_x, r.resolution_y]
-    objs = scene_objects(scene)
-    if not objs:
-        raise SystemExit("No visible geometry in the scene.")
+def object_pose(ob):
+    m = ob.matrix_world
+    return [round(x, 6) for x in m.translation], [round(math.degrees(a), 4) for a in m.to_euler("XYZ")]
 
-    lo = Vector([min(o["min"][i] for o in objs) for i in range(3)])
-    hi = Vector([max(o["max"][i] for o in objs) for i in range(3)])
-    # Frame the objects and the world origin, so positions read against a fixed point.
-    lo = Vector([min(lo[i], 0.0) for i in range(3)])
+
+def plan_views(lo, hi, size, cells):
+    """Grid-aligned square orthographic framing for each view, shared by every frame of a run."""
+    lo = Vector([min(lo[i], 0.0) for i in range(3)])  # keep the world origin in view
     hi = Vector([max(hi[i], 0.0) for i in range(3)])
     span = max(hi - lo)
-    step = nice_step(span * 1.2, args.cells)
+    step = nice_step(span * 1.2, cells)
+    plans = {}
+    for name, v in ORTHO_VIEWS.items():
+        hi_ax, vi_ax, di_ax = v["h"], v["v"], v["depth"]
+        # Frame edges on multiples of the step, with one spare cell around the objects.
+        left = math.floor(lo[hi_ax] / step) * step - step
+        right = math.ceil(hi[hi_ax] / step) * step + step
+        bottom = math.floor(lo[vi_ax] / step) * step - step
+        top = math.ceil(hi[vi_ax] / step) * step + step
+        ncols = round((right - left) / step)
+        nrows = round((top - bottom) / step)
+        n = max(ncols, nrows)  # square view: grow the short side by whole cells, keep it centred
+        left -= math.floor((n - ncols) / 2) * step
+        right = left + n * step
+        bottom -= math.floor((n - nrows) / 2) * step
+        top = bottom + n * step
+        cell_px = max(8, round(size / n))
+        res = n * cell_px
+        dist = span * 2 + 10
+        loc = Vector((0, 0, 0))
+        loc[hi_ax] = (left + right) / 2
+        loc[vi_ax] = (bottom + top) / 2
+        loc[di_ax] = (hi[di_ax] + dist) if v["side"] > 0 else (lo[di_ax] - dist)
+        plans[name] = {"v": v, "step": step, "n": n, "cell_px": cell_px, "res": res, "scale": n * step,
+                       "left": left, "right": right, "top": top, "bottom": bottom, "loc": loc,
+                       "clip_end": dist * 2 + span * 2}
+    return plans
 
+
+def shape_stats(rgba):
+    """Alpha-weighted centre of the drawn shape in pixels (x, y down), sub-pixel."""
+    a = np.asarray(rgba)[:, :, 3].astype(np.float64) / 255.0
+    total = a.sum()
+    if total <= 0:
+        return None
+    ys, xs = np.indices(a.shape)
+    return float((a * (xs + 0.5)).sum() / total), float((a * (ys + 0.5)).sum() / total)
+
+
+def render_frame(scene, frame, plans, shot_cam, shot_aspect, shot_res, args, source):
+    scene.frame_set(frame)
+    t_start = time.perf_counter()
+    objs = scene_objects(scene)
     out_dir = os.path.join(os.path.abspath(args.out), "views", f"{frame:04d}")
     os.makedirs(out_dir, exist_ok=True)
-    setup_workbench(scene)
 
     cam_data = bpy.data.cameras.new("OBE_Ortho")
     cam_data.type = "ORTHO"
@@ -172,37 +198,21 @@ def run(args):
     }
     report_views, seen = [], {}
 
-    for name, v in ORTHO_VIEWS.items():
-        hi_ax, vi_ax, di_ax = v["h"], v["v"], v["depth"]
-        # Grid-aligned frame: edges on multiples of the step, with one spare cell around the objects.
-        left = math.floor(lo[hi_ax] / step) * step - step
-        right = math.ceil(hi[hi_ax] / step) * step + step
-        bottom = math.floor(lo[vi_ax] / step) * step - step
-        top = math.ceil(hi[vi_ax] / step) * step + step
-        ncols = round((right - left) / step)
-        nrows = round((top - bottom) / step)
-        n = max(ncols, nrows)  # square view: grow the short side by whole cells, keep it centred
-        left -= math.floor((n - ncols) / 2) * step
-        right = left + n * step
-        bottom -= math.floor((n - nrows) / 2) * step
-        top = bottom + n * step
-        cell_px = max(8, round(args.size / n))
-        res = n * cell_px
-        scale = n * step
-        dist = span * 2 + 10
-        loc = Vector((0, 0, 0))
-        loc[hi_ax] = (left + right) / 2
-        loc[vi_ax] = (bottom + top) / 2
-        loc[di_ax] = (hi[di_ax] + dist) if v["side"] > 0 else (lo[di_ax] - dist)
+    for name, pl in plans.items():
+        v = pl["v"]
+        hi_ax, vi_ax = v["h"], v["v"]
+        step, n, cell_px, res, scale = pl["step"], pl["n"], pl["cell_px"], pl["res"], pl["scale"]
+        left, right, top, bottom, loc = pl["left"], pl["right"], pl["top"], pl["bottom"], pl["loc"]
         eye_cam.location = loc
         eye_cam.rotation_euler = Euler([math.radians(a) for a in v["rot"]])
         cam_data.ortho_scale = scale
         cam_data.clip_start = 0.01
-        cam_data.clip_end = dist * 2 + span * 2
+        cam_data.clip_end = pl["clip_end"]
         raw = os.path.join(out_dir, f"_{name}_raw.png")
         secs = render_to(scene, eye_cam, res, res, raw)
         img = Image.open(raw).convert("RGBA")
         os.remove(raw)
+        img.getchannel("A").save(os.path.join(out_dir, f"{name}_mask.png"), optimize=True)
 
         upp = scale / res  # Blender units per pixel
         h_ticks = [fmt(left + i * step) for i in range(n + 1)]
@@ -212,7 +222,8 @@ def run(args):
         draw_grid(img, cell_px, title, h_ticks, v_ticks).save(os.path.join(out_dir, f"{name}.png"), optimize=True)
 
         layout["views"][name] = {
-            "type": "ORTHO", "image": f"{name}.png", "camera_location": [round(x, 6) for x in loc],
+            "type": "ORTHO", "image": f"{name}.png", "mask": f"{name}_mask.png",
+            "camera_location": [round(x, 6) for x in loc],
             "camera_rotation_deg": list(v["rot"]), "looks_along": v["looks"],
             "image_right": "+" + AXES[hi_ax], "image_up": "+" + AXES[vi_ax],
             "ortho_scale": scale, "resolution": [res, res], "units_per_pixel": upp,
@@ -231,9 +242,11 @@ def run(args):
             # Pixel edges -> world: left edge of first pixel, right edge of last pixel.
             w_h0, w_h1 = left + x0 * upp, left + (x1 + 1) * upp
             w_v1, w_v0 = top - y0 * upp, top - (y1 + 1) * upp
+            cx, cy = shape_stats(img)
             seen[name] = {
                 "pixels": [x0, y0, x1, y1],
                 AXES[hi_ax]: [w_h0, w_h1], AXES[vi_ax]: [w_v0, w_v1],
+                "shape_centre": {AXES[hi_ax]: left + cx * upp, AXES[vi_ax]: top - cy * upp},
                 "cells": cells_text(x0 // cell_px, y0 // cell_px, x1 // cell_px, y1 // cell_px),
                 "accuracy_units": upp,
             }
@@ -260,6 +273,7 @@ def run(args):
         secs = render_to(scene, shot_cam, cw, ch, raw)
         img = Image.open(raw).convert("RGBA")
         os.remove(raw)
+        img.getchannel("A").save(os.path.join(out_dir, "camera_mask.png"), optimize=True)
         cell = args.camera_cell
         cd = shot_cam.data
         title = f"CAMERA {shot_cam.name}  {cd.lens:g} mm  {cw}x{ch} px  cell {cell} px  frame {frame}"
@@ -267,7 +281,7 @@ def run(args):
         ticks_v = [str(i * cell) for i in range(ch // cell + 1)]
         draw_grid(img, cell, title, ticks_h, ticks_v).save(os.path.join(out_dir, "camera.png"), optimize=True)
         layout["views"]["camera"] = {
-            "type": cd.type, "image": "camera.png", "camera": shot_cam.name,
+            "type": cd.type, "image": "camera.png", "mask": "camera_mask.png", "camera": shot_cam.name,
             "camera_location": [round(x, 6) for x in shot_cam.matrix_world.translation],
             "camera_rotation_deg": [round(math.degrees(a), 4) for a in shot_cam.matrix_world.to_euler()],
             "lens_mm": cd.lens, "sensor_width_mm": cd.sensor_width, "sensor_fit": cd.sensor_fit,
@@ -279,7 +293,7 @@ def run(args):
         ext = mask_extent(img)
         if ext:
             x0, y0, x1, y1 = ext
-            seen["camera"] = {"pixels": [x0, y0, x1, y1],
+            seen["camera"] = {"pixels": [x0, y0, x1, y1], "shape_centre_px": list(shape_stats(img)),
                               "cells": cells_text(x0 // cell, y0 // cell, x1 // cell, y1 // cell)}
         for o in objs:
             pts = [world_to_camera_view(scene, shot_cam, c) for c in o["corners"]]
@@ -294,13 +308,16 @@ def run(args):
         report_views.append(
             f"  camera {shot_cam.name}, {cd.lens:g} mm, {cw}x{ch} px, cell {cell} px, render {secs:.2f} s")
 
-    layout["objects"] = {
-        o["name"]: {"min": [round(x, 6) for x in o["min"]], "max": [round(x, 6) for x in o["max"]],
-                    "center": [round((a + b) / 2, 6) for a, b in zip(o["min"], o["max"])],
-                    "size": [round(b - a, 6) for a, b in zip(o["min"], o["max"])],
-                    "cells": o.get("cells", {}),
-                    "camera_px": [round(x, 2) for x in o["camera_px"]] if o.get("camera_px") else None}
-        for o in objs}
+    layout["objects"] = {}
+    for o in objs:
+        location, rotation = object_pose(scene.objects[o["name"]])
+        layout["objects"][o["name"]] = {
+            "location": location, "rotation_deg": rotation,
+            "min": [round(x, 6) for x in o["min"]], "max": [round(x, 6) for x in o["max"]],
+            "center": [round((a + b) / 2, 6) for a, b in zip(o["min"], o["max"])],
+            "size": [round(b - a, 6) for a, b in zip(o["min"], o["max"])],
+            "cells": o.get("cells", {}),
+            "camera_px": [round(x, 2) for x in o["camera_px"]] if o.get("camera_px") else None}
     layout["seen"] = seen
     total = time.perf_counter() - t_start
     layout["total_seconds"] = round(total, 3)
@@ -309,10 +326,12 @@ def run(args):
 
     lines = [f"OpenBlendEye layout report, frame {frame}",
              f"Blender {bpy.app.version_string}, Workbench, source: {source}", "", "Views:"] + report_views
-    lines += ["", "Objects (from scene data):"]
+    lines += ["", "Objects (from scene data, box = axis-aligned bounds):"]
     for name, o in layout["objects"].items():
-        lines.append(f"  {name}: centre ({', '.join(fmt(x) for x in o['center'])}), "
-                     f"size {' x '.join(fmt(x) for x in o['size'])}")
+        lines.append(f"  {name}: location ({', '.join(fmt(x) for x in o['location'])}), "
+                     f"rotation ({', '.join(fmt(x) for x in o['rotation_deg'])}) deg, "
+                     f"box centre ({', '.join(fmt(x) for x in o['center'])}), "
+                     f"box size {' x '.join(fmt(x) for x in o['size'])}")
         lines.append("    cells: " + "; ".join(f"{k} {v}" for k, v in o["cells"].items()))
         if o["camera_px"]:
             lines.append("    camera pixels: x {:.1f} to {:.1f}, y {:.1f} to {:.1f}".format(
@@ -331,6 +350,42 @@ def run(args):
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines))
     return out_dir, layout
+
+
+def run(args):
+    """Render every requested frame with the same cameras and grid. Returns [(out_dir, layout), ...]."""
+    if args.test_cube or getattr(args, "moving_box", False):
+        from openblendeye import scenes
+        scene = scenes.build_moving_box() if getattr(args, "moving_box", False) else scenes.build_test_cube()
+        source = "generated moving box" if getattr(args, "moving_box", False) else "generated test cube"
+    else:
+        if args.blend:
+            bpy.ops.wm.open_mainfile(filepath=os.path.abspath(args.blend))
+        scene = bpy.context.scene
+        source = bpy.data.filepath or "(unsaved scene)"
+    frames = args.frame if args.frame else [scene.frame_current]
+    if isinstance(frames, int):
+        frames = [frames]
+    shot_cam = scene.camera
+    r = scene.render
+    shot_aspect = (r.resolution_x * r.pixel_aspect_x) / (r.resolution_y * r.pixel_aspect_y)
+    shot_res = [r.resolution_x, r.resolution_y]
+
+    # Bounds over every frame, so all frames share one framing and can be compared pixel for pixel.
+    lo, hi = None, None
+    for f in frames:
+        scene.frame_set(f)
+        objs = scene_objects(scene)
+        if not objs:
+            raise SystemExit(f"No visible geometry in the scene on frame {f}.")
+        flo = Vector([min(o["min"][i] for o in objs) for i in range(3)])
+        fhi = Vector([max(o["max"][i] for o in objs) for i in range(3)])
+        lo = flo if lo is None else Vector([min(lo[i], flo[i]) for i in range(3)])
+        hi = fhi if hi is None else Vector([max(hi[i], fhi[i]) for i in range(3)])
+    plans = plan_views(lo, hi, args.size, args.cells)
+    setup_workbench(scene)
+    results = [render_frame(scene, f, plans, shot_cam, shot_aspect, shot_res, args, source) for f in frames]
+    return results
 
 
 def main():

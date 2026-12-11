@@ -1,0 +1,12 @@
+OpenBlendEye before/after, frame 1 -> 24
+
+Seen in the images (from pixels):
+  moved X -2.949 m, Y +2.200 m, Z +0.500 m (distance 3.714 m)
+  turned about X 0 deg, about Y 0 deg, about Z +30.0 deg (a square shape can't show turns 90 deg apart)
+  front: X -2.949, Z +0.500 m, turn in image 0 deg, 12.413% of pixels changed, +-0.013 m per edge
+  side: Y +2.200, Z +0.500 m, turn in image 0 deg, 14.721% of pixels changed, +-0.011 m per edge
+  top: X -2.949, Y +2.200 m, turn in image +30.0 deg, 10.525% of pixels changed, +-0.013 m per edge
+  camera: shape centre shifted x -43.6 px, y -77.0 px, 4.524% of pixels changed
+
+From the scene data (check):
+  MovingBox: moved X -2.950 m, Y +2.200 m, Z +0.500 m (distance 3.714 m), turned X 0, Y 0, Z +30.0 deg

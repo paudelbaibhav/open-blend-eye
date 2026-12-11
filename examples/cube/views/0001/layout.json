@@ -9,6 +9,7 @@
     "front": {
       "type": "ORTHO",
       "image": "front.png",
+      "mask": "front_mask.png",
       "camera_location": [
         1.5,
         -17.205,
@@ -41,11 +42,12 @@
         "bottom": -1.0
       },
       "pixel_to_world": "X = -0.5 + (px + 0.5) * 0.00833333; Z = 3 - (py + 0.5) * 0.00833333",
-      "render_seconds": 0.386
+      "render_seconds": 0.267
     },
     "side": {
       "type": "ORTHO",
       "image": "side.png",
+      "mask": "side_mask.png",
       "camera_location": [
         18.385,
         -1.0,
@@ -78,11 +80,12 @@
         "bottom": -0.5
       },
       "pixel_to_world": "Y = -2.5 + (px + 0.5) * 0.00625; Z = 2.5 - (py + 0.5) * 0.00625",
-      "render_seconds": 0.084
+      "render_seconds": 0.078
     },
     "top": {
       "type": "ORTHO",
       "image": "top.png",
+      "mask": "top_mask.png",
       "camera_location": [
         1.5,
         -1.0,
@@ -115,11 +118,12 @@
         "bottom": -3.0
       },
       "pixel_to_world": "X = -0.5 + (px + 0.5) * 0.00833333; Y = 1 - (py + 0.5) * 0.00833333",
-      "render_seconds": 0.077
+      "render_seconds": 0.073
     },
     "camera": {
       "type": "PERSP",
       "image": "camera.png",
+      "mask": "camera_mask.png",
       "camera": "ShotCamera",
       "camera_location": [
         8.0,
@@ -149,11 +153,21 @@
         "columns_labels": "A.. left to right",
         "rows_labels": "1.. top to bottom"
       },
-      "render_seconds": 0.077
+      "render_seconds": 0.074
     }
   },
   "objects": {
     "TestCube": {
+      "location": [
+        2.11,
+        -0.93,
+        0.685
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
       "min": [
         1.425,
         -1.615,
@@ -204,6 +218,10 @@
         0.0,
         1.375
       ],
+      "shape_centre": {
+        "X": 2.1085239679858807,
+        "Z": 0.6863056062215609
+      },
       "cells": "D4 to G6",
       "accuracy_units": 0.008333333333333333
     },
@@ -222,6 +240,10 @@
         0.0,
         1.375
       ],
+      "shape_centre": {
+        "Y": -0.9307336499998289,
+        "Z": 0.6861384695015929
+      },
       "cells": "B3 to E5",
       "accuracy_units": 0.00625
     },
@@ -240,6 +262,10 @@
         -1.6166666666666667,
         -0.2416666666666667
       ],
+      "shape_centre": {
+        "X": 2.1085208572094443,
+        "Y": -0.9288723231726213
+      },
       "cells": "D3 to G6",
       "accuracy_units": 0.008333333333333333
     },
@@ -250,8 +276,12 @@
         373,
         240
       ],
+      "shape_centre_px": [
+        319.3045419405491,
+        180.4643502329252
+      ],
       "cells": "G4 to J7"
     }
   },
-  "total_seconds": 0.961
+  "total_seconds": 0.8
 }

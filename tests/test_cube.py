@@ -23,7 +23,7 @@ def main():
     if "--out" in sys.argv:
         out = sys.argv[sys.argv.index("--out") + 1]
     args = layout.parse_args(["test", "--test-cube", "--out", out])
-    out_dir, lay = layout.run(args)
+    out_dir, lay = layout.run(args)[0]
 
     size, c = TEST_CUBE["size"], TEST_CUBE["center"]
     true = {ax: (c[i] - size / 2, c[i] + size / 2) for i, ax in enumerate("XYZ")}
@@ -69,7 +69,7 @@ def main():
         lines.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)).rstrip())
     times = {k: v["render_seconds"] for k, v in lay["views"].items()}
     lines += ["", "Render times (s): " + ", ".join(f"{k} {v:.2f}" for k, v in times.items()),
-              f"Four views incl. scene setup and grids: {lay['total_seconds']:.2f} s",
+              f"Four views incl. grids: {lay['total_seconds']:.2f} s",
               f"Whole run incl. loading Blender: {time.perf_counter() - T0:.2f} s",
               f"Blender {lay['blender']}, Workbench, CPU only", "",
               "RESULT: " + ("PASS" if ok else "FAIL")]

@@ -1,0 +1,134 @@
+{
+  "before": {
+    "frame": 1,
+    "folder": "/home/user/open-blend-eye/examples/moving_box/views/0001"
+  },
+  "after": {
+    "frame": 24,
+    "folder": "/home/user/open-blend-eye/examples/moving_box/views/0024"
+  },
+  "views": {
+    "front": {
+      "changed_pixels": 28599,
+      "changed_percent": 12.413,
+      "centre_px_before": [
+        368.64,
+        265.03
+      ],
+      "centre_px_after": [
+        132.7,
+        225.03
+      ],
+      "shift_px": [
+        -235.95,
+        -40.0
+      ],
+      "turn_in_image_deg": 0.0,
+      "move": {
+        "X": -2.9493,
+        "Z": 0.5
+      },
+      "accuracy_units": 0.0125
+    },
+    "side": {
+      "changed_pixels": 34485,
+      "changed_percent": 14.721,
+      "centre_px_before": [
+        138.02,
+        291.53
+      ],
+      "centre_px_after": [
+        331.64,
+        247.53
+      ],
+      "shift_px": [
+        193.62,
+        -44.0
+      ],
+      "turn_in_image_deg": 0.0,
+      "move": {
+        "Y": 2.2002,
+        "Z": 0.5
+      },
+      "accuracy_units": 0.011363636363636364
+    },
+    "top": {
+      "changed_pixels": 24249,
+      "changed_percent": 10.525,
+      "centre_px_before": [
+        368.64,
+        354.32
+      ],
+      "centre_px_after": [
+        132.68,
+        178.29
+      ],
+      "shift_px": [
+        -235.95,
+        -176.03
+      ],
+      "turn_in_image_deg": 30.0,
+      "move": {
+        "X": -2.9494,
+        "Y": 2.2004
+      },
+      "accuracy_units": 0.0125
+    },
+    "camera": {
+      "changed_pixels": 10423,
+      "changed_percent": 4.524,
+      "centre_px_before": [
+        343.22,
+        222.9
+      ],
+      "centre_px_after": [
+        299.64,
+        145.87
+      ],
+      "shift_px": [
+        -43.57,
+        -77.03
+      ],
+      "turn_in_image_deg": 2.7
+    }
+  },
+  "seen_move": {
+    "X": {
+      "front": -2.9493,
+      "top": -2.9494
+    },
+    "Z": {
+      "front": 0.5,
+      "side": 0.5
+    },
+    "Y": {
+      "side": 2.2002,
+      "top": 2.2004
+    }
+  },
+  "seen_turn_deg": {
+    "Y": -0.0,
+    "X": 0.0,
+    "Z": 30.0
+  },
+  "data_move": {
+    "MovingBox": {
+      "move": [
+        -2.95,
+        2.2,
+        0.5
+      ],
+      "distance": 3.713826,
+      "turn_deg": [
+        0.0,
+        0.0,
+        30.0
+      ]
+    }
+  },
+  "seen_move_average": {
+    "X": -2.9494,
+    "Z": 0.5,
+    "Y": 2.2003
+  }
+}

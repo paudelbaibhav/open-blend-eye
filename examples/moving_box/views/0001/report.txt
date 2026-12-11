@@ -1,0 +1,21 @@
+OpenBlendEye layout report, frame 1
+Blender 5.3.1, Workbench, source: generated moving box
+
+Views:
+  front  ortho, looks +Y, right=+X up=+Z, 480x480 px, 6 m across, cell 0.5 m = 40 px (12x12), A1 top-left corner at X=-2.5 Z=4, render 0.34 s
+  side   ortho, looks -X, right=+Y up=+Z, 484x484 px, 5.5 m across, cell 0.5 m = 44 px (11x11), A1 top-left corner at Y=-2.5 Z=4, render 0.08 s
+  top    ortho, looks -Z, right=+X up=+Y, 480x480 px, 6 m across, cell 0.5 m = 40 px (12x12), A1 top-left corner at X=-2.5 Y=3.5, render 0.07 s
+  camera ShotCamera, 35 mm, 640x360 px, cell 40 px, render 0.07 s
+
+Objects (from scene data, box = axis-aligned bounds):
+  MovingBox: location (2.11, -0.93, 0.685), rotation (0, 0, 0) deg, box centre (2.11, -0.93, 0.685), box size 1.37 x 1.37 x 1.37
+    cells: front H6 to K8; side B6 to E8; top H8 to K11; camera H5 to J7
+    camera pixels: x 299.5 to 388.0, y 176.6 to 272.4
+
+Seen in the images (from pixels, everything drawn):
+  front: X 1.425 to 2.8 (size 1.375), Z 0 to 1.375 (size 1.375), cells H6 to K8, +-0.013
+  side: Y -1.614 to -0.25 (size 1.364), Z 0 to 1.375 (size 1.375), cells B6 to E8, +-0.011
+  top: X 1.425 to 2.8 (size 1.375), Y -1.613 to -0.238 (size 1.375), cells H8 to K11, +-0.013
+  camera: pixels x 299 to 387, y 176 to 271, cells H5 to J7
+
+Total time 0.77 s
