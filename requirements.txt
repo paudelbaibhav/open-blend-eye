@@ -1,0 +1,3 @@
+# Blender as a Python module (CPU is enough). bpy 5.3.1 needs Python 3.13.
+bpy==5.3.1
+Pillow>=10.1

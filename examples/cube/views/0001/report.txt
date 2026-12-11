@@ -1,0 +1,21 @@
+OpenBlendEye layout report, frame 1
+Blender 5.3.1, Workbench, source: generated test cube
+
+Views:
+  front  ortho, looks +Y, right=+X up=+Z, 480x480 px, 4 m across, cell 0.5 m = 60 px (8x8), A1 top-left corner at X=-0.5 Z=3, render 0.39 s
+  side   ortho, looks -X, right=+Y up=+Z, 480x480 px, 3 m across, cell 0.5 m = 80 px (6x6), A1 top-left corner at Y=-2.5 Z=2.5, render 0.08 s
+  top    ortho, looks -Z, right=+X up=+Y, 480x480 px, 4 m across, cell 0.5 m = 60 px (8x8), A1 top-left corner at X=-0.5 Y=1, render 0.08 s
+  camera ShotCamera, 35 mm, 640x360 px, cell 40 px, render 0.08 s
+
+Objects (from scene data):
+  TestCube: centre (2.11, -0.93, 0.685), size 1.37 x 1.37 x 1.37
+    cells: front D4 to G6; side B3 to E5; top D3 to G6; camera G4 to J7
+    camera pixels: x 265.2 to 373.5, y 124.6 to 240.8
+
+Seen in the images (from pixels, everything drawn):
+  front: X 1.425 to 2.792 (size 1.367), Z 0 to 1.375 (size 1.375), cells D4 to G6, +-0.008
+  side: Y -1.619 to -0.244 (size 1.375), Z 0 to 1.375 (size 1.375), cells B3 to E5, +-0.006
+  top: X 1.425 to 2.792 (size 1.367), Y -1.617 to -0.242 (size 1.375), cells D3 to G6, +-0.008
+  camera: pixels x 265 to 373, y 124 to 240, cells G4 to J7
+
+Total time 0.96 s

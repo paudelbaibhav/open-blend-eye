@@ -1,0 +1,42 @@
+Test cube: size 1.37 m, centre (2.11, -0.93, 0.685)
+
+view    check       true      measured  error
+front   X size      1.370 m   1.367 m   -3.3 mm  ok
+front   X centre    2.110 m   2.108 m   -1.7 mm  ok
+front   X min       1.425 m   1.425 m   +0.0 mm  ok
+front   X max       2.795 m   2.792 m   -3.3 mm  ok
+front   Z size      1.370 m   1.375 m   +5.0 mm  ok
+front   Z centre    0.685 m   0.688 m   +2.5 mm  ok
+front   Z min       0.000 m   0.000 m   +0.0 mm  ok
+front   Z max       1.370 m   1.375 m   +5.0 mm  ok
+front   grid cells  D4 to G6  D4 to G6           ok
+side    Y size      1.370 m   1.375 m   +5.0 mm  ok
+side    Y centre    -0.930 m  -0.931 m  -1.2 mm  ok
+side    Y min       -1.615 m  -1.619 m  -3.7 mm  ok
+side    Y max       -0.245 m  -0.244 m  +1.3 mm  ok
+side    Z size      1.370 m   1.375 m   +5.0 mm  ok
+side    Z centre    0.685 m   0.688 m   +2.5 mm  ok
+side    Z min       0.000 m   0.000 m   +0.0 mm  ok
+side    Z max       1.370 m   1.375 m   +5.0 mm  ok
+side    grid cells  B3 to E5  B3 to E5           ok
+top     X size      1.370 m   1.367 m   -3.3 mm  ok
+top     X centre    2.110 m   2.108 m   -1.7 mm  ok
+top     X min       1.425 m   1.425 m   +0.0 mm  ok
+top     X max       2.795 m   2.792 m   -3.3 mm  ok
+top     Y size      1.370 m   1.375 m   +5.0 mm  ok
+top     Y centre    -0.930 m  -0.929 m  +0.8 mm  ok
+top     Y min       -1.615 m  -1.617 m  -1.7 mm  ok
+top     Y max       -0.245 m  -0.242 m  +3.3 mm  ok
+top     grid cells  D3 to G6  D3 to G6           ok
+camera  left px     265.2     265.0     -0.2 px  ok
+camera  top px      124.6     124.0     -0.6 px  ok
+camera  right px    373.5     374.0     +0.5 px  ok
+camera  bottom px   240.8     241.0     +0.2 px  ok
+camera  grid cells  G4 to J7  G4 to J7           ok
+
+Render times (s): front 0.39, side 0.08, top 0.08, camera 0.08
+Four views incl. scene setup and grids: 0.96 s
+Whole run incl. loading Blender: 1.56 s
+Blender 5.3.1, Workbench, CPU only
+
+RESULT: PASS
