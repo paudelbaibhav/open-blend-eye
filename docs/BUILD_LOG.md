@@ -1028,7 +1028,7 @@ against about 7,400; wings folded 2.4x to 1.8x; neck turned 3.2x to 2.6x. Storm 
 6.0x to 3.7x with edges over 1.6x down from 4,801 to 421; its body poses score as before (coil
 3.4x, S-wave 5.7x). The stare-down renders as before with the feet 0.6 to 1.2 cm above the rock,
 no sliding and nothing through the rock; the skin crossing itself at the fire dragon's keys fell
-from about 5,800 to 8,500 pairs to 760 to 2,000 away from the joints. About an hour.
+from about 5,800 to 8,500 pairs to 760 to 2,000 away from the joints. About 45 minutes.
 Weak: the storm dragon's mouth lining still shades with fine streaks deep inside, the whisker roots
 stretch 3.7x when the jaw opens, the beard pushes into the throat, a fully spread wing still
 crosses itself about 400 times at each wing arm, and the deep crouch and tight coil are as before.
