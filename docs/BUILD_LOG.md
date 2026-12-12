@@ -209,6 +209,34 @@ and the refit numbers in `examples/macaw/params.json`.
 body, the face), so those come from plain anatomy and close-up gray renders checked by eye; and
 a side no photo looks at is only as good as its neighbours.
 
+## 9. Pedestal masking, a known backdrop and a carved skin (the gray lion)
+
+**What it does:** three additions for a subject on a stand, photographed in a 3D viewer.
+
+1. **A known backdrop:** `turnaround.cut_out(rgb, ..., backdrop=(r, g, b))` cuts the subject out
+   against a flat backdrop colour that is given, instead of one fitted to the photo. A dark bronze
+   lion on the viewer's dark backdrop was half lost by the fitted one.
+2. **Pedestal left out of the score:** the stone block (from its marked corners, grown a little
+   and carried below its foot) and the ground plate (its height read off the carved shape) are
+   masked out of both the photo's outline and the model's before they are compared, so the model
+   is scored on the animal only.
+3. **The carved skin as the body:** the carved shape's own surface above the belly line is meshed,
+   smoothed and kept as the body, then pulled in along its normals where the photos say (separately
+   at the neck end and the rump end, top, sides and belly). Parts the outline can't see (face,
+   mane locks) are built on top of it, and legs, paws and tail are built on their own.
+
+The checks for a four-legged animal add: the two front legs and the two hind legs standing apart
+all the way down, every paw's sole on the plate and none sinking, the tail clear of the hind legs
+and paws, and the legs mirror images, built square on the midline.
+
+**Run it:** `python examples/lion/run_lion.py`, then `python models/check_lion.py [--fit N]`.
+
+**Outputs:** `checks.txt`, `checks.json`, `lion.blend`, `lion_preview.png`, `lion_views.png`, and
+the refit numbers in `examples/lion/params.json`.
+
+**Limits:** the carved skin keeps some roughness where the photos disagree (under the belly), and
+between legs that hide each other the shape comes from the leg builder, not the photos.
+
 ---
 
 # Part 2: Steps, in order
@@ -436,3 +464,37 @@ the specimen's tail is short for the species, so at that length its body and hea
 
 **Images:** `examples/macaw/` (macaw_preview.png, macaw_views.png, macaw_before_after.png,
 checks.txt, LOG.md) and `/mnt/project-files/open-blend-eye/bird/` (the same three pictures).
+
+## Step 13: the gray lion
+
+**Goal:** find a full four-legged animal with photos from all round, and copy it as a gray model
+the same way as the macaw: solve the cameras with the turnaround eye, use the carved shape as a
+guide, cut away the pedestal, set a real size, and check from every view in rounds until clean.
+
+**What happened:** the photos are 15 turntable screenshots of August Gaul's bronze lion in Poznan
+(Enlil Scan, CC BY 4.0). The eye needed the backdrop's colour to cut the dark bronze out; then it
+solved 14 cameras and flagged the view from straight behind, with the carved shape matching the
+used views at 93%. Six rounds (see `examples/lion/LOG.md`):
+- Round 1: torso lofted through the carved sections, built head, legs, paws and tail, fit to the
+  outlines: 85.3%. The front legs poked each other at the paws, the hind legs too, the tail root
+  sat inside a haunch, and the head was turned the wrong way.
+- Round 2: paws kept on their own side, room for the tail, tail pushed back, head turn fixed:
+  86.5%, the same pokes shallower.
+- Round 3: leg sides kept off the middle, legs merged with the body into one skin, soles laid on
+  the plate: 86.7%. Two faults in the checks themselves (metres compared with millimetres, and a
+  symmetry measured off-centre).
+- Round 4: checks fixed, 0 problems, but the body read as a plain tube.
+- Round 5: the body rebuilt from the carved skin, carved mane locks: 86.9%, but the face was buried.
+- Round 6: skin pulled back over the face, face built from whisker pads, nose bridge, nose and
+  chin, locks kept off it: 86.8%, 0 problems.
+
+**Result:** 86.8% outline overlap over the 14 used photos, worst 81.4% (turn_01); the three back
+three-quarter views are around 82%, and the flagged view from behind 57% as a check. No problems:
+no pokes, all attachments touching, one piece, front legs at least 24 mm apart and hind legs 23 mm,
+all four paws on the plate, tail 25 mm clear, legs mirror images. Scaled to a big male lion
+(the source gives no size): 1.95 m nose tip to tail root, 2.23 m to the end of the tuft, 1.26 m at
+the shoulder, 60 cm across, head turned 12 degrees to its right as in the photos.
+
+**Images:** `examples/lion/` (lion_preview.png, lion_views.png, lion_before_after.png, checks.txt,
+LOG.md, and the eye's contact_sheet.png, cameras_top.png, hull_views.png) and
+`/mnt/project-files/open-blend-eye/animal/lion/` (the same three pictures).

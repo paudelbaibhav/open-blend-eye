@@ -1,0 +1,18 @@
+{
+  "_about": "Landmarks marked by eye on each lion turn_XX photo (pixels, origin top left, 705 x 699). The pedestal is a stone block on a wider plinth. Corner names: H = the lion's head end, T = its tail end, M = the side with the round medallion (the lion's right), P = the side with the bronze plaque (its left). T_xx: top corner of the stone block (under the bronze plate); B_xx: bottom corner of the plinth. med / plq: middle of the medallion / plaque. nose: tip of the nose. tail: tip of the tail tuft. turn_00 shows only a thin sliver of the plaque side, so its far corners are not marked.",
+  "turn_00": {"T_HM": [155, 352], "T_HP": [277, 355], "B_HM": [133, 655], "B_HP": [288, 657], "nose": [175, 72]},
+  "turn_01": {"T_TM": [163, 345], "T_HM": [258, 357], "T_HP": [375, 357], "B_TM": [148, 590], "B_HM": [248, 690], "B_HP": [393, 658], "nose": [345, 80]},
+  "turn_02": {"T_TM": [151, 348], "T_HM": [398, 357], "T_HP": [467, 356], "B_TM": [130, 600], "B_HM": [398, 690], "B_HP": [487, 646], "med": [262, 397], "nose": [530, 78]},
+  "turn_03": {"T_TM": [180, 349], "T_HM": [518, 352], "T_HP": [532, 350], "B_TM": [155, 628], "B_HM": [528, 668], "B_HP": [547, 650], "med": [340, 398], "nose": [648, 88], "tail": [178, 312]},
+  "turn_04": {"T_TM": [245, 350], "T_HM": [590, 350], "B_TM": [227, 640], "B_HM": [610, 636], "med": [423, 397], "nose": [683, 105], "tail": [215, 315]},
+  "turn_05": {"T_TP": [286, 350], "T_TM": [340, 352], "T_HM": [605, 348], "B_TP": [265, 606], "B_TM": [335, 663], "B_HM": [627, 598], "med": [487, 393], "nose": [652, 135], "tail": [287, 315]},
+  "turn_06": {"T_TP": [346, 356], "T_TM": [440, 352], "T_HM": [578, 347], "B_TP": [322, 608], "B_TM": [445, 657], "B_HM": [596, 577], "med": [517, 390], "tail": [375, 315]},
+  "turn_07": {"T_TP": [403, 352], "T_TM": [515, 350], "B_TP": [388, 630], "B_TM": [523, 638]},
+  "turn_08": {"T_HP": [371, 343], "T_TP": [450, 356], "T_TM": [550, 350], "B_HP": [363, 550], "B_TP": [447, 628], "B_TM": [572, 607], "plq": [406, 440]},
+  "turn_09": {"T_HP": [303, 342], "T_TP": [478, 354], "T_TM": [545, 348], "B_HP": [289, 540], "B_TP": [480, 604], "B_TM": [566, 586], "plq": [383, 437], "tail": [532, 312]},
+  "turn_10": {"T_HP": [240, 343], "T_TP": [493, 348], "T_TM": [511, 345], "B_HP": [226, 548], "B_TP": [492, 590], "B_TM": [528, 575], "plq": [352, 433], "tail": [518, 312], "nose": [207, 148]},
+  "turn_11": {"T_HP": [187, 343], "T_TP": [460, 343], "B_HP": [174, 567], "B_TP": [475, 570], "plq": [322, 433], "tail": [482, 312], "nose": [118, 158]},
+  "turn_12": {"T_HP": [152, 343], "T_TP": [425, 343], "B_HP": [140, 588], "B_TP": [442, 560], "plq": [295, 437], "tail": [430, 312], "nose": [52, 135]},
+  "turn_13": {"T_HM": [103, 350], "T_HP": [150, 350], "T_TP": [380, 344], "B_HM": [87, 595], "B_HP": [150, 612], "B_TP": [400, 550], "plq": [277, 442], "tail": [370, 315], "nose": [22, 110]},
+  "turn_14": {"T_HM": [103, 352], "T_HP": [198, 350], "T_TP": [333, 343], "B_HM": [82, 622], "B_HP": [200, 638], "B_TP": [348, 550], "plq": [272, 450], "nose": [55, 92]}
+}

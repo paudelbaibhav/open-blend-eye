@@ -77,14 +77,18 @@ def background_model(rgb, deg=4, step=4, iters=6):
     return (_design(h, w, deg, 1) @ coef).reshape(h, w, 3)
 
 
-def cut_out(rgb, thresh=22.0, open_px=2, close_px=4, pieces=2, min_px=3000, max_hole=0.001):
+def cut_out(rgb, thresh=22.0, open_px=2, close_px=4, pieces=2, min_px=3000, max_hole=0.001, backdrop=None):
     """Subject mask: pixels that stand out from the fitted backdrop, cleaned, biggest pieces kept.
 
     Holes smaller than max_hole (a fraction of the photo) are filled; bigger enclosed gaps, such as
     the backdrop seen between a tail and a stand, stay open.
+    backdrop: an (r, g, b) colour for a flat backdrop (a 3D viewer's plain background). The fitted
+    backdrop can bend towards a large dark subject; a known flat colour lets a low threshold find
+    dark parts such as old bronze.
     """
     rgb = np.asarray(rgb).astype(float)
-    d = np.linalg.norm(rgb - background_model(rgb), axis=2)
+    bg = np.array(backdrop, float) if backdrop is not None else background_model(rgb)
+    d = np.linalg.norm(rgb - bg, axis=2)
     fg = pr.close(pr.open_(d > thresh, open_px), close_px)
     big = [m for m in _pieces(fg) if m.sum() >= min_px][:pieces]
     if big:

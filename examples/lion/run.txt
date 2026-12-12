@@ -1,0 +1,26 @@
+15 photos, 112 marked points
+direction +: median view error 29.57 px
+direction -: median view error 5.75 px
+lens 35.0 mm, 15 of 15 views used
+flagged turn_07: on its own its outline would cut away 14% of the shape that all the other views keep (a typical view 0.4%): the subject moved or its outline is wrong
+carved shape: 155769 cubes of 0.0065 (no real size given), outline overlap 93.2% on average, worst 91.0%
+solve and carve 28.4 s
+
+view     turn  height  tilt  dist   miss px  points  overlap  lone cut  note
+turn_00      0     6.8  -0.3  1.07      1.8       5      91%     15.6%  
+turn_01    333     6.2  -0.9  1.01     10.0       7      91%      3.1%  
+turn_02    304     7.2   0.7  0.94      4.1       8      93%      0.1%  
+turn_03    281     7.9   0.9  0.89     10.7       9      95%      1.2%  
+turn_04    259    10.1  -0.5  0.93      3.5       7      93%      0.7%  
+turn_05    229     8.5   0.6  0.98      8.1       9      94%      0.1%  
+turn_06    203     6.4   0.7  1.07      6.9       8      91%      0.5%  
+turn_07    170     6.4   0.7  1.12      4.9       4      75%     14.2%  on its own its outline would cut away 14% of the shape that all the other views keep (a typical view 0.4%): the subject moved or its outline is wrong
+turn_08    153     6.3  -1.0  1.17      8.5       7      91%      0.7%  
+turn_09    132     5.4  -0.4  1.17      5.5       8      92%      0.4%  
+turn_10    108     6.7   0.0  1.16     14.1       9      95%      0.2%  
+turn_11     85     7.8  -0.1  1.16      2.9       7      94%      0.6%  
+turn_12     69     7.2  -0.1  1.13      4.6       7      95%      0.4%  
+turn_13     47     6.5  -0.9  1.10      8.5       9      95%      0.5%  
+turn_14     25     5.6  -1.0  1.10      5.8       8      93%      0.1%  
+
+lens 35.0 mm; outline overlap over the views used: mean 93.2%, worst 91.0%

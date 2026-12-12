@@ -1,0 +1,42 @@
+Lion check: 0 problem(s)
+
+- none
+
+Passed and measured:
+- turn_00: outline overlap 89.4% (photo missed 5%, model extra 6%)
+- turn_01: outline overlap 81.4% (photo missed 14%, model extra 6%)
+- turn_02: outline overlap 89.6% (photo missed 8%, model extra 3%)
+- turn_03: outline overlap 89.5% (photo missed 5%, model extra 6%)
+- turn_04: outline overlap 86.2% (photo missed 6%, model extra 8%)
+- turn_05: outline overlap 87.8% (photo missed 7%, model extra 6%)
+- turn_06: outline overlap 82.2% (photo missed 14%, model extra 5%)
+- turn_08: outline overlap 81.9% (photo missed 15%, model extra 4%)
+- turn_09: outline overlap 82.0% (photo missed 14%, model extra 5%)
+- turn_10: outline overlap 89.2% (photo missed 6%, model extra 5%)
+- turn_11: outline overlap 90.2% (photo missed 5%, model extra 5%)
+- turn_12: outline overlap 86.1% (photo missed 6%, model extra 9%)
+- turn_13: outline overlap 88.9% (photo missed 3%, model extra 9%)
+- turn_14: outline overlap 90.5% (photo missed 6%, model extra 4%)
+- turn_07: outline overlap 57.0% (photo missed 25%, model extra 30%) (check only: the eye flagged this photo)
+- photo match over the 14 used photos: mean 86.8%, worst 81.4% (needs 85% / 75%)
+- all 3 attachments touch (the tail and both eyes in the body)
+- no pokes between parts that should only lie side by side (6 pairs checked)
+- all 4 parts join into one piece
+- the front legs stand apart all the way down: at least 24 mm between them
+- the hind legs stand apart all the way down: at least 23 mm between them
+- all four paws stand on the plate, none sinks in: sole points lying on it FL 252, FR 256, HL 423, HR 418
+- the tail hangs clear of the hind legs and paws: closest 25 mm
+- fore legs: left and right agree within 0.00 mm (allowed 0.5), built square on the midline
+- hind legs: left and right agree within 0.00 mm (allowed 0.5), built square on the midline with the tail in the middle (it hangs a little to one side in the photos, and the haunches leave it room)
+- nose tip to tail root along the spine: 195.0 cm
+- nose tip to the end of the tail tuft (straight): 222.7 cm
+- height at the shoulder (top of the mane): 126.1 cm
+- height at the middle of the back: 103.9 cm
+- head top above the plate: 130.6 cm
+- widest across: 60.2 cm
+- front paw length: 24.4 cm
+- stone block, top to bottom, at this scale: 131.0 cm
+- stone block top, length at this scale: 159.7 cm
+- head turned 12 deg to its right as the photos show, so the head is not mirrored
+
+4 parts, scale 3.6657 m per eye unit, whole check 29 s.

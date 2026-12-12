@@ -235,4 +235,21 @@ python models/check_macaw.py --fit 1    # refit to the outlines first, about 3 m
 
 Limits: the back is the weak part (few photos look at it), there is no top view, and the specimen's tail is short for the species, so at the species' length its body and head come out large.
 
+## Fifth model: a gray lion from the 360 eye
+
+![Gray lion](examples/lion/lion_preview.png)
+
+A lion standing square, gray, geometry only, built against 15 turntable photos of August Gaul's bronze lion in Poznan ("Lew, August Gaul - Poznan, Stare Zoo" by Enlil Scan, CC BY 4.0, via Sketchfab), with its stone block and ground plate cut away ([examples/lion](examples/lion)). The turnaround eye ran on the photos first (`examples/lion/run_lion.py`): 14 of 15 cameras solved and used, the view from straight behind flagged, the carved shape matching the used views at 93%. The bronze is nearly as dark as the viewer's backdrop, so the cut-out takes the backdrop's known colour (`turnaround.cut_out(..., backdrop=(25, 28, 35))`).
+
+`models/fit_lion.py` reads the spine and the body off the eye's carved shape: its skin above the belly line becomes the body (torso, neck, mane mass). `models/lion.py` pulls that skin in where the photos say and builds the rest: the face (skull, brow, nose bridge, whisker pads, nose, chin, ears, eyes), carved mane locks, four oval legs with paws standing on the plate, and the tail with its tuft. `models/check_lion.py` runs a round: outline against every photo with the pedestal masked out of both, an optional fit of about 50 shape numbers (`--fit N`), and the eye's checks (pokes, attachments, one piece, legs standing apart, paws on the plate, tail clear of the hind legs, left/right symmetry).
+
+```bash
+python models/check_lion.py            # check the saved numbers, about 30 s
+python models/check_lion.py --fit 1    # refit to the outlines first, a few minutes
+```
+
+**Result after 6 rounds:** 86.8% outline overlap over the 14 used photos, worst 81.4% (the back three-quarter views), no problems from the eye: no pokes, front legs at least 24 mm apart and hind legs 23 mm, all four paws on the plate, tail 25 mm clear of the hind legs, legs mirror images. Scaled to a big male lion, 1.95 m nose tip to tail root (the source gives no size), 1.26 m at the shoulder. The eye caught: legs poking each other at the paws and the tail root inside a haunch, the head turned the wrong way, two faults in its own checks, a body like a plain tube, and a face buried in the skin. Round by round in [LOG.md](examples/lion/LOG.md); every view in [lion_views.png](examples/lion/lion_views.png); [lion_before_after.png](examples/lion/lion_before_after.png).
+
+Limits: the back and the gaps between the legs are the weak parts (few photos see them), the mane and face come from plain anatomy rather than the outlines, and the body skin keeps some of the carved shape's roughness under the belly.
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
