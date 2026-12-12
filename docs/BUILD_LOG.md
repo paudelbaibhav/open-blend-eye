@@ -390,6 +390,42 @@ matched.
 
 ---
 
+## 15. A dragon template, a recipe and a gate (the fire dragon)
+
+**What it does:** builds a gray winged western dragon from a drawn 8-view turnaround sheet. A
+dragon's carve is a blob (no top view, and the wings fill the space above the back), so unlike a
+person it is not lofted through the carve's slices. It is a template of parts fitted to the
+outlines:
+
+1. **The template** (`models/dragon.py`): a spine tube from the snout through the neck, body and
+   tail, with its own width and depth at 10 places; a head with jaw, brow and frill; two horns;
+   blade spikes along the neck, back and tail; four legs that grow from deep inside the body,
+   with feet, toes and claws; two bat wings (arm and finger bones, membranes as 3 cm shells); and
+   a spade. Every shape is a knob in `dragon.P`. The parts are joined into one skin by a voxel
+   remesh; crumbs are dropped and nothing sits under the ground.
+2. **The fit** (`models/check_dragon.py`): coordinate rounds over the knobs, then moves of whole
+   parts (a wing, a leg, the neck, the chest), on the score mean + a quarter of the worst view,
+   minus a shape penalty that keeps it a dragon (smooth spine and widths, a tail that tapers,
+   knobs near their defaults) inside bounds for each place along the body. `--full` fits on the
+   full-size outlines, `--focus` scores only boxes round some marks (used for the horns). A new
+   dragon starts from the fire dragon's fitted knobs.
+3. **The gate** (`models/gate_dragon.py`): one skin in Blender and its checks (one piece, four
+   feet on the ground, left and right mirror images), the outline check, the inside eye and the
+   Deep Detail Check (head, horns, wings, feet, tail and spade, each move given in words), the
+   pictures and the .blend.
+4. **The recipe** (`models/make_dragon.py`): cut the sheet, 360 eye in drawn-sheet mode, frame
+   and strict carve, fit, gate, in one command.
+
+**Run it:** cut the sheet and mark the points (`examples/dragon_fire/landmarks.json` shows how),
+then `python models/make_dragon.py --sheet SHEET.png --example NAME --length 6.0`.
+
+**Limits:** when the drawn views disagree, as they do about the fire dragon's wings, the fit stops
+well below the carve's score; the inside eye can't measure drawn shading; fine detail (scales,
+teeth, wing fingers) is out of reach at about 270 pixels a view. Lessons in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+---
+
 # Part 2: Steps, in order
 
 ## Step 1: the cube (empty canvas eye)
@@ -798,3 +834,34 @@ stocky_compare.png, stocky_preview.png, stocky_closeups.png, stocky_deep_detail.
 stocky.blend).
 
 The whole move from the prompt to the final checks: [CHARACTER_SHEET_GUIDE.md](CHARACTER_SHEET_GUIDE.md).
+
+## Step 19: the gray fire dragon from a generated sheet
+
+**Goal:** prove that an imagined creature can be modeled from an AI-generated sheet the same way
+as the human: a gray, untextured red fire dragon (heavy, western, two bat wings half open, thick
+neck and tail ending in a spade, tall spine spikes, two thick horns, about 6 m nose to tail), from
+the 8-view sheet Baibhav generated. A learning run with no template, turned into a template and
+a one-command recipe for the next dragon, with the checks as the final gate. Big shapes only;
+detail comes later.
+
+**What happened:** the sheet was cut into 8 views and marked. The 360 eye in drawn-sheet mode used
+7 views and flagged the 135 degree view, which is drawn as a second front-left view. The strict
+carve matched 80.6% (worst 71.0%), but as a blob. So a dragon template of parts was written and
+fitted to the outlines. The checks caught a neck that swelled into a wedge between the wings,
+creased legs, a collar under the head, crumbs, claws under the ground, a bent tail, egg-shaped
+shoulders and standing horns; each fix is now in the template (lessons 1-14 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md)). The fit then stopped near 71% because the drawn views
+disagree about where the wings point (lesson 15); last rounds moved it less than 0.1 point.
+
+**Result:** 71.0% outline over 7 views (worst 63.1%) against the carve's 80.6% (worst 71.0%);
+6.0 m snout to spade in a straight line (5.57 m along the ground), 3.19 m tall, wings 3.33 m
+across; one skin of 721,200 triangles, no Blender problems. Deep Detail 24 to 38 (pass 70); the
+inside eye kept too few spots to measure. About 1 hour from the sheet to the gate as a learning run; the recipe then ran from the sheet to the gate in 4.6 minutes (same 71.0%), once the points are marked. Weak: the
+wings can't match the side and corner views at once, the chest and neck are slimmer than drawn,
+small tail spikes and spade, no fine detail.
+
+**Images:** `examples/dragon_fire/` (pictures/views.png, pictures/preview.png,
+pictures/deep_detail.png, final_checks.txt, LOG.md, and the eye's contact_sheet.png,
+cameras_top.png, hull_views.png) and `/mnt/project-files/open-blend-eye/dragon_fire/` (the sheet,
+the views, fire_dragon_views.png, fire_dragon_preview.png, fire_dragon_deep_detail.png, the inside
+eye's sheets, fire_dragon_checks.txt and fire_dragon.blend).

@@ -378,4 +378,18 @@ python models/make_human.py --photos VIEWS --out examples/stocky --height 1.65 -
 
 Limits: eight level views carve the head blocky, the briefs read like shorts' hems, there are creases where the arms and feet join the body, and the drawn hands and feet are too small for their detail to be matched.
 
+## Ninth model: a gray fire dragon from a generated sheet
+
+![Gray fire dragon from a generated 8-view sheet](examples/dragon_fire/pictures/preview.png)
+
+A heavy red western dragon with bat wings, horns, spine spikes and a spade tail, from an 8-view turnaround sheet that an image model drew. Gray only, big shapes only. The sheet gives no size; it is set to 6 m from snout to spade.
+
+A dragon's carve is a blob (no top view, and the wings fill the space above the back), so it is built from a template of parts (`models/dragon.py`: spine, head, horns, spikes, legs, bat wings, spade) fitted to the outlines inside bounds that keep it a dragon, then gated with the outline check, the inside eye and the Deep Detail Check. The next dragon runs in one command and starts from this one's fitted knobs:
+
+```bash
+python models/make_dragon.py --sheet SHEET.png --example NAME --length 6.0   # after marking the points
+```
+
+**Result:** 71.0% outline overlap over 7 views (worst 63.1%) against 80.6% for the carved shape; one skin, no Blender problems; 6.0 m long, 3.19 m tall, wings 3.33 m across. The recipe runs from the sheet to the gate in 4.6 minutes once the points are marked. The drawn views disagree about where the wings point, which caps the match. Every view in [views.png](examples/dragon_fire/pictures/views.png), the rounds in [LOG.md](examples/dragon_fire/LOG.md), and what the build taught in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

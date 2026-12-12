@@ -1,0 +1,19 @@
+8 views, 54 marked points
+direction +: median view error 3.20 px
+direction -: median view error 3.69 px
+flagged turn_03: 12.5 px against a median of 3.2 px
+lens 400.0 mm, 7 of 8 views used
+carved shape: 239293 cubes of 0.0023 (no real size given), outline overlap 77.8% on average, worst 65.1%
+solve and carve 17.2 s
+
+view     turn  height  tilt  dist   miss px  points  overlap  lone cut  note
+turn_00      0     2.2   0.6  7.84      3.1       9      83%      3.5%  
+turn_01     42     0.6   1.2  7.86      3.3       9      80%      8.4%  
+turn_02     90     1.7  -0.8  7.65      0.7       3      87%      3.3%  
+turn_03    122     2.9  -4.6  8.22     19.2      10      54%         -  landmarks miss by 12.5 px on average after the fit (the others 3.2 px): the subject moved or the frame is bad
+turn_04    173     2.0  -0.3  8.02      2.6       6      79%      8.1%  
+turn_05    223     1.7   1.7  8.23      3.6       9      68%     24.2%  
+turn_06    270     1.8   1.0  7.23      1.5       3      83%      8.5%  
+turn_07    320     0.3  -0.9  7.54      1.6       5      65%     16.2%  
+
+lens 400.0 mm; outline overlap over the views used: mean 77.8%, worst 65.1%

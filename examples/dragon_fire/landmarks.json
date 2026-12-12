@@ -1,0 +1,235 @@
+{
+ "_about": "Landmarks marked by eye on the 8 views cut from Baibhav's fire dragon sheet (pixels, origin top left, 600 x 724 per view, examples/dragon_fire/split_sheet.py). snout: tip of the upper jaw (front view: the middle of the muzzle); horn_X: tip of a horn; wing_X: the knuckle at the top front of a wing (where its hooked thumb claw sits); tail: the point of the tail's spade; eye_X: the middle of an eye; foot_XY: the middle of a foot where its toes meet the ground (F front, H hind). L/R = the dragon's own left/right. Marked only where the point is clearly seen and the drawing agrees with the other views: no horns in the side views (they are drawn apart there), no feet in the side views (near and far can't be told apart), no wing knuckles in the side views (each side view draws the wing at another place along the body), no head points in the 315 view (the head is turned to the viewer) and no tail in the front and back views.",
+ "turn_00": {
+  "horn_R": [
+   271,
+   270
+  ],
+  "horn_L": [
+   327.5,
+   271
+  ],
+  "snout": [
+   300,
+   331
+  ],
+  "foot_FR": [
+   264,
+   485
+  ],
+  "foot_FL": [
+   334,
+   485
+  ],
+  "wing_R": [
+   246,
+   286
+  ],
+  "wing_L": [
+   352.5,
+   286
+  ],
+  "eye_R": [
+   290,
+   307.5
+  ],
+  "eye_L": [
+   310.5,
+   307.5
+  ]
+ },
+ "turn_01": {
+  "snout": [
+   178.75,
+   316
+  ],
+  "horn_R": [
+   220,
+   271
+  ],
+  "horn_L": [
+   251,
+   269.5
+  ],
+  "wing_L": [
+   287.5,
+   282.5
+  ],
+  "tail": [
+   425,
+   452.5
+  ],
+  "foot_FR": [
+   207.5,
+   482.5
+  ],
+  "foot_FL": [
+   248.75,
+   485
+  ],
+  "foot_HL": [
+   321,
+   480
+  ],
+  "eye_L": [
+   203.75,
+   303.75
+  ]
+ },
+ "turn_02": {
+  "snout": [
+   110,
+   321.7
+  ],
+  "tail": [
+   491.7,
+   451.7
+  ],
+  "eye_L": [
+   135.7,
+   304.3
+  ]
+ },
+ "turn_03": {
+  "snout": [
+   153.3,
+   331.7
+  ],
+  "wing_L": [
+   251.7,
+   283.3
+  ],
+  "tail": [
+   450,
+   453.3
+  ],
+  "horn_L": [
+   198.3,
+   275
+  ],
+  "horn_R": [
+   213.3,
+   278.3
+  ],
+  "foot_FL": [
+   221.7,
+   481.7
+  ],
+  "foot_FR": [
+   255,
+   481.7
+  ],
+  "foot_HL": [
+   296.7,
+   480
+  ],
+  "foot_HR": [
+   325,
+   480
+  ],
+  "eye_L": [
+   170,
+   316.7
+  ]
+ },
+ "turn_04": {
+  "wing_L": [
+   251.25,
+   293.75
+  ],
+  "wing_R": [
+   350,
+   293.75
+  ],
+  "horn_L": [
+   272.5,
+   271.25
+  ],
+  "horn_R": [
+   328.75,
+   271.25
+  ],
+  "foot_HL": [
+   267.5,
+   483.75
+  ],
+  "foot_HR": [
+   332.5,
+   483.75
+  ]
+ },
+ "turn_05": {
+  "wing_R": [
+   396.7,
+   301.7
+  ],
+  "wing_L": [
+   318.3,
+   283.3
+  ],
+  "horn_R": [
+   376.7,
+   275
+  ],
+  "horn_L": [
+   346.7,
+   276.7
+  ],
+  "tail": [
+   160,
+   452.7
+  ],
+  "foot_HL": [
+   278.3,
+   480
+  ],
+  "foot_HR": [
+   306.7,
+   480
+  ],
+  "foot_FL": [
+   333.3,
+   480
+  ],
+  "foot_FR": [
+   371.7,
+   481.7
+  ]
+ },
+ "turn_06": {
+  "snout": [
+   501.7,
+   315
+  ],
+  "tail": [
+   96.7,
+   452.7
+  ],
+  "eye_R": [
+   473.3,
+   304.3
+  ]
+ },
+ "turn_07": {
+  "wing_R": [
+   300,
+   280
+  ],
+  "tail": [
+   168.75,
+   452.5
+  ],
+  "foot_FR": [
+   323.75,
+   485
+  ],
+  "foot_FL": [
+   375,
+   483.75
+  ],
+  "foot_HR": [
+   267.5,
+   477.5
+  ]
+ }
+}

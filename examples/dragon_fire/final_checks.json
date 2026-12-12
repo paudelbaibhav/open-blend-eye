@@ -1,0 +1,444 @@
+{
+ "outline": {
+  "mean": 0.7097501028325148,
+  "worst": 0.6305512456453644,
+  "per_view": {
+   "turn_00": 0.7393123033233556,
+   "turn_01": 0.7542161935393651,
+   "turn_02": 0.6588572057690191,
+   "turn_04": 0.8275679419793831,
+   "turn_05": 0.6305512456453644,
+   "turn_06": 0.6516278502621632,
+   "turn_07": 0.7061179793089536,
+   "turn_03": 0.701645669521499
+  },
+  "guide_mean": 0.8058,
+  "guide_worst": 0.7104
+ },
+ "regions": {
+  "head": {
+   "spots": 1229,
+   "measured": 0.12530512611879577,
+   "matched_share": 1.0,
+   "within": 0.37012987012987014,
+   "median_err_m": 0.06493169129457417,
+   "signed_m": -0.02914543435745001,
+   "out_share": 0.2597402597402597,
+   "in_share": 0.37012987012987014,
+   "based_on": "matched",
+   "n_used": 154,
+   "shade_corr": -0.024032175697553653,
+   "detail_ratio": 0.18650460493151463,
+   "shade_px": 9800,
+   "verdict": [
+    "wrong bumps and hollows",
+    "shading: flatter than the photo"
+   ],
+   "score": 0.0
+  },
+  "horn_L": {
+   "spots": 122,
+   "measured": 0.20491803278688525,
+   "matched_share": 1.0,
+   "within": 0.8,
+   "median_err_m": 0.0308433630690947,
+   "signed_m": -0.0308433630690947,
+   "out_share": 0.0,
+   "in_share": 0.2,
+   "based_on": "guessed",
+   "n_used": 25,
+   "shade_corr": 0.17159347380472292,
+   "detail_ratio": 0.12156307186165818,
+   "shade_px": 723,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 60.50339473534321
+  },
+  "horn_R": {
+   "spots": 132,
+   "measured": 0.05303030303030303,
+   "matched_share": 1.0,
+   "within": 0.0,
+   "median_err_m": 0.16671760026059732,
+   "signed_m": 0.10760028716068497,
+   "out_share": 0.7142857142857143,
+   "in_share": 0.2857142857142857,
+   "based_on": "guessed",
+   "n_used": 7,
+   "shade_corr": -0.030803148508034017,
+   "detail_ratio": 0.2180646451516541,
+   "shade_px": 694,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 0.0
+  },
+  "neck": {
+   "spots": 1574,
+   "measured": 0.012706480304955527,
+   "matched_share": 1.0,
+   "within": 0.2,
+   "median_err_m": 0.11599677979464344,
+   "signed_m": 0.07456848665164341,
+   "out_share": 0.55,
+   "in_share": 0.25,
+   "based_on": "guessed",
+   "n_used": 20,
+   "shade_corr": 0.31565368255523385,
+   "detail_ratio": 0.1853240710183292,
+   "shade_px": 13411,
+   "verdict": [
+    "too little measured"
+   ],
+   "score": 20.0
+  },
+  "chest": {
+   "spots": 1163,
+   "measured": 0.017196904557179708,
+   "matched_share": 1.0,
+   "within": 0.55,
+   "median_err_m": 0.04753626719136264,
+   "signed_m": 0.04753626719136264,
+   "out_share": 0.45,
+   "in_share": 0.0,
+   "based_on": "guessed",
+   "n_used": 20,
+   "shade_corr": 0.02776168921411985,
+   "detail_ratio": 0.16527915002521446,
+   "shade_px": 10487,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 16.731119694819448
+  },
+  "belly": {
+   "spots": 518,
+   "measured": 0.021235521235521235,
+   "matched_share": 1.0,
+   "within": 0.18181818181818182,
+   "median_err_m": 0.13951358025836974,
+   "signed_m": -0.10021301544873679,
+   "out_share": 0.2727272727272727,
+   "in_share": 0.5454545454545454,
+   "based_on": "guessed",
+   "n_used": 11,
+   "shade_corr": 0.21115742266908064,
+   "detail_ratio": 0.19431252673463975,
+   "shade_px": 4493,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 15.253863627232795
+  },
+  "tail": {
+   "spots": 1555,
+   "measured": 0.031511254019292605,
+   "matched_share": 1.0,
+   "within": 0.12244897959183673,
+   "median_err_m": 0.18541030046909893,
+   "signed_m": 0.170596407918381,
+   "out_share": 0.7551020408163265,
+   "in_share": 0.12244897959183673,
+   "based_on": "guessed",
+   "n_used": 49,
+   "shade_corr": 0.2653683247631009,
+   "detail_ratio": 0.1482266619429336,
+   "shade_px": 11820,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 11.516462145109593
+  },
+  "spade": {
+   "spots": 115,
+   "measured": 0.043478260869565216,
+   "matched_share": 1.0,
+   "within": 0.4,
+   "median_err_m": 0.06207498508758344,
+   "signed_m": 0.06207498508758344,
+   "out_share": 0.6,
+   "in_share": 0.0,
+   "based_on": "guessed",
+   "n_used": 5,
+   "shade_corr": -0.022691493352817255,
+   "detail_ratio": 0.108309617471711,
+   "shade_px": 468,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 0.0
+  },
+  "spikes": {
+   "spots": 211,
+   "measured": 0.009478672985781991,
+   "matched_share": 1.0,
+   "within": 0.5,
+   "median_err_m": 0.06590109194628203,
+   "signed_m": 0.06153756693913962,
+   "out_share": 0.5,
+   "in_share": 0.0,
+   "based_on": "guessed",
+   "n_used": 2,
+   "shade_corr": 0.1604041592633234,
+   "detail_ratio": 0.13719371346760134,
+   "shade_px": 1314,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 36.56092623545473
+  },
+  "leg_FL": {
+   "spots": 1550,
+   "measured": 0.02967741935483871,
+   "matched_share": 1.0,
+   "within": 0.08695652173913043,
+   "median_err_m": 0.20107124410294164,
+   "signed_m": 0.18074500348739117,
+   "out_share": 0.8043478260869565,
+   "in_share": 0.10869565217391304,
+   "based_on": "guessed",
+   "n_used": 46,
+   "shade_corr": 0.04513227688318446,
+   "detail_ratio": 0.20601350355744633,
+   "shade_px": 12050,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 3.3727577912792706
+  },
+  "leg_FR": {
+   "spots": 1617,
+   "measured": 0.030303030303030304,
+   "matched_share": 1.0,
+   "within": 0.22448979591836735,
+   "median_err_m": 0.11937588663571129,
+   "signed_m": 0.09970932588215105,
+   "out_share": 0.7142857142857143,
+   "in_share": 0.061224489795918366,
+   "based_on": "guessed",
+   "n_used": 49,
+   "shade_corr": 0.0658747079223619,
+   "detail_ratio": 0.18834552697979112,
+   "shade_px": 12845,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 10.519505598506493
+  },
+  "leg_HL": {
+   "spots": 1107,
+   "measured": 0.026196928635953028,
+   "matched_share": 1.0,
+   "within": 0.13793103448275862,
+   "median_err_m": 0.185867525485394,
+   "signed_m": 0.185867525485394,
+   "out_share": 0.7931034482758621,
+   "in_share": 0.06896551724137931,
+   "based_on": "guessed",
+   "n_used": 29,
+   "shade_corr": 0.18621859775434912,
+   "detail_ratio": 0.23642305630317317,
+   "shade_px": 8861,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 10.867080697602825
+  },
+  "leg_HR": {
+   "spots": 1410,
+   "measured": 0.03829787234042553,
+   "matched_share": 1.0,
+   "within": 0.2037037037037037,
+   "median_err_m": 0.15193455508301237,
+   "signed_m": 0.15193455508301237,
+   "out_share": 0.7037037037037037,
+   "in_share": 0.09259259259259259,
+   "based_on": "guessed",
+   "n_used": 54,
+   "shade_corr": 0.08221291714997567,
+   "detail_ratio": 0.18898228190514907,
+   "shade_px": 11373,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 10.663710032163188
+  },
+  "wing_L": {
+   "spots": 3273,
+   "measured": 0.017720745493431105,
+   "matched_share": 1.0,
+   "within": 0.08620689655172414,
+   "median_err_m": 0.2468180903815005,
+   "signed_m": 0.2148206201228242,
+   "out_share": 0.7413793103448276,
+   "in_share": 0.1724137931034483,
+   "based_on": "guessed",
+   "n_used": 58,
+   "shade_corr": 0.17679761100538838,
+   "detail_ratio": 0.2014530092633853,
+   "shade_px": 26989,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 6.617890538509527
+  },
+  "wing_R": {
+   "spots": 3486,
+   "measured": 0.00889271371199082,
+   "matched_share": 1.0,
+   "within": 0.06451612903225806,
+   "median_err_m": 0.18503959605573955,
+   "signed_m": -0.062441971506413015,
+   "out_share": 0.3870967741935484,
+   "in_share": 0.5483870967741935,
+   "based_on": "guessed",
+   "n_used": 31,
+   "shade_corr": 0.13253637432733736,
+   "detail_ratio": 0.21529434372004969,
+   "shade_px": 28442,
+   "verdict": [
+    "too little measured",
+    "shading: flatter than the photo"
+   ],
+   "score": 4.2882018257074055
+  }
+ },
+ "deep_detail": {
+  "head": {
+   "score": 38.05412638798959,
+   "views": 7,
+   "shape": 0.8044585363543497,
+   "slide": 0.0,
+   "detail": 0.17264842528435417,
+   "verdict": [
+    "outline off",
+    "detail doesn't match"
+   ]
+  },
+  "horn_L": {
+   "score": 26.67766591339346,
+   "views": 7,
+   "shape": 0.7270682401791113,
+   "slide": 0.0,
+   "detail": 0.3578543409525778,
+   "verdict": [
+    "outline off"
+   ]
+  },
+  "horn_R": {
+   "score": 32.652137662525405,
+   "views": 7,
+   "shape": 0.6819514461991809,
+   "slide": 0.45426367226299913,
+   "detail": 0.21076319701043325,
+   "verdict": [
+    "outline off",
+    "in the wrong place",
+    "detail doesn't match"
+   ]
+  },
+  "wing_L": {
+   "score": 32.889938867796864,
+   "views": 7,
+   "shape": 0.7490189343225421,
+   "slide": 0.0,
+   "detail": 0.17358267626877355,
+   "verdict": [
+    "outline off",
+    "detail doesn't match"
+   ]
+  },
+  "wing_R": {
+   "score": 32.2065281931357,
+   "views": 7,
+   "shape": 0.6781207091809655,
+   "slide": 0.0,
+   "detail": 0.32615619047459543,
+   "verdict": [
+    "outline off"
+   ]
+  },
+  "front_foot_L": {
+   "score": 35.11027539366314,
+   "views": 7,
+   "shape": 0.8167387603045964,
+   "slide": 0.0,
+   "detail": 0.1575399490877198,
+   "verdict": [
+    "outline off",
+    "detail doesn't match"
+   ]
+  },
+  "front_foot_R": {
+   "score": 35.17498294343871,
+   "views": 7,
+   "shape": 0.7669831295182016,
+   "slide": 0.0,
+   "detail": 0.27761824920470585,
+   "verdict": [
+    "outline off"
+   ]
+  },
+  "hind_foot_L": {
+   "score": 33.876284115808026,
+   "views": 7,
+   "shape": 0.7722304146395274,
+   "slide": 0.0,
+   "detail": 0.19113504212791857,
+   "verdict": [
+    "outline off",
+    "detail doesn't match"
+   ]
+  },
+  "hind_foot_R": {
+   "score": 29.569119524981584,
+   "views": 7,
+   "shape": 0.7670219980924662,
+   "slide": 0.0,
+   "detail": 0.00948314184954459,
+   "verdict": [
+    "outline off",
+    "detail doesn't match"
+   ]
+  },
+  "tail_and_spade": {
+   "score": 24.17296377750952,
+   "views": 6,
+   "shape": 0.6694805238375862,
+   "slide": 0.0,
+   "detail": 0.20469195734392068,
+   "verdict": [
+    "outline off",
+    "detail doesn't match"
+   ]
+  }
+ },
+ "blender": {
+  "length_m": 5.566620707511902,
+  "height_m": 3.1891229152679443,
+  "wingspan_m": 3.333109974861145,
+  "lowest_m": -9.929303246281052e-08,
+  "skin_pieces": 1,
+  "foot_points_on_ground": {
+   "FL": 1025,
+   "FR": 1020,
+   "HL": 753,
+   "HR": 750
+  },
+  "mirror_match": 0.9748966667930682
+ },
+ "problems": []
+}

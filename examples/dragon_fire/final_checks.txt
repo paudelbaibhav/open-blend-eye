@@ -1,0 +1,76 @@
+gray fire dragon: one skin of 721200 triangles (2 s)
+snout to spade 5.57 m, 3.19 m tall, wings 3.33 m across, skin in 1 piece(s), left/right mirror match 97%
+outline match over 7 views: 71.0% (worst 63.1%); the carved guide 80.6% (worst 71.0%)
+  turn_00 73.9%, turn_01 75.4%, turn_02 65.9%, turn_04 82.8%, turn_05 63.1%, turn_06 65.2%, turn_07 70.6%; check only: turn_03 70.2%
+  turn_00: 2085 spots, 27% matched with confidence
+  turn_01: 2963 spots, 27% matched with confidence
+  turn_02: 3255 spots, 27% matched with confidence
+  turn_04: 2216 spots, 30% matched with confidence
+  turn_05: 2364 spots, 24% matched with confidence
+  turn_06: 3496 spots, 23% matched with confidence
+  turn_07: 2683 spots, 21% matched with confidence
+kept after the cross-check: turn_00 13%, turn_01 18%, turn_02 12%, turn_04 4%, turn_05 9%, turn_06 10%, turn_07 15%
+
+Inside detail eye
+
+depth tolerance 5.0 cm, a region passes with 70% of its measured spots inside it and a shading match of at least 0.30
+
+region           score  measured  matched  within    median        model  shading  detail  verdict
+head                 0       13%     100%     37%    6.5 cm    2.9 cm in    -0.02    0.19  wrong bumps and hollows; shading: flatter than the photo
+horn_L              61       20%     100%     80%    3.1 cm    3.1 cm in     0.17    0.12  too little measured; shading: flatter than the photo
+horn_R               0        5%     100%      0%   16.7 cm  10.8 cm out    -0.03    0.22  too little measured; shading: flatter than the photo
+neck                20        1%     100%     20%   11.6 cm   7.5 cm out     0.32    0.19  too little measured
+chest               17        2%     100%     55%    4.8 cm   4.8 cm out     0.03    0.17  too little measured; shading: flatter than the photo
+belly               15        2%     100%     18%   14.0 cm   10.0 cm in     0.21    0.19  too little measured; shading: flatter than the photo
+tail                12        3%     100%     12%   18.5 cm  17.1 cm out     0.27    0.15  too little measured; shading: flatter than the photo
+spade                0        4%     100%     40%    6.2 cm   6.2 cm out    -0.02    0.11  too little measured; shading: flatter than the photo
+spikes              37        1%     100%     50%    6.6 cm   6.2 cm out     0.16    0.14  too little measured; shading: flatter than the photo
+leg_FL               3        3%     100%      9%   20.1 cm  18.1 cm out     0.05    0.21  too little measured; shading: flatter than the photo
+leg_FR              11        3%     100%     22%   11.9 cm  10.0 cm out     0.07    0.19  too little measured; shading: flatter than the photo
+leg_HL              11        3%     100%     14%   18.6 cm  18.6 cm out     0.19    0.24  too little measured; shading: flatter than the photo
+leg_HR              11        4%     100%     20%   15.2 cm  15.2 cm out     0.08    0.19  too little measured; shading: flatter than the photo
+wing_L               7        2%     100%      9%   24.7 cm  21.5 cm out     0.18    0.20  too little measured; shading: flatter than the photo
+wing_R               4        1%     100%      6%   18.5 cm    6.2 cm in     0.13    0.22  too little measured; shading: flatter than the photo
+
+measured = share of the region's spots with a depth; matched = share of those from photo matching (the rest from the depth guess); within = share inside the depth tolerance; median = median depth miss; model = median signed miss (out: the model sticks out past the photo's surface, in: it sinks in); shading = fine-detail correlation of photo and lit model; detail = model detail strength / photo detail strength (under 1: flatter than the photo)
+
+  head: 7 views, score 38
+  horn_L: 7 views, score 27
+  horn_R: 7 views, score 33
+  wing_L: 7 views, score 33
+  wing_R: 7 views, score 32
+  front_foot_L: 7 views, score 35
+  front_foot_R: 7 views, score 35
+  hind_foot_L: 7 views, score 34
+  hind_foot_R: 7 views, score 30
+  tail_and_spade: 6 views, score 24
+
+Deep Detail Check (each small part zoomed in and scored on its own)
+
+whole outline for comparison: 71.0% overlap
+
+part           score views  shape  slide  detail  verdict (worst first)
+tail_and_spade    24     6    67%     0%    0.20  outline off; detail doesn't match
+horn_L            27     7    73%     0%    0.36  outline off
+hind_foot_R       30     7    77%     0%    0.01  outline off; detail doesn't match
+wing_R            32     7    68%     0%    0.33  outline off
+horn_R            33     7    68%    45%    0.21  outline off; in the wrong place; detail doesn't match
+wing_L            33     7    75%     0%    0.17  outline off; detail doesn't match
+hind_foot_L       34     7    77%     0%    0.19  outline off; detail doesn't match
+front_foot_L      35     7    82%     0%    0.16  outline off; detail doesn't match
+front_foot_R      35     7    77%     0%    0.28  outline off
+head              38     7    80%     0%    0.17  outline off; detail doesn't match
+
+score = 100 x shape² x place x (0.5 + 0.5 x detail), median over the views that see the part; passes at 70. shape = local outline overlap round the part; slide = how far the part must move to sit on the photo, as a share of its size; detail = light and dark match inside it.
+
+horn_L: to sit on the photos it would move 0 mm (none)
+horn_R: to sit on the photos it would move 7.4 cm (forward, to its right)
+wing_L: to sit on the photos it would move 0 mm (none)
+wing_R: to sit on the photos it would move 0 mm (none)
+front_foot_R: to sit on the photos it would move 0 mm (none)
+hind_foot_L: to sit on the photos it would move 0 mm (none)
+hind_foot_R: to sit on the photos it would move 0 mm (none)
+tail_and_spade: to sit on the photos it would move 0 mm (none)
+
+Blender checks: no problems (one skin, four feet on the ground, left and right mirror images)
+whole gate 108 s
