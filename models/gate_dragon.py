@@ -33,6 +33,10 @@ import check_dragon as cd  # noqa: E402
 import dragon  # noqa: E402
 from openblendeye import deep_detail, inside, photo_ref as pr, turnaround as ta  # noqa: E402
 
+# how far a pixel must stand out from the backdrop to count as the subject (22 for the fire dragon;
+# a pale, furry subject on a light backdrop needs less: the storm dragon uses 8, the backdrop's noise is about 3)
+CUT_THRESH = float(os.environ.get("OBE_CUT_THRESH", "22"))
+
 T0 = time.perf_counter()
 arg = cd.arg
 
@@ -72,7 +76,9 @@ def label(V, F, parts, P):
     """A region for every triangle of the skin, from the nearest of the build's own parts."""
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
-    names = {"Head": "head", "Horn_L": "horn_L", "Horn_R": "horn_R", "Spade": "spade", "Spikes": "spikes",
+    long_kind = cd.T is not dragon
+    regions = cd.T.REGIONS if long_kind else REGIONS
+    names = cd.T.PART_REGION if long_kind else {"Head": "head", "Horn_L": "horn_L", "Horn_R": "horn_R", "Spade": "spade", "Spikes": "spikes",
              "Leg_FL": "leg_FL", "Leg_FR": "leg_FR", "Leg_HL": "leg_HL", "Leg_HR": "leg_HR",
              "Wing_L": "wing_L", "Membrane_L": "wing_L", "Wing_R": "wing_R", "Membrane_R": "wing_R", "Body": "body"}
     trees = {}
@@ -88,6 +94,11 @@ def label(V, F, parts, P):
             if hit[0] is not None and hit[3] < best[i]:
                 best[i] = hit[3]
                 lab[i] = names[n]
+    if long_kind:
+        out = np.zeros(len(C), int)
+        for i, (n, c) in enumerate(zip(lab, C)):
+            out[i] = regions.index(cd.T.body_region(P, c) if n == "body" else n)
+        return out
     # the body splits by where it lies along the spine: neck (up to the shoulders), chest, belly, tail
     sh = 0.5 * (P["fl_sh"][1] + P["w_sh"][1])
     hip = P["hl_hip"][1]
@@ -115,7 +126,7 @@ def blender_checks(V, F, P):
     out["skin_pieces"] = pieces(V, F)
     feet = {}
     for nm, (x, y) in (("FL", P["fl_foot"]), ("FR", (-P["fl_foot"][0], P["fl_foot"][1])),
-                       ("HL", P["hl_foot"]), ("HR", (-P["hl_foot"][0], P["hl_foot"][1]))):
+                       ("HL", P["hl_foot"]), ("HR", (-P["hl_foot"][0], P["hl_foot"][1]))):  # same keys in both kinds
         near = (np.hypot(V[:, 0] - x, V[:, 1] - y) < 0.45) & (V[:, 2] < 0.02)
         feet[nm] = int(near.sum())
     out["foot_points_on_ground"] = feet
@@ -140,7 +151,7 @@ def blender_checks(V, F, P):
 def photos(shape, folder):
     paths = sorted(glob.glob(os.path.join(folder, "turn_[0-9][0-9]_*.png")))
     names = [os.path.basename(p)[:7] for p in paths]
-    tv = ta.load_views(paths, None, names=names, key=lambda rgb: ta.cut_out(rgb, thresh=22.0))
+    tv = ta.load_views(paths, None, names=names, key=lambda rgb: ta.cut_out(rgb, thresh=CUT_THRESH))
     out = []
     for v in tv:
         if v.name not in shape["cams"]:
@@ -162,7 +173,11 @@ def main():
         lines.append(s)
 
     shape = json.load(open(os.path.join(ex, "shape.json")))
-    dragon.use_shape(shape)
+    cd.use_kind(shape.get("kind", "winged"))
+    long_kind = cd.T is not dragon
+    T = cd.T
+    T.use_shape(shape)
+    what = "storm dragon" if long_kind else "fire dragon"
     P = cd.load_params(os.path.join(ex, "params.json"))
     k = shape["scale"]
     A, o = np.array(shape["axes"]), np.array(shape["origin"])
@@ -171,12 +186,18 @@ def main():
     # 1. one skin in Blender
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    parts = dragon.build(P, fine=True)
-    ob = dragon.to_blender(parts, scene, join_skin=True)["Dragon"]
+    parts = T.build(P, fine=True)
+    ob = T.to_blender(parts, scene, join_skin=True)["Dragon"]
     V, F = mesh_arrays(ob)
-    log(f"gray fire dragon: one skin of {len(F)} triangles ({time.perf_counter() - T0:.0f} s)")
+    log(f"gray {what}: one skin of {len(F)} triangles ({time.perf_counter() - T0:.0f} s)")
     checks, problems = blender_checks(V, F, P)
-    log(f"snout to spade {checks['length_m']:.2f} m, {checks['height_m']:.2f} m tall, wings {checks['wingspan_m']:.2f} m "
+    if long_kind:
+        checks["along_spine_m"] = T.spine_length(P)
+        log(f"snout to tail tip {checks['length_m']:.2f} m along the ground ({checks['along_spine_m']:.2f} m of spine from "
+            f"the head to the tuft), {checks['height_m']:.2f} m tall to the antler tips, {checks['wingspan_m']:.2f} m across "
+            f"(antlers and whiskers), skin in {checks['skin_pieces']} piece(s), left/right mirror match {checks['mirror_match']:.0%}")
+    else:
+        log(f"snout to spade {checks['length_m']:.2f} m, {checks['height_m']:.2f} m tall, wings {checks['wingspan_m']:.2f} m "
         f"across, skin in {checks['skin_pieces']} piece(s), left/right mirror match {checks['mirror_match']:.0%}")
 
     # 2. outlines from every view (the same score the fit uses, on the joined skin)
@@ -184,9 +205,16 @@ def main():
     outl = cd.Outlines(shape, ta.load_views(sorted(glob.glob(os.path.join(folder, "turn_[0-9][0-9]_*.png"))), None,
                                             names=[os.path.basename(p)[:7] for p in
                                                    sorted(glob.glob(os.path.join(folder, "turn_[0-9][0-9]_*.png")))],
-                                            key=lambda rgb: ta.cut_out(rgb, thresh=22.0)),
+                                            key=lambda rgb: ta.cut_out(rgb, thresh=CUT_THRESH)),
                        scale=1.0, check=[n for n in shape["cams"] if n not in shape["used"]])
-    sc = outl.score({"Dragon": (V, F)})
+    labels = label(V, F, parts, P)
+    regions = T.REGIONS if long_kind else REGIONS
+    seen = F
+    if long_kind:
+        # the whiskers are a few pixels thin and the cut keeps them out of every drawing (check_dragon's
+        # UNSEEN): the outline is scored without them
+        seen = F[labels != regions.index("whiskers")]
+    sc = outl.score({"Dragon": (V, seen)})
     mean, worst = outl.mean(sc)
     log(f"outline match over {len(outl.used)} views: {mean:.1%} (worst {worst:.1%}); "
         f"the carved guide {shape['guide_mean']:.1%} (worst {shape['guide_worst']:.1%})")
@@ -195,9 +223,8 @@ def main():
 
     # 3. the inside eye, measured near the model's own surface (the carved guide is a blob where the
     # wings fill the views, so it can't steer the depth search)
-    labels = label(V, F, parts, P)
     W = V @ A + o
-    model = inside.Mesh(W, F, labels, REGIONS)
+    model = inside.Mesh(W, F, labels, regions)
     used = [i for i, v in enumerate(views) if v.name in shape["used"]]
     region_scores, res = {}, None
     if "--no-inside" not in sys.argv:
@@ -222,14 +249,23 @@ def main():
     log()
     lm = json.load(open(os.path.join(ex, "landmarks.json")))
     lm = {kk: v for kk, v in lm.items() if not kk.startswith("_")}
-    dparts = [deep_detail.Part("head", ["head"], ["snout", "eye_L", "eye_R"]),
-              deep_detail.Part("horn_L", ["horn_L"], ["horn_L"]), deep_detail.Part("horn_R", ["horn_R"], ["horn_R"]),
-              deep_detail.Part("wing_L", ["wing_L"], ["wing_L"]), deep_detail.Part("wing_R", ["wing_R"], ["wing_R"]),
-              deep_detail.Part("front_foot_L", ["leg_FL"], ["foot_FL"]),
-              deep_detail.Part("front_foot_R", ["leg_FR"], ["foot_FR"]),
-              deep_detail.Part("hind_foot_L", ["leg_HL"], ["foot_HL"]),
-              deep_detail.Part("hind_foot_R", ["leg_HR"], ["foot_HR"]),
-              deep_detail.Part("tail_and_spade", ["tail", "spade"], ["tail"])]
+    if long_kind:
+        dparts = [deep_detail.Part("head", ["head"], ["snout", "eye_L", "eye_R"]),
+                  deep_detail.Part("antler_L", ["antler_L"], ["horn_L"]),
+                  deep_detail.Part("antler_R", ["antler_R"], ["horn_R"]),
+                  deep_detail.Part("beard", ["beard"], ["snout"]),
+                  deep_detail.Part("front_feet", ["leg_FL", "leg_FR"], ["foot_F"]),
+                  deep_detail.Part("hind_feet", ["leg_HL", "leg_HR"], ["foot_H"]),
+                  deep_detail.Part("tail_and_tuft", ["tail", "tuft"], ["tail"])]
+    else:
+        dparts = [deep_detail.Part("head", ["head"], ["snout", "eye_L", "eye_R"]),
+                  deep_detail.Part("horn_L", ["horn_L"], ["horn_L"]), deep_detail.Part("horn_R", ["horn_R"], ["horn_R"]),
+                  deep_detail.Part("wing_L", ["wing_L"], ["wing_L"]), deep_detail.Part("wing_R", ["wing_R"], ["wing_R"]),
+                  deep_detail.Part("front_foot_L", ["leg_FL"], ["foot_FL"]),
+                  deep_detail.Part("front_foot_R", ["leg_FR"], ["foot_FR"]),
+                  deep_detail.Part("hind_foot_L", ["leg_HL"], ["foot_HL"]),
+                  deep_detail.Part("hind_foot_R", ["leg_HR"], ["foot_HR"]),
+                  deep_detail.Part("tail_and_spade", ["tail", "spade"], ["tail"])]
     dviews = [views[i] for i in used]
     deep = deep_detail.check(dviews, model, dparts, scale=k, landmarks=lm, whole={"overlap": mean}, log=log)
     for p in deep.parts:
@@ -246,14 +282,19 @@ def main():
     tmp = os.path.join(out, "_g.png")
     try:
         sheet_views(scene, ob, shape, views, sc, os.path.join(out, f"{tag}_views.png"), tmp,
-                    f"Gray fire dragon against the sheet: drawing, gray model from the same camera, outlines (green both, "
+                    f"Gray {what} against the sheet: drawing, gray model from the same camera, outlines (green both, "
                     f"red drawing only, blue model only). Outline match {mean:.1%}, worst {worst:.1%}; "
                     f"the sheet's own best {shape['guide_mean']:.1%}.")
     except Exception as e:  # pictures must not stop the checks
         log(f"(views sheet failed: {e})")
-    dragon.gray_views(scene, os.path.join(out, f"{tag}_preview.png"),
-                      angles=((0, 8), (45, 10), (90, 6), (135, 10), (180, 8), (270, 6), (35, 45), (210, 35)),
-                      size=(480, 380), target=(0.0, 0.9, 1.5), distance=11.0)
+    if long_kind:
+        T.gray_views(scene, os.path.join(out, f"{tag}_preview.png"),
+                     angles=((0, 8), (45, 10), (90, 6), (135, 10), (180, 8), (270, 6), (35, 45), (210, 35)),
+                     size=(480, 380), target=(0.0, 0.2, 2.2), distance=17.0)
+    else:
+        dragon.gray_views(scene, os.path.join(out, f"{tag}_preview.png"),
+                          angles=((0, 8), (45, 10), (90, 6), (135, 10), (180, 8), (270, 6), (35, 45), (210, 35)),
+                          size=(480, 380), target=(0.0, 0.9, 1.5), distance=11.0)
     if res is not None:
         names = [v.name for v in views]
         show = [names.index(n) for n in ("turn_01", "turn_02", "turn_07") if n in names]

@@ -69,3 +69,46 @@ pixels per view, which is enough for the big shapes and not for fine detail.
 18. **Deep Detail on a drawing scores low by nature.** Every part scored 24 to 38 (pass 70): the
     shape term is held down by the view conflict and the detail term by drawn shading. Use it to
     find a part in the wrong place (it found the right horn 7 cm off), not as a pass or fail.
+
+## The second dragon: a long Chinese-style storm dragon (December 12, 2026)
+
+A serpent-like dragon with no wings needs its own template (`models/long_dragon.py`, the "long"
+kind; the fire dragon is the "winged" kind and builds exactly as before). The kind comes from the
+marks, and shape.json records it. A new long dragon starts from the storm dragon's fitted knobs
+(`examples/dragon_storm/params.json`).
+
+19. **Pale fur needs a softer cut.** The fire dragon's cut (a pixel must stand 22 levels off the
+    backdrop) dropped the storm dragon's white fur and pale antlers and left blocky outlines. The
+    backdrop's noise is about 3, so 8 works. It is a setting (`--cut`, or `OBE_CUT_THRESH`),
+    22 by default.
+20. **Mark a walking dragon's feet as midpoints.** In a walking pose the left and right feet cross
+    in the corner views and can't be told apart. One mark between each pair (foot_F, foot_H) is
+    enough to solve the cameras and set the ground.
+21. **Find a long dragon's middle from many points.** The line through the two foot midpoints
+    turned the dragon 3 degrees and put the head 0.25 m off the middle. The middle plane is now
+    fitted through every midline mark (snout, both feet, the tail, the midpoints between the eyes
+    and between the antlers), then tipped so both feet sit on the ground.
+22. **Let the neck turn a corner.** The winged dragon's smoothing along the spine fought the long
+    dragon's upright neck and its S-wave (it cost 0.57 against scores near 0.87) and held the fit
+    near 0.30. The neck's corner is left free and the wave's smoothing is light (0.08).
+23. **Leave the whiskers out of the score.** They are a few pixels thin and stand apart from the
+    body, so the cut keeps them out of every drawing; scoring them only counts against them.
+    They are built but not scored.
+24. **Drawn corner views can be drawn too short.** The 135 and 225 degree views show the hind body
+    about 20 degrees foreshortened; the eye flags them and they are checks only. The 45 and 315
+    degree views want the back half of the body lower than the side views do. Turning or tilting
+    their cameras gained less than a point, so it is the drawings that disagree, and the fit stops
+    near 75% against the carve's 82%.
+25. **Round lumps read as beads, not fur.** The first mane, ruff and tuft were ellipsoids; the
+    outline check was happy (75.4%), but the gray model looked like a column of bubbles behind the
+    head and a string of beads down the back. Every fur part is now built from pointed locks
+    (`lock()`: a tapered blade from a root buried in the body, bending back). After a refit the
+    outline was the same (75.3%) and the model reads as fur. Look at the gray model, not only at
+    the score.
+26. **Raise a bound the fit leans on.** After the fur change the ruff's size sat on its upper bound;
+    the bound went from 0.9 to 1.4 m.
+27. **Blender needs EGL.** A fresh machine aborts the gate's gray renders until the Mesa EGL
+    libraries are installed (`libegl1 libegl-mesa0 libgl1-mesa-dri`).
+28. **The checks on a long dragon.** One skin, four feet on the ground and the mirror match (99%)
+    pass. Deep Detail scores 25 to 50 and the inside eye measures too little, as on the fire
+    dragon (lessons 17 and 18): use them to find a part in the wrong place, not as a pass or fail.

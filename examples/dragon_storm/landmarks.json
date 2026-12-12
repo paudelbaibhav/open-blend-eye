@@ -1,0 +1,11 @@
+{
+ "_about": "Landmarks marked by eye on the 8 views cut from Baibhav's storm dragon sheet (pixels, origin top left, 600 x 724 per view, examples/dragon_fire/split_sheet.py with OBE_CUT_THRESH=8). snout: tip of the upper jaw (front view: the middle of the nose); eye_X: the middle of an eye where it is seen; horn_X: the top tip of an antler (the antlers use the horn names, so the frame code is shared); foot_F: midway between the two front feet where their toes meet the ground, foot_H the same for the hind feet (midpoints, because the walking pose puts one foot ahead of the other and left and right can't be told apart in the side and corner views; a midpoint projects to the midpoint in an orthographic view whichever foot is which); tail: the far end of the tail's fur tuft, at its middle. L/R = the dragon's own left/right. Not marked: antlers in the side views (both drawn apart along the head), hind feet in the front view and front feet in the back view (hidden), the tail in the front and back views (the back view draws the tuft hanging 45 px below the ground line, which no other view agrees with).",
+ "turn_00": {"snout": [300, 298], "eye_R": [289.3, 281.7], "eye_L": [311.7, 281.7], "horn_R": [263.3, 207.3], "horn_L": [340, 213.3], "foot_F": [302.5, 470.9]},
+ "turn_01": {"snout": [173.5, 302.5], "eye_L": [202.5, 284], "horn_L": [269, 216], "horn_R": [207.5, 222.5], "foot_F": [222.5, 463.8], "foot_H": [353.8, 438.3], "tail": [427.5, 397.5]},
+ "turn_02": {"snout": [85, 295], "eye_L": [111.5, 285], "foot_F": [188.5, 462.5], "foot_H": [406, 450], "tail": [515, 410]},
+ "turn_03": {"snout": [164, 295], "horn_L": [182.5, 229], "horn_R": [235, 230], "foot_F": [236.3, 451.3], "foot_H": [325, 448.8], "tail": [435, 420]},
+ "turn_04": {"horn_L": [260.7, 219.3], "horn_R": [335, 214], "foot_H": [303.3, 457.5]},
+ "turn_05": {"snout": [422.5, 295], "horn_L": [352.5, 224], "horn_R": [407.5, 227.5], "foot_F": [356.3, 455], "foot_H": [278.8, 454.5], "tail": [187, 425]},
+ "turn_06": {"snout": [549, 297.5], "eye_R": [524, 285], "foot_F": [427.5, 468.8], "foot_H": [171.3, 451.3], "tail": [55, 415]},
+ "turn_07": {"snout": [396, 299], "eye_R": [374, 284], "horn_L": [392.5, 220], "horn_R": [319, 217.5], "foot_F": [343.8, 461.3], "foot_H": [270, 446.3], "tail": [217.5, 405]}
+}

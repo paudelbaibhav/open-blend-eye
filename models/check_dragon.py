@@ -34,6 +34,10 @@ sys.path.insert(0, HERE)
 import dragon  # noqa: E402
 from openblendeye import turnaround as ta  # noqa: E402
 
+# how far a pixel must stand out from the backdrop to count as the subject (22 for the fire dragon;
+# a pale, furry subject on a light backdrop needs less: the storm dragon uses 8, the backdrop's noise is about 3)
+CUT_THRESH = float(os.environ.get("OBE_CUT_THRESH", "22"))
+
 T0 = time.perf_counter()
 
 
@@ -97,14 +101,17 @@ def put(P, k, v):
 
 
 FIRE = os.path.join(ROOT, "examples", "dragon_fire", "params.json")
+STORM = os.path.join(ROOT, "examples", "dragon_storm", "params.json")
 
 
 def load_params(path):
-    """The knobs: the example's own params.json, or for a new dragon the fire dragon's fitted knobs as
-    the start (so a second dragon begins from the first one's fixed state), over dragon.P."""
-    P = copy.deepcopy(dragon.P)
-    if not os.path.exists(path) and os.path.exists(FIRE):
-        path = FIRE
+    """The knobs: the example's own params.json, or for a new dragon the first dragon of its kind's
+    fitted knobs as the start (the fire dragon's for a winged one, the storm dragon's for a long one),
+    so a second dragon begins from the first one's fixed state, over the template's P."""
+    P = copy.deepcopy(T.P)
+    first = FIRE if T is dragon else STORM
+    if not os.path.exists(path) and os.path.exists(first):
+        path = first
     if os.path.exists(path):
         for k, v in json.load(open(path)).items():
             if k in P:
@@ -145,10 +152,16 @@ class Outlines:
         W = np.asarray(pts, float) @ self.R + self.o
         return ta.project_np(cam, self.shape["lens"], self.full, W, True)[0] * self.k
 
-    @staticmethod
-    def tris(parts):
+    # parts the cut-outs can't see: the storm dragon's whiskers are a few pixels thin and stand apart
+    # from the body, so the cut keeps them out of every drawing; scoring them would only count against them
+    UNSEEN = ("Whisker",)
+
+    @classmethod
+    def tris(cls, parts):
         out = []
-        for V, F in parts.values():
+        for name, (V, F) in parts.items():
+            if name.startswith(cls.UNSEEN):
+                continue
             V = np.asarray(V)
             idx = [(f[0], f[k], f[k + 1]) for f in F for k in range(1, len(f) - 1)]
             out.append(V[np.array(idx)])
@@ -195,6 +208,12 @@ class Outlines:
 
 
 def shape_penalty(P):
+    if T is not dragon:
+        return T.penalty(P, get)
+    return _winged_penalty(P)
+
+
+def _winged_penalty(P):
     """Keeps the fit a dragon: the spine's height and sections change smoothly (no kinks or bulges
     made only to fill an outline), the tail tapers, and no knob strays far from the template unless the
     outlines clearly ask for it."""
@@ -215,7 +234,7 @@ def fit(P, outl, rounds=1, keys=None, log=print, fine=False):
     keys = keys or list(KNOBS)
 
     def obj():
-        sc = outl.score(dragon.build(P, fine=fine))
+        sc = outl.score(T.build(P, fine=fine))
         mo, mn = outl.mean(sc)
         return mo + 0.25 * mn - shape_penalty(P)
 
@@ -312,6 +331,20 @@ GROUPS = {
 }
 
 
+# the template in use: models/dragon.py (winged) by default; use_kind("long") switches the build, the
+# knobs, the groups and the shape penalty to models/long_dragon.py (shape.json's "kind" says which)
+T = dragon
+
+
+def use_kind(kind):
+    global T, KNOBS, GROUPS
+    if kind == "long":
+        import long_dragon
+        T, KNOBS, GROUPS = long_dragon, long_dragon.KNOBS, long_dragon.GROUPS
+    elif kind != "winged":
+        raise SystemExit(f"unknown dragon kind {kind!r} (winged or long)")
+
+
 def clampk(k, v):
     st, lo, hi = KNOBS[k]
     return min(hi, max(lo, v))
@@ -322,7 +355,7 @@ def fit_groups(P, outl, n=200, seed=1, log=print, fine=False):
     rng = np.random.default_rng(seed)
 
     def obj():
-        sc = outl.score(dragon.build(P, fine=fine))
+        sc = outl.score(T.build(P, fine=fine))
         mo, mn = outl.mean(sc)
         return mo + 0.25 * mn - shape_penalty(P)
 
@@ -352,14 +385,15 @@ def main():
     out = arg("--out", os.path.join(ROOT, "out", "dragon_fire"))
     os.makedirs(out, exist_ok=True)
     shape = json.load(open(os.path.join(ex, "shape.json")))
-    dragon.use_shape(shape)
+    use_kind(shape.get("kind", "winged"))
+    T.use_shape(shape)
     params = os.path.join(ex, "params.json")
     P = load_params(params)
     import glob
     photos = arg("--photos", os.environ.get("OBE_DRAGON_PHOTOS", "/mnt/project-files/open-blend-eye/dragon_fire/views"))
     paths = sorted(glob.glob(os.path.join(photos, "turn_[0-9][0-9]_*.png")))
     names = [os.path.basename(p)[:7] for p in paths]
-    views = ta.load_views(paths, None, names=names, key=lambda rgb: ta.cut_out(rgb, thresh=22.0))
+    views = ta.load_views(paths, None, names=names, key=lambda rgb: ta.cut_out(rgb, thresh=CUT_THRESH))
     check = [n for n in shape["cams"] if n not in shape["used"]]
     nfit = int(arg("--fit", "0"))
     if nfit:
@@ -378,7 +412,7 @@ def main():
         fit_groups(P, small, n=ngroup, seed=int(arg("--seed", "1")), fine=full)
         save_params(P, params)
     outl = Outlines(shape, views, scale=1.0, check=check)
-    sc = outl.score(dragon.build(P, fine=True))
+    sc = outl.score(T.build(P, fine=True))
     mo, mn = outl.mean(sc)
     gm, gw = shape["guide_mean"], shape["guide_worst"]
     line = (f"outline match {mo:.1%} over {len(outl.used)} views (worst {mn:.1%}); "
@@ -387,7 +421,7 @@ def main():
     for n in outl.used + outl.check:
         print(f"  {n}: {sc[n]['overlap']:.1%} (guide {shape['guide_overlap'][n]:.1%})"
               f"{'  check only' if n in outl.check else ''}")
-    views_sheet(outl, sc, os.path.join(out, "views.png"), shape, "Gray fire dragon: " + line)
+    views_sheet(outl, sc, os.path.join(out, "views.png"), shape, ("Gray fire dragon: " if T is dragon else "Gray storm dragon: ") + line)
     json.dump({"mean": mo, "worst": mn, "per_view": {n: sc[n]["overlap"] for n in sc}},
               open(os.path.join(out, "outline.json"), "w"), indent=1)
 

@@ -18,6 +18,10 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from openblendeye import turnaround  # noqa: E402
 
+# how far a pixel must stand out from the backdrop to count as the subject (22 for the fire dragon;
+# a pale, furry subject on a light backdrop needs less: the storm dragon uses 8, the backdrop's noise is about 3)
+CUT_THRESH = float(os.environ.get("OBE_CUT_THRESH", "22"))
+
 WIN = 600
 NAMES = ["front", "front_left", "left", "back_left", "back", "back_right", "right", "front_right"]
 
@@ -26,7 +30,7 @@ def main(src, out):
     rgb = np.asarray(Image.open(src).convert("RGB"))
     H, W, _ = rgb.shape
     bg = turnaround.background_model(rgb)
-    fg = turnaround.cut_out(rgb, thresh=22.0, pieces=8, min_px=3000, backdrop=None)
+    fg = turnaround.cut_out(rgb, thresh=CUT_THRESH, pieces=8, min_px=3000, backdrop=None)
     pieces = [m for m in turnaround._pieces(fg) if m.sum() > 3000][:8]
     assert len(pieces) == 8, len(pieces)
     pieces.sort(key=lambda m: np.nonzero(m)[1].mean())

@@ -29,6 +29,10 @@ sys.path.insert(0, ROOT)
 
 from openblendeye import turnaround as ta  # noqa: E402
 
+# how far a pixel must stand out from the backdrop to count as the subject (22 for the fire dragon;
+# a pale, furry subject on a light backdrop needs less: the storm dragon uses 8, the backdrop's noise is about 3)
+CUT_THRESH = float(os.environ.get("OBE_CUT_THRESH", "22"))
+
 PHOTOS = os.environ.get("OBE_DRAGON_PHOTOS", "/mnt/project-files/open-blend-eye/dragon_fire/views")
 ORTHO_LENS = 400.0
 
@@ -40,7 +44,7 @@ def arg(name, default):
 def load_views(photos, landmarks):
     paths = sorted(glob.glob(os.path.join(photos, "turn_[0-9][0-9]_*.png")))
     names = [os.path.basename(p)[:7] for p in paths]
-    views = ta.load_views(paths, landmarks, names=names, key=lambda rgb: ta.cut_out(rgb, thresh=22.0))
+    views = ta.load_views(paths, landmarks, names=names, key=lambda rgb: ta.cut_out(rgb, thresh=CUT_THRESH))
     for v, p in zip(views, paths):
         v.path = p
     return views
@@ -57,6 +61,8 @@ def frame(points, length):
     """Origin midway between the feet on the ground; x = the dragon's left, y = back, z = up; and the
     factor that turns the eye's units into metres (snout tip to spade tip = length)."""
     P = {k: np.asarray(v, float) for k, v in points.items()}
+    if "foot_FL" not in P and "foot_F" in P:
+        return frame_long(P, length)
     feet = np.array([P[k] for k in ("foot_FL", "foot_FR", "foot_HL", "foot_HR")])
     o = feet.mean(0)
     _, _, vt = np.linalg.svd(feet - o)
@@ -69,6 +75,41 @@ def frame(points, length):
     left = np.cross(back, up)
     if left @ (P["foot_FL"] - P["foot_FR"]) < 0:      # the marks name the dragon's own left
         raise SystemExit("left and right came out mirrored: check the landmark names")
+    k = length / np.linalg.norm(P["snout"] - P["tail"])
+    return o, np.stack([left, back, up]), k
+
+
+def frame_long(P, length):
+    """The frame for a long (serpent) dragon marked with foot midpoints (foot_F between the front feet,
+    foot_H between the hind feet; see examples/dragon_storm/landmarks.json). Two foot points can't give
+    the ground's sideways tilt, so that comes from the eye's own up (the axis the cameras turn round, z
+    in its space). The middle plane is the upright plane that best holds the points that lie on it
+    (snout, between the antlers, between the eyes, both foot midpoints, the tail's end): the foot line
+    alone turned the dragon 3 degrees, putting its head 0.25 m to one side. Back then runs along that
+    plane, tipped so foot_F and foot_H stand at the same height (the sheet draws the hind feet a little
+    higher in both side views); the origin is midway between them, on the ground."""
+    z = np.array([0.0, 0.0, 1.0])
+    mids = [P["snout"], P["foot_F"], P["foot_H"], P["tail"]]
+    for a, b in (("horn_L", "horn_R"), ("eye_L", "eye_R")):
+        if a in P and b in P:
+            mids.append((P[a] + P[b]) / 2)
+    M = np.array(mids)[:, :2]
+    _, _, vt = np.linalg.svd(M - M.mean(0))
+    d = np.array([vt[0][0], vt[0][1], 0.0])
+    if d @ (P["foot_H"] - P["foot_F"]) < 0:
+        d = -d
+    left = np.cross(d, z)
+    left /= np.linalg.norm(left)
+    back = P["foot_H"] - P["foot_F"]
+    back -= left * (back @ left)
+    back /= np.linalg.norm(back)
+    up = np.cross(left, back)
+    if "horn_L" in P and "horn_R" in P and left @ (P["horn_L"] - P["horn_R"]) < 0:
+        raise SystemExit("left and right came out mirrored: check the landmark names")
+    # the origin: midway between the feet, slid sideways onto the middle plane
+    c = np.array(mids).mean(0)
+    o = (P["foot_F"] + P["foot_H"]) / 2
+    o = o + left * ((c - o) @ left)
     k = length / np.linalg.norm(P["snout"] - P["tail"])
     return o, np.stack([left, back, up]), k
 
@@ -89,9 +130,12 @@ def main():
     vox = tob(hull.centres())
     cams = {n: [float(x) for x in sol.cams[i]] for i, n in enumerate(sol.names) if np.isfinite(sol.cams[i]).all()}
     st = sol.stations()
+    kind = "winged" if "foot_FL" in sol.points else "long"
     shape = dict(
-        about="Fire dragon frame: origin on the ground midway between the four feet, x = the dragon's left, y = back, "
-              "z = up, metres (snout tip to spade tip = length). A model point m is m @ axes + origin in the eye's space.",
+        kind=kind,
+        about=("Dragon frame: origin on the ground midway between the feet, x = the dragon's left, y = back, z = up, "
+               "metres (snout tip to tail tip = length). A model point m is m @ axes + origin in the eye's space. "
+               "kind: winged (models/dragon.py) or long (models/long_dragon.py)."),
         origin=o.tolist(), axes=(R / k).tolist(), scale=float(k), length=length, lens=sol.lens, pan=bool(sol.pan),
         used=list(sol.used), flagged={n: w for n, w in sol.flagged.items()}, cams=cams,
         stations={n: [round(float(x), 2) for x in st[i]] for i, n in enumerate(sol.names)},

@@ -1,8 +1,13 @@
-"""One command from a drawn turnaround sheet to a gray winged dragon, with the checks run once at the
-end as a quality gate.
+"""One command from a drawn turnaround sheet to a gray dragon, winged (western) or long (Chinese-style),
+with the checks run once at the end as a quality gate.
 
-    python models/make_dragon.py --sheet SHEET.png --example NAME [--length 6.0]
+    python models/make_dragon.py --sheet SHEET.png --example NAME [--length 6.0] [--cut 22]
                                  [--from split|solve|frame|fit|gate] [--rounds 4] [--groups 300]
+
+The kind comes from the marks: foot_FL/FR/HL/HR make a winged dragon (models/dragon.py), the foot
+midpoints foot_F/foot_H a long one (models/long_dragon.py; examples/dragon_storm/landmarks.json says
+how). --cut is how far a pixel must stand out from the backdrop: 22 for the fire dragon, 8 for a pale,
+furry dragon on a light backdrop (the storm dragon). The storm dragon: --length 10 --cut 8.
 
 What it needs:
   SHEET.png                      one image with the dragon drawn 8 times in a row (0, 45, ...
@@ -21,8 +26,10 @@ What it does, in order (each step's output is kept, so --from can start later):
   3. frame   the dragon's frame from the marks (origin between the feet, x its left, y back, z up,
              snout to spade = --length metres) and the strict guide carve: its per-view overlap is the
              sheet's own best (models/fit_dragon.py)
-  4. fit     the dragon template (models/dragon.py: spine, head, horns, spikes, legs, bat wings, spade;
-             its knobs start from the fire dragon's fitted values) fitted to the outlines: coordinate
+  4. fit     the dragon template (winged: models/dragon.py, spine, head, horns, spikes, legs, bat wings,
+             spade, knobs starting from the fire dragon's fitted values; long: models/long_dragon.py,
+             spine, head, antlers, whiskers, beard, fur locks, short legs, tuft, knobs starting from
+             the storm dragon's) fitted to the outlines: coordinate
              rounds, then whole-part moves, inside bounds that keep it a dragon (models/check_dragon.py)
   5. gate    one skin in Blender (wing membranes 3 cm thick shells), its checks (one piece, four feet on
              the ground, mirror images), the outline check, the inside eye and the Deep Detail Check,
@@ -74,12 +81,12 @@ def main():
         print(s, flush=True)
         lines.append(s)
 
-    env = {"OBE_DRAGON_PHOTOS": views}
+    env = {"OBE_DRAGON_PHOTOS": views, "OBE_CUT_THRESH": arg("--cut", os.environ.get("OBE_CUT_THRESH", "22"))}
     if start <= 0:
         sheet = arg("--sheet", None)
         if not sheet:
             raise SystemExit("--sheet is needed for the split step")
-        run([PY, "examples/dragon_fire/split_sheet.py", sheet, views], log)
+        run([PY, "examples/dragon_fire/split_sheet.py", sheet, views], log, env)
     if start <= 1:
         run([PY, "examples/dragon_fire/run_dragon.py", "--photos", views, "--out", ex], log, env)
     if start <= 2:
@@ -87,7 +94,8 @@ def main():
             log, env)
     if start <= 3:
         run([PY, "models/check_dragon.py", "--example", name, "--photos", views, "--out", os.path.join(ex, "fit"),
-             "--fit", arg("--rounds", "4"), "--groups", arg("--groups", "300")], log, env)
+             "--fit", arg("--rounds", "4"), "--groups", arg("--groups", "300")] + (["--full"] if "--full" in sys.argv else []),
+            log, env)
     keep = run([PY, "models/gate_dragon.py", "--example", name, "--photos", views, "--out", os.path.join(ex, "gate"),
                 "--tag", name, "--blend"], log, env)
     short = [ln for ln in keep if ln.startswith(("outline match", "Blender checks"))]

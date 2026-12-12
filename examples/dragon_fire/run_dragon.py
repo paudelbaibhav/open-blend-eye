@@ -24,6 +24,10 @@ import numpy as np  # noqa: E402
 
 from openblendeye import photo_ref, turnaround  # noqa: E402
 
+# how far a pixel must stand out from the backdrop to count as the subject (22 for the fire dragon;
+# a pale, furry subject on a light backdrop needs less: the storm dragon uses 8, the backdrop's noise is about 3)
+CUT_THRESH = float(os.environ.get("OBE_CUT_THRESH", "22"))
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PHOTOS = os.environ.get("OBE_DRAGON_PHOTOS", "/mnt/project-files/open-blend-eye/dragon_fire/views")
 
@@ -77,7 +81,7 @@ def main():
     t = time.perf_counter()
     init_az = [45.0 * i for i in range(len(paths))]
     views = turnaround.load_views(paths, os.path.join(out, "landmarks.json"), names=names,
-                                  key=lambda rgb: turnaround.cut_out(rgb, thresh=22.0))
+                                  key=lambda rgb: turnaround.cut_out(rgb, thresh=CUT_THRESH))
     log(f"{len(views)} views, {sum(len(v.points) for v in views)} marked points")
     el = float(arg("--el", "5"))
     kw = dict(init_el=el, lens=ORTHO_LENS, fit_lens=False, init_dist=ORTHO_LENS / 50.0,

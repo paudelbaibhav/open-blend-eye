@@ -1,0 +1,64 @@
+gray storm dragon: one skin of 1186896 triangles (4 s)
+snout to tail tip 9.87 m along the ground (10.61 m of spine from the head to the tuft), 4.97 m tall to the antler tips, 3.26 m across (antlers and whiskers), skin in 1 piece(s), left/right mirror match 99%
+outline match over 6 views: 75.2% (worst 71.1%); the carved guide 82.1% (worst 76.2%)
+  turn_00 83.6%, turn_01 72.4%, turn_02 74.7%, turn_04 75.6%, turn_06 73.6%, turn_07 71.1%; check only: turn_03 61.5%, turn_05 64.6%
+  turn_00: 1681 spots, 49% matched with confidence
+  turn_01: 2491 spots, 53% matched with confidence
+  turn_02: 3341 spots, 41% matched with confidence
+  turn_04: 1395 spots, 35% matched with confidence
+  turn_06: 3786 spots, 44% matched with confidence
+  turn_07: 2044 spots, 43% matched with confidence
+kept after the cross-check: turn_00 26%, turn_01 19%, turn_02 9%, turn_04 0%, turn_06 0%, turn_07 15%
+
+Inside detail eye
+
+depth tolerance 5.0 cm, a region passes with 70% of its measured spots inside it and a shading match of at least 0.30
+
+region           score  measured  matched  within    median        model  shading  detail  verdict
+head                16       12%     100%     32%   12.7 cm    2.7 cm in     0.07    0.18  wrong bumps and hollows; shading: flatter than the photo
+antler_L            10        7%     100%     14%   31.2 cm   28.6 cm in     0.16    0.28  too little measured; shading: flatter than the photo
+antler_R             0        3%     100%      0%   25.1 cm   24.2 cm in     0.02    0.27  too little measured; shading: flatter than the photo
+whiskers             -  not seen in any photo
+beard                0       12%     100%      2%   28.9 cm  20.6 cm out    -0.07    0.24  too little measured; shading: flatter than the photo
+neck                29       10%     100%     29%   10.5 cm   3.9 cm out     0.41    0.21  model sticks out (too big)
+body                10        3%     100%     10%   21.0 cm   1.7 cm out     0.26    0.15  wrong bumps and hollows; shading: flatter than the photo
+tail                30        0%     100%    100%    4.2 cm    4.2 cm in     0.03    0.19  too little measured; shading: flatter than the photo
+tuft                 0        2%     100%      0%   20.9 cm  20.9 cm out     0.09    0.45  too little measured; shading: flatter than the photo
+mane                 9        3%     100%     16%   13.8 cm    1.8 cm in     0.09    0.21  wrong bumps and hollows; shading: flatter than the photo
+leg_FL               0        6%     100%      3%   16.2 cm    9.7 cm in    -0.10    0.25  too little measured; shading: flatter than the photo
+leg_FR              22       15%     100%     27%   10.9 cm   8.4 cm out     0.19    0.22  model sticks out (too big); shading: flatter than the photo
+leg_HL               6        2%     100%      8%   12.6 cm    5.0 cm in     0.16    0.21  too little measured; shading: flatter than the photo
+leg_HR               0        3%     100%     19%   15.4 cm   3.5 cm out    -0.06    0.22  too little measured; shading: flatter than the photo
+
+measured = share of the region's spots with a depth; matched = share of those from photo matching (the rest from the depth guess); within = share inside the depth tolerance; median = median depth miss; model = median signed miss (out: the model sticks out past the photo's surface, in: it sinks in); shading = fine-detail correlation of photo and lit model; detail = model detail strength / photo detail strength (under 1: flatter than the photo)
+
+  head: 5 views, score 50
+  antler_L: 6 views, score 25
+  antler_R: 6 views, score 25
+  beard: 5 views, score 38
+  front_feet: 6 views, score 31
+  hind_feet: 6 views, score 36
+  tail_and_tuft: 5 views, score 32
+
+Deep Detail Check (each small part zoomed in and scored on its own)
+
+whole outline for comparison: 75.2% overlap
+
+part           score views  shape  slide  detail  verdict (worst first)
+antler_R          25     6    67%     0%    0.17  outline off; detail doesn't match
+antler_L          25     6    70%    27%    0.19  outline off; in the wrong place; detail doesn't match
+front_feet        31     6    76%     0%    0.15  outline off; detail doesn't match
+tail_and_tuft     32     5    74%     0%    0.19  outline off; detail doesn't match
+hind_feet         36     6    78%     0%    0.25  outline off; detail doesn't match
+beard             38     5    88%     0%    0.05  outline off; detail doesn't match
+head              50     5    90%    14%    0.15  outline off; detail doesn't match
+
+score = 100 x shape² x place x (0.5 + 0.5 x detail), median over the views that see the part; passes at 70. shape = local outline overlap round the part; slide = how far the part must move to sit on the photo, as a share of its size; detail = light and dark match inside it.
+
+head: to sit on the photos it would move 14.7 cm (mostly up, to its left, forward)
+antler_L: to sit on the photos it would move 21.3 cm (mostly to its left, up)
+beard: to sit on the photos it would move 0 mm (none)
+hind_feet: to sit on the photos it would move 0 mm (none)
+
+Blender checks: no problems (one skin, four feet on the ground, left and right mirror images)
+whole gate 142 s

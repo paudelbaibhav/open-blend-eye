@@ -392,4 +392,18 @@ python models/make_dragon.py --sheet SHEET.png --example NAME --length 6.0   # a
 
 **Result:** 71.0% outline overlap over 7 views (worst 63.1%) against 80.6% for the carved shape; one skin, no Blender problems; 6.0 m long, 3.19 m tall, wings 3.33 m across. The recipe runs from the sheet to the gate in 4.6 minutes once the points are marked. The drawn views disagree about where the wings point, which caps the match. Every view in [views.png](examples/dragon_fire/pictures/views.png), the rounds in [LOG.md](examples/dragon_fire/LOG.md), and what the build taught in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
 
+## Tenth model: a gray storm dragon (a long, Chinese-style dragon) from a generated sheet
+
+![Gray storm dragon from a generated 8-view sheet](examples/dragon_storm/pictures/preview.png)
+
+A blue serpent-like dragon with no wings: a slender body in a shallow S-wave, four short legs, branching antlers, whiskers, a mane, a beard and a fur tuft on the tail, from an 8-view sheet that an image model drew. Gray only, big shapes only, about 12 m along the body.
+
+It uses a second dragon template, the long kind (`models/long_dragon.py`), picked from the marks, so the fire dragon builds exactly as before. Fur is built from pointed locks rather than round lumps. The next long dragon starts from this one's fitted knobs:
+
+```
+python models/make_dragon.py --sheet SHEET.png --example NAME --length 10 --cut 8 --full   # after marking the points
+```
+
+**Result:** 75.2% outline overlap over 6 views (worst 71.1%) against 82.1% for the carved shape; one skin, no Blender problems, 99% mirror match; 9.9 m snout to tail tip in a straight line, 5.0 m tall to the antler tips. The recipe runs from the sheet to the gate in 10 minutes once the points are marked. The corner views disagree with the side views about how low the back half of the body sits, which caps the match. Every view in [views.png](examples/dragon_storm/pictures/views.png), the rounds in [LOG.md](examples/dragon_storm/LOG.md), and lessons 19 to 28 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

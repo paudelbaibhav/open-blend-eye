@@ -426,6 +426,28 @@ teeth, wing fingers) is out of reach at about 270 pixels a view. Lessons in
 
 ---
 
+## 16. A long-dragon template (the storm dragon)
+
+**What it does:** builds a gray long, serpent-like dragon (Chinese-style, no wings) from a drawn
+8-view sheet with the same steps and gate as the fire dragon. The template is a second kind,
+chosen from the marks (foot midpoints foot_F and foot_H make a long dragon) and recorded in
+shape.json, so the fire dragon builds exactly as before:
+
+1. **The template** (`models/long_dragon.py`): a spine tube through 12 places from the head
+   through an upright neck and a body in a shallow S-wave to the tail; the head (shared with the
+   winged dragon); branching antlers; long whiskers; a short beard; four short legs grown from
+   inside the body; and fur as pointed locks (a mane down the back, a ruff round the head, chest
+   fur, the tail's tuft).
+2. **The frame** (`models/fit_dragon.py`): the dragon's middle plane fitted through every midline
+   mark, tipped so both feet sit on the ground.
+3. **The cut** is a setting: `--cut 8` for a pale, furry dragon on a light backdrop.
+
+**Run it:** `python models/make_dragon.py --sheet SHEET.png --example NAME --length 10 --cut 8
+--full`, after marking the points as `examples/dragon_storm/landmarks.json` does. Lessons 19 to 28
+in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+---
+
 # Part 2: Steps, in order
 
 ## Step 1: the cube (empty canvas eye)
@@ -865,3 +887,37 @@ pictures/deep_detail.png, final_checks.txt, LOG.md, and the eye's contact_sheet.
 cameras_top.png, hull_views.png) and `/mnt/project-files/open-blend-eye/dragon_fire/` (the sheet,
 the views, fire_dragon_views.png, fire_dragon_preview.png, fire_dragon_deep_detail.png, the inside
 eye's sheets, fire_dragon_checks.txt and fire_dragon.blend).
+
+## Step 20: the gray storm dragon from a generated sheet
+
+**Goal:** the second dragon from Baibhav's sheets: a gray, untextured blue storm dragon, a long
+Chinese-style dragon (serpent-like, no wings, a slender body in a level shallow S-wave, four short
+legs with claws, a tail ending in a fur tuft, branching antlers, long whiskers, a bushy mane and a
+short beard, about 12 m long), from his AI-generated 8-view sheet. The fire dragon's template is
+for a winged dragon, so the job was to extend the template to a serpent body without changing the
+fire dragon, then build, check and record the lessons. Big shapes only.
+
+**What happened:** the fire dragon's cut lost the pale fur and antlers, so the cut became a
+setting (8 for this sheet). The feet were marked as one midpoint per pair, since the walking pose
+hides which foot is which. The 360 eye used 6 views and flagged the 135 and 225 degree views
+(drawn too short). The strict carve set the sheet's best at 82.1%. A frame fitted through every
+midline mark replaced the foot line, which had turned the dragon 3 degrees. A new long-dragon
+template (`models/long_dragon.py`) was written and fitted; the winged dragon's spine smoothing
+fought the upright neck and the S-wave, and was loosened there. The fit reached 75.4% and stopped
+(the last round moved 0.1 point); camera nudges gained under a point, so the gap is the drawings
+disagreeing. The first gate passed, but the gray model's fur read as beads and bubbles, so all fur
+became pointed locks and the model was refitted (75.3%). Lessons 19 to 28 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md). The fire dragon's check gives the same 71.1% as before.
+
+**Result:** 75.2% outline over 6 views (worst 71.1%) against the carve's 82.1% (worst 76.2%);
+9.87 m snout to tail tip in a straight line, about 12 m along the body, 4.97 m tall to the antler
+tips; one skin of 1,186,896 triangles, no Blender problems, 99% mirror match. Deep Detail 25 to 50
+(pass 70); the inside eye measured too little. About 40 minutes to the final gate as a learning run; the recipe then
+ran from the sheet to the gate in 10.0 minutes (75.1%). Weak: the corner views want the back half
+lower than the side views do, thin antlers, the tuft reads as a rosette from behind, no fine detail.
+
+**Images:** `examples/dragon_storm/` (pictures/views.png, pictures/preview.png,
+pictures/deep_detail.png, final_checks.txt, LOG.md) and
+`/mnt/project-files/open-blend-eye/dragon_storm/` (the sheet, the views, storm_dragon_views.png,
+storm_dragon_preview.png, storm_dragon_deep_detail.png, the inside eye's sheets,
+storm_dragon_checks.txt and storm_dragon.blend).
