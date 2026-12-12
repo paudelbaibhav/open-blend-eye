@@ -226,3 +226,44 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     Weights are now saved in steps of 1/10000, and the poses the fix doesn't touch score as before.
 53. **A beard hangs from the jaw, not from the throat.** Giving the beard all to Jaw tore the throat
     where it meets the neck (150x on a neck turn). Only the head's share moves to the jaw.
+
+## The clash: two dragons fighting (step 23)
+
+54. **A long dragon flies as a trail.** Posing each of the storm dragon's 28 spine bones by hand for
+    a fight is hopeless. Its head flies a path through a few waypoints and every point of the body
+    sits on the same path, a fixed distance behind the head, the way a kite's tail follows it. On
+    top: a whole-body shift for being knocked back, a neck lunge that fades out within 3.2 m for a
+    bite, a tail flick that fades in over the last 3.5 m, and a slow sideways wave. A dive, a loop
+    or a whip round is then just a path, and the body can never kink.
+55. **Fly the winged dragon about its centre of gravity.** Pose it in its own rest frame (wings,
+    neck, tail, tucked legs), then turn the whole rig about the COG for yaw, pitch and roll and move
+    it so the COG sits on the planned point. Turning about the root (between the feet) swings the
+    body through metres for a few degrees. A standing rig flies upright with its legs hanging; pitch
+    it forward 18 degrees and tuck the legs, or it looks like it is sitting in the air.
+56. **Make a hit touch by sliding along the line of the blow.** Planned positions are never exact:
+    the claw stops 3 m short or passes through. At each hit, find the striker's point nearest the
+    target and move the whole fire dragon along that line until the skins are 2 cm apart (march,
+    then halve the step). Marching along the line between the two bodies' centres never touched:
+    it moved the claw 3 m and still missed by 79 cm. Use about 25,000 of the skin's points, not all.
+57. **A hit's move covers only the frames near it.** Moving every key within 10 frames before and 5
+    after by the hit's move made neighbouring hits move the same keys and left a 6 m jump between
+    two of them (53 m/s). Now each hit moves the keys from 6 frames before to 3 after, and every key
+    between two hits takes a blend of the two moves by time, so the dragon travels from one blow to
+    the next. A big move (3 to 4 m) still means the plan was off; put it back into the plan.
+58. **The solver follows the target.** Lowering the storm dragon's dive to pass further under the
+    fire dragon made the tail hit pull the fire dragon down further (3.5 m to 4.2 m), back into the
+    dive. When a crossing comes from a pose, fix the pose: the fire dragon's head was bent down into
+    the passing body, and rearing it back removed the crossing.
+59. **Check every shown frame for the two skins crossing.** Build a BVH tree of each posed skin and
+    count overlapping triangle pairs on each drawing; where they cross, push the fire dragon out
+    along the average direction from the storm's nearest points and key it again. A push of more
+    than about 0.5 m shows as a pop, so treat a big push as a sign to change the plan.
+60. **Key a long chain on every frame.** The storm dragon keyed every other frame with linear
+    interpolation looked fine on the frames shown, but on the in-between frames its rotations,
+    added up down 28 bones, threw the tail 7 m off the path. The motion eye found it; keying every
+    frame costs a few seconds.
+61. **On twos for the fight, and frame the cut, not the scene.** Rendering every second frame and
+    holding each for two reads as a punchier fight and halves the render. Hits must land on a frame
+    that is shown (odd frames here). Each hit gets two cameras, a wind-up and a strike, aimed at the
+    contact point, placed by angle and distance from it; check each camera against the rock (one
+    sat inside the peak) and keep 9 to 13 m back, or a wing fills the frame.

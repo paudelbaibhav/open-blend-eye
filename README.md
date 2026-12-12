@@ -424,3 +424,15 @@ python models/stare_down.py --fire fire_rig.blend --storm storm_rig.blend --out 
 ```
 
 **Result:** the feet stay 0.6 to 1.2 cm above the rock on every frame the fire dragon stands, with no sliding and nothing through the rock; both wing tips stay in shot 2's frame; the storm dragon floats 13.8 m above the clouds and its head moves 28 cm. The rigs were tested on extreme poses with a new skin check (stretch, squash and crossings, each with the bone that owns it): see [fire_poses.png](examples/dragon_fight/pictures/fire_poses.png), [storm_poses.png](examples/dragon_fight/pictures/storm_poses.png) and lessons 29 to 44 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md). Then the two weak spots were fixed (`models/fix_dragon_rig.py`, lessons 45 to 53): the skin is cut along the lip line with a lining inside, so the fire dragon's roar stretches 1.8x instead of 7.6x and the storm dragon's open jaw 3.7x instead of 6.0x, and the fire dragon's fingers and membranes are built again as clean pieces, so a spread wing stretches 2.8x instead of 6.0x and the skin crosses itself 883 times instead of about 7,400. The feet checks still pass.
+
+## Beat 2 blocked: the clash
+
+![Contact sheet of the clash blocking](examples/dragon_fight/pictures/clash_contact.png)
+
+The next 8 seconds of the fight (shots 4 to 7) are blocked on twos: the fire dragon leaps off the peak, the storm dragon surges across the gap, they meet, trade six blows (claw rake, bite, a tail flick from below, a tail slam, a bite, a claw rake), clash once more and are thrown apart; the fire dragon lands back on the peak breathing hard.
+
+```
+python models/clash.py --fire fire_rig.blend --storm storm_rig.blend --out clash --render
+```
+
+**Result:** all seven hits touch (0.2 to 2.0 cm between the skins), the two skins never cross on any frame shown, nothing goes through the rock, and the fire dragon's feet sit 0.6 to 1.2 cm above the rock on take-off and landing. The long dragon flies as a trail (its body follows its head's path), and each hit slides the fire dragon along the line of the blow until it touches. The checks are in [clash_checks.txt](examples/dragon_fight/clash_checks.txt), the rough spots in step 23 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), and lessons 54 to 61 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).

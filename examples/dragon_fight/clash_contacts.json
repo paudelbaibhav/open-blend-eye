@@ -1,0 +1,128 @@
+[
+ {
+  "frame": 203,
+  "hit": "fire_claw_R",
+  "planned_gap_m": 2.965,
+  "moved_m": 2.959,
+  "move": [
+   -1.184,
+   -1.843,
+   1.988
+  ],
+  "gap_m": 0.0058,
+  "fire_part": "Front_Toes.R",
+  "contact": [
+   -0.762,
+   -13.741,
+   32.909
+  ]
+ },
+ {
+  "frame": 219,
+  "hit": "storm_bite",
+  "planned_gap_m": 0.001,
+  "moved_m": 1.337,
+  "move": [
+   -0.76,
+   0.99,
+   0.479
+  ],
+  "gap_m": 0.0047,
+  "fire_part": "Chest",
+  "contact": [
+   -0.081,
+   -10.144,
+   32.963
+  ]
+ },
+ {
+  "frame": 237,
+  "hit": "storm_tail",
+  "planned_gap_m": 3.55,
+  "moved_m": 3.53,
+  "move": [
+   2.742,
+   -1.016,
+   -1.977
+  ],
+  "gap_m": 0.0202,
+  "fire_part": "Front_Upper.L",
+  "contact": [
+   3.25,
+   -11.667,
+   30.519
+  ]
+ },
+ {
+  "frame": 251,
+  "hit": "fire_tail",
+  "planned_gap_m": 4.299,
+  "moved_m": 4.287,
+  "move": [
+   -2.919,
+   1.827,
+   -2.554
+  ],
+  "gap_m": 0.0118,
+  "fire_part": "Tail7",
+  "contact": [
+   -4.919,
+   -10.014,
+   29.737
+  ]
+ },
+ {
+  "frame": 267,
+  "hit": "fire_bite",
+  "planned_gap_m": 1.02,
+  "moved_m": 0.547,
+  "move": [
+   0.151,
+   -0.523,
+   0.052
+  ],
+  "gap_m": 0.0193,
+  "fire_part": "Head",
+  "contact": [
+   -1.43,
+   -14.607,
+   33.424
+  ]
+ },
+ {
+  "frame": 283,
+  "hit": "storm_claw",
+  "planned_gap_m": 2.562,
+  "moved_m": 1.394,
+  "move": [
+   -0.666,
+   -1.168,
+   -0.368
+  ],
+  "gap_m": 0.0158,
+  "fire_part": "Head",
+  "contact": [
+   -0.883,
+   -13.721,
+   33.641
+  ]
+ },
+ {
+  "frame": 293,
+  "hit": "clash",
+  "planned_gap_m": 0.001,
+  "moved_m": 3.044,
+  "move": [
+   2.326,
+   -1.546,
+   1.21
+  ],
+  "gap_m": 0.0038,
+  "fire_part": "Wing_F2b.R",
+  "contact": [
+   -0.3,
+   -12.702,
+   33.782
+  ]
+ }
+]

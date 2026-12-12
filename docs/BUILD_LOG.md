@@ -1038,3 +1038,51 @@ stare_down_contact.png, fire_poses.png, storm_poses.png) and
 `/mnt/project-files/open-blend-eye/dragon_fight/` (new rigs, stare_down_preview.mp4 and
 stare_down_contact.png, with the earlier versions kept as *_before for comparison).
 
+
+## Step 23: beat 2 blocked, the clash
+
+**Goal:** block out beat 2 of the dragon fight (6 to 14 s, shots 4 to 7: launch, first impact, the
+flurry, break apart) as a rough gray preview, the same way as the stare-down, with the same kind
+of checks: feet on the rock, hits that touch, nothing through the rock or through each other, no
+sliding. Blocking only: no detail, no effects, no beat 3. The wing and mouth fixes stay as they
+are.
+
+**What happened:** a new script, `models/clash.py`, builds the stare-down and carries on from its
+last frame, so both beats are one timeline (frames 1 to 336). The fight is on twos: 96 drawings,
+each shown for two frames. The fire dragon flies by turning its whole rig about its centre of
+gravity, with wing beats, a leg tuck and neck, tail, jaw and claw poses on top. The long storm
+dragon flies as a trail: its head flies a path and the body follows the same path behind it, with
+a whole-body shift for knock-backs, a neck lunge for bites, a tail flick and a slow wave. The
+flurry is six hits, each a wind-up cut and a strike cut of 8 frames, then one last clash.
+At each hit the script reads both skins and slides the fire dragon along the line of the blow
+until they are 2 cm apart, so a claw lands on the body instead of missing or passing through.
+Then every shown frame is checked for the two skins crossing, and the fire dragon is pushed out
+where they do. Four full runs (about 25 minutes each with the render) fixed what the checks and
+the frames showed: the dive cut through the fire dragon (its head was bent down into the passing
+body, so it now rears its head back), a 6 m jump between two hits (each hit's move now covers only
+the frames close to it and the frames between hits blend from one move to the next), a camera
+that sat inside the peak, cameras too close on the tail slam and the clash, and the storm dragon's
+body bowing off its path on the in-between frames (it is now keyed on every frame). Lessons 54 to
+61 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Result:** all seven hits touch, with 0.2 to 2.0 cm between the skins at the moment of the hit
+(claw rake, bite, tail flick from below, tail slam, bite, claw rake, clash). On the 96 shown frames
+the two skins never cross, neither dragon goes through the rock, and the storm dragon stays at
+least 11.6 m above the clouds. On take-off and landing the fire dragon's feet sit 0.6 to 1.2 cm
+above the rock. About 2 hours 40 minutes.
+Weak: the hit solve moved the fire dragon 3 to 4.3 m from where it was planned on four of the
+seven hits, so its path in the flurry is the solver's more than a choice; the last clash had to
+be pushed 1.9 m apart on the clash frame to stop the wings crossing, so it reads as a near miss;
+the first impact is a wide two-shot and the dragons don't read as face to face; in flight the
+fire dragon's skin crosses itself about 7,000 times at the key poses (1,500 standing), mostly
+where the wings fold against the body and the tucked legs; the storm dragon's legs snap into
+their tuck at the launch (about 2 m in one drawing, frames 153 and 159) and its whiskers whip at
+the dive (frame 231); the fire dragon jumps about 0.6 m on frame 235 where it was pushed off the
+dive; the motion eye's one foot slide (frames 253 to 254) is the fire dragon in the air at the
+height of the rock top, not a real slide; the storm dragon is small and far in the last shot; no effects, so the breath, bites and
+impacts read only from the poses.
+
+**Images:** `examples/dragon_fight/pictures/clash_contact.png` and
+`/mnt/project-files/open-blend-eye/dragon_fight/` (clash_preview.mp4, fight_beats_1_2.mp4 with
+both beats as one 14 s video, dragon_fight.blend, clash_contact.png, clash_checks.txt,
+contacts.json, clash_motion_report.txt and clash_speed_graph.png).
