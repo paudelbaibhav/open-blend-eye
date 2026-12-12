@@ -586,7 +586,8 @@ planted errors, then measure the gray lion with it (no fixes).
 
 **Result on the gray lion:** The camera tune-up took the cameras from 2.6 px off to 0.4 px (1602 matches), and the model's outline match rose from 86.8% to 88.7% with them. With 2 cm as the bar, no region passes. Scores: hind legs 28, front legs 23, belly 17, mane 12, tail 5, back and flanks 3, face 2 (30% to 50% of each region measured). The model sticks out past the bronze's surface on the back and flanks by about 9.7 cm (median), likely because only the photos from the front and from behind show the body's width in outline and the one from behind was left out; the tail by 4.8 cm, the belly 4.2 cm, the mane and hind legs 2.2 cm, the front legs 9 mm. The face has wrong bumps and hollows (median miss 5.8 cm). Every region's shading is flatter than the photo (match 0.00 to 0.22): the bronze's carved folds, muscles and mane locks are missing from the gray model, though the patina's stains also pull these numbers down. The mane's clumps are the right size (about 11 cm on both), but its streaks run across the photo's (agreement -0.17).
 
-**Images:** `examples/inside_eye/` and `/mnt/project-files/open-blend-eye/animal/inside_eye/`
+**Commit:** 7240457 (with step 15), on `claude/project-thread-ekydb5`. **Images:**
+`examples/inside_eye/` and `/mnt/project-files/open-blend-eye/animal/inside_eye/`
 (inside_eye_depth.png, inside_eye_regions.png, inside_eye_shading.png).
 
 ## Step 15: the Deep Detail Check
@@ -605,5 +606,5 @@ to 85, worst first.
 
 **Result on the lion:** Every part is below the pass mark of 70: back left paw 37, face 38, back right paw 39, front left paw 41, front right paw 49. All five have the outline off in close-up (80% to 87% local overlap, against 88.7% for the whole lion) and light and dark that don't match (the gray face's built features against the bronze's, and paws in the plate's shadow, where the photos show little). The back left paw is also in the wrong place: it would move about 1.9 cm up, to its left and back to sit on the photos.
 
-**Images:** `examples/inside_eye/deep_detail.png` and the same in
+**Commit:** 7240457. **Images:** `examples/inside_eye/deep_detail.png` and the same in
 `/mnt/project-files/open-blend-eye/animal/inside_eye/`.
