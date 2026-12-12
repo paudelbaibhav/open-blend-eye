@@ -1,0 +1,26 @@
+12 views, 52 marked points
+left out turn_06: only 2 marked point(s)
+direction +: median view error 11.12 px
+direction -: median view error 8.57 px
+lens 50.0 mm, 11 of 12 views used
+flagged turn_00: on its own its outline would cut away 41% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong
+flagged turn_07: on its own its outline would cut away 6% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong
+flagged turn_11: on its own its outline would cut away 13% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong
+carved shape: 213496 cubes of 0.0032 (no real size given), outline overlap 79.6% on average, worst 64.0%
+solve and carve 28.8 s
+
+view     turn  height  tilt  dist   miss px  points  overlap  lone cut  note
+turn_00      0     6.5  -0.1  0.96      1.6       5      41%     41.0%  on its own its outline would cut away 41% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong
+turn_01    320     6.5  -0.6  1.17      2.5       4      68%     13.7%  
+turn_02    308     5.1  -1.1  0.96      1.8       4      83%      4.5%  
+turn_03    280     5.8  -1.0  1.03     13.1       5      80%      1.8%  
+turn_04    243     4.1   1.5  1.02      3.9       5      90%      1.4%  
+turn_05    233     4.5   2.4  1.04      3.3       5      85%      2.5%  
+turn_06    212     5.7  -0.0  1.42      0.0       2      34%         -  only 2 marked points: left out of the solve and the carve; its camera comes from those points with the height and tilt of the others
+turn_07    246     7.0  -0.0  1.52     11.9       4      48%      5.6%  on its own its outline would cut away 6% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong
+turn_08    241     5.9   1.0  1.29     16.2       4      64%      3.8%  
+turn_09    119     4.7  -1.0  1.04     11.9       6      85%      1.7%  
+turn_10     61     4.9   0.7  1.02     14.1       4      81%      4.0%  
+turn_11     50     4.1   1.0  0.93      8.6       4      58%     13.4%  on its own its outline would cut away 13% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong
+
+lens 50.0 mm; outline overlap over the views used: mean 79.6%, worst 64.0%

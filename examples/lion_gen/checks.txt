@@ -1,0 +1,38 @@
+Gray lion from the generated sheet check: 0 problem(s)
+
+- none
+
+Passed and measured:
+- turn_01: outline overlap 71.6% (photo missed 25%, model extra 6%)
+- turn_02: outline overlap 87.6% (photo missed 3%, model extra 10%)
+- turn_03: outline overlap 79.8% (photo missed 15%, model extra 7%)
+- turn_04: outline overlap 87.5% (photo missed 4%, model extra 9%)
+- turn_05: outline overlap 86.8% (photo missed 5%, model extra 9%)
+- turn_08: outline overlap 63.3% (photo missed 31%, model extra 12%)
+- turn_09: outline overlap 84.5% (photo missed 7%, model extra 10%)
+- turn_10: outline overlap 77.3% (photo missed 14%, model extra 11%)
+- turn_00: outline overlap 85.9% (photo missed 6%, model extra 9%)
+- turn_06: outline overlap 36.0% (photo missed 48%, model extra 46%) (check only: the eye flagged this view)
+- turn_07: outline overlap 47.9% (photo missed 48%, model extra 14%) (check only: the eye flagged this view)
+- turn_11: outline overlap 72.5% (photo missed 8%, model extra 23%) (check only: the eye flagged this view)
+- the bar is the guide shape's own match (the most these views agree with each other): mean 78.8%, worst 61.4%; the bronze lion's photo bar would be 85% / 75%
+- view match over the 9 used views: mean 80.5%, worst 63.3% (needs 78.8% / 61.4%)
+- all 3 attachments touch (the tail and both eyes in the body)
+- no pokes between parts that should only lie side by side (6 pairs checked)
+- all 4 parts join into one piece
+- the front legs stand apart all the way down: at least 66 mm between them
+- the hind legs stand apart all the way down: at least 205 mm between them
+- all four paws stand on the plate, none sinks in: sole points lying on it FL 861, FR 867, HL 853, HR 871
+- the tail hangs clear of the hind legs and paws: closest 17 mm
+- fore legs: left and right agree within 0.00 mm (allowed 0.5), built square on the midline
+- hind legs: left and right agree within 0.00 mm (allowed 0.5), built square on the midline with the tail in the middle (it hangs a little to one side in the photos, and the haunches leave it room)
+- nose tip to tail root along the spine: 195.0 cm
+- nose tip to the end of the tail tuft (straight): 212.6 cm
+- height at the shoulder (top of the mane): 151.1 cm
+- height at the middle of the back: 124.7 cm
+- head top above the ground: 153.5 cm
+- widest across: 82.8 cm
+- front paw length: 27.8 cm
+- head turned 1 deg to its right as the views show, so the head is not mirrored
+
+4 parts, scale 3.4783 m per eye unit, whole check 311 s.

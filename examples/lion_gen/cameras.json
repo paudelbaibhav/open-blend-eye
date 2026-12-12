@@ -1,0 +1,474 @@
+{
+ "lens_mm": 50.0,
+ "scale_m_per_unit": 1.0,
+ "framing": "pan",
+ "views": {
+  "turn_00": {
+   "azimuth": -3.4268728433449827,
+   "elevation": 3.8134119414199144,
+   "roll": -0.12316764643717959,
+   "distance": 1.0411112449436157,
+   "shift_x": -0.003730719362712637,
+   "shift_y": 0.005278231281288572,
+   "error_px": {
+    "rms": 1.6208278168312678,
+    "max": 2.49351820759289,
+    "n": 5,
+    "per_point": {
+     "paw_FR": 2.49351820759289,
+     "paw_FL": 2.332513594417676,
+     "nose": 0.7996653569259292,
+     "eye_R": 0.796642017223922,
+     "eye_L": 0.4506197428602891
+    }
+   },
+   "flagged": "on its own its outline would cut away 41% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong",
+   "note": null,
+   "used": false
+  },
+  "turn_01": {
+   "azimuth": -41.529656401026564,
+   "elevation": 2.9954349550702393,
+   "roll": -0.5695417433274027,
+   "distance": 1.2318300863876699,
+   "shift_x": 0.001709592116809938,
+   "shift_y": 0.028170523218391398,
+   "error_px": {
+    "rms": 2.4877447819002,
+    "max": 3.400924402555603,
+    "n": 4,
+    "per_point": {
+     "paw_HR": 1.5191165757318426,
+     "paw_HL": 1.7387988080026853,
+     "paw_FR": 3.400924402555603,
+     "paw_FL": 2.803225489006139
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_02": {
+   "azimuth": -51.86219081504504,
+   "elevation": 2.5423981178614206,
+   "roll": -1.1041150407913032,
+   "distance": 1.0151792957673675,
+   "shift_x": 0.00031839920786840876,
+   "shift_y": 0.006190452443585823,
+   "error_px": {
+    "rms": 1.823283957145094,
+    "max": 2.599472551015974,
+    "n": 4,
+    "per_point": {
+     "paw_HR": 0.9139492170696529,
+     "paw_HL": 2.3503310465475526,
+     "paw_FR": 2.599472551015974,
+     "paw_FL": 0.4252538186749779
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_03": {
+   "azimuth": -78.6052804956433,
+   "elevation": 3.398812293843555,
+   "roll": -1.0133760501322486,
+   "distance": 1.0530701025862685,
+   "shift_x": -0.0011972439901178729,
+   "shift_y": 0.0074651120035748334,
+   "error_px": {
+    "rms": 13.101380526125476,
+    "max": 29.022135453561255,
+    "n": 5,
+    "per_point": {
+     "paw_HR": 29.022135453561255,
+     "paw_HL": 1.8613815127012867,
+     "paw_FR": 3.1399114538266937,
+     "nose": 1.33615855334707,
+     "eye_R": 0.9150996740581725
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_04": {
+   "azimuth": -116.11368225272206,
+   "elevation": 2.11933740443216,
+   "roll": 1.546277706513702,
+   "distance": 0.9918189976769715,
+   "shift_x": 0.004925986811477482,
+   "shift_y": 0.0016716199136586085,
+   "error_px": {
+    "rms": 3.92077362477016,
+    "max": 6.052571193765971,
+    "n": 5,
+    "per_point": {
+     "paw_HL": 2.0702957249955873,
+     "paw_HR": 6.052571193765971,
+     "paw_FL": 5.705779405784413,
+     "paw_FR": 1.2632786095703588,
+     "nose": 1.3382059505377062
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_05": {
+   "azimuth": -126.74176823610097,
+   "elevation": 2.6599068557364567,
+   "roll": 2.39279224868821,
+   "distance": 0.9983419432693937,
+   "shift_x": -0.001460758706694358,
+   "shift_y": 0.0011764246984267836,
+   "error_px": {
+    "rms": 3.31228960675203,
+    "max": 5.338704207260373,
+    "n": 5,
+    "per_point": {
+     "paw_HL": 1.4757741182913018,
+     "paw_HR": 3.614225675037441,
+     "paw_FL": 5.338704207260373,
+     "paw_FR": 2.322969216928925,
+     "nose": 2.391197842348118
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_06": {
+   "azimuth": -148.58341186565207,
+   "elevation": 2.8301688068840454,
+   "roll": -0.0009395938957061144,
+   "distance": 1.3538493014032726,
+   "shift_x": -0.01969453565567188,
+   "shift_y": 0.029630956439489407,
+   "error_px": {
+    "rms": 0.00279428738957039,
+    "max": 0.0034354023103145815,
+    "n": 2,
+    "per_point": {
+     "paw_HL": 0.0034354023103145815,
+     "paw_HR": 0.0019529708132251873
+    }
+   },
+   "flagged": "only 2 marked points: left out of the solve and the carve; its camera comes from those points with the height and tilt of the others",
+   "note": null,
+   "used": false
+  },
+  "turn_07": {
+   "azimuth": -113.91580534277746,
+   "elevation": 3.564985016639754,
+   "roll": -0.011278678477082313,
+   "distance": 1.4886396361649903,
+   "shift_x": -0.00885570689855291,
+   "shift_y": 0.03940897488693599,
+   "error_px": {
+    "rms": 11.882426203072164,
+    "max": 23.434945792651188,
+    "n": 4,
+    "per_point": {
+     "paw_HL": 1.8189820319700534,
+     "paw_HR": 1.7604099536826399,
+     "paw_FL": 23.434945792651188,
+     "paw_FR": 3.0271747131061755
+    }
+   },
+   "flagged": "on its own its outline would cut away 6% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong",
+   "note": null,
+   "used": false
+  },
+  "turn_08": {
+   "azimuth": -118.61653034068298,
+   "elevation": 2.9910890914769324,
+   "roll": 1.0366262477884964,
+   "distance": 1.252607690261374,
+   "shift_x": -0.01006333435601345,
+   "shift_y": 0.026033201586789474,
+   "error_px": {
+    "rms": 16.209842967725553,
+    "max": 32.215700616752564,
+    "n": 4,
+    "per_point": {
+     "paw_HL": 1.0259600029561209,
+     "paw_HR": 2.084680240698103,
+     "paw_FL": 32.215700616752564,
+     "paw_FR": 2.7903735039295863
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_09": {
+   "azimuth": -248.20536055000386,
+   "elevation": 2.613656723534831,
+   "roll": -0.9925619814510521,
+   "distance": 0.9976506316331347,
+   "shift_x": -0.003936896001745869,
+   "shift_y": 0.006242138237219309,
+   "error_px": {
+    "rms": 11.875865813317926,
+    "max": 24.438408217676166,
+    "n": 6,
+    "per_point": {
+     "paw_FL": 6.9644861292146,
+     "paw_FR": 24.438408217676166,
+     "paw_HL": 13.5840336263584,
+     "paw_HR": 3.6464372899020097,
+     "nose": 1.53507689396645,
+     "eye_L": 0.546199685264359
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_10": {
+   "azimuth": -305.7662424959002,
+   "elevation": 2.4270361255464734,
+   "roll": 0.7133198090499104,
+   "distance": 1.0558950233500002,
+   "shift_x": -0.002238821190223756,
+   "shift_y": 0.007709047821048114,
+   "error_px": {
+    "rms": 14.051817005319773,
+    "max": 23.247891199189837,
+    "n": 4,
+    "per_point": {
+     "paw_FR": 2.4140594184363935,
+     "paw_FL": 5.64119267833046,
+     "paw_HR": 14.549881844359316,
+     "paw_HL": 23.247891199189837
+    }
+   },
+   "flagged": null,
+   "note": null,
+   "used": true
+  },
+  "turn_11": {
+   "azimuth": -316.2909475952549,
+   "elevation": 2.006124639914933,
+   "roll": 0.9806272529708747,
+   "distance": 0.973279518871685,
+   "shift_x": -0.009233433961449438,
+   "shift_y": -0.001740019298313518,
+   "error_px": {
+    "rms": 8.568655306299096,
+    "max": 15.726737111063178,
+    "n": 4,
+    "per_point": {
+     "paw_FR": 1.3997130602680257,
+     "paw_FL": 6.646683851459588,
+     "paw_HR": 15.726737111063178,
+     "paw_HL": 0.46856376283298934
+    }
+   },
+   "flagged": "on its own its outline would cut away 13% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong",
+   "note": null,
+   "used": false
+  }
+ },
+ "stations": {
+  "turn_00": {
+   "turn_deg": 0.0,
+   "height_deg": 6.457623137257961,
+   "distance": 0.9642922411222631,
+   "tilt_deg": -0.12316764643717959
+  },
+  "turn_01": {
+   "turn_deg": 319.6860999812135,
+   "height_deg": 6.513867444497588,
+   "distance": 1.169933266604484,
+   "tilt_deg": -0.5695417433274027
+  },
+  "turn_02": {
+   "turn_deg": 308.11248984271333,
+   "height_deg": 5.071984607852606,
+   "distance": 0.9617096613801931,
+   "tilt_deg": -1.1041150407913032
+  },
+  "turn_03": {
+   "turn_deg": 280.3963100665258,
+   "height_deg": 5.7805053674878675,
+   "distance": 1.032784291022384,
+   "tilt_deg": -1.0133760501322486
+  },
+  "turn_04": {
+   "turn_deg": 243.17897607779707,
+   "height_deg": 4.051239131665494,
+   "distance": 1.0217572159796322,
+   "tilt_deg": 1.546277706513702
+  },
+  "turn_05": {
+   "turn_deg": 232.610218078626,
+   "height_deg": 4.466791548594443,
+   "distance": 1.0421139358042997,
+   "tilt_deg": 2.39279224868821
+  },
+  "turn_06": {
+   "turn_deg": 211.59857318307195,
+   "height_deg": 5.676260794667392,
+   "distance": 1.421873159081434,
+   "tilt_deg": -0.0009395938957061144
+  },
+  "turn_07": {
+   "turn_deg": 245.95936493830553,
+   "height_deg": 6.9902938122243965,
+   "distance": 1.5187902501793782,
+   "tilt_deg": -0.011278678477082313
+  },
+  "turn_08": {
+   "turn_deg": 240.7444893337295,
+   "height_deg": 5.8564240126916385,
+   "distance": 1.2879087876488184,
+   "tilt_deg": 1.0366262477884964
+  },
+  "turn_09": {
+   "turn_deg": 118.77149837405324,
+   "height_deg": 4.709413506011181,
+   "distance": 1.0413998331078147,
+   "tilt_deg": -0.9925619814510521
+  },
+  "turn_10": {
+   "turn_deg": 61.3983528516075,
+   "height_deg": 4.854738849777312,
+   "distance": 1.0225234998242356,
+   "tilt_deg": 0.7133198090499104
+  },
+  "turn_11": {
+   "turn_deg": 50.360476297513294,
+   "height_deg": 4.0823883177620655,
+   "distance": 0.9263027326607959,
+   "tilt_deg": 0.9806272529708747
+  }
+ },
+ "points": {
+  "eye_L": [
+   0.004288030177970072,
+   -0.1684285734450851,
+   0.08469710816853435
+  ],
+  "eye_R": [
+   -0.026418153482947293,
+   -0.17448079832225047,
+   0.08439012909669102
+  ],
+  "nose": [
+   -0.012206508351210106,
+   -0.19564536303923816,
+   0.0623439921183295
+  ],
+  "paw_FL": [
+   0.016444823717111565,
+   -0.08804086687008264,
+   -0.11844820559432619
+  ],
+  "paw_FR": [
+   -0.03449487115069754,
+   -0.09029333954126775,
+   -0.11689624536549648
+  ],
+  "paw_HL": [
+   0.027424545913722426,
+   0.07757533514129912,
+   -0.11978278929485063
+  ],
+  "paw_HR": [
+   -0.04904013655332547,
+   0.0808630422175918,
+   -0.11233895616935972
+  ]
+ },
+ "log": [
+  "left out turn_06: only 2 marked point(s)",
+  "direction +: median view error 11.12 px",
+  "direction -: median view error 8.57 px",
+  "lens 50.0 mm, 11 of 12 views used",
+  "flagged turn_00: on its own its outline would cut away 41% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong",
+  "flagged turn_07: on its own its outline would cut away 6% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong",
+  "flagged turn_11: on its own its outline would cut away 13% of the shape that all the other views keep (a typical view 1.8%): the subject moved or its outline is wrong",
+  "carved shape: 213496 cubes of 0.0032 (no real size given), outline overlap 79.6% on average, worst 64.0%"
+ ],
+ "scores": {
+  "turn_00": {
+   "overlap": 0.41187663857018014,
+   "photo_missed": 0.011535078817400717,
+   "model_extra": 0.5861341264782948,
+   "lone_cut": 0.40977105694495847
+  },
+  "turn_01": {
+   "overlap": 0.678117186650723,
+   "photo_missed": 0.174387209487003,
+   "model_extra": 0.20851625345750754,
+   "lone_cut": 0.1367308809837725
+  },
+  "turn_02": {
+   "overlap": 0.8266854990583804,
+   "photo_missed": 0.0074615054152440815,
+   "model_extra": 0.16814477923062346,
+   "lone_cut": 0.04513956147640858
+  },
+  "turn_03": {
+   "overlap": 0.8030812885388435,
+   "photo_missed": 0.1025672297091286,
+   "model_extra": 0.11575974845286495,
+   "lone_cut": 0.017877115916944207
+  },
+  "turn_04": {
+   "overlap": 0.9025407140620106,
+   "photo_missed": 0.018686019537318833,
+   "model_extra": 0.08167695678151762,
+   "lone_cut": 0.01407799446378025
+  },
+  "turn_05": {
+   "overlap": 0.8509091610265903,
+   "photo_missed": 0.018461264707844927,
+   "model_extra": 0.1352511218671004,
+   "lone_cut": 0.024563069790111036
+  },
+  "turn_06": {
+   "overlap": 0.3421784576735005,
+   "photo_missed": 0.34259857789269554,
+   "model_extra": 0.5835608211399869,
+   "lone_cut": null
+  },
+  "turn_07": {
+   "overlap": 0.4832512193310391,
+   "photo_missed": 0.46798768023113196,
+   "model_extra": 0.159424658714095,
+   "lone_cut": 0.055630669758518325
+  },
+  "turn_08": {
+   "overlap": 0.6395637198622274,
+   "photo_missed": 0.29575221238938054,
+   "model_extra": 0.12557686874077795,
+   "lone_cut": 0.03840361916306854
+  },
+  "turn_09": {
+   "overlap": 0.8543512837991366,
+   "photo_missed": 0.015470553579611163,
+   "model_extra": 0.1340229929178742,
+   "lone_cut": 0.01748345695058018
+  },
+  "turn_10": {
+   "overlap": 0.8119703878745361,
+   "photo_missed": 0.03423288904503634,
+   "model_extra": 0.16396745742092458,
+   "lone_cut": 0.03976580415778851
+  },
+  "turn_11": {
+   "overlap": 0.5849663023163618,
+   "photo_missed": 0.02614086366207807,
+   "model_extra": 0.40570203829169005,
+   "lone_cut": 0.1340423442681149
+  }
+ },
+ "totals": {
+  "mean_overlap": 0.795902405109056,
+  "min_overlap": 0.6395637198622274
+ }
+}

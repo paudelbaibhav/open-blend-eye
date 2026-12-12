@@ -1,6 +1,11 @@
 """Build the gray lion, hold it against all the photos and run the eye's checks.
 
-    python models/check_lion.py [--out out/lion_check] [--fit [rounds]] [--params examples/lion/params.json]
+    python models/check_lion.py [--example lion|lion_gen] [--out out/lion_check] [--fit [rounds]] [--params ...]
+
+--example lion_gen checks the lion built from Baibhav's generated turnaround sheet instead
+(examples/lion_gen, models/fit_lion_gen.py): the same checks on plain ground (no stone block, no
+plate to leave out), against the 9 views of its guide shape, with turn_06, turn_07 and turn_11
+(flagged by the eye) as checks only, and its own knob limits (a taller lion with longer legs).
 
 What it checks
 - Outline match per photo: the model is projected through each photo's solved camera (from the
@@ -44,8 +49,14 @@ import lion  # noqa: E402
 from openblendeye import turnaround as ta  # noqa: E402
 
 T0 = time.perf_counter()
+EXAMPLE = "lion"
 PARAMS = os.path.join(ROOT, "examples", "lion", "params.json")
 SIZE = (705, 699)
+CHECK = ("turn_07",)
+LOADER = "fit_lion"
+PREFIX = "lion"
+WORD = "photos"
+TITLE = "Gray lion"
 MATCH_MEAN, MATCH_MIN = 0.85, 0.75
 TOUCH_MM, SINK_MM = 0.5, 0.5
 
@@ -74,6 +85,48 @@ KNOBS = {
 }
 
 
+# the lion from the generated sheet: a taller lion on longer legs, the paws further apart, a bigger
+# head; the same knobs with limits around its own numbers, and the leg tops as knobs too
+KNOBS_GEN = dict(KNOBS)
+KNOBS_GEN.update({
+    "pull_top": (0.003, -0.01, 0.05), "pull_side": (0.003, -0.01, 0.05), "pull_bot": (0.003, -0.01, 0.05),
+    "pull_top2": (0.003, -0.01, 0.05), "pull_side2": (0.003, -0.01, 0.05), "pull_bot2": (0.003, -0.01, 0.05),
+    "head_c.0": (0.005, -0.06, 0.01), "head_c.1": (0.005, -0.29, -0.21), "head_c.2": (0.005, 0.31, 0.40),
+    "head_yaw": (4, -30, 20), "head_pitch": (4, -10, 30),
+    "skull_f": (0.004, 0.035, 0.075), "skull_b": (0.004, 0.035, 0.075), "skull_w": (0.004, 0.035, 0.075),
+    "skull_t": (0.004, 0.032, 0.068), "skull_d": (0.004, 0.03, 0.065),
+    "muz_f": (0.004, 0.025, 0.065), "muz_d": (0.004, 0.006, 0.04), "muz_len": (0.004, 0.022, 0.05),
+    "muz_w": (0.003, 0.022, 0.045), "muz_h": (0.003, 0.02, 0.042),
+    "chin_d": (0.004, 0.035, 0.07), "chin_w": (0.003, 0.016, 0.036), "face_pull": (0.004, 0.0, 0.05),
+    "fore_x0": (0.004, -0.03, 0.03), "fore_dx": (0.003, 0.040, 0.060), "fore_y": (0.005, -0.18, -0.11),
+    "elbow.0": (0.005, -0.16, -0.08), "elbow.1": (0.006, 0.12, 0.23), "wrist.0": (0.005, -0.17, -0.10),
+    "wrist.1": (0.006, 0.04, 0.11), "fore_r": (0.002, 0.016, 0.030), "fore_top": (0.006, 0.24, 0.33),
+    "hind_x0": (0.004, -0.03, 0.03), "hind_dx": (0.003, 0.060, 0.080), "hind_y": (0.005, 0.12, 0.19),
+    "knee.0": (0.006, 0.05, 0.15), "knee.1": (0.006, 0.13, 0.23), "hock.0": (0.005, 0.15, 0.23),
+    "hock.1": (0.006, 0.05, 0.13), "hind_r": (0.002, 0.016, 0.034), "haunch": (0.004, 0.04, 0.08),
+    "hind_top.0": (0.006, 0.09, 0.16), "hind_top.1": (0.006, 0.22, 0.27),
+    "paw_len": (0.003, 0.02, 0.04), "paw_w": (0.002, 0.014, 0.03), "paw_h": (0.002, 0.012, 0.026),
+    "tail_x": (0.005, -0.04, 0.04), "tail_root.0": (0.006, 0.17, 0.23), "tail_root.1": (0.006, 0.24, 0.32),
+    "tail_hang.0": (0.006, 0.19, 0.27), "tail_hang.1": (0.006, 0.2, 0.29), "tail_hang.2": (0.006, 0.2, 0.30),
+    "tuft.0": (0.006, 0.23, 0.33), "tuft.1": (0.005, 0.04, 0.12), "tail_r": (0.001, 0.006, 0.014),
+    "tuft_r": (0.002, 0.008, 0.022),
+    "k_side": (0.03, 0.6, 1.15), "k_back": (0.03, 0.6, 1.15), "k_belly": (0.03, 0.6, 1.15),
+    "k_side2": (0.03, 0.6, 1.15), "k_back2": (0.03, 0.6, 1.15), "k_belly2": (0.03, 0.6, 1.15),
+    "rump_ext": (0.005, 0.01, 0.06),
+})
+
+
+def configure(example):
+    """Switch every setting to one example: "lion" (the bronze, the default) or "lion_gen"."""
+    global EXAMPLE, PARAMS, SIZE, CHECK, LOADER, PREFIX, WORD, TITLE, KNOBS
+    EXAMPLE = example
+    lion.use(example)
+    PARAMS = os.path.join(ROOT, "examples", example, "params.json")
+    if example == "lion_gen":
+        SIZE, CHECK, LOADER, PREFIX, WORD = (760, 480), ("turn_06", "turn_07", "turn_11"), "fit_lion_gen", "lion_gen", "views"
+        TITLE, KNOBS = "Gray lion from the generated sheet", KNOBS_GEN
+
+
 def arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv and sys.argv.index(name) + 1 < len(sys.argv) \
         and not sys.argv[sys.argv.index(name) + 1].startswith("--") else default
@@ -83,11 +136,15 @@ def knob_keys():
     return {k.split(".")[0] for k in KNOBS}
 
 
-def load_params(path=PARAMS):
+def load_params(path=None):
+    """lion.P with the saved numbers on top: the knobs, and (for an example that keeps its own
+    starting numbers, like lion_gen) any other number of lion.P it saved."""
+    path = path or PARAMS
     P = copy.deepcopy(lion.P)
     if path and os.path.exists(path):
         saved = json.load(open(path))["P"]
-        P.update({k: (tuple(v) if isinstance(v, list) else v) for k, v in saved.items() if k in knob_keys()})
+        keep = knob_keys() if EXAMPLE == "lion" else set(lion.P)
+        P.update({k: (tuple(v) if isinstance(v, list) else v) for k, v in saved.items() if k in keep})
     return P
 
 
@@ -122,7 +179,7 @@ class Outlines:
         self.size = (int(round(SIZE[0] * scale)), int(round(SIZE[1] * scale)))
         self.paths = {v.name: v.path for v in views}
         self.used = list(shape["used"])
-        self.check = [n for n in ("turn_07",) if n in shape["cams"]]
+        self.check = [n for n in CHECK if n in shape["cams"]]
         self.full_masks = {v.name: v.mask for v in views}
         self.ped = {n: self.pedestal(n) for n in self.used + self.check}
         self.masks = {}
@@ -138,9 +195,12 @@ class Outlines:
         return ta.project_np(cam, self.shape["lens"], SIZE, W, True)[0] * self.k
 
     def pedestal(self, view):
-        """Area of the stone block and the bronze plate in a photo, as a mask."""
+        """Area of the stone block and the bronze plate in a photo, as a mask (empty on plain
+        ground)."""
         sh = self.shape
         img = Image.new("L", self.size, 0)
+        if sh.get("block") is None:
+            return np.asarray(img) > 127
         d = ImageDraw.Draw(img)
         # the block from its marked corners, a little larger all round and carried on below its
         # foot (the marked bottom corners sit up to 30 px off in some photos; nothing of the lion
@@ -241,7 +301,8 @@ def fit(P, outl, shape, rounds=2, log=print):
     return P
 
 
-def views_sheet(outl, sc, path, w=300, cols=5, title="Gray lion"):
+def views_sheet(outl, sc, path, w=300, cols=5, title=None):
+    title = title or TITLE
     tiles = []
     for v in outl.used + outl.check:
         rgb = np.asarray(Image.open(outl.paths[v]).convert("RGB")).astype(float)
@@ -264,9 +325,11 @@ def views_sheet(outl, sc, path, w=300, cols=5, title="Gray lion"):
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % cols) * w, (i // cols) * th + 26))
     mo, mn = outl.mean(sc)
-    ImageDraw.Draw(sheet).text((6, 6), f"{title} against the photos: yellow = model outline, red = model only, blue = "
-                                        f"photo only, darkened = pedestal (left out).  Mean overlap {mo:.1%} over the "
-                                        f"{len(outl.used)} used photos, worst {mn:.0%}.", fill=(255, 255, 255))
+    ped = ", darkened = pedestal (left out)" if outl.shape.get("block") is not None else ""
+    one = WORD[:-1]
+    ImageDraw.Draw(sheet).text((6, 6), f"{title} against the {WORD}: yellow = model outline, red = model only, blue = "
+                                        f"{one} only{ped}.  Mean overlap {mo:.1%} over the "
+                                        f"{len(outl.used)} used {WORD}, worst {mn:.0%}.", fill=(255, 255, 255))
     sheet.save(path)
 
 
@@ -304,12 +367,16 @@ def blender_checks(P, shape, parts, scale, out, problems, notes):
     V = np.array([v.co[:] for v in obs["Lion"].data.vertices])
     plate = lion.plate_z(shape, V[:, 1] / scale) * scale
     # the legs of each pair stand close together and must stay two legs: no skin point in a
-    # narrow band on the pair's middle line, from the sole up to the belly
+    # narrow band on the pair's middle line, from the sole up to the belly (2 cm below the elbow or
+    # the knee, or just under the chest where it hangs lower than that: the chest is not a leg)
+    trunk = np.concatenate([np.asarray(parts[k][0]) for k in ("Body", "Head")])
     gaps = {}
     for pair, (x0, y, top) in {"front": (P["fore_x0"], P["fore_y"], P["elbow"][1]),
                                "hind": (P["hind_x0"], P["hind_y"], P["knee"][1])}.items():
+        under = trunk[(np.abs(trunk[:, 1] - y) < 0.06) & (np.abs(trunk[:, 0] - x0) < 0.015)]
+        top = min(top - 0.02, float(under[:, 2].min()) - 0.005) if len(under) else top - 0.02
         x0, y = x0 * scale, y * scale
-        low = (np.abs(V[:, 1] - y) < 0.06 * scale) & (V[:, 2] < top * scale - 0.02 * scale) & (V[:, 2] > plate - 1e-6)
+        low = (np.abs(V[:, 1] - y) < 0.06 * scale) & (V[:, 2] < top * scale) & (V[:, 2] > plate - 1e-6)
         q = V[low]
         gaps[pair] = float(np.abs(q[:, 0] - x0).min() * 2000) if len(q) else 0.0
     for pair, g in gaps.items():
@@ -384,12 +451,13 @@ def render_views(scene, path, views, size=(600, 600), labels=None):
 
 
 def main():
-    out = arg("--out", os.path.join(ROOT, "out", "lion_check"))
+    configure(arg("--example", "lion"))
+    out = arg("--out", os.path.join(ROOT, "out", f"{PREFIX}_check"))
     os.makedirs(out, exist_ok=True)
     P = load_params(arg("--params", PARAMS))
     shape = lion.load_shape()
-    import fit_lion
-    views = fit_lion.load_views()
+    import importlib
+    views = importlib.import_module(LOADER).load_views()
     log = []
 
     def say(s):
@@ -399,8 +467,9 @@ def main():
     if "--fit" in sys.argv:
         rounds = int(arg("--fit", 2))
         P = fit(P, Outlines(shape, views, scale=0.5), shape, rounds, say)
+        keep = knob_keys() if EXAMPLE == "lion" else set(lion.P)
         json.dump({"about": "lion shape numbers after the outline rounds (models/check_lion.py --fit)",
-                   "P": {k: (list(v) if isinstance(v, tuple) else v) for k, v in P.items() if k in knob_keys()}},
+                   "P": {k: (list(v) if isinstance(v, tuple) else v) for k, v in P.items() if k in keep}},
                   open(PARAMS, "w"), indent=1)
     outl = Outlines(shape, views)
     parts, frames = lion.build(P, shape)
@@ -411,15 +480,24 @@ def main():
     mo, mn = outl.mean(sc)
     for v in outl.used + outl.check:
         s = sc[v]
-        tag = "" if v in outl.used else " (check only: the eye flagged this photo)"
+        tag = "" if v in outl.used else f" (check only: the eye flagged this {WORD[:-1]})"
         notes.append(f"{v}: outline overlap {s['overlap']:.1%} (photo missed {s['photo_missed']:.0%}, "
                      f"model extra {s['model_extra']:.0%}){tag}")
-    if mo < MATCH_MEAN or mn < MATCH_MIN:
-        problems.append(f"PHOTO MATCH: mean {mo:.1%} (needs {MATCH_MEAN:.0%}), worst {mn:.1%} (needs {MATCH_MIN:.0%})")
+    bar_mean, bar_min, fmt = MATCH_MEAN, MATCH_MIN, ".0%"
+    if shape.get("guide_mean") is not None:
+        # views that do not agree with each other (a generated sheet): no one shape can match them
+        # better than the shape carved from all of them does, so that is the bar
+        bar_mean, bar_min, fmt = shape["guide_mean"], shape["guide_worst"], ".1%"
+        notes.append(f"the bar is the guide shape's own match (the most these {WORD} agree with each other): "
+                     f"mean {bar_mean:.1%}, worst {bar_min:.1%}; the bronze lion's photo bar would be "
+                     f"{MATCH_MEAN:.0%} / {MATCH_MIN:.0%}")
+    if mo < bar_mean or mn < bar_min:
+        problems.append(f"{WORD[:-1].upper()} MATCH: mean {mo:.1%} (needs {bar_mean:{fmt}}), worst {mn:.1%} "
+                        f"(needs {bar_min:{fmt}})")
     else:
-        notes.append(f"photo match over the {len(outl.used)} used photos: mean {mo:.1%}, worst {mn:.1%} "
-                     f"(needs {MATCH_MEAN:.0%} / {MATCH_MIN:.0%})")
-    views_sheet(outl, sc, os.path.join(out, "lion_views.png"))
+        notes.append(f"{WORD[:-1]} match over the {len(outl.used)} used {WORD}: mean {mo:.1%}, worst {mn:.1%} "
+                     f"(needs {bar_mean:{fmt}} / {bar_min:{fmt}})")
+    views_sheet(outl, sc, os.path.join(out, f"{PREFIX}_views.png"))
 
     obs, col, paws, sym = blender_checks(P, shape, parts, scale, out, problems, notes)
     import bpy
@@ -435,22 +513,23 @@ def main():
              "nose tip to the end of the tail tuft (straight)": float(allv[:, 1].max() - allv[:, 1].min()) * 100,
              "height at the shoulder (top of the mane)": float(withers - g0) * 100,
              "height at the middle of the back": float(back - g0) * 100,
-             "head top above the plate": float(allv[:, 2].max() - g0) * 100,
+             f"head top above the {'plate' if blk is not None else 'ground'}": float(allv[:, 2].max() - g0) * 100,
              "widest across": float(allv[:, 0].max() - allv[:, 0].min()) * 100,
-             "front paw length": 2 * P["paw_len"] * scale * 100,
-             "stone block, top to bottom, at this scale": -blk["bottom_z"] * scale * 100,
-             "stone block top, length at this scale": float(np.ptp([p[1] for p in blk["top"]])) * scale * 100}
+             "front paw length": 2 * P["paw_len"] * scale * 100}
+    if blk is not None:
+        sizes.update({"stone block, top to bottom, at this scale": -blk["bottom_z"] * scale * 100,
+                      "stone block top, length at this scale": float(np.ptp([p[1] for p in blk["top"]])) * scale * 100})
     for k, v in sizes.items():
         notes.append(f"{k}: {v:.1f} cm")
-    notes.append(f"head turned {abs(P['head_yaw']):.0f} deg to its {'right' if P['head_yaw'] < 0 else 'left'} as the photos "
+    notes.append(f"head turned {abs(P['head_yaw']):.0f} deg to its {'right' if P['head_yaw'] < 0 else 'left'} as the {WORD} "
                  f"show, so the head is not mirrored")
     tgt = (0.0, 0.0, 0.20 * scale)
     d = 1.25 * scale
-    render_views(scene, os.path.join(out, "lion_preview.png"),
+    render_views(scene, os.path.join(out, f"{PREFIX}_preview.png"),
                  [(-40, 12, d, tgt), (-90, 5, d, tgt), (140, 14, d, tgt)], size=(640, 600),
                  labels=["front, from its right", "right side", "back, from its left"])
     t_all = time.perf_counter() - T0
-    lines = [f"Lion check: {len(problems)} problem(s)", ""] + [f"- {p}" for p in problems or ["none"]] + \
+    lines = [f"{'Lion' if EXAMPLE == 'lion' else TITLE} check: {len(problems)} problem(s)", ""] + [f"- {p}" for p in problems or ["none"]] + \
             ["", "Passed and measured:"] + [f"- {n}" for n in notes] + \
             ["", f"{len(obs)} parts, scale {scale:.4f} m per eye unit, whole check {t_all:.0f} s."]
     txt = "\n".join(lines)
@@ -460,7 +539,7 @@ def main():
                "scores": {v: {k: s[k] for k in ("overlap", "photo_missed", "model_extra")} for v, s in sc.items()},
                "paws_mm": paws, "symmetry_mm": sym, "sizes_cm": sizes},
               open(os.path.join(out, "checks.json"), "w"), indent=2)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "lion.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, f"{PREFIX}.blend"))
     sys.exit(1 if problems else 0)
 
 

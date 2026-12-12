@@ -1,0 +1,15 @@
+{
+  "_about": "Landmarks marked by eye on each turn_NN view cut from Baibhav's 12-view lion sheet (pixels, origin top left, 760 x 480 per view). paw_XY: the middle of a paw's sole where it meets the ground; F/H = front/hind, L/R = the lion's own left/right. Where a near and a far paw could be told apart, the lower one in the picture is the nearer. nose: tip of the nose, marked only where the head looks straight ahead; in the 30, 60, 300 and 330 degree views the head is turned toward the viewer, so its nose is not marked there. eye_L / eye_R: the middle of an eye, marked where the head looks straight ahead and the eye is clear (the front and the two side views). turn_00 (front) shows only the front paws; turn_03 (side) hides the far front paw; turn_06 (back) shows only the hind paws.",
+  "turn_00": {"paw_FR": [355, 382], "paw_FL": [406, 382], "nose": [384, 186], "eye_R": [365, 157], "eye_L": [402, 157]},
+  "turn_01": {"paw_HR": [305, 363], "paw_HL": [353, 362], "paw_FR": [408, 381], "paw_FL": [445, 379]},
+  "turn_02": {"paw_HR": [285, 363], "paw_HL": [340, 362], "paw_FR": [438, 379], "paw_FL": [468, 375]},
+  "turn_03": {"paw_HR": [263, 366], "paw_HL": [317, 362], "paw_FR": [472, 371], "nose": [579, 182], "eye_R": [557, 160]},
+  "turn_04": {"paw_HL": [282, 367], "paw_HR": [313, 367], "paw_FL": [446, 366], "paw_FR": [473, 368], "nose": [555, 182]},
+  "turn_05": {"paw_HL": [293, 368], "paw_HR": [336, 370], "paw_FL": [434, 362], "paw_FR": [470, 365], "nose": [543, 182]},
+  "turn_06": {"paw_HL": [350, 371], "paw_HR": [402, 371]},
+  "turn_07": {"paw_HL": [333, 367], "paw_HR": [348, 370], "paw_FL": [416, 360], "paw_FR": [460, 362]},
+  "turn_08": {"paw_HL": [321, 368], "paw_HR": [346, 371], "paw_FL": [412, 362], "paw_FR": [471, 365]},
+  "turn_09": {"paw_FL": [293, 363], "paw_FR": [340, 362], "paw_HL": [456, 368], "paw_HR": [483, 364], "nose": [208, 185], "eye_L": [224, 162]},
+  "turn_10": {"paw_FR": [288, 368], "paw_FL": [313, 371], "paw_HR": [412, 362], "paw_HL": [481, 364]},
+  "turn_11": {"paw_FR": [288, 370], "paw_FL": [332, 372], "paw_HR": [407, 362], "paw_HL": [464, 363]}
+}

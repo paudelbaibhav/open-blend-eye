@@ -70,6 +70,8 @@ P = dict(
     eye_r=0.0072,
     # front legs: centre line x, half spacing, paw y; elbow (y, z); wrist (y, z); thickness
     fore_x0=-0.006, fore_dx=0.024, fore_y=-0.140, elbow=(-0.108, 0.165), wrist=(-0.128, 0.088), fore_r=0.022,
+    # where the front leg starts inside the shoulder (height), and the hind leg inside the haunch (y, z)
+    fore_top=0.250, hind_top=(0.125, 0.235),
     # hind legs: centre line x, half spacing, paw y; knee (y, z); hock (y, z); thickness, haunch
     hind_x0=-0.002, hind_dx=0.026, hind_y=0.152, knee=(0.090, 0.150), hock=(0.188, 0.092), hind_r=0.020,
     haunch=0.050,
@@ -78,6 +80,10 @@ P = dict(
     # tail: x, root (y, z), the hanging line (y at 3 heights), tuft (y, z), thickness
     tail_x=-0.006, tail_root=(0.182, 0.240), tail_hang=(0.212, 0.222, 0.226), tuft=(0.246, 0.050),
     tail_r=0.0085, tuft_r=0.012,
+    # round=1: the torso is a smooth loft through the carved sections, their outlines kept to the
+    # first round_h rounds (2 = an oval), and the carved skin is only the head and mane (for views
+    # that see the torso from a few sides only, which carve it as a box of flat cuts)
+    round=0.0, round_h=2, round_from=-0.17, mane_fade=0.45,
 )
 
 
@@ -193,11 +199,17 @@ def plate_z(shape, y):
 
 # ----------------------------------------------------------------------------- torso
 
-def body_rings(P, shape, sub=3, nang=NANG):
-    """Rings of the torso loft, each (nang, 3), plus the spine frames, neck end first."""
-    secs = shape["body"]
+def body_rings(P, shape, sub=3, nang=NANG, start=None):
+    """Rings of the torso loft, each (nang, 3), plus the spine frames, neck end first (from the
+    first section at or behind y = start, when given)."""
+    secs = [s for s in shape["body"] if start is None or s["p"][1] >= start]
     pts = np.array([s["p"] for s in secs])
     R = np.array([s["r"] for s in secs])
+    if P.get("round"):
+        pts[:, 0] = np.median(pts[:, 0])            # a straight spine seen from above: no kinks
+        Fq = np.fft.rfft(R, axis=1)
+        Fq[:, int(P["round_h"]) + 1:] = 0
+        R = np.fft.irfft(Fq, n=R.shape[1], axis=1)
     th = np.arange(NANG) * 2 * math.pi / NANG
     c = np.cos(th)
     w = np.linspace(0, 1, len(R))[:, None]           # 0 at the neck, 1 at the rump
@@ -237,7 +249,16 @@ SKIN = os.path.join(ROOT, "examples", "lion", "body_skin.npz")
 _skin_cache = {}
 
 
-def load_skin(path=SKIN):
+def use(example):
+    """Build from another example's shape (examples/<example>/shape.json and body_skin.npz), for
+    example "lion_gen" (the lion from a generated turnaround sheet). The default is "lion"."""
+    global SHAPE, SKIN
+    SHAPE = os.path.join(ROOT, "examples", example, "shape.json")
+    SKIN = os.path.join(ROOT, "examples", example, "body_skin.npz")
+
+
+def load_skin(path=None):
+    path = path or SKIN
     if path not in _skin_cache:
         d = np.load(path)
         F = [tuple(dict.fromkeys(int(i) for i in f)) for f in d["F"]]
@@ -296,7 +317,7 @@ def face_weight(P, V, grow=1.0):
     return wf * wl * wu
 
 
-def body_skin(P, skin=None):
+def body_skin(P, skin=None, shape=None):
     """The torso, neck, mane and head mass: the carved skin, pulled in along its normals (more or
     less on top, at the sides and underneath, eased from the neck end to the rump end)."""
     V, F = skin or load_skin()
@@ -309,7 +330,16 @@ def body_skin(P, skin=None):
     side = ease("pull_side", "pull_side2")
     d = side + (ease("pull_top", "pull_top2") - side) * up + (ease("pull_bot", "pull_bot2") - side) * dn
     d = d + P["face_pull"] * face_weight(P, V)
-    return V - N * d[:, None], F, N
+    V = V - N * d[:, None]
+    if P.get("round") and shape is not None:
+        # the skin is cut off behind the mane: shrink its back edge toward the spine, in under the
+        # torso's loft (toward the spine, not along the normals, so thin edges don't fold)
+        sp = np.array([s["p"] for s in shape["body"]])
+        ye = V[:, 1].max()
+        f = 1 - P["mane_fade"] * np.clip((V[:, 1] - (ye - 0.07)) / 0.07, 0, 1) ** 2
+        ax = np.stack([np.full(len(V), np.median(sp[:, 0])), V[:, 1], np.interp(V[:, 1], sp[:, 1], sp[:, 2])], 1)
+        V = ax + (V - ax) * np.stack([f, np.ones_like(f), f], 1)
+    return V, F, N
 
 
 # ----------------------------------------------------------------------------- head
@@ -358,6 +388,8 @@ def mane_parts(P, skin_vn, fine=True):
     c = np.array(P["head_c"])
     f, l, u = head_frame(P)
     pick = (V[:, 1] < P["mane_end"]) & (face_weight(P, V, grow=1.3) == 0)     # none on or at the edge of the face
+    if P.get("round"):
+        pick &= V[:, 1] < V[:, 1].max() - 0.075        # none on the skin's back edge, drawn in under the torso
     idx = np.flatnonzero(pick)
     rng = np.random.default_rng(7)
     idx = idx[rng.permutation(len(idx))]
@@ -442,7 +474,8 @@ def fore_path(P, shape, s, fine=True):
     r = P["fore_r"]
     # starts high inside the shoulder, rounded off, so no end shows through the skin
     x0 = P["fore_x0"]
-    pts = [(xs * 0.6 + x0 * 0.4, ey + 0.045, 0.282), (xs, ey + 0.035, 0.250), (xs * 0.6 + x * 0.4, ey + 0.004, ez + 0.035),
+    ft = P["fore_top"]
+    pts = [(xs * 0.6 + x0 * 0.4, ey + 0.045, ft + 0.032), (xs, ey + 0.035, ft), (xs * 0.6 + x * 0.4, ey + 0.004, ez + 0.035),
            (x, ey - 0.006, ez), (x, (ey + wy) / 2 - 0.006, (ez + wz) / 2), (x, wy, wz),
            (x, P["fore_y"] + 0.004, g + P["paw_h"] * 0.7)]
     ra = [r * 0.9, r * 1.9, r * 1.55, r * 1.25, r * 1.0, r * 0.78, r * 0.82]       # front to back
@@ -462,7 +495,8 @@ def hind_path(P, shape, s, fine=True):
     hy, hz = P["hock"]
     r = P["hind_r"]
     x0 = P["hind_x0"]
-    pts = [(xs * 0.6 + x0 * 0.4, 0.112, 0.262), (xs, 0.125, 0.235), (xs * 0.5 + x * 0.5, (0.125 + ky) / 2 + 0.01, (0.235 + kz) / 2 + 0.005), (x, ky, kz),
+    ty, tz = P["hind_top"]
+    pts = [(xs * 0.6 + x0 * 0.4, ty - 0.013, tz + 0.027), (xs, ty, tz), (xs * 0.5 + x * 0.5, (ty + ky) / 2 + 0.01, (tz + kz) / 2 + 0.005), (x, ky, kz),
            (x, (ky + hy) / 2 + 0.008, (kz + hz) / 2 + 0.004), (x, hy, hz),
            (x, (hy + P["hind_y"]) / 2 + 0.004, (hz + g) / 2 + 0.006), (x, P["hind_y"] + 0.006, g + P["paw_h"] * 0.7)]
     ra = [P["haunch"] * 0.5, P["haunch"] * 1.05, P["haunch"] * 0.9, r * 1.35, r * 1.15, r * 0.78, r * 0.68, r * 0.74]
@@ -551,8 +585,8 @@ def tail(P, shape, fine=True):
 
 # ----------------------------------------------------------------------------- the whole lion
 
-def load_shape(path=SHAPE):
-    return json.load(open(path))
+def load_shape(path=None):
+    return json.load(open(path or SHAPE))
 
 
 def build(P=P, shape=None, fine=True):
@@ -560,8 +594,12 @@ def build(P=P, shape=None, fine=True):
     spine frames."""
     shape = shape or load_shape()
     _, frames = body_rings(P, shape)
-    V, F, N = body_skin(P)
+    V, F, N = body_skin(P, shape=shape)
     parts = {"Body": (V, F), "Head": join(head_parts(P, fine), mane_parts(P, (V, N), fine))}
+    if P.get("round"):
+        # the carved skin is only the head and mane here; the torso is the smooth loft
+        rings, _ = body_rings(P, shape, sub=3 if fine else 2, start=P["round_from"])
+        parts["Body"] = join((V, F), loft(rings))
     parts.update(eyes(P))
     parts["Leg_FL"] = fore_leg(P, shape, 1, fine)
     parts["Leg_FR"] = fore_leg(P, shape, -1, fine)

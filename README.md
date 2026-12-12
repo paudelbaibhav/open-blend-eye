@@ -252,4 +252,21 @@ python models/check_lion.py --fit 1    # refit to the outlines first, a few minu
 
 Limits: the back and the gaps between the legs are the weak parts (few photos see them), the mane and face come from plain anatomy rather than the outlines, and the body skin keeps some of the carved shape's roughness under the belly.
 
+## Sixth model: a gray lion from a generated turnaround sheet
+
+![Gray lion from the generated sheet](examples/lion_gen/lion_gen_preview.png)
+
+The same lion builder, run on a different kind of source: a sheet of 12 drawings of one lion from an image model (Baibhav's own, [examples/lion_gen/REFERENCE.md](examples/lion_gen/REFERENCE.md)), labelled 0 to 330 degrees. `examples/lion_gen/split_sheet.py` cuts the sheet into 12 views, and the turnaround eye solves a camera for each from the paws, the nose and the eyes (`examples/lion_gen/run_lion_gen.py`). With only points on the ground, looking from above and from below explain them almost equally, so the solve can now hold every camera's height near a guess (`turnaround.solve(..., el_abs_sigma=1.0)`).
+
+The eye shows that the drawings don't quite agree: the labels are rough (the 210 and 240 views solve beside the 120 view), the head turns toward the viewer in four views, and the eye uses 8 views and flags 3. `models/fit_lion_gen.py` carves the guide again with the front view added (the only view that sees the width); `models/check_lion.py --example lion_gen` builds and checks the lion against the 9 views. Because the views disagree, the bar is the guide's own match (78.8%, worst 61.4%), not the bronze lion's 85%. New in the builder: a smooth torso lofted through the carved sections when the carving is a box of flat cuts (`round` in `lion.P`), with the carved skin kept for the head and mane.
+
+```bash
+python models/fit_lion_gen.py                       # eye, guide shape and body sections, about a minute
+python models/check_lion.py --example lion_gen      # check the saved numbers, about a minute
+```
+
+**Result after 3 rounds:** 80.5% outline overlap over the 9 views, worst 63.3% (turn_08), no problems from the eye. Scaled to 1.95 m nose tip to tail root like the bronze lion, it stands 1.25 m at the middle of the back. Against the bronze lion (86.8% over 14 photos, worst 81.4%), it matches its views less well because the views disagree with each other, not because the model is looser: it beats the shape carved from those same views. Round by round in [LOG.md](examples/lion_gen/LOG.md); every view in [lion_gen_views.png](examples/lion_gen/lion_gen_views.png); [lion_gen_before_after.png](examples/lion_gen/lion_gen_before_after.png).
+
+Limits: no usable view from behind, one head pose for drawings that turn the head, and a blocky mane, since outlines say nothing about what lies inside them.
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

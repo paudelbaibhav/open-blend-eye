@@ -319,7 +319,7 @@ def _lm(fun, x0, iters=60, lam=1e-2, eps=1e-6, tol=1e-9):
 
 def solve(views, init_az, init_el=10.0, init_dist=1.0, lens=35.0, fit_lens=True, huber_px=3.0,
           flag_px=6.0, flag_ratio=3.0, roll_sigma=3.0, el_sigma=2.0, shift_sigma=0.15,
-          scale_by=None, pan=False, min_points=3, log=None):
+          scale_by=None, pan=False, min_points=3, el_abs_sigma=None, log=None):
     """Find every view's camera and every landmark's 3D position together.
 
     init_az: a rough turn per view in degrees (from the order the photos were taken in). Both
@@ -330,6 +330,9 @@ def solve(views, init_az, init_el=10.0, init_dist=1.0, lens=35.0, fit_lens=True,
     scale_by: optional (point_a, point_b, metres) to give the result real size.
     pan:     model off-centre framing as a pan of the look-at point (screenshots of a 3D viewer,
              a camera slid sideways) instead of lens shift (a photo cropped off centre).
+    el_abs_sigma: optional, degrees: also hold every camera's height near init_el itself, not only
+             near the others' (for landmarks that lie nearly on one plane, such as four paws on the
+             ground, where looking from above and from below can explain the points almost equally).
     min_points: a view with fewer marked landmarks is left out of the solve (and the carve); if it
              has two, it still gets a camera from the solved points and the priors, so its outline
              can be checked against the shape the other views carved.
@@ -351,7 +354,7 @@ def solve(views, init_az, init_el=10.0, init_dist=1.0, lens=35.0, fit_lens=True,
     for sign in (1, -1):
         az0 = [sign * a for a in init_az]
         sol = _solve_once(views, az0, init_el, init_dist, lens, fit_lens, huber_px, roll_sigma,
-                          el_sigma, shift_sigma, list(start_used), pan=pan)
+                          el_sigma, shift_sigma, list(start_used), pan=pan, el_abs=(init_el, el_abs_sigma))
         note(f"direction {'+' if sign > 0 else '-'}: median view error {sol[3]:.2f} px")
         if best is None or sol[3] < best[3]:
             best = sol + (az0,)
@@ -373,7 +376,7 @@ def solve(views, init_az, init_el=10.0, init_dist=1.0, lens=35.0, fit_lens=True,
         used.remove(worst)
         cams, lens_f, pts, _m = _solve_once(views, az0, init_el, init_dist, lens, fit_lens, huber_px,
                                             roll_sigma, el_sigma, shift_sigma, used, start=(cams, lens_f),
-                                            pan=pan)
+                                            pan=pan, el_abs=(init_el, el_abs_sigma))
     # a flagged view still gets a camera (fitted to the solved points alone), for drawing
     for name in flagged:
         i = [v.name for v in views].index(name)
@@ -465,7 +468,7 @@ def _huber(r, delta):
 
 
 def _solve_once(views, az0, el0, d0, lens, fit_lens, huber_px, roll_sigma, el_sigma, shift_sigma, used,
-                start=None, pan=False):
+                start=None, pan=False, el_abs=(0.0, None)):
     nv = len(views)
     names, obs = _obs(views, used)
     sizes = [v.size for v in views]
@@ -508,6 +511,8 @@ def _solve_once(views, az0, el0, d0, lens, fit_lens, huber_px, roll_sigma, el_si
         prior = np.concatenate([cs[used, 2] / roll_sigma,
                                 (els - els.mean()) / el_sigma,
                                 cs[used, 4:6].ravel() / shift_sigma])
+        if el_abs[1]:
+            prior = np.concatenate([prior, (els - el_abs[0]) / el_abs[1]])
         return np.concatenate([r, prior])
 
     x0 = np.concatenate([cams.ravel(), [lf] if fit_lens else [], np.array([pts[p] for p in names]).ravel()])

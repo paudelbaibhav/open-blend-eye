@@ -237,6 +237,32 @@ the refit numbers in `examples/lion/params.json`.
 **Limits:** the carved skin keeps some roughness where the photos disagree (under the belly), and
 between legs that hide each other the shape comes from the leg builder, not the photos.
 
+## 10. Views that don't agree (the generated lion sheet)
+
+**What it does:** three additions for a turnaround drawn by an image model, where each view is
+drawn on its own and they don't quite fit one solid subject.
+
+1. **Camera height held near a guess:** `turnaround.solve(..., el_abs_sigma=s)` holds every
+   camera's height near `init_el` itself, not only near the others'. When all marked points lie
+   nearly on one plane (four paws on the ground), looking from above and from below explain them
+   almost equally, and without it the solve chose below.
+2. **The bar is what the views allow:** the shape carved from all the views (no misses) is the
+   most any one shape can agree with them, so its own match per view is stored with the shape
+   (`guide_overlap`) and is the bar the model must reach. The bronze lion's fixed 85% bar stays
+   for photos of a real object.
+3. **A smooth torso:** when few views see the torso's sides, the carving is a box of flat cuts.
+   With `round=1` in `lion.P` the torso is a loft through the carved sections with each outline
+   kept to its first two rounds (an oval), its width, depth and rump fitted to the outlines, and the
+   carved skin is kept only for the head and mane, its back edge drawn in under the torso.
+
+The leg check also stops just under the chest when the chest hangs lower than the elbow, so a
+deep chest is not taken for two legs touching.
+
+**Run it:** `python models/fit_lion_gen.py`, then `python models/check_lion.py --example lion_gen`.
+
+**Limits:** a rigid model can't follow a drawing that moves (a head turned toward the viewer), and
+views that solve in the wrong place leave parts of the subject unseen.
+
 ---
 
 # Part 2: Steps, in order
@@ -498,3 +524,33 @@ the shoulder, 60 cm across, head turned 12 degrees to its right as in the photos
 **Images:** `examples/lion/` (lion_preview.png, lion_views.png, lion_before_after.png, checks.txt,
 LOG.md, and the eye's contact_sheet.png, cameras_top.png, hull_views.png) and
 `/mnt/project-files/open-blend-eye/animal/lion/` (the same three pictures).
+
+## Step 14: the gray lion from a generated sheet
+
+**Goal:** Baibhav made a 12-view lion turnaround with an image model and asked for a model from
+it with everything we have now. He also agreed that outlines alone are not enough, so an eye that
+sees inside the outline comes next (not part of this step).
+
+**What happened:** the sheet was cut into 12 views (`split_sheet.py`), and paws, noses and eyes
+were marked. The eye's first solves were wrong (cameras looking from below, a shape loose beyond
+tight frames); holding the camera heights and roomier frames fixed that. It used 8 views and
+flagged 3; the labels proved rough (the 210 and 240 views solve beside the 120 view). The guide
+was carved again with the front view added, matching the 9 views at 78.8%. Three rounds (see
+`examples/lion_gen/LOG.md`):
+- Round 1: the bronze lion's builder with a bigger head and the legs' tops as knobs: 80.6%, but
+  the torso was a box of flat cuts and the front legs touched.
+- Round 2: smooth torso loft, carved skin for head and mane only: 80.3%; a flat cut behind the
+  mane, a kink on the rump, and the leg check measuring the chest.
+- Round 3: mane edge drawn in, straight spine, check fixed: 80.5%, 0 problems.
+
+**Result:** 80.5% over 9 views, worst 63.3%, against a bar of 78.8% / 61.4% (the guide's own); no
+problems: no pokes, one piece, front legs at least 66 mm apart and hind legs 205 mm, paws on the
+ground, tail 17 mm clear, legs mirror images. At 1.95 m nose tip to tail root it stands 1.25 m at
+the middle of the back and 1.51 m at the top of the mane. The bronze lion matched its photos
+better (86.8%, worst 81.4%) because real photos of one object agree with each other; these
+drawings don't.
+
+**Images:** `examples/lion_gen/` (lion_gen_preview.png, lion_gen_views.png,
+lion_gen_before_after.png, checks.txt, LOG.md, and the eye's contact_sheet.png, cameras_top.png,
+hull_views.png) and `/mnt/project-files/open-blend-eye/animal/lion_generated/` (the same three
+pictures).
