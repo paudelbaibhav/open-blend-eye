@@ -555,4 +555,4 @@ Storm_Rig:Whisker2.R: top speed 0.55 m/s on frame 100
 Storm_Rig:Whisker3.R: top speed 0.55 m/s on frame 100
   clean: no pops
 
-Recording 0.98 s, analysis 63 ms, graph 1.34 s, total 2.38 s for 96 frames
+Recording 0.84 s, analysis 64 ms, graph 1.33 s, total 2.24 s for 96 frames

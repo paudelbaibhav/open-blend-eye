@@ -176,3 +176,53 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 44. **Count feet by rig.** Both rigs have bones named Front_Foot.L; the motion eye took the hovering
     storm dragon's feet as feet near the plateau's height and reported false slides. Feet can now
     be named as Rig:Bone.
+
+## Mouths and wings that move (step 22)
+
+45. **A one-piece skin has no mouth.** The voxel remesh fused the skull and jaw tubes, so opening the
+    jaw pulled the skin between them up to 7.6x (fire) and 6.0x (storm). Rig weights can't fix a
+    mouth that isn't there; `models/fix_dragon_rig.py` cuts one. The cut follows the lip line, the
+    groove where the template's skull and jaw meet, worked out from `dragon.head`'s own formulas,
+    so it needs no guessing on the skin. Points used by faces above and below the line are split in
+    two; the copies under the line go with the jaw.
+46. **Put the mouth's corners at the hinge, and keep the neck's share.** With the corners too far
+    forward the slit stopped in the middle of the cheek and tore there (31x in a roar). Two more
+    tears came from the weights: points whose part label said Body but which Head and Jaw held (the
+    neck's skin runs into the head's side) broke the cut in two, and giving the head's skin all to
+    Head or Jaw took the neck's share away, so turning the neck tore the seam (10.7x). The cut now
+    takes any point Head and Jaw hold more than half of, only Head's and Jaw's shares are moved,
+    and the slit opens in from its corners over 6% of the head's length (7.1x at the corners
+    before that).
+47. **A mouth lining unfolds; build it so its edges don't cross the fold.** Each lip point gets a
+    ring of points into the head and back out to its lower twin. While the mouth is shut the ring
+    is folded flat, so its points are spaced evenly along it and there is an odd number, one at the
+    deepest point. Spaced the other way, the edges across the fold were a millimetre long shut and
+    17 cm open, which read as an 18x tear. Each ring goes half way back to the corners: a fixed
+    depth sent every ring near the corners to one point, a fan of slivers that shaded as streaks.
+    The lining's faces wind the same way as the upper lip's skin; random winding showed dark ribs.
+48. **Ease the lip off the voxel staircase.** The cut follows the remesh's 12 mm voxels in steps.
+    The lip points are eased along the lip, then put on the lip line, so the lip reads as one line
+    and the lining doesn't pleat at each step.
+49. **The skin check measures nothing shorter than a millimetre.** Edges shorter than 1 mm (in the
+    lining while the mouth is shut) count as 1 mm, so half a millimetre of movement doesn't read as
+    a 30x tear. Pairs that already cross at rest, and pairs at a joint (points marked "joint": the
+    lining, a membrane's edge where it sits into its finger), are counted apart from real faults.
+50. **The membrane was a slab; build it again as a sheet.** The remesh fused the 3 cm membrane into
+    two faces welded to the fingers and the flank, and bone heat weighted the two faces differently,
+    so a spread wing stretched 6.0x and its faces passed through each other (about 7,400 triangle
+    pairs). The fingers and membranes are now cut out and built again from the template's panels:
+    fingers as tubes, each membrane one sheet with its thickness added on both faces. A sheet point a
+    share v of the way between two fingers takes (1 - v) of one finger's bones and v of the other's,
+    the same on both faces, so it fans like a hand's web. Wings spread now stretch 2.8x, and that is
+    the fan opening near the knuckle: the template's rest wing is half folded (13 degrees between
+    the first fingers, 37 when spread). Crossings away from the joints fell to 883.
+51. **Bone heat tied the hips to the last finger.** The last finger lies along the flank, so heat gave
+    the hips its weight and spreading the wing pulled them 2.9x. Finger weights are taken off the
+    body, and wing weights fade out within 35 cm of the shoulder. The holes left where the wing was
+    cut out are zipped shut by clipping the ear with the shortest diagonal; filling them with a fan
+    made webs.
+52. **Write weights finely.** Saved in steps of 1/250, the long dragon's coil moved points blended
+    between far-apart spine bones by millimetres and its worst stretch rose from 3.4x to 4.1x.
+    Weights are now saved in steps of 1/10000, and the poses the fix doesn't touch score as before.
+53. **A beard hangs from the jaw, not from the throat.** Giving the beard all to Jaw tore the throat
+    where it meets the neck (150x on a neck turn). Only the head's share moves to the jaw.

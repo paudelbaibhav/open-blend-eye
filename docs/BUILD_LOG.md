@@ -476,6 +476,12 @@ fire_rig.blend` (and `dragon_storm`), `python models/pose_dragon.py --blend fire
 DIR --pictures`, then `python models/stare_down.py --fire fire_rig.blend --storm storm_rig.blend
 --out DIR --render`. Lessons 29 to 44 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
 
+5. **The rig fix** (`models/fix_dragon_rig.py`, step 22): run after `rig_dragon.py`. It cuts a mouth
+   along the lip line with a lining inside, and on a winged dragon builds the fingers and membranes
+   again as clean pieces weighted by where they sit between the fingers. The skin check now leaves
+   out pairs that already cross at rest, counts pairs at a joint apart, and measures no edge as
+   shorter than 1 mm. Lessons 45 to 53.
+
 ---
 
 # Part 2: Steps, in order
@@ -994,3 +1000,41 @@ pictures/storm_poses.png, the checks and the motion report) and
 `/mnt/project-files/open-blend-eye/dragon_fight/` (stare_down_preview.mp4,
 stare_down_contact.png, stare_down.blend, fire_rig.blend, storm_rig.blend, the pose sheets and
 pictures, and the reports).
+
+## Step 22: a mouth that opens and wings that fan open cleanly
+
+**Goal:** fix the two rough spots in the stare-down before the faster action of beat 2: the fire
+dragon's wing membrane should open and fold without stretching or folding into itself, and both
+jaws should open without the skin stretching. Keep the feet checks passing and render the
+stare-down again to compare. No beat 2, no detail.
+
+**What happened:** both problems were in the one-piece skin, not the bones. The remesh had fused the
+skull and jaw, so there was no mouth, and had fused the membrane into a slab welded to the fingers.
+A new step, `models/fix_dragon_rig.py`, cuts the skin along the lip line (worked out from the
+template's own head formulas), splits the points on it, gives the top to the head and the bottom to
+the jaw, and adds a lining inside that unfolds as the jaw drops. On the fire dragon it cuts the
+fingers and membranes out and builds them again from the template's panels: tubes for the
+fingers, one sheet for each membrane, weighted by where each point sits between two fingers, so
+both faces move together. The checks then found a chain of smaller faults, each fixed: the slit
+stopping mid-cheek, the neck's share lost at the head's seam, the hips tied to the last finger,
+holes filled into webs, a lining folded so tightly that its edges read as tears, rings bunching at
+the corners into streaks, the storm dragon's beard tearing the throat, and weights saved too
+coarsely for the long body. The skin check learned to leave out pairs that cross at rest and to
+count joint pairs apart. Lessons 45 to 53 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Result:** fire dragon: roar stretch 7.6x to 1.8x; wings spread 6.0x to 2.8x (the fan opening
+near the knuckle, since the rest wing is half folded) with the skin crossing itself 883 times
+against about 7,400; wings folded 2.4x to 1.8x; neck turned 3.2x to 2.6x. Storm dragon: jaw open
+6.0x to 3.7x with edges over 1.6x down from 4,801 to 421; its body poses score as before (coil
+3.4x, S-wave 5.7x). The stare-down renders as before with the feet 0.6 to 1.2 cm above the rock,
+no sliding and nothing through the rock; the skin crossing itself at the fire dragon's keys fell
+from about 5,800 to 8,500 pairs to 760 to 2,000 away from the joints. About an hour.
+Weak: the storm dragon's mouth lining still shades with fine streaks deep inside, the whisker roots
+stretch 3.7x when the jaw opens, the beard pushes into the throat, a fully spread wing still
+crosses itself about 400 times at each wing arm, and the deep crouch and tight coil are as before.
+
+**Images:** `examples/dragon_fight/pictures/` (mouths_open.png, wings_rebuilt.png,
+stare_down_contact.png, fire_poses.png, storm_poses.png) and
+`/mnt/project-files/open-blend-eye/dragon_fight/` (new rigs, stare_down_preview.mp4 and
+stare_down_contact.png, with the earlier versions kept as *_before for comparison).
+

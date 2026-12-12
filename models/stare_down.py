@@ -539,18 +539,19 @@ def checks(scene, fire, fire_skin, storm, storm_skin, rock, fk, sk, out):
 
     print("checks: self crossings at the key poses ({:.0f} s)".format(time.perf_counter() - t0), flush=True)
     # self crossings at the key poses
-    lines.append("Skin crossing itself at the key poses (triangle pairs):")
-    sc = {}
+    lines.append("Skin crossing itself at the key poses (new triangle pairs since rest, away from joints; at joints in brackets):")
+    sc, scj = {}, {}
+    fire_rest = skin_check.rest_crossings(fire_skin)
+    storm_rest = skin_check.rest_crossings(storm_skin)
     for f, _ in fk:
         scene.frame_set(min(f, 144))
-        V, T, _ = skin_check.arrays(fire_skin, evaluated=True)
-        sc[f"fire {f}"] = len(skin_check.crossings(V, T))
+        sc[f"fire {f}"], scj[f"fire {f}"] = skin_check.posed_crossings(fire_skin, fire_rest)
     for f in (97, 109, 121, 133, 144):
         scene.frame_set(f)
-        V, T, _ = skin_check.arrays(storm_skin, evaluated=True)
-        sc[f"storm {f}"] = len(skin_check.crossings(V, T))
+        sc[f"storm {f}"], scj[f"storm {f}"] = skin_check.posed_crossings(storm_skin, storm_rest)
+    rep["self_crossings_joint_pairs"] = scj
     rep["self_crossings"] = sc
-    lines.append("  " + ", ".join(f"{k}: {v}" for k, v in sc.items()))
+    lines.append("  " + ", ".join(f"{k}: {v} ({scj[k]})" for k, v in sc.items()))
 
     print("checks: wings in shot 2's camera ({:.0f} s)".format(time.perf_counter() - t0), flush=True)
     # wings in shot 2's camera

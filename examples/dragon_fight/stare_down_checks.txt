@@ -5,8 +5,8 @@ Feet on the plateau, frames 61-144 (lowest skin point of each foot above the roc
   Hind.R: 1.0 to 1.0 cm
 Fire dragon skin crossing the rock: 0 triangle pairs over 23 frames checked (worst frame 61: 0)
 Collide eye, fire dragon vs the peak (1 cm tolerance): frame 61 touching, frame 65 touching, frame 78 touching, frame 90 touching, frame 120 touching
-Skin crossing itself at the key poses (triangle pairs):
-  fire 49: 7534, fire 53: 8484, fire 57: 6926, fire 61: 7309, fire 65: 6735, fire 71: 6380, fire 78: 5813, fire 90: 5783, fire 104: 5855, fire 144: 5834, storm 97: 382, storm 109: 362, storm 121: 380, storm 133: 393, storm 144: 380
+Skin crossing itself at the key poses (new triangle pairs since rest, away from joints; at joints in brackets):
+  fire 49: 929 (5089), fire 53: 1976 (5103), fire 57: 1157 (5669), fire 61: 1125 (5411), fire 65: 1990 (4788), fire 71: 1141 (5786), fire 78: 793 (4350), fire 90: 795 (4290), fire 104: 764 (4240), fire 144: 764 (4234), storm 97: 382 (14), storm 109: 362 (14), storm 121: 380 (14), storm 133: 391 (14), storm 144: 380 (14)
 Wings in shot 2's camera (span = share of the frame's width; face-on 1 = membrane square to the camera, 0 = edge-on):
   frame 49: span 0.25, tips in frame True, face-on L 0.41 R 0.23
   frame 53: span 0.48, tips in frame True, face-on L 0.90 R 0.92

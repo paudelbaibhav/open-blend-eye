@@ -3,12 +3,17 @@
 
 Compared with the rest pose, for one pose it measures:
 - stretch and squash: every edge's length against its rest length (a ratio; 1 = unchanged).
-  Edges over 1.6x read as skin tearing open, under 0.5x as skin crushed together;
+  Edges over 1.6x read as skin tearing open, under 0.5x as skin crushed together. Lengths under
+  1 mm count as 1 mm, so an edge that is a point at rest (a mouth lining folded flat while the
+  mouth is shut) does not read as a 30x tear when it opens to half a millimetre;
 - collapse: triangles whose area falls under 20% of their rest area (a pinch, a candy-wrapper
   twist or a fold flattening the skin);
 - crossing itself: triangle pairs of the posed skin that pass through each other (a BVH overlap of
   the skin with itself; Blender leaves out triangles that share a corner, so the rest pose of a
-  clean closed skin scores 0);
+  clean closed skin scores 0). Pairs that already cross in the rest pose are left out, and so are
+  pairs at a joint (points marked by a "joint" attribute, where a piece sits into another on purpose,
+  a membrane into its finger: as the finger turns, its tube slides over other triangles of the same
+  joint); those are counted apart as joint_pairs;
 - for each problem, the bones that own the skin there (from a per-vertex owner list), so the fix
   can be aimed: "Wing_F3a.L crosses Wing_F4a.L, 212 triangles".
 
@@ -25,6 +30,7 @@ import numpy as np
 
 STRETCH_TEAR = 1.6
 SQUASH = 0.5
+MIN_EDGE = 0.001  # metres: edges shorter than this are measured as this long
 COLLAPSE = 0.2
 
 
@@ -51,7 +57,36 @@ def arrays(ob, evaluated=True):
 
 def snapshot(ob):
     V, T, E = arrays(ob, evaluated=True)
-    return dict(V=V, T=T, E=E, L=np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1), A=tri_area(V, T))
+    return dict(V=V, T=T, E=E, L=np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1), A=tri_area(V, T),
+                cross=crossings(V, T))
+
+
+def new_crossings(V, T, rest_cross):
+    """Crossing pairs of the posed skin that did not cross in the rest pose."""
+    c = crossings(V, T)
+    if not len(c) or rest_cross is None or not len(rest_cross):
+        return c
+    n = len(T)
+    old = np.asarray(rest_cross, np.int64)
+    return c[~np.isin(c[:, 0].astype(np.int64) * n + c[:, 1], old[:, 0] * n + old[:, 1])]
+
+
+def rest_crossings(ob):
+    """Crossing pairs of the undeformed mesh (the rest pose), to leave out of every posed count."""
+    V, T, _ = arrays(ob, evaluated=False)
+    return crossings(V, T)
+
+
+def posed_crossings(ob, rest_cross):
+    """(faults, joint_pairs) of the posed skin: new crossings away from joints, and those at joints."""
+    V, T, _ = arrays(ob, evaluated=True)
+    c = new_crossings(V, T, rest_cross)
+    if "joint" in ob.data.attributes and len(c):
+        jt = np.zeros(len(ob.data.vertices), bool)
+        ob.data.attributes["joint"].data.foreach_get("value", jt)
+        at = jt[T[c[:, 0]]].any(1) | jt[T[c[:, 1]]].any(1)
+        return int((~at).sum()), int(at.sum())
+    return int(len(c)), 0
 
 
 def tri_area(V, T):
@@ -75,14 +110,21 @@ def crossings(V, T):
 def measure(ob, rest, owner=None, owner_names=None, with_crossing=True, paint=False):
     V, T, E = arrays(ob, evaluated=True)
     L = np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1)
-    r = L / np.maximum(rest["L"], 1e-9)
+    r = np.maximum(L, MIN_EDGE) / np.maximum(rest["L"], MIN_EDGE)
     A = tri_area(V, T)
     ar = A / np.maximum(rest["A"], 1e-12)
     rep = dict(edges=len(E), stretch_max=float(r.max()), squash_min=float(r.min()),
                tear_edges=int((r > STRETCH_TEAR).sum()), squash_edges=int((r < SQUASH).sum()),
                collapsed_tris=int((ar < COLLAPSE).sum()), tris=len(T))
-    cross = crossings(V, T) if with_crossing else np.zeros((0, 2), int)
+    cross = new_crossings(V, T, rest.get("cross")) if with_crossing else np.zeros((0, 2), int)
+    if "joint" in ob.data.attributes and len(cross):
+        jt = np.zeros(len(ob.data.vertices), bool)
+        ob.data.attributes["joint"].data.foreach_get("value", jt)
+        at_joint = jt[T[cross[:, 0]]].any(1) | jt[T[cross[:, 1]]].any(1)
+        rep["joint_pairs"] = int(at_joint.sum())
+        cross = cross[~at_joint]
     rep["crossing_pairs"] = int(len(cross))
+    rep["rest_crossing_pairs"] = int(len(rest.get("cross", [])))
 
     def who(vidx):
         if owner is None or not len(vidx):
@@ -140,6 +182,10 @@ def summary(name, rep):
     s = (f"{name}: stretch up to {rep['stretch_max']:.2f}x ({rep['tear_edges']} edges over {STRETCH_TEAR}x), "
          f"squash down to {rep['squash_min']:.2f}x ({rep['squash_edges']} under {SQUASH}x), "
          f"{rep['collapsed_tris']} collapsed triangles, {rep['crossing_pairs']} crossing triangle pairs")
+    if rep.get("joint_pairs"):
+        s += f" (and {rep['joint_pairs']} where a piece sits into another at a joint)"
+    if name == "rest" and rep.get("rest_crossing_pairs"):
+        s += f" ({rep['rest_crossing_pairs']} pairs where pieces sit into each other at rest are left out of every pose)"
     for k, lab in (("tear_owners", "stretched at"), ("collapse_owners", "collapsed at"),
                    ("crossing_owners", "crossing")):
         if rep.get(k):
