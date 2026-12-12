@@ -9,7 +9,8 @@ of guessed. Everything here runs on a plain CPU with no GPU: Blender 5.3.1 as a 
 (`pip install bpy==5.3.1`, Python 3.13), with numpy and Pillow. On Linux without a desktop it
 also needs Mesa's software OpenGL (see the README).
 
-All work is on the branch `claude/project-thread-hwt7vy`.
+All work up to step 13 is on the branch `claude/project-thread-hwt7vy`; the inside detail eye and the
+Deep Detail Check (steps 14 and 15) are on `claude/project-thread-ekydb5`, made from it.
 
 ---
 
@@ -236,6 +237,68 @@ the refit numbers in `examples/lion/params.json`.
 
 **Limits:** the carved skin keeps some roughness where the photos disagree (under the belly), and
 between legs that hide each other the shape comes from the leg builder, not the photos.
+
+## 10. Inside detail eye (depth, shading and regions inside the outline), with a camera tune-up
+
+**What it does:** checks the detail inside a model's outline against photos from all round, in
+four parts (`openblendeye/inside.py`):
+
+1. **Point matcher:** for each spot inside the subject in a photo, a plane sweep along its ray
+   (from just in front of the carved shape to well behind it) compares the small colour patch
+   round it with the neighbouring photos (normalised cross-correlation, best two of up to four
+   neighbours, sub-step refinement). Confident depths are kept only if a neighbour's own
+   measurement agrees.
+2. **Depth guess:** a small free monocular depth network (MiDaS v2.1 small, MIT, ONNX on CPU)
+   guesses relative depth from one photo. It is scaled to the matched depths (1/depth as a line
+   of the guess, robust fit), pulled onto the matches nearby, and fills only gaps that have
+   matches round them. Its miss on matched spots it was not fitted to is reported.
+3. **Shading check:** the model is lit to match each photo (first-order spherical harmonics fitted
+   to the photo's brightness over the model's normals); light and dark patches are compared as
+   fine detail (log brightness minus its blur), as a correlation and a strength ratio.
+4. **Detail score per region:** each measured spot falls in a region of the model; per region:
+   measured share, share within the depth tolerance, median miss, which way the model is off,
+   shading match and strength, a score out of 100 and a verdict in plain words.
+
+For hair: the mane's volume (depth), clump size (the blob scale where light and dark are
+strongest) and streak direction (structure tensor), compared with the model and written as 3D
+flow arrows (`flow.json`) for Blender hair curves.
+
+**Camera tune-up** (`openblendeye/cam_tune.py`): matching needs cameras right to about a pixel. It
+finds corner points in each photo, matches them in the neighbouring photos near where the carved
+shape predicts (kept only if clearly best and matching back lands where it started), and moves
+all cameras together (Levenberg-Marquardt, robust weights) until each pair's rays meet, with a
+pull back that holds the set's size and place (pairs alone don't fix how far apart cameras are).
+
+**Run it:** `python examples/inside_eye/run_lion_inside.py`.
+
+**Outputs:** `inside_report.txt`, `inside_eye.json`, `flow.json`, `tuned_cameras.json`,
+`inside_eye_depth.png`, `inside_eye_regions.png`, `inside_eye_shading.png`.
+
+**Limits:** matching needs texture and good cameras; the shading check can't tell a carved fold
+from a dark stain, so a blotchy patina lowers every shading match; the depth guess isn't trusted
+far from matches; sides few photos see are measured least.
+
+## 11. Deep Detail Check (each small part zoomed in)
+
+**What it does:** scores each small part of a gray model on its own (`openblendeye/deep_detail.py`).
+For each part (a set of labelled triangles, plus any landmarks marked for it) and each photo: the
+part is found through the solved camera (only where it is the nearest surface), a square box
+round it is cut from the photo and enlarged, and the gray model is rendered at that zoom from the
+same camera, lit like the photo. Per view it measures shape (local outline overlap, weighted round
+the part), place (how far the part's light and dark pattern must slide to sit on the photo's, by
+masked correlation; a slide counts only if it clearly beats staying put and doesn't spoil the
+outline) and detail (light and dark match inside the part). Score per view = 100 x shape² x place
+x (0.5 + 0.5 x detail); the part's score is the median over the views that see it; slides from the
+surest views are put together into one 3D move. Worst parts first, with a close-up sheet.
+
+**Run it:** `deep_detail.check(views, model, parts, scale)` (the lion run above does the face and
+the four paws).
+
+**Outputs:** the report (worst first, each part's verdict and move) and `deep_detail.png`.
+
+**Limits:** gray models only (no textures, hair or clothes); a part only a couple of photos see
+gets a shaky score; a part whose photo is blurred or dark (paws in the plate's shadow) scores low
+on detail whatever the model does.
 
 ---
 
@@ -498,3 +561,49 @@ the shoulder, 60 cm across, head turned 12 degrees to its right as in the photos
 **Images:** `examples/lion/` (lion_preview.png, lion_views.png, lion_before_after.png, checks.txt,
 LOG.md, and the eye's contact_sheet.png, cameras_top.png, hull_views.png) and
 `/mnt/project-files/open-blend-eye/animal/lion/` (the same three pictures).
+
+## Step 14: the inside detail eye
+
+**Goal:** an eye that checks the detail inside the outline (outline-only checks can't see a flat
+face or a lumpy mane): a point matcher with triangulated depth, a free CPU depth model for the
+gaps, a shading check, a score per region, and hair as volume, clumps and flow only. Test it with
+planted errors, then measure the gray lion with it (no fixes).
+
+**What happened:**
+- The test (a textured, muscled sphere, 12 cameras, planted errors: a missing nose bump, a bulge,
+  shallow folds missing on one side) passed on depth first time: median miss 0.002 where a pixel
+  is 0.013. The shading check first read the painted texture as detail everywhere; a finer detail
+  band and finer texture fixed it. The depth guess missed by 0.10 in the gaps; it now fills only
+  gaps with matches round them (miss 0.017).
+- The depth model: Hugging Face was blocked from here, so MiDaS v2.1 small comes from its GitHub
+  release (MIT).
+- On the lion the first run said every region sticks out by 5 to 10 cm. The cause was the
+  cameras: solved from hand-marked points, they were 2.6 px off, enough to put every matched depth
+  centimetres off the same way. The camera tune-up (1602 automatic matches) brought them to 0.4 px,
+  and the lion's own outline match went up from 86.8% to 88.7% with the tuned cameras, a sign
+  they are closer to the truth. Its own test plants camera errors and checks the depth miss drops
+  from 0.086 to under 0.01.
+
+**Result on the gray lion:** The camera tune-up took the cameras from 2.6 px off to 0.4 px (1602 matches), and the model's outline match rose from 86.8% to 88.7% with them. With 2 cm as the bar, no region passes. Scores: hind legs 28, front legs 23, belly 17, mane 12, tail 5, back and flanks 3, face 2 (30% to 50% of each region measured). The model sticks out past the bronze's surface on the back and flanks by about 9.7 cm (median), likely because only the photos from the front and from behind show the body's width in outline and the one from behind was left out; the tail by 4.8 cm, the belly 4.2 cm, the mane and hind legs 2.2 cm, the front legs 9 mm. The face has wrong bumps and hollows (median miss 5.8 cm). Every region's shading is flatter than the photo (match 0.00 to 0.22): the bronze's carved folds, muscles and mane locks are missing from the gray model, though the patina's stains also pull these numbers down. The mane's clumps are the right size (about 11 cm on both), but its streaks run across the photo's (agreement -0.17).
+
+**Images:** `examples/inside_eye/` and `/mnt/project-files/open-blend-eye/animal/inside_eye/`
+(inside_eye_depth.png, inside_eye_regions.png, inside_eye_shading.png).
+
+## Step 15: the Deep Detail Check
+
+**Goal:** a separate, general check named Deep Detail Check that finds each small part in the
+photo and on the model, zooms in close, scores each part on its own and reports the worst; gray
+models only; tried on the lion's face and paws.
+
+**What happened:** the test figure (body, head, nose, ears, paws with toes) has a moved nose, a
+small left ear and a toeless left paw, while the whole outline still matches 98.5%. Early runs
+found no nose slide (the head's outline pulled the match to zero), then false paw slides; a
+masked template, a gain test and an outline guard (with the nose's old spot filled in) fixed
+them, and the 3D move is now put together from the surest views only. Final: nose 25 (wrong
+place, move found within 0.026 of the planted one), small ear 39, toeless paw 63, good parts 77
+to 85, worst first.
+
+**Result on the lion:** Every part is below the pass mark of 70: back left paw 37, face 38, back right paw 39, front left paw 41, front right paw 49. All five have the outline off in close-up (80% to 87% local overlap, against 88.7% for the whole lion) and light and dark that don't match (the gray face's built features against the bronze's, and paws in the plate's shadow, where the photos show little). The back left paw is also in the wrong place: it would move about 1.9 cm up, to its left and back to sit on the photos.
+
+**Images:** `examples/inside_eye/deep_detail.png` and the same in
+`/mnt/project-files/open-blend-eye/animal/inside_eye/`.

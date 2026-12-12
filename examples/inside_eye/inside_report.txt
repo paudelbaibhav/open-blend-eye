@@ -1,0 +1,81 @@
+gray lion: 217100 triangles, 3.666 m per eye unit; carved guide 59252 triangles (6 s)
+14 photos (turn_07 left out, as the 360 eye flagged it); outline match with the solved cameras 86.8% (worst 81.4%)
+camera tune-up: 1602 matches between neighbouring photos; median miss 2.59 px before, 0.40 px after (90% within 7.4 px before, 1.3 px after); lens 35.0 mm -> 35.0 mm
+  turn_00: turned 0.24 deg, distance -0.46%, framing 0.0058
+  turn_01: turned 0.62 deg, distance -1.32%, framing 0.0076
+  turn_02: turned 1.34 deg, distance -1.98%, framing 0.0051
+  turn_03: turned 0.21 deg, distance +1.11%, framing 0.0035
+  turn_04: turned 0.98 deg, distance +1.52%, framing 0.0050
+  turn_05: turned 1.88 deg, distance +0.77%, framing 0.0027
+  turn_06: turned 0.85 deg, distance -1.71%, framing 0.0008
+  turn_08: turned 1.31 deg, distance -0.96%, framing 0.0061
+  turn_09: turned 2.35 deg, distance -1.55%, framing 0.0030
+  turn_10: turned 0.64 deg, distance +0.30%, framing 0.0060
+  turn_11: turned 0.86 deg, distance +0.82%, framing 0.0072
+  turn_12: turned 0.62 deg, distance +1.90%, framing 0.0096
+  turn_13: turned 1.52 deg, distance +1.87%, framing 0.0014
+  turn_14: turned 1.86 deg, distance +0.49%, framing 0.0076
+outline match with the tuned cameras 88.7% (worst 84.3%)
+matching 14 views
+  turn_00: 6379 spots, 55% matched with confidence
+  turn_01: 9213 spots, 52% matched with confidence
+  turn_02: 13218 spots, 57% matched with confidence
+  turn_03: 14174 spots, 64% matched with confidence
+  turn_04: 12729 spots, 61% matched with confidence
+  turn_05: 10067 spots, 62% matched with confidence
+  turn_06: 6574 spots, 51% matched with confidence
+  turn_08: 4747 spots, 56% matched with confidence
+  turn_09: 6154 spots, 59% matched with confidence
+  turn_10: 7460 spots, 60% matched with confidence
+  turn_11: 8074 spots, 61% matched with confidence
+  turn_12: 8848 spots, 64% matched with confidence
+  turn_13: 9211 spots, 65% matched with confidence
+  turn_14: 8318 spots, 60% matched with confidence
+kept after the cross-check: turn_00 46%, turn_01 32%, turn_02 33%, turn_03 49%, turn_04 53%, turn_05 38%, turn_06 29%, turn_08 35%, turn_09 48%, turn_10 50%, turn_11 53%, turn_12 55%, turn_13 58%, turn_14 51%
+depth guess: midas_v21_small.onnx
+depth guess miss on matched spots it was not fitted to (median): turn_00 2.8 cm, turn_01 3.9 cm, turn_02 2.0 cm, turn_03 1.1 cm, turn_04 1.1 cm, turn_05 1.7 cm, turn_06 2.5 cm, turn_08 1.9 cm, turn_09 1.7 cm, turn_10 9 mm, turn_11 10 mm, turn_12 1.1 cm, turn_13 1.1 cm, turn_14 1.5 cm
+shading match per view: turn_00 0.05, turn_01 0.04, turn_02 0.05, turn_03 0.11, turn_04 0.09, turn_05 0.07, turn_06 0.07, turn_08 0.11, turn_09 0.09, turn_10 0.09, turn_11 0.09, turn_12 0.14, turn_13 0.18, turn_14 0.15
+
+Inside detail eye
+
+depth tolerance 2.0 cm, a region passes with 70% of its measured spots inside it and a shading match of at least 0.30
+
+region           score  measured  matched  within    median        model  shading  detail  verdict
+face                 2       22%      82%     18%    5.8 cm   1.6 cm out     0.00    0.47  wrong bumps and hollows; shading: flatter than the photo
+mane                12       39%      75%     33%    3.3 cm   2.2 cm out     0.04    0.32  model sticks out (too big); shading: flatter than the photo
+front legs          23       36%      78%     41%    2.6 cm     9 mm out     0.10    0.45  model sticks out (too big); shading: flatter than the photo
+hind legs           28       50%      71%     33%    3.1 cm   2.2 cm out     0.21    0.25  model sticks out (too big); shading: flatter than the photo
+belly               17       33%      80%     26%    4.9 cm   4.2 cm out     0.13    0.32  model sticks out (too big); shading: flatter than the photo
+back and flanks      3       33%      79%      8%    9.7 cm   9.7 cm out     0.04    0.34  model sticks out (too big); shading: flatter than the photo
+tail                 5       30%      77%      6%    5.8 cm   4.8 cm out     0.22    0.25  model sticks out (too big); shading: flatter than the photo
+
+measured = share of the region's spots with a depth; matched = share of those from photo matching (the rest from the depth guess); within = share inside the depth tolerance; median = median depth miss; model = median signed miss (out: the model sticks out past the photo's surface, in: it sinks in); shading = fine-detail correlation of photo and lit model; detail = model detail strength / photo detail strength (under 1: flatter than the photo)
+
+hair (mane): streak direction agreement -0.17 (1 = same, 0 = unrelated, -1 = crossways); clumps in the photo about 10.7 cm, on the model about 10.9 cm; 1310 flow arrows in 3D
+
+  face: 13 views, score 38
+  paw FL: 14 views, score 41
+  paw FR: 14 views, score 49
+  paw HL: 14 views, score 37
+  paw HR: 14 views, score 39
+
+Deep Detail Check (each small part zoomed in and scored on its own)
+
+whole outline for comparison: 88.7% overlap
+
+part           score views  shape  slide  detail  verdict (worst first)
+paw HL            37    14    85%    24%    0.06  outline off; in the wrong place; detail doesn't match
+face              38    13    81%     0%    0.10  outline off; detail doesn't match
+paw HR            39    14    80%     0%    0.25  outline off; detail doesn't match
+paw FL            41    14    84%    11%    0.22  outline off; detail doesn't match
+paw FR            49    14    87%     0%    0.23  outline off; detail doesn't match
+
+score = 100 x shape² x place x (0.5 + 0.5 x detail), median over the views that see the part; passes at 70. shape = local outline overlap round the part; slide = how far the part must move to sit on the photo, as a share of its size; detail = light and dark match inside it.
+
+face: to sit on the photos it would move 0 mm (none)
+paw FL: to sit on the photos it would move 2.5 cm (mostly to its left, forward)
+paw FR: to sit on the photos it would move 1.1 cm (up, to its right, back)
+paw HL: to sit on the photos it would move 1.9 cm (up, to its left, back)
+paw HR: to sit on the photos it would move 7 mm (mostly up, to its left)
+
+whole run 610 s

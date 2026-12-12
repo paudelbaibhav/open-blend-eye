@@ -1,3 +1,6 @@
 # Blender as a Python module (CPU is enough). bpy 5.3.1 needs Python 3.13.
 bpy==5.3.1
 Pillow>=10.1
+
+# Optional, for the inside detail eye's depth guess (plus the MiDaS v2.1 small file, see the README):
+# onnxruntime>=1.17
