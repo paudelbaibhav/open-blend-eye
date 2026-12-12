@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 out/
 .venv/
+
+examples/human/gate1/
+examples/human/gate2/
+examples/human/human.blend

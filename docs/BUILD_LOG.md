@@ -328,6 +328,38 @@ views that solve in the wrong place leave parts of the subject unseen.
 
 ---
 
+## 13. A human template and a one-command recipe (the gray human)
+
+**What it does:** turns a turnaround of one person into a gray human with one command, and keeps
+what the first person taught as defaults so the next one needs no fix rounds.
+
+1. **The template** (`models/human.py`, with `human_body.py`, `human_head.py`, `human_shoe.py`):
+   body, legs and arms lofted through slices of the carved shape (rays per slice, a smooth curve
+   fitted round them, smoothed along the part); the head carved finely, with the cap's crown
+   filled out to a dome; a face carved into it (sockets, brow, cheeks, lips, chin) with eyeballs,
+   almond lids and a nose; ears standing off the head with a rim, a ridge and a lobe; five-finger
+   hands set on the forearm's line; a hoodie with a hood, pocket and drawstrings; cargo shorts;
+   high-top sneakers whose shaft wraps the ankle and flares into the sole. All joined into one
+   skin by a 1.5 mm voxel remesh. Each piece's shape is a knob in `human.P`.
+2. **The recipe** (`models/make_human.py`): solve the cameras and carve (`run_human.py`), tune the
+   cameras and carve strictly, place the marked points again with the tuned cameras
+   (`fit_human.py`), carve the head, hands and feet finely (`fit_human_fine.py`), build, and gate.
+   `OBE_HUMAN`, `OBE_HUMAN_PHOTOS` and `OBE_HEIGHT_M` point every step at another person.
+3. **The gate** (`models/check_human.py`): outline match in every view, the inside eye's regions
+   (face, head, hoodie, forearms, hands, shorts, legs, shoes) and the Deep Detail Check on the
+   face, ears, hands and sneakers, plus Blender checks (one skin, soles on the ground). It tries
+   half of a small Deep Detail move once and keeps it only where the part's score rose.
+4. **The lessons** (`docs/HUMAN_LESSONS.md`): each mistake the checks caught on the first person
+   and the default that fixes it.
+
+**Run it:** `python models/make_human.py --photos DIR --out examples/NAME --height 1.78`.
+
+**Limits:** the marked points (about 75 clicks for 14 views) are still placed by eye; a person in
+other clothes needs those pieces swapped; on soft photo sets the face, ears and hands can't reach
+the Deep Detail pass mark.
+
+---
+
 # Part 2: Steps, in order
 
 ## Step 1: the cube (empty canvas eye)
@@ -664,3 +696,38 @@ drawings don't.
 lion_gen_before_after.png, checks.txt, LOG.md, and the eye's contact_sheet.png, cameras_top.png,
 hull_views.png) and `/mnt/project-files/open-blend-eye/animal/lion_generated/` (the same three
 pictures).
+
+## Step 17: the gray human
+
+**Goal:** Baibhav asked for a gray human from a 14-view scan of a man in an A-pose (OverseerThuror,
+Sketchfab, CC BY 4.0), "as realistic as possible", "like carving a real human being", using the
+360 eye, the inside eye and the Deep Detail Check. Then: "this is the one time we are doing", so
+the learning had to become pre-made steps that make a second person much faster, with the checks
+as a final gate rather than every time.
+
+**What happened:** the inside eye and the Deep Detail Check were merged in from
+`claude/project-thread-ekydb5`. The eye solved the 14 cameras and carved him; the camera tune-up,
+a strict carve and a fine carve of the head, hands and feet followed. The template was built and
+improved in rounds, with stage pictures shown to Baibhav along the way (`human_first_build.png`,
+then `human_v2.png` to `human_v5.png` in the project files):
+- First build: a rough clay stage, 90% / 89% / 92% outline match front, side and back.
+- v2: marked points placed again with the tuned cameras (they were 4 cm off), smooth skin, cap
+  brim, face, ears and five-finger hands: 93% / 92% / 93%.
+- v3: hands bent down at the wrist, thumb along the hand, cap crown as a dome: 94% / 93% / 94%.
+- v4: hood on the back, rounder face, broader nose, sneaker collars.
+- v5: real high-tops, almond eyes with lids, a 1.5 mm skin so the eyes survive the join.
+- Final: ears standing off the head with a ridge, knuckles and a rounded palm, then the whole
+  thing run through the new one-command recipe.
+Every mistake the checks caught is in `docs/HUMAN_LESSONS.md` (20 lessons) and is now a default.
+
+**Result:** 92.5% over 14 views (worst 88.8%) against the carved shape's own 94.0%; 1.78 m; one
+skin, no Blender problems. Deep Detail: face 55, ears 18 and 49, hands 35 and 32, sneakers 47 and
+43 (pass 70). The recipe ran from the build to the final gate in 13.5 minutes; from new photos
+it is about 20 minutes of machine time plus marking about 75 points by eye, against about three
+hours of fix rounds for this first person.
+
+**Images:** `examples/human/` (human_preview.png, human_compare.png, human_before_after.png,
+human_views.png, human_inside_depth.png, human_inside_regions.png, human_inside_shading.png,
+human_deep_detail.png, checks.txt, LOG.md) and `/mnt/project-files/open-blend-eye/human/` (the same
+pictures, the stage pictures and human.blend).
+

@@ -1,0 +1,24 @@
+14 views, 75 marked points
+direction +: median view error 12.45 px
+direction -: median view error 3.59 px
+lens 42.5 mm, 14 of 14 views used
+carved shape: 92174 cubes of 0.0048 (no real size given), outline overlap 90.4% on average, worst 86.1%
+solve and carve 52.9 s
+
+view     turn  height  tilt  dist   miss px  points  overlap  lone cut  note
+turn_00      0    25.1   0.0  0.94      7.3       5      92%      1.1%  
+turn_01    333    25.5   0.4  0.95      2.3       5      93%      0.4%  
+turn_02    309    25.0   0.3  0.97      4.4       5      89%      1.9%  
+turn_03    284    24.2   0.1  1.00      7.3       7      91%      1.6%  
+turn_04    260    23.3   0.4  1.04      1.8       6      92%      0.3%  
+turn_05    236    22.5  -0.6  1.08      2.0       5      89%      0.7%  
+turn_06    214    21.7  -0.3  1.10      3.3       5      91%      0.7%  
+turn_07    190    22.2  -0.2  1.11      3.0       4      92%      0.7%  
+turn_08    166    23.2   1.3  1.11      5.3       5      90%      0.6%  
+turn_09    147    22.0   0.2  1.08      4.1       5      93%      0.2%  
+turn_10    123    23.5   1.4  1.05      2.8       6      86%      3.5%  
+turn_11    100    23.5   0.1  1.01      2.4       6      91%      1.6%  
+turn_12     74    24.9   0.1  0.98      3.9       6      87%      3.0%  
+turn_13     49    26.0  -0.7  0.98      5.9       5      89%      1.0%  
+
+lens 42.5 mm; outline overlap over the views used: mean 90.4%, worst 86.1%

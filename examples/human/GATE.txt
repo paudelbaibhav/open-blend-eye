@@ -1,0 +1,21 @@
+outline match 92.5% (worst 88.8%)
+Deep Detail: face 55, ear_L 18, ear_R 49, hand_L 35, hand_R 32, shoe_L 47, shoe_R 43
+Blender: no problems
+SHORT: face 55, ear_L 18, ear_R 49, hand_L 35, hand_R 32, shoe_L 47, shoe_R 43
+total 811 s
+
+$ /home/user/venv/bin/python /home/user/open-blend-eye/models/check_human.py --tag gate1 --out /home/user/open-blend-eye/examples/human/gate1 --params /home/user/open-blend-eye/examples/human/params.json --sheets
+    (273 s)
+trying the Deep Detail Check's moves for: ear_R, shoe_L
+$ /home/user/venv/bin/python /home/user/open-blend-eye/models/check_human.py --tag gate2 --out /home/user/open-blend-eye/examples/human/gate2 --params /home/user/open-blend-eye/examples/human/params.json --sheets --blend
+    Info: Saved as "gate2.blend"
+    (270 s)
+moves that made a part worse, undone: ear_R
+$ /home/user/venv/bin/python /home/user/open-blend-eye/models/check_human.py --tag gate2 --out /home/user/open-blend-eye/examples/human/gate2 --params /home/user/open-blend-eye/examples/human/params.json --sheets --blend
+    Info: Saved as "gate2.blend"
+    (268 s)
+outline match 92.5% (worst 88.8%)
+Deep Detail: face 55, ear_L 18, ear_R 49, hand_L 35, hand_R 32, shoe_L 47, shoe_R 43
+Blender: no problems
+SHORT: face 55, ear_L 18, ear_R 49, hand_L 35, hand_R 32, shoe_L 47, shoe_R 43
+total 811 s

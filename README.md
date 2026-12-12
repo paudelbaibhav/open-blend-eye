@@ -339,4 +339,26 @@ python models/check_lion.py --example lion_gen      # check the saved numbers, a
 
 Limits: no usable view from behind, one head pose for drawings that turn the head, and a blocky mane, since outlines say nothing about what lies inside them.
 
+## Seventh model: a gray human, and a recipe for the next one
+
+![Gray human from a 14-view scan](examples/human/human_preview.png)
+
+A man in an A-pose, from 14 views about 25 degrees apart of a full-body scan ("A-Pose - Male Full Body 3D Scan" by OverseerThuror, CC BY 4.0, via Sketchfab; [examples/human/REFERENCE.md](examples/human/REFERENCE.md)). Gray only: no textures, hair or colours. He wears a hoodie, cargo shorts, a cap and high-top sneakers, so those are sculpted as gray form. The views give no size, so he is set to 1.78 m from the soles to the top of the cap.
+
+The model is a base template, not a one-off: `models/human.py` sculpts every piece (body and limbs lofted through slices of the carved shape, head and cap, face with eyes, lids, nose and lips, ears, five-finger hands, hood and pocket, shorts, high-top sneakers) from one person's carved shape and marked points, with each piece's shape set by knobs in `human.P`. The first person was built in fix rounds with the outlines, the inside eye and the Deep Detail Check, and every mistake the checks caught is now a knob default ([docs/HUMAN_LESSONS.md](docs/HUMAN_LESSONS.md), 20 lessons). So the next person runs straight through, with the checks only as a final gate:
+
+```bash
+# mark the finger tips, toes, heels, nose and ears in each view first (OUT/landmarks.json)
+python models/make_human.py --photos DIR --out examples/NAME --height 1.78
+#   solve cameras and carve (about 1 min), tune cameras and carve strictly (about 8 min),
+#   fine carve of head, hands and feet (about 2 min), build, then the gates (about 9 min)
+python models/make_human.py --from build      # only rebuild and gate, about 9-14 min
+```
+
+The gate runs the checks once, tries half of any small Deep Detail move for the ears and sneakers, keeps only moves that raised that part's score, and runs the checks again. It writes `GATE.txt` (pass, or the parts that fall short), `params.json` and `human.blend`.
+
+**Result:** 92.5% outline overlap over the 14 views (worst 88.8%, turn_10), against 94.0% for the carved shape itself; one skin of 3.0 million triangles, no Blender problems. Deep Detail scores, out of a pass mark of 70: face 55, ears 18 and 49, hands 35 and 32, sneakers 47 and 43. The recipe run on him from the build took 13.5 minutes. Front, side and back with close-ups against the photos in [human_compare.png](examples/human/human_compare.png); first build against final in [human_before_after.png](examples/human/human_before_after.png); every view in [human_views.png](examples/human/human_views.png); the checks in [checks.txt](examples/human/checks.txt) and round by round in [LOG.md](examples/human/LOG.md).
+
+Limits: the views' face, hands and ears are soft and blurry up close, so their fine detail can't be matched to them, and no part reaches 70. The inside eye's depth reads the whole surface 1-2 cm too far out on this dark, soft set (its legs are pinned within millimetres by 14 outlines), so its region scores are a hint here. The left ear scores low because the check can't find it reliably in the photos; moving it where the check asks made it worse. The palm is still a simple block from the palm side.
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

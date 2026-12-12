@@ -1,0 +1,17 @@
+{
+  "_about": "Landmarks marked by eye on the 14 human views (pixels, origin top left, 784 x 950 per view). hand_X: the tip of the middle finger; toe_X: the front tip of a sneaker where its sole meets the ground; heel_X: the back of a sneaker at the sole; nose: tip of the nose where the face is seen from the front or in profile; ear_X: the middle of an ear where it is clearly seen. L/R = the man's own left/right. Marked only where the point is clearly seen.",
+  "turn_00": {"hand_R": [21, 490], "hand_L": [743, 482], "nose": [400, 140], "toe_R": [313, 903], "toe_L": [493, 893]},
+  "turn_01": {"hand_R": [58, 550], "hand_L": [700, 432], "nose": [470, 140], "toe_R": [364, 920], "toe_L": [540, 849]},
+  "turn_02": {"hand_R": [180, 600], "hand_L": [632, 398], "nose": [522, 133], "toe_R": [452, 912], "toe_L": [548, 810]},
+  "turn_03": {"hand_R": [380, 626], "hand_L": [546, 370], "nose": [541, 133], "toe_R": [512, 885], "toe_L": [530, 773], "heel_R": [402, 832], "ear_R": [466, 123]},
+  "turn_04": {"hand_R": [577, 606], "toe_R": [540, 852], "heel_R": [420, 820], "toe_L": [492, 738], "heel_L": [402, 770], "ear_R": [490, 125]},
+  "turn_05": {"hand_R": [707, 554], "hand_L": [300, 382], "toe_R": [548, 805], "heel_R": [428, 815], "heel_L": [380, 770]},
+  "turn_06": {"hand_R": [752, 497], "hand_L": [203, 395], "toe_R": [528, 770], "heel_R": [430, 797], "heel_L": [358, 778]},
+  "turn_07": {"hand_R": [726, 447], "hand_L": [116, 425], "heel_R": [437, 793], "heel_L": [350, 786]},
+  "turn_08": {"hand_R": [652, 408], "hand_L": [60, 465], "heel_R": [405, 783], "heel_L": [345, 795], "toe_L": [270, 745]},
+  "turn_09": {"hand_R": [560, 383], "hand_L": [45, 512], "heel_R": [395, 778], "heel_L": [345, 815], "toe_L": [242, 785]},
+  "turn_10": {"hand_R": [460, 370], "hand_L": [118, 571], "heel_R": [390, 780], "heel_L": [352, 830], "toe_L": [232, 820], "ear_L": [300, 116]},
+  "turn_11": {"hand_L": [258, 611], "nose": [243, 125], "toe_L": [250, 870], "heel_L": [370, 840], "toe_R": [272, 760], "ear_L": [300, 115]},
+  "turn_12": {"hand_R": [210, 368], "hand_L": [462, 615], "nose": [245, 130], "toe_L": [298, 905], "heel_L": [392, 830], "toe_R": [243, 783]},
+  "turn_13": {"hand_R": [122, 398], "hand_L": [628, 590], "nose": [277, 157], "toe_L": [380, 922], "toe_R": [238, 830]}
+}
