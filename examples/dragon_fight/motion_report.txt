@@ -1,0 +1,558 @@
+OpenBlendEye motion report, frames 49-144 at 24 fps
+Blender 5.3.1, source: stare_down.blend (both rigs; feet = fire dragon)
+Pop = off its own path by more than 1 cm for a frame. Slide = planted foot (within 20 cm of floor z=30) moving more than 2 mm sideways in a frame.
+
+Fire_Rig:Root: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 57: jumped about 1.4 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:COG: top speed 15.08 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 57: jumped about 1.4 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Chest: top speed 15.04 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 57: jumped about 1.4 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Neck1: top speed 15.02 m/s on frame 53
+  POP on frame 53: jumped about 1.8 cm off its path
+  POP on frame 57: jumped about 1.3 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Neck2: top speed 15.00 m/s on frame 53
+  POP on frame 53: jumped about 1.8 cm off its path
+  POP on frame 57: jumped about 1.2 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Neck3: top speed 14.98 m/s on frame 53
+  POP on frame 53: jumped about 1.8 cm off its path
+  POP on frame 57: jumped about 1.2 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Neck4: top speed 14.95 m/s on frame 53
+  POP on frame 53: jumped about 1.7 cm off its path
+  POP on frame 57: jumped about 1.2 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Head: top speed 14.90 m/s on frame 53
+  POP on frame 53: jumped about 1.7 cm off its path
+  POP on frame 57: jumped about 1.1 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Jaw: top speed 14.92 m/s on frame 53
+  POP on frame 53: jumped about 1.7 cm off its path
+  POP on frame 57: jumped about 1.2 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Front_Upper.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 57: jumped about 1.4 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Front_Fore.L: top speed 15.13 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.6 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Front_Wrist.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Wing_Arm.L: top speed 23.32 m/s on frame 52
+  POP on frame 51: jumped about 7.2 cm off its path
+  POP on frame 53: jumped about 7.5 cm off its path
+  POP on frame 55: jumped about 6.6 cm off its path
+  POP on frame 57: jumped about 1.3 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.3 cm off its path
+Fire_Rig:Wing_Fore.L: top speed 27.52 m/s on frame 52
+  POP on frame 51: jumped about 9.7 cm off its path
+  POP on frame 53: jumped about 8.5 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.4 cm off its path
+Fire_Rig:Wing_F1a.L: top speed 34.53 m/s on frame 52
+  POP on frame 51: jumped about 12.9 cm off its path
+  POP on frame 53: jumped about 10.2 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 11.8 cm off its path
+  POP on frame 60: jumped about 2.9 cm off its path
+  POP on frame 62: jumped about 2.7 cm off its path
+  POP on frame 64: jumped about 2.0 cm off its path
+  POP on frame 66: jumped about 1.5 cm off its path
+  POP on frame 70: jumped about 1.2 cm off its path
+Fire_Rig:Wing_F1b.L: top speed 41.66 m/s on frame 52
+  POP on frame 51: jumped about 16.1 cm off its path
+  POP on frame 53: jumped about 10.2 cm off its path
+  POP on frame 56: jumped about 15.6 cm off its path
+  POP on frame 60: jumped about 3.1 cm off its path
+  POP on frame 62: jumped about 3.1 cm off its path
+  POP on frame 64: jumped about 3.1 cm off its path
+  POP on frame 66: jumped about 2.2 cm off its path
+  POP on frame 70: jumped about 1.4 cm off its path
+  POP on frame 72: jumped about 1.0 cm off its path
+Fire_Rig:Wing_F2a.L: top speed 36.44 m/s on frame 52
+  POP on frame 51: jumped about 13.6 cm off its path
+  POP on frame 53: jumped about 12.5 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 13.8 cm off its path
+  POP on frame 60: jumped about 2.8 cm off its path
+  POP on frame 62: jumped about 2.7 cm off its path
+  POP on frame 64: jumped about 1.6 cm off its path
+  POP on frame 70: jumped about 1.1 cm off its path
+Fire_Rig:Wing_F2b.L: top speed 45.62 m/s on frame 52
+  POP on frame 51: jumped about 17.5 cm off its path
+  POP on frame 53: jumped about 16.6 cm off its path
+  POP on frame 56: jumped about 19.5 cm off its path
+  POP on frame 60: jumped about 3.0 cm off its path
+  POP on frame 62: jumped about 3.0 cm off its path
+  POP on frame 64: jumped about 2.4 cm off its path
+  POP on frame 66: jumped about 1.8 cm off its path
+  POP on frame 70: jumped about 1.3 cm off its path
+Fire_Rig:Wing_F3a.L: top speed 35.00 m/s on frame 52
+  POP on frame 51: jumped about 13.6 cm off its path
+  POP on frame 53: jumped about 12.4 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 12.1 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.5 cm off its path
+  POP on frame 64: jumped about 1.1 cm off its path
+  POP on frame 70: jumped about 1.0 cm off its path
+Fire_Rig:Wing_F3b.L: top speed 42.60 m/s on frame 52
+  POP on frame 51: jumped about 17.4 cm off its path
+  POP on frame 53: jumped about 16.4 cm off its path
+  POP on frame 56: jumped about 16.2 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.7 cm off its path
+  POP on frame 64: jumped about 1.5 cm off its path
+  POP on frame 70: jumped about 1.1 cm off its path
+Fire_Rig:Wing_F4a.L: top speed 34.46 m/s on frame 52
+  POP on frame 51: jumped about 13.7 cm off its path
+  POP on frame 53: jumped about 12.8 cm off its path
+  POP on frame 55: jumped about 11.2 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.5 cm off its path
+  POP on frame 65: jumped about 1.0 cm off its path
+  POP on frame 70: jumped about 1.0 cm off its path
+Fire_Rig:Wing_F4b.L: top speed 41.46 m/s on frame 52
+  POP on frame 51: jumped about 17.7 cm off its path
+  POP on frame 53: jumped about 17.1 cm off its path
+  POP on frame 55: jumped about 14.2 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.5 cm off its path
+  POP on frame 65: jumped about 1.3 cm off its path
+  POP on frame 70: jumped about 1.1 cm off its path
+Fire_Rig:Wing_Thumb.L: top speed 27.23 m/s on frame 52
+  POP on frame 51: jumped about 9.7 cm off its path
+  POP on frame 53: jumped about 8.5 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 8.0 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.4 cm off its path
+Fire_Rig:Front_Upper.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 57: jumped about 1.4 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Front_Fore.R: top speed 15.13 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.6 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Front_Wrist.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Wing_Arm.R: top speed 23.32 m/s on frame 52
+  POP on frame 51: jumped about 7.2 cm off its path
+  POP on frame 53: jumped about 7.5 cm off its path
+  POP on frame 55: jumped about 6.6 cm off its path
+  POP on frame 57: jumped about 1.3 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.3 cm off its path
+Fire_Rig:Wing_Fore.R: top speed 27.52 m/s on frame 52
+  POP on frame 51: jumped about 9.7 cm off its path
+  POP on frame 53: jumped about 8.5 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.4 cm off its path
+Fire_Rig:Wing_F1a.R: top speed 34.53 m/s on frame 52
+  POP on frame 51: jumped about 12.9 cm off its path
+  POP on frame 53: jumped about 10.2 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 11.8 cm off its path
+  POP on frame 60: jumped about 2.9 cm off its path
+  POP on frame 62: jumped about 2.7 cm off its path
+  POP on frame 64: jumped about 2.0 cm off its path
+  POP on frame 66: jumped about 1.5 cm off its path
+  POP on frame 70: jumped about 1.2 cm off its path
+Fire_Rig:Wing_F1b.R: top speed 41.66 m/s on frame 52
+  POP on frame 51: jumped about 16.1 cm off its path
+  POP on frame 53: jumped about 10.2 cm off its path
+  POP on frame 56: jumped about 15.6 cm off its path
+  POP on frame 60: jumped about 3.1 cm off its path
+  POP on frame 62: jumped about 3.1 cm off its path
+  POP on frame 64: jumped about 3.1 cm off its path
+  POP on frame 66: jumped about 2.2 cm off its path
+  POP on frame 70: jumped about 1.4 cm off its path
+  POP on frame 72: jumped about 1.0 cm off its path
+Fire_Rig:Wing_F2a.R: top speed 36.44 m/s on frame 52
+  POP on frame 51: jumped about 13.6 cm off its path
+  POP on frame 53: jumped about 12.5 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 13.8 cm off its path
+  POP on frame 60: jumped about 2.8 cm off its path
+  POP on frame 62: jumped about 2.7 cm off its path
+  POP on frame 64: jumped about 1.6 cm off its path
+  POP on frame 70: jumped about 1.1 cm off its path
+Fire_Rig:Wing_F2b.R: top speed 45.62 m/s on frame 52
+  POP on frame 51: jumped about 17.5 cm off its path
+  POP on frame 53: jumped about 16.6 cm off its path
+  POP on frame 56: jumped about 19.5 cm off its path
+  POP on frame 60: jumped about 3.0 cm off its path
+  POP on frame 62: jumped about 3.0 cm off its path
+  POP on frame 64: jumped about 2.4 cm off its path
+  POP on frame 66: jumped about 1.8 cm off its path
+  POP on frame 70: jumped about 1.3 cm off its path
+Fire_Rig:Wing_F3a.R: top speed 35.00 m/s on frame 52
+  POP on frame 51: jumped about 13.6 cm off its path
+  POP on frame 53: jumped about 12.4 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 12.1 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.5 cm off its path
+  POP on frame 64: jumped about 1.1 cm off its path
+  POP on frame 70: jumped about 1.0 cm off its path
+Fire_Rig:Wing_F3b.R: top speed 42.60 m/s on frame 52
+  POP on frame 51: jumped about 17.4 cm off its path
+  POP on frame 53: jumped about 16.4 cm off its path
+  POP on frame 56: jumped about 16.2 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.7 cm off its path
+  POP on frame 64: jumped about 1.5 cm off its path
+  POP on frame 70: jumped about 1.1 cm off its path
+Fire_Rig:Wing_F4a.R: top speed 34.46 m/s on frame 52
+  POP on frame 51: jumped about 13.7 cm off its path
+  POP on frame 53: jumped about 12.8 cm off its path
+  POP on frame 55: jumped about 11.2 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.5 cm off its path
+  POP on frame 65: jumped about 1.0 cm off its path
+  POP on frame 70: jumped about 1.0 cm off its path
+Fire_Rig:Wing_F4b.R: top speed 41.46 m/s on frame 52
+  POP on frame 51: jumped about 17.7 cm off its path
+  POP on frame 53: jumped about 17.1 cm off its path
+  POP on frame 55: jumped about 14.2 cm off its path
+  POP on frame 60: jumped about 2.6 cm off its path
+  POP on frame 62: jumped about 2.5 cm off its path
+  POP on frame 65: jumped about 1.3 cm off its path
+  POP on frame 70: jumped about 1.1 cm off its path
+Fire_Rig:Wing_Thumb.R: top speed 27.23 m/s on frame 52
+  POP on frame 51: jumped about 9.7 cm off its path
+  POP on frame 53: jumped about 8.5 cm off its path
+  POP on frame 55: jumped about 8.2 cm off its path
+  POP on frame 56: jumped about 8.0 cm off its path
+  POP on frame 60: jumped about 2.7 cm off its path
+  POP on frame 62: jumped about 2.4 cm off its path
+Fire_Rig:Hips: top speed 15.24 m/s on frame 53
+  POP on frame 53: jumped about 2.2 cm off its path
+  POP on frame 57: jumped about 1.6 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Tail1: top speed 15.27 m/s on frame 53
+  POP on frame 53: jumped about 2.2 cm off its path
+  POP on frame 57: jumped about 1.6 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Tail2: top speed 15.31 m/s on frame 53
+  POP on frame 53: jumped about 2.3 cm off its path
+  POP on frame 57: jumped about 1.7 cm off its path
+  POP on frame 60: jumped about 2.4 cm off its path
+  POP on frame 62: jumped about 2.0 cm off its path
+Fire_Rig:Tail3: top speed 15.35 m/s on frame 53
+  POP on frame 53: jumped about 2.4 cm off its path
+  POP on frame 57: jumped about 1.8 cm off its path
+  POP on frame 60: jumped about 2.3 cm off its path
+  POP on frame 62: jumped about 1.9 cm off its path
+Fire_Rig:Tail4: top speed 15.42 m/s on frame 52
+  POP on frame 53: jumped about 2.5 cm off its path
+  POP on frame 57: jumped about 1.9 cm off its path
+  POP on frame 60: jumped about 2.2 cm off its path
+  POP on frame 62: jumped about 1.7 cm off its path
+Fire_Rig:Tail5: top speed 15.51 m/s on frame 52
+  POP on frame 53: jumped about 2.5 cm off its path
+  POP on frame 57: jumped about 1.9 cm off its path
+  POP on frame 60: jumped about 2.2 cm off its path
+  POP on frame 62: jumped about 1.6 cm off its path
+Fire_Rig:Tail6: top speed 15.60 m/s on frame 52
+  POP on frame 53: jumped about 2.6 cm off its path
+  POP on frame 57: jumped about 2.0 cm off its path
+  POP on frame 60: jumped about 2.1 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Tail7: top speed 15.69 m/s on frame 52
+  POP on frame 53: jumped about 2.7 cm off its path
+  POP on frame 57: jumped about 2.1 cm off its path
+  POP on frame 60: jumped about 2.0 cm off its path
+Fire_Rig:Spade: top speed 15.76 m/s on frame 52
+  POP on frame 53: jumped about 2.8 cm off its path
+  POP on frame 57: jumped about 2.2 cm off its path
+  POP on frame 60: jumped about 1.9 cm off its path
+Fire_Rig:Hind_Thigh.L: top speed 15.22 m/s on frame 53
+  POP on frame 53: jumped about 2.2 cm off its path
+  POP on frame 57: jumped about 1.5 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Hind_Shin.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.1 cm off its path
+  POP on frame 56: jumped about 1.2 cm off its path
+  POP on frame 57: jumped about 1.5 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Hind_Hock.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Hind_Thigh.R: top speed 15.22 m/s on frame 53
+  POP on frame 53: jumped about 2.2 cm off its path
+  POP on frame 57: jumped about 1.5 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Hind_Shin.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.1 cm off its path
+  POP on frame 56: jumped about 1.2 cm off its path
+  POP on frame 57: jumped about 1.5 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Hind_Hock.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Front_Pole.L: top speed 15.26 m/s on frame 53
+  POP on frame 53: jumped about 2.2 cm off its path
+  POP on frame 57: jumped about 1.6 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Hind_Pole.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.1 cm off its path
+  POP on frame 57: jumped about 1.5 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Front_Pole.R: top speed 15.26 m/s on frame 53
+  POP on frame 53: jumped about 2.2 cm off its path
+  POP on frame 57: jumped about 1.6 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Hind_Pole.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.1 cm off its path
+  POP on frame 57: jumped about 1.5 cm off its path
+  POP on frame 60: jumped about 2.5 cm off its path
+  POP on frame 62: jumped about 2.1 cm off its path
+Fire_Rig:Front_IK.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Front_Foot.L: top speed 15.15 m/s on frame 53; planted on frames 62-65, 75-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Front_Toes.L: top speed 15.15 m/s on frame 53; planted on frames 62-65, 75-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Hind_IK.L: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Hind_Foot.L: top speed 15.15 m/s on frame 53; planted on frames 62-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Hind_Toes.L: top speed 15.15 m/s on frame 53; planted on frames 62-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Front_IK.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Front_Foot.R: top speed 15.15 m/s on frame 53; planted on frames 62-65, 75-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Front_Toes.R: top speed 15.15 m/s on frame 53; planted on frames 62-65, 75-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.7 cm off its path
+  POP on frame 62: jumped about 1.5 cm off its path
+Fire_Rig:Hind_IK.R: top speed 15.15 m/s on frame 53
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Hind_Foot.R: top speed 15.15 m/s on frame 53; planted on frames 62-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Fire_Rig:Hind_Toes.R: top speed 15.15 m/s on frame 53; planted on frames 62-144
+  POP on frame 53: jumped about 2.0 cm off its path
+  POP on frame 56: jumped about 1.3 cm off its path
+  POP on frame 58: jumped about 1.0 cm off its path
+  POP on frame 60: jumped about 1.5 cm off its path
+  POP on frame 62: jumped about 1.3 cm off its path
+Storm_Rig:S00: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S01: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S02: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S03: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S04: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S05: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S06: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S07: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:S08: top speed 0.57 m/s on frame 100
+  clean: no pops
+Storm_Rig:S09: top speed 0.66 m/s on frame 101
+  clean: no pops
+Storm_Rig:S10: top speed 0.71 m/s on frame 101
+  clean: no pops
+Storm_Rig:S11: top speed 0.66 m/s on frame 101
+  clean: no pops
+Storm_Rig:S12: top speed 0.62 m/s on frame 110
+  clean: no pops
+Storm_Rig:S13: top speed 0.72 m/s on frame 111
+  clean: no pops
+Storm_Rig:S14: top speed 1.00 m/s on frame 142
+  clean: no pops
+Storm_Rig:S15: top speed 1.26 m/s on frame 142
+  clean: no pops
+Storm_Rig:S16: top speed 1.37 m/s on frame 142
+  clean: no pops
+Storm_Rig:S17: top speed 1.27 m/s on frame 142
+  clean: no pops
+Storm_Rig:S18: top speed 1.23 m/s on frame 101
+  clean: no pops
+Storm_Rig:S19: top speed 1.13 m/s on frame 101
+  clean: no pops
+Storm_Rig:S20: top speed 1.14 m/s on frame 108
+  clean: no pops
+Storm_Rig:S21: top speed 1.21 m/s on frame 114
+  clean: no pops
+Storm_Rig:S22: top speed 1.35 m/s on frame 143
+  clean: no pops
+Storm_Rig:S23: top speed 1.48 m/s on frame 143
+  clean: no pops
+Storm_Rig:S24: top speed 1.54 m/s on frame 143
+  clean: no pops
+Storm_Rig:S25: top speed 1.52 m/s on frame 143
+  clean: no pops
+Storm_Rig:S26: top speed 1.51 m/s on frame 100
+  clean: no pops
+Storm_Rig:S27: top speed 1.42 m/s on frame 100
+  clean: no pops
+Storm_Rig:Tuft: top speed 1.46 m/s on frame 105
+  clean: no pops
+Storm_Rig:Hind_Thigh.L: top speed 1.15 m/s on frame 142
+  clean: no pops
+Storm_Rig:Hind_Shin.L: top speed 1.85 m/s on frame 143
+  clean: no pops
+Storm_Rig:Hind_Hock.L: top speed 1.78 m/s on frame 143
+  clean: no pops
+Storm_Rig:Hind_IK.L: top speed 1.54 m/s on frame 117
+  clean: no pops
+Storm_Rig:Hind_Foot.L: top speed 1.68 m/s on frame 118
+  clean: no pops
+Storm_Rig:Hind_Toes.L: top speed 1.50 m/s on frame 117
+  clean: no pops
+Storm_Rig:Hind_Pole.L: top speed 1.51 m/s on frame 101
+  clean: no pops
+Storm_Rig:Hind_Thigh.R: top speed 1.20 m/s on frame 115
+  clean: no pops
+Storm_Rig:Hind_Shin.R: top speed 1.85 m/s on frame 143
+  clean: no pops
+Storm_Rig:Hind_Hock.R: top speed 2.02 m/s on frame 120
+  clean: no pops
+Storm_Rig:Hind_IK.R: top speed 1.84 m/s on frame 120
+  clean: no pops
+Storm_Rig:Hind_Foot.R: top speed 1.98 m/s on frame 120
+  clean: no pops
+Storm_Rig:Hind_Toes.R: top speed 1.85 m/s on frame 121
+  clean: no pops
+Storm_Rig:Hind_Pole.R: top speed 1.61 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Upper.L: top speed 0.56 m/s on frame 143
+  clean: no pops
+Storm_Rig:Front_Fore.L: top speed 0.57 m/s on frame 142
+  clean: no pops
+Storm_Rig:Front_Wrist.L: top speed 0.56 m/s on frame 142
+  clean: no pops
+Storm_Rig:Front_IK.L: top speed 0.58 m/s on frame 143
+  clean: no pops
+Storm_Rig:Front_Foot.L: top speed 0.57 m/s on frame 142
+  clean: no pops
+Storm_Rig:Front_Toes.L: top speed 0.60 m/s on frame 143
+  clean: no pops
+Storm_Rig:Front_Pole.L: top speed 0.77 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Upper.R: top speed 0.84 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Fore.R: top speed 0.78 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Wrist.R: top speed 0.76 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_IK.R: top speed 0.77 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Foot.R: top speed 0.77 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Toes.R: top speed 0.80 m/s on frame 101
+  clean: no pops
+Storm_Rig:Front_Pole.R: top speed 0.93 m/s on frame 101
+  clean: no pops
+Storm_Rig:Head: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Jaw: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Whisker1.L: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Whisker2.L: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Whisker3.L: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Whisker1.R: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Whisker2.R: top speed 0.55 m/s on frame 100
+  clean: no pops
+Storm_Rig:Whisker3.R: top speed 0.55 m/s on frame 100
+  clean: no pops
+
+Recording 0.98 s, analysis 63 ms, graph 1.34 s, total 2.38 s for 96 frames

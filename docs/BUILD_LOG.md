@@ -446,6 +446,36 @@ shape.json, so the fire dragon builds exactly as before:
 --full`, after marking the points as `examples/dragon_storm/landmarks.json` does. Lessons 19 to 28
 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
 
+## 17. Rigs, a skin check and blocking (the dragon stare-down)
+
+**What it does:** puts bones in the gray dragons, tests the rigs on extreme poses, and blocks the
+first beat of the dragon fight with key poses, cameras and a rough preview.
+
+1. **The rigs** (`models/rig_dragon.py`): bones placed from the template's own knobs, so every
+   joint sits where its part was built. The fire dragon: 68 bones (58 deform): root, body, four
+   neck bones, head and jaw, seven tail bones and the spade, IK legs with poles and feet that stay
+   put, and wings with an arm, a forearm, four two-bone fingers and a thumb, so the membrane fans
+   open and shut. The storm dragon: 65 bones: a 28-bone spine, head, jaw, three bones in each
+   whisker, the tuft and IK legs riding on the spine. Skin weights are Blender's bone heat.
+2. **The pose tools** (`models/pose_dragon.py`): aim, turn and move bones in world terms, mirror to
+   the other side, open the jaw, and lay the long dragon's spine along any path (`path_pose`:
+   bones keep their length and the body never rolls about itself).
+3. **The skin check** (`openblendeye/skin_check.py`): on any posed skin, stretch and squash of every
+   edge, collapsed triangles and skin crossing itself, each with the bone that owns it, and a
+   heatmap (red stretch, blue squash, magenta crossing). `pose_dragon.py` runs it on seven fire
+   poses and five storm poses.
+4. **Blocking** (`models/stare_down.py`): the set (a jagged gray peak with a flat top, a sea of
+   clouds, a dusk background), both rigs, three cameras bound to timeline markers, the key poses,
+   and the checks the shot needs: feet on the rock from the posed skin, the collide eye on rock
+   and skin, skin crossing itself at each key, the motion eye for pops and sliding, how readable
+   the wings are in the camera, and whether the storm dragon floats. Then a Workbench preview,
+   an mp4 and a contact sheet.
+
+**Run it:** `python models/rig_dragon.py --example dragon_fire --blend fire_dragon.blend --out
+fire_rig.blend` (and `dragon_storm`), `python models/pose_dragon.py --blend fire_rig.blend --out
+DIR --pictures`, then `python models/stare_down.py --fire fire_rig.blend --storm storm_rig.blend
+--out DIR --render`. Lessons 29 to 44 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
 ---
 
 # Part 2: Steps, in order
@@ -921,3 +951,46 @@ pictures/deep_detail.png, final_checks.txt, LOG.md) and
 `/mnt/project-files/open-blend-eye/dragon_storm/` (the sheet, the views, storm_dragon_views.png,
 storm_dragon_preview.png, storm_dragon_deep_detail.png, the inside eye's sheets,
 storm_dragon_checks.txt and storm_dragon.blend).
+
+## Step 21: rigs for both dragons and the stare-down blocking
+
+**Goal:** the first animation test from DESIGN.md. Put bones in both gray dragons, test them on
+extreme poses and fix what breaks, then block beat 1 of Baibhav's storyboard (0 to 6 s): shot 1 the
+empty peak above a sea of clouds at dusk with a slow push in; shot 2 the fire dragon landing on the
+peak, wings spread, roaring, with a slow low-angle dolly; shot 3 the storm dragon hovering across
+the gap, held. Key poses only, gray only, a rough preview and a contact sheet. No beat 2, no detail.
+
+**What happened:** bones were placed from the templates' own knobs (the fire dragon 68 bones, the
+storm dragon 65). Weights made from the template's parts tore at their seams (up to 34x stretch on
+the test poses); Blender's bone heat won on every pose and is kept as is, and a mix of the two was
+worse. The storm dragon's first spine was a Spline IK curve; it rolled the body as it bent (a
+sideways wave turned the back half belly-up), so the long dragon is now posed by laying its chain
+along a path with the roll carried bone to bone. Dual quaternion skinning was tried on both and
+didn't help. A new skin check (`openblendeye/skin_check.py`) measured every choice. The blocking
+(`models/stare_down.py`) builds the set, the keys and three cameras on timeline markers. Its checks
+found the tail swinging 15 cm into the rock as the body tipped (the tail now lifts), the front
+feet sinking 2 to 3 cm as the body crouched (each standing key now lifts the foot from the posed
+skin), the storm dragon reading as standing on the clouds (the camera went below it), and the
+collide eye running out of memory on million-edge skins (it now checks the parts near the
+contact). The motion eye learned to take feet by rig. Lessons 29 to 44 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Result:** 144 frames at 24 fps, rendered in Workbench at 640x360 in 5.5 minutes. Feet 0.6 to
+1.2 cm above the rock on every standing frame (61 to 144), no foot sliding, no skin through the rock
+(the collide eye says touching, within 1 cm), both wing tips in shot 2's frame on every key, the
+wings across about half the frame. The storm dragon's lowest point stays 13.8 to 14.1 m above the
+cloud sea, its head moves 28 cm, and it hovers 22.7 m from the fire dragon's snout. The motion eye
+finds no pops after frame 72; the 1 to 20 cm jolts it flags are the fast wing beats and the
+touchdown. Extreme poses: the fire dragon's neck turn 3.2x stretch and the curled tail 1.6x, both
+with no crossing; the storm dragon's neck turn 3.0x with no crossing, the coil 3.4x. About 1 hour
+15 minutes as a learning run. Weak: the closed mouth stretches 7 to 9 times when the jaw opens,
+the wing membrane was built half folded so fanning it open stretches it and its layers cross
+(about 6,000 triangle pairs), a deep crouch pushes the thighs into the tail, a tight coil or wave
+stretches the storm dragon at the shoulders, the tucked front feet fold into themselves, the push
+in of shot 1 is small, and the peak's spires are plain cones.
+
+**Images:** `examples/dragon_fight/` (pictures/stare_down_contact.png, pictures/fire_poses.png,
+pictures/storm_poses.png, the checks and the motion report) and
+`/mnt/project-files/open-blend-eye/dragon_fight/` (stare_down_preview.mp4,
+stare_down_contact.png, stare_down.blend, fire_rig.blend, storm_rig.blend, the pose sheets and
+pictures, and the reports).

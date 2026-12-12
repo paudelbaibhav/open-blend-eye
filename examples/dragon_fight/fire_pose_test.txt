@@ -1,0 +1,23 @@
+rest: stretch up to 1.00x (0 edges over 1.6x), squash down to 1.00x (0 under 0.5x), 0 collapsed triangles, 0 crossing triangle pairs
+wings spread: stretch up to 5.97x (91799 edges over 1.6x), squash down to 0.23x (24 under 0.5x), 19 collapsed triangles, 7382 crossing triangle pairs
+    stretched at: Wing_F2b.R 7146, Wing_F2b.L 7135, Wing_F4b.L 6441, Wing_F4b.R 6386
+    collapsed at: Wing_Thumb.R 7, Wing_Thumb.L 6, Wing_F2a.R 4, Wing_F1b.L 4
+    crossing: Wing_F2b.R x Wing_F2b.R 1276, Wing_F2b.L x Wing_F2b.L 1250, Wing_F2a.L x Wing_F2a.L 1157, Wing_F2a.R x Wing_F2a.R 1080, Wing_F1b.L x Wing_F1b.L 797, Wing_F1b.R x Wing_F1b.R 789
+wings folded: stretch up to 2.37x (2267 edges over 1.6x), squash down to 0.09x (10388 under 0.5x), 551 collapsed triangles, 8884 crossing triangle pairs
+    stretched at: Wing_F4b.R 866, Wing_F4b.L 852, Hind_Thigh.R 600, Hind_Thigh.L 568
+    collapsed at: Wing_F3a.R 179, Wing_F3a.L 156, Wing_F2a.R 55, Wing_F2a.L 45
+    crossing: Wing_F3b.L x Wing_F3b.L 966, Wing_F3b.R x Wing_F3b.R 962, Wing_F3a.L x Wing_F3a.L 586, Wing_F2b.R x Wing_F2b.R 576, Wing_F2b.L x Wing_F2b.L 547, Wing_F3a.R x Wing_F3a.R 493
+neck turned: stretch up to 3.17x (193 edges over 1.6x), squash down to 0.27x (7 under 0.5x), 1 collapsed triangles, 0 crossing triangle pairs
+    stretched at: Jaw 203, Wing_Arm.R 56, Wing_Arm.L 53, Neck2 2
+    collapsed at: Jaw 3
+roar: stretch up to 7.56x (2169 edges over 1.6x), squash down to 0.32x (57 under 0.5x), 0 collapsed triangles, 0 crossing triangle pairs
+    stretched at: Head 1176, Jaw 985
+crouch: stretch up to 1.85x (39 edges over 1.6x), squash down to 0.14x (375 under 0.5x), 60 collapsed triangles, 2736 crossing triangle pairs
+    stretched at: Hind_Shin.R 29, Hind_Shin.L 27
+    collapsed at: Hind_Hock.R 31, Hind_Hock.L 30, Hind_Shin.R 13, Hind_Shin.L 11
+    crossing: Tail2 x Hind_Shin.R 318, Hips x Front_Upper.L 306, Tail2 x Hind_Shin.L 296, Hips x Front_Upper.R 278, Hind_Shin.R x Hind_Hock.R 196, Hind_Shin.L x Hind_Hock.L 191
+tail curled: stretch up to 1.57x (0 edges over 1.6x), squash down to 0.47x (8 under 0.5x), 0 collapsed triangles, 0 crossing triangle pairs
+walking step: stretch up to 2.32x (89 edges over 1.6x), squash down to 0.05x (617 under 0.5x), 330 collapsed triangles, 748 crossing triangle pairs
+    stretched at: Hind_Shin.R 93, Hips 11, Tail1 10, Front_Foot.L 4
+    collapsed at: Front_Fore.L 103, Front_Foot.L 63, Hind_Hock.R 34, Front_Wrist.L 30
+    crossing: Hind_Shin.R x Hind_Hock.R 171, Front_Upper.L x Front_Fore.L 158, Tail1 x Hind_Shin.R 149, Front_Wrist.L x Front_Foot.L 106, Hind_Shin.R x Hind_Shin.R 94, Front_Wrist.L x Front_Toes.L 37

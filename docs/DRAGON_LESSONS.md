@@ -112,3 +112,67 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 28. **The checks on a long dragon.** One skin, four feet on the ground and the mirror match (99%)
     pass. Deep Detail scores 25 to 50 and the inside eye measures too little, as on the fire
     dragon (lessons 17 and 18): use them to find a part in the wrong place, not as a pass or fail.
+
+## Rigging and blocking (step 21)
+
+29. **Bone heat beat skin weights built from the parts.** The template knows which part each bit of
+    skin came from, so the first weights followed only each part's own bones. On the test poses
+    the seams between parts jumped bone sets inside a few centimetres and tore: wings spread 33.7x
+    stretch (heat 6.0x), neck turned 12.3x (heat 3.2x), tail curled 8.2x (heat 1.6x). Blender's
+    automatic weights (bone heat) work on these one-piece skins, leave no vertex empty and take
+    about 50 s for the fire dragon and 100 s for the storm dragon. Heat is the default.
+30. **Don't patch heat with part weights.** Heat with part weights pasted over the head and horns,
+    smoothed and cut to four bones a vertex, made the wings and the neck worse again (neck 12.4x).
+    Mixing two methods made new seams. Keep heat exactly as Blender makes it.
+31. **Measure a rig on extreme poses, not on the rest pose.** `openblendeye/skin_check.py` compares
+    each edge and triangle with the rest skin (stretch, squash, collapsed triangles), counts skin
+    crossing itself, and names the bone that owns each problem. Every choice in 29 to 33 was made on
+    those numbers and on the heatmap pictures (red stretch, blue squash, magenta crossing).
+32. **Spline IK twisted the long body.** A Bezier curve through the spine's control points, each on
+    a hook empty, gave the right curve (1.6 cm off at rest), but Blender rolled the bones as the
+    curve bent: a sideways S-wave turned the back half belly-up and the hind legs pointed at the sky.
+    The long dragon is now posed by laying its chain along a path (`pose_dragon.path_pose`): each
+    joint is where a sphere of the bone's length meets the path, so bones keep their length, and
+    each bone turns the shortest way from where its parent's turn left it, so a curve in one plane
+    never rolls the body. Rest error 0.5 mm. The path can be any curve and need not be measured
+    by arc length.
+33. **Dual quaternion skinning didn't help.** It keeps volume at a bend, but on both dragons it
+    stretched as much or more (S-wave 6.7x against 5.7x, coil 3.5x against 3.4x, neck 3.4x against
+    3.2x). The skins stay on linear blending.
+34. **Never name a script inspect.py next to bpy.** Python found it before the standard library's
+    inspect, and Blender aborted while loading ("InitGoogleLogging() twice"). Scratch scripts live
+    in their own folder with plain names.
+35. **Find each IK pole angle by search.** The right pole angle depends on how the bones were rolled;
+    a sweep in 2 degree steps, then 0.25 degree steps, finds the angle that leaves the leg where it
+    was built (front legs -173 and 173 degrees, hind legs 0; under 1 mm off).
+36. **What a gray skin can't do yet.** The mouth is closed and fused, so opening the jaw stretches the
+    lip skin 7 to 9 times; the wing membrane was built half folded and narrow, so fanning it open
+    stretches it up to 6 to 8 times and its thin layers cross (about 6,000 triangle pairs with the
+    wings spread, 8,900 folded); a deep crouch pushes the thighs into the tail. All three need
+    modeling, not rigging: an open mouth, a membrane built open, room between thigh and tail.
+37. **A long body's tight bends stretch at the shoulders.** A coil or a tight S-wave stretches the
+    skin 3.4x and 5.7x where the neck meets the front legs (S03) and in mid-body. A gentle wave
+    (the hover) stays under 2.1x with no crossing beyond the legs' own.
+38. **Pose with the rig at the origin, then place it.** The pose tools speak in world directions
+    ("aim the wing out and up"), so the key poses are made with each rig at the origin and facing
+    its own way, recorded, and only then is the rig moved into the scene and turned.
+39. **Keep each key's quaternion on the same side as the key before.** A bone's rotation read back
+    from a pose can come out as q or -q; keyed as is, Blender turns the bone the long way round
+    between keys. Flip it when its dot product with the last key is negative.
+40. **Plant feet by measuring the skin, not the bones.** With the IK handles on the plateau the feet
+    still sank 2 to 3 cm as the body crouched: the wrist pads and claws belong to the forearm and
+    dip as the leg folds. Each standing key now reads the posed skin of each foot (foot, toes and
+    the two bones above) and lifts that IK handle until the lowest point is 5 mm up. Feet stay 0.6
+    to 1.2 cm above the rock, the rock is 5 mm under the drawn ground so touching never counts as
+    crossing, and the motion eye finds no sliding.
+41. **Tip the body, lift the tail.** Tipping the chest down and crouching swung the tail 15 cm into
+    the rock (the collide eye found it). Each standing key lifts Tail1 by the tip and the crouch.
+42. **The collide eye can't take a million-edge skin.** It samples points along every edge and ran
+    the machine out of memory (16 GB). Cut each mesh to the part near the contact first (the skin
+    below 0.6 m, the rock's top) and the check takes seconds.
+43. **A floating dragon needs the camera below it.** With the camera above the storm dragon it sat
+    on the cloud sea's horizon and read as standing on the clouds. From a camera 2.5 m below the
+    plateau it floats against the sky.
+44. **Count feet by rig.** Both rigs have bones named Front_Foot.L; the motion eye took the hovering
+    storm dragon's feet as feet near the plateau's height and reported false slides. Feet can now
+    be named as Rig:Bone.

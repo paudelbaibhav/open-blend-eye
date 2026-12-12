@@ -407,3 +407,18 @@ python models/make_dragon.py --sheet SHEET.png --example NAME --length 10 --cut 
 **Result:** 75.2% outline overlap over 6 views (worst 71.1%) against 82.1% for the carved shape; one skin, no Blender problems, 99% mirror match; 9.9 m snout to tail tip in a straight line, 5.0 m tall to the antler tips. The recipe runs from the sheet to the gate in 10 minutes once the points are marked. The corner views disagree with the side views about how low the back half of the body sits, which caps the match. Every view in [views.png](examples/dragon_storm/pictures/views.png), the rounds in [LOG.md](examples/dragon_storm/LOG.md), and lessons 19 to 28 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
 
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
+
+## First animation test: rigs and the stare-down (beat 1 of the dragon fight)
+
+![Contact sheet of the stare-down blocking](examples/dragon_fight/pictures/stare_down_contact.png)
+
+Both gray dragons now have bones, and the first 6 seconds of the fight are blocked with key poses, three cameras and a rough gray preview. The fire dragon drops onto a jagged peak above a sea of clouds, beats its wings, lands, takes the weight, rises and roars; across the gap the storm dragon hovers with a slow wave running down its body.
+
+```
+python models/rig_dragon.py --example dragon_fire --blend fire_dragon.blend --out fire_rig.blend
+python models/rig_dragon.py --example dragon_storm --blend storm_dragon.blend --out storm_rig.blend
+python models/pose_dragon.py --blend fire_rig.blend --out poses --pictures     # the extreme-pose test
+python models/stare_down.py --fire fire_rig.blend --storm storm_rig.blend --out stare --render
+```
+
+**Result:** the feet stay 0.6 to 1.2 cm above the rock on every frame the fire dragon stands, with no sliding and nothing through the rock; both wing tips stay in shot 2's frame; the storm dragon floats 13.8 m above the clouds and its head moves 28 cm. The rigs were tested on extreme poses with a new skin check (stretch, squash and crossings, each with the bone that owns it): see [fire_poses.png](examples/dragon_fight/pictures/fire_poses.png), [storm_poses.png](examples/dragon_fight/pictures/storm_poses.png) and lessons 29 to 44 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md). Weak spots are modeling ones: a closed mouth that stretches when the jaw opens, and a wing membrane built half folded that stretches and folds into itself when fanned open.

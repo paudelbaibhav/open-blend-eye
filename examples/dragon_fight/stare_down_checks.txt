@@ -1,0 +1,20 @@
+Feet on the plateau, frames 61-144 (lowest skin point of each foot above the rock top):
+  Front.L: 0.6 to 1.2 cm
+  Hind.L: 1.0 to 1.0 cm
+  Front.R: 0.6 to 1.2 cm
+  Hind.R: 1.0 to 1.0 cm
+Fire dragon skin crossing the rock: 0 triangle pairs over 23 frames checked (worst frame 61: 0)
+Collide eye, fire dragon vs the peak (1 cm tolerance): frame 61 touching, frame 65 touching, frame 78 touching, frame 90 touching, frame 120 touching
+Skin crossing itself at the key poses (triangle pairs):
+  fire 49: 7534, fire 53: 8484, fire 57: 6926, fire 61: 7309, fire 65: 6735, fire 71: 6380, fire 78: 5813, fire 90: 5783, fire 104: 5855, fire 144: 5834, storm 97: 382, storm 109: 362, storm 121: 380, storm 133: 393, storm 144: 380
+Wings in shot 2's camera (span = share of the frame's width; face-on 1 = membrane square to the camera, 0 = edge-on):
+  frame 49: span 0.25, tips in frame True, face-on L 0.41 R 0.23
+  frame 53: span 0.48, tips in frame True, face-on L 0.90 R 0.92
+  frame 57: span 0.44, tips in frame True, face-on L 0.46 R 0.26
+  frame 61: span 0.56, tips in frame True, face-on L 0.52 R 0.33
+  frame 65: span 0.54, tips in frame True, face-on L 0.70 R 0.56
+  frame 71: span 0.50, tips in frame True, face-on L 0.42 R 0.21
+  frame 78: span 0.52, tips in frame True, face-on L 0.39 R 0.18
+  frame 90: span 0.55, tips in frame True, face-on L 0.40 R 0.20
+  frame 96: span 0.57, tips in frame True, face-on L 0.42 R 0.23
+Storm dragon, frames 97-144: lowest point 13.8 m above the cloud sea (between 13.82 and 14.13), head height moves 28 cm, head drifts 28 cm in all, 22.7 m from the fire dragon's snout

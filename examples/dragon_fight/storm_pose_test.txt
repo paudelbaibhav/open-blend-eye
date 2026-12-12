@@ -1,0 +1,19 @@
+rest: stretch up to 1.00x (0 edges over 1.6x), squash down to 1.00x (0 under 0.5x), 0 collapsed triangles, 0 crossing triangle pairs
+coiled: stretch up to 3.41x (12627 edges over 1.6x), squash down to 0.04x (1461 under 0.5x), 627 collapsed triangles, 345 crossing triangle pairs
+    stretched at: S03 3709, Front_Upper.L 2813, Front_Upper.R 2542, S04 1718
+    collapsed at: S03 447
+    crossing: S03 x S03 345
+tight S-wave: stretch up to 5.67x (26884 edges over 1.6x), squash down to 0.09x (6298 under 0.5x), 823 collapsed triangles, 677 crossing triangle pairs
+    stretched at: S03 6880, S10 4182, S11 4053, Front_Upper.L 3721
+    collapsed at: S11 338, S05 126, S03 50, S04 46
+    crossing: S11 x S11 369, S10 x S11 168, Front_Upper.R x Front_Upper.R 96, S10 x Front_Upper.R 44
+neck turned: stretch up to 3.01x (467 edges over 1.6x), squash down to 0.40x (47 under 0.5x), 0 collapsed triangles, 0 crossing triangle pairs
+    stretched at: S04 457, Jaw 118
+legs tucked: stretch up to 2.34x (656 edges over 1.6x), squash down to 0.03x (1215 under 0.5x), 328 collapsed triangles, 6312 crossing triangle pairs
+    stretched at: Front_Upper.L 175, Front_Upper.R 170, Hind_Thigh.R 123, Hind_Thigh.L 120
+    collapsed at: Front_Fore.R 58, Front_Fore.L 56, Front_Foot.L 49, Hind_Shin.R 40
+    crossing: Hind_Shin.L x Hind_Shin.R 729, S23 x Hind_Shin.R 334, S23 x Hind_Shin.L 319, S25 x Hind_Hock.L 305, Front_Fore.L x Front_Foot.L 285, S09 x Front_Toes.L 276
+jaw open, whiskers up: stretch up to 5.96x (4801 edges over 1.6x), squash down to 0.04x (387 under 0.5x), 53 collapsed triangles, 2180 crossing triangle pairs
+    stretched at: Head 2094, Jaw 2035, Whisker1.L 130, Whisker1.R 129
+    collapsed at: S04 61, Jaw 14
+    crossing: Head x Jaw 1360, S02 x Jaw 376, S04 x S04 154, S04 x Jaw 126, S01 x S01 90, S01 x S02 32

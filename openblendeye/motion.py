@@ -163,7 +163,7 @@ def run(scene, frames, out, floor=0.0, plant_height=0.05, pop_threshold=0.01, sl
         b = bones.setdefault(key, {"armature": arm, "bone": bone, "points": {}})
         speed = [None] + [dist(tr[i], tr[i - 1]) * fps for i in range(1, len(tr))]
         pp, miss = pops(tr, pop_threshold)
-        is_foot = (bone in feet) if feet else any(w in bone.lower() for w in FOOT_WORDS)
+        is_foot = (bone in feet or key in feet) if feet else any(w in bone.lower() for w in FOOT_WORDS)
         sl, planted = slides(tr, floor, plant_height, slide_threshold) if is_foot else ([], [])
         b["foot"] = is_foot
         b["points"][end] = {
@@ -253,7 +253,8 @@ def main():
     p.add_argument("--plant-height", type=float, default=0.05, help="metres above the floor that count as planted")
     p.add_argument("--pop", type=float, default=0.01, help="metres off its path that count as a pop")
     p.add_argument("--slide", type=float, default=0.002, help="metres per frame that count as sliding")
-    p.add_argument("--feet", help="comma-separated foot bone names (default: names with foot/toe/heel/ball)")
+    p.add_argument("--feet", help="comma-separated foot bone names, or Armature:Bone for one rig's bones "
+                   "(default: names with foot/toe/heel/ball)")
     p.add_argument("--out", default="out")
     a = p.parse_args(argv)
     if a.test_scene:
