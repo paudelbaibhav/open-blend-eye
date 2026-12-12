@@ -361,4 +361,21 @@ The gate runs the checks once, tries half of any small Deep Detail move for the 
 
 Limits: the views' face, hands and ears are soft and blurry up close, so their fine detail can't be matched to them, and no part reaches 70. The inside eye's depth reads the whole surface 1-2 cm too far out on this dark, soft set (its legs are pinned within millimetres by 14 outlines), so its region scores are a hint here. The left ear scores low because the check can't find it reliably in the photos; moving it where the check asks made it worse. The palm is still a simple block from the palm side.
 
+## Eighth model: an invented character from a generated sheet, as a bare base body
+
+![Gray stocky man from a generated 8-view sheet](examples/stocky/stocky_preview.png)
+
+An invented short, stocky, bald man in his 50s with a gray beard, from an 8-view turnaround sheet that an image model drew from our prompt ([examples/stocky/REFERENCE.md](examples/stocky/REFERENCE.md)). He is built as a bare base body in tight briefs, so clothes can go on later as separate pieces. The sheet gives no size; the prompt said about 165 cm, so he is 1.65 m.
+
+He is the first test of the human recipe on a new body. The recipe gained an orthographic mode for drawn sheets (a long fixed lens, level cameras, each view's turn held near its 45 degree step, no camera tune-up) and a bare outfit (`"outfit": "bare"`: briefs, bare feet with toes, a beard, a neck the shoulders slope into). The whole move, from the prompt for the image model to the final checks, is written up step by step in [docs/CHARACTER_SHEET_GUIDE.md](docs/CHARACTER_SHEET_GUIDE.md):
+
+```bash
+python examples/stocky/split_sheet.py SHEET.png VIEWS      # 8 views, then mark 48 points
+python models/make_human.py --photos VIEWS --out examples/stocky --height 1.65 --step 45 --ortho --az-sigma 3
+```
+
+**Result:** 90.3% outline overlap over the 8 views (worst 84.3%) against 91.9% for the carved shape itself; one skin, no Blender problems. Deep Detail: face 44, ears 47 and 45, hands 22 and 34, feet 31 and 35 (pass 70). The recipe ran from the views to the final gate in 10.1 minutes, with 48 marked points. The sheet against the model in [stocky_compare.png](examples/stocky/stocky_compare.png), every view in [stocky_views.png](examples/stocky/stocky_views.png), the rounds and times in [LOG.md](examples/stocky/LOG.md), and what changed in the template in [docs/HUMAN_LESSONS.md](docs/HUMAN_LESSONS.md) (lessons 21-33).
+
+Limits: eight level views carve the head blocky, the briefs read like shorts' hems, there are creases where the arms and feet join the body, and the drawn hands and feet are too small for their detail to be matched.
+
 The whole build, every eye feature and every step so far, is written up in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).

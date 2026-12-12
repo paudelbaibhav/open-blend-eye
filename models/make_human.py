@@ -3,6 +3,11 @@ the end as a quality gate.
 
     python models/make_human.py --photos DIR --out examples/NAME [--height 1.78] [--step 25]
                                 [--from solve|fit|fine|build] [--gates 2]
+                                [--ortho --az-sigma 3]
+
+--ortho is for a turnaround sheet drawn by an image model (orthographic views, no camera
+distance to read): the 360 eye then uses a long fixed lens, holds each view's turn near its
+--step (within --az-sigma degrees) and the camera tune-up is skipped (docs/CHARACTER_SHEET_GUIDE.md).
 
 What it needs:
   DIR/turn_00_*.png .. turn_NN_*.png   views of one person standing in an A-pose, taken going round
@@ -82,6 +87,9 @@ def main():
         raise SystemExit(f"{out}/landmarks.json is missing: mark the finger tips, toes, heels, nose and "
                          f"ears in the views first (see examples/human/landmarks.json)")
     env = dict(os.environ, OBE_HUMAN=out, OBE_HUMAN_PHOTOS=photos, OBE_HEIGHT_M=arg("--height", "1.78"))
+    ortho = "--ortho" in sys.argv
+    if ortho:
+        env["OBE_ORTHO"] = "1"
     lines = []
 
     def log(s):
@@ -93,6 +101,8 @@ def main():
         cmd = [PY, os.path.join(ROOT, "examples", "human", "run_human.py"), "--photos", photos, "--out", out]
         if "--step" in sys.argv:
             cmd += ["--step", arg("--step", "25")]
+        if ortho:
+            cmd += ["--ortho", "--az-sigma", arg("--az-sigma", "3")]
         run(cmd, env, log)
     if start <= 1:
         run([PY, os.path.join(HERE, "fit_human.py"), "--photos", photos], env, log)
@@ -103,7 +113,7 @@ def main():
     params = os.path.join(out, "params.json")
     if not os.path.exists(params):
         json.dump({}, open(params, "w"))
-    first = gate(env, out, "gate1", params, log, blend=gates == 1)
+    first = gate(env, out, "gate1", params, log, blend=True)
     if gates >= 2:
         mine = json.load(open(params))
         tried = {}
@@ -119,17 +129,24 @@ def main():
         if tried:
             log("trying the Deep Detail Check's moves for: " + ", ".join(tried))
             json.dump(mine, open(params, "w"), indent=1)
-        second = gate(env, out, "gate2", params, log, blend=True)
+            second = gate(env, out, "gate2", params, log, blend=True)
+        else:
+            second = first        # nothing to try: the first gate is the final one
         undo = [p for p in tried
                 if second["deep_detail"][p]["score"] < first["deep_detail"][p]["score"]]
+        final, tag = second, ("gate2" if tried else "gate1")
         if undo:
             log("moves that made a part worse, undone: " + ", ".join(undo))
             for p in undo:
                 key, old = tried[p]
                 mine[key] = old
             json.dump(mine, open(params, "w"), indent=1)
-            second = gate(env, out, "gate2", params, log, blend=True)
-        final, tag = second, "gate2"
+            if set(undo) == set(tried):
+                # every move undone: the model is the first gate's again, so its checks stand
+                # (the stocky man's run spent 2.7 minutes checking it a third time)
+                final, tag = first, "gate1"
+            else:
+                final = gate(env, out, "gate2", params, log, blend=True)
     else:
         final, tag = first, "gate1"
     blend = os.path.join(out, tag, f"{tag}.blend")

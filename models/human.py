@@ -61,8 +61,12 @@ P = {
     "torso_half": 0.215,      # m, the body's half width above the armpits (the arms take the rest)
     "arm_cap": 0.09,         # m, widest a sleeve's slice may be (stops it reaching into his side)
     "neck_below_chin": 0.025, # m, top of the body part (the head part takes over)
+    "torso_from": -0.01,      # m, the body part starts this far above the crotch (bare: above it, or its
+                              # flat bottom shows between the thighs, which the shorts hid)
     # the head and cap (models/human_head.py)
     "neck_len": 0.11,         # m, the head part starts this far under the chin
+    "neck_r": 0.0,            # m, bare bodies: the neck column's radius under the chin (0 = off)
+    "trap_slope": 3.5,        # with neck_r: how fast the torso's top widens below the neck (m per m)
     "head_order": 10,
     "head_step": 0.003,
     "head_ring": 160,
@@ -92,6 +96,8 @@ P = {
     "brow": 0.004,
     "cheek": 0.009,
     "face_corner": 14,         # passes rounding the corners where the flat carved face meets the sides
+    "corner_top": 0.075,       # m over the nose's tip, the top of the rounded zone (the cap's brim hid its edge)
+    "corner_back": -0.10,      # m behind the nose's tip, its back (a bare head: the whole head, or a ridge shows)
     "face_round": 0.0,         # m the cheeks fall back from the nose's line, at 7 cm to the side
     "jaw_round": 0.0,          # m more at the jaw
     "eye_band": 0.0,           # m the band of the eyes set back under the brow
@@ -174,12 +180,41 @@ P = {
     "lace_from": 0.075,        # m the laces carry on up the high-top's shaft from here
     "lace_step": 0.013,
     # 4. one skin
+    # what he wears. "hoodie": the first human's hoodie, cargo shorts, cap and high-top sneakers.
+    # "bare": a bare base body that clothes are made for later as separate pieces (the stocky man):
+    # no cap (the head's top is his own, domed), tight briefs kept as a waistband and a hem on the
+    # skin, bare feet with toes (models/human_bare.py).
+    "outfit": "hoodie",
+    "briefs_top": 0.93,       # m, top of the briefs' waistband
+    "briefs_hem": 0.70,       # m, the briefs' leg hem
+    "band_h": 0.028,
+    "band_out": 0.002,
+    "hem_step": 0.0015,
+    "ankle_z": 0.07,          # m, bare legs end here; the feet take over below
+    "foot_top": 0.095,        # m, the foot's top at the heel end
+    "toe_h": 0.022,
+    "ball_u": 0.74,           # the ball of the foot, as a share of its length from the heel
+    "big_toe_r": 0.0125,
+    "brow_above_nose": 0.050, # m, a bare head has no brim: the brow is read this far over the nose's tip
+    "beard": 0.0,             # m, a beard's thickness over the jaw, chin and upper lip (0: none)
+    "beard_from": 0.026,      # m, it starts this far under the nose's tip at the cheeks
     "voxel": 0.0015,           # m the one-skin join; 2.5 mm smudged the eyes and lids away
     "final_smooth": 4,
 }
 
 REGIONS = ["face", "head", "hoodie", "forearms", "hands", "shorts", "legs", "shoes"]
 PARTS = ["face", "ear_L", "ear_R", "hand_L", "hand_R", "shoe_L", "shoe_R"]
+BARE_NAMES = {"hoodie": "body", "shorts": "briefs", "shoes": "feet", "shoe_L": "foot_L", "shoe_R": "foot_R"}
+
+
+def bare(P):
+    return P.get("outfit") == "bare"
+
+
+def region_names(P):
+    """The regions' and parts' names as the checks report them (a bare body has no hoodie)."""
+    f = (lambda n: BARE_NAMES.get(n, n)) if bare(P) else (lambda n: n)
+    return [f(n) for n in REGIONS], [f(n) for n in PARTS]
 
 def unit(v):
     v = np.asarray(v, float)
@@ -478,10 +513,11 @@ def legs(P, shape, m):
     out = {}
     for name, k, sx in (("Leg_R", 0, -1), ("Leg_L", 1, 1)):
         c = np.array([m["leg_x"][k], m["leg_y"], 0.0])
-        V, F, rings = hb.part(shape, [c + [0, 0, P["leg_bottom"]], c + [0, 0, m["crotch_z"] + 0.07]], FRONT,
+        bottom = P["ankle_z"] if bare(P) else P["leg_bottom"]
+        V, F, rings = hb.part(shape, [c + [0, 0, bottom], c + [0, 0, m["crotch_z"] + 0.07]], FRONT,
                               order=P["leg_order"], step=P["body_step"], M=P["body_ring"], pull=P["pull"],
                               most_in=P["pull_in"], cap=side_cap(m["x0"], sx, c[0]), along=P["along"])
-        out[name] = (rings, np.array(hb.part.centres), hb.part.S + 0.0, P["leg_bottom"])
+        out[name] = (rings, np.array(hb.part.centres), hb.part.S + 0.0, bottom)
     return out
 
 
@@ -490,13 +526,20 @@ def torso(P, shape, m, neck_top):
     half = P["torso_half"]
     az = m["armpit_z"]
 
+    nr, k = P.get("neck_r", 0.0), P.get("trap_slope", 3.5)
+
     def cap(s, th):
-        z = m["crotch_z"] - 0.01 + s
+        z = m["crotch_z"] + P["torso_from"] + s
         if z < az:
             return np.full_like(th, 9.0)
-        return half / np.maximum(np.abs(np.sin(th)), 1e-3)
+        out = half / np.maximum(np.abs(np.sin(th)), 1e-3)
+        if nr:
+            # a bare neck: the torso's top closes onto the neck column as a shallow cone (his
+            # trapezius) instead of ending in a flat lid round it
+            out = np.minimum(out, nr + k * max(neck_top - z, 0.0))
+        return out
 
-    c = np.array([x0, m["chest_y"], m["crotch_z"] - 0.01])
+    c = np.array([x0, m["chest_y"], m["crotch_z"] + P["torso_from"]])
     V, F, rings = hb.part(shape, [c, c + [0, 0, neck_top - c[2]]], FRONT, order=P["torso_order"],
                           step=P["body_step"], M=P["body_ring"], pull=P["pull"], most_in=P["pull_in"],
                           cap=cap, along=P["along"])
@@ -705,6 +748,27 @@ def face_relief(P, frame, V, N):
     return V + N * (m * front)[:, None]
 
 
+def beard(P, frame, V, N):
+    """A short beard as a soft layer over the jaw, the chin, under the jaw and the upper lip, the lips
+    left showing (the views show its outline; the strict carve keeps little of it)."""
+    nose, u, h, f = frame
+    d = V - nose
+    U, H, Wd = d @ u, d @ h, d @ f
+    t = P["beard"]
+    # down from the cheeks (a line from under the nose's wings back to the ear's foot), round the
+    # jaw and under it, fading out on the neck
+    top = -P["beard_from"] + 0.012 * np.clip(np.abs(U) / 0.07, 0, 1)
+    cover = (1 - smoothstep(H, top - 0.012, top + 0.008)) * smoothstep(H, -0.17, -0.12)
+    cover *= (1 - smoothstep(np.abs(U), 0.075, 0.095)) * (Wd > -0.11)
+    # the moustache over the upper lip, and the lips themselves left bare
+    mh, mw = P["mouth_h"], P["mouth_w"]
+    lips = np.exp(-(U / (mw * 1.05)) ** 4) * np.exp(-((H - mh) / 0.011) ** 2)
+    m = t * cover * (1 - 0.85 * lips)
+    m += 0.6 * t * np.exp(-(U / (mw * 1.3)) ** 4) * np.exp(-((H - (mh + 0.017)) / 0.006) ** 2) * (Wd > -0.03)
+    m *= np.clip(0.4 + 0.6 * smoothstep(N @ f, -0.6, 0.3), 0, 1)        # thinner toward the ears
+    return V + N * m[:, None]
+
+
 def round_face(P, frame, V, F):
     """Round the corners where the carve's flat face meets the sides of the head: relax the skin
     there (a plain average, which shrinks corners) for a few passes, the rest held still."""
@@ -713,7 +777,7 @@ def round_face(P, frame, V, F):
     nose, u, h, f = frame
     d = V - nose
     U, H, Wd = d @ u, d @ h, d @ f
-    zone = ((np.abs(U) > 0.03) & (np.abs(U) < 0.11) & (H > -0.16) & (H < 0.075) & (Wd > -0.10))
+    zone = ((np.abs(U) > 0.03) & (np.abs(U) < 0.11) & (H > -0.16) & (H < P["corner_top"]) & (Wd > P["corner_back"]))
     return taubin(V, F, n=int(P["face_corner"]), lam=0.5, mu=0.0, fixed=~zone)
 
 
@@ -826,23 +890,29 @@ def build(P=P, shape=None):
     import human_shoe as hs
     shape = shape or load_shape()
     m = measure(P, shape)
-    marks = hh.head_marks(shape)
+    import human_bare as hbare
+    naked = bare(P)
+    marks = hh.head_marks(shape, brow_above_nose=P["brow_above_nose"] if naked else None)
     m["marks"] = marks
     nose_x = float(shape["landmarks"]["nose"][0])
     parts, frames = {}, {}
     # the head and cap
-    V, F, hrings, centre_at = hh.head(P, shape, marks)
+    V, F, hrings, centre_at = hh.head(P, shape, marks, cap=not naked)
     T = tri_faces(F)
     N = vnormals(V, T)
     V = V + N * P["head_grow"]
     frame = head_frame(marks, nose_x)
     V = round_face(P, frame, V, F)
     V = face_relief(P, frame, V, vnormals(V, T))
-    V = hh.cap_details(P, marks, centre_at, V, N)
+    if P["beard"] > 0:
+        V = beard(P, frame, V, vnormals(V, T))
+    if not naked:
+        V = hh.cap_details(P, marks, centre_at, V, N)
     N = vnormals(V, T)
     parts["Head"] = (V, F)
-    parts["Brim"] = hh.brim(P, shape, marks, centre_at)
-    parts["Button"] = hh.button(P, marks, centre_at)
+    if not naked:
+        parts["Brim"] = hh.brim(P, shape, marks, centre_at)
+        parts["Button"] = hh.button(P, marks, centre_at)
     parts["Nose"] = join(*nose_part(P, frame, V, N))
     balls, lids = eyes(P, frame, V, N)
     parts["Eye_R"], parts["Eye_L"] = balls
@@ -853,21 +923,42 @@ def build(P=P, shape=None):
     # the body and what he wears on it
     neck_z = marks["chin_z"] - P["neck_below_chin"]
     rings, cen, z0 = torso(P, shape, m, neck_z)
-    rings = bump(rings, cen, hoodie(P, rings, cen, m))
-    parts["Torso"] = loft(rings)
-    parts["Cords"] = join(*drawstrings(P, rings, cen, m, neck_z - 0.01))
+    if naked:
+        rings = bump(rings, cen, hbare.briefs(P, rings, cen, top_only=True))
+        parts["Torso"] = loft(rings)
+    else:
+        rings = bump(rings, cen, hoodie(P, rings, cen, m))
+        parts["Torso"] = loft(rings)
+        parts["Cords"] = join(*drawstrings(P, rings, cen, m, neck_z - 0.01))
     for side, k in ((1, "L"), (-1, "R")):
         rings, cen, fr = arm(P, shape, m, side)
-        rings = bump(rings, cen, sleeve(P, rings, cen, fr[0]))
+        if not naked:
+            rings = bump(rings, cen, sleeve(P, rings, cen, fr[0]))
+        else:
+            # bare arms: the same few millimetres the outlines ask for, with no cuff
+            # tapered to nothing over the last 4 cm so the hand meets the forearm with no step
+            s_w = np.linalg.norm(rings - fr[0], axis=2)
+            rings = bump(rings, cen, P["arm_grow"] * smoothstep(s_w, 0.0, 0.04))
         parts["Arm_" + k] = loft(rings)
         frames["Hand_" + k] = fr
         parts["Hand_" + k] = join(*hand(P, *fr))
     leg_rings = {}
     for name, (rings, cen, S, zb) in legs(P, shape, m).items():
         side = 1 if name.endswith("L") else -1
-        rings = bump(rings, cen, shorts(P, rings, side, m))
+        if naked:
+            rings = bump(rings, cen, hbare.briefs(P, rings, cen))
+        else:
+            rings = bump(rings, cen, shorts(P, rings, side, m))
         parts[name] = loft(rings)
         leg_rings[name[-1]] = (rings, cen)
+    if naked:
+        for side, k in ((1, "L"), (-1, "R")):
+            fp, fr = hbare.foot(P, shape, side)
+            parts["Foot_" + k] = join(*fp)
+            frames["shoe_" + k] = fr
+        build.frames = frames
+        build.measures = m
+        return parts
     for side, k in ((1, "L"), (-1, "R")):
         sp, fr = hs.shoe(P, shape, side)
         # the high-top's padded collar: a roll round the ankle on the leg's own surface (the carved
@@ -1061,7 +1152,9 @@ def labels(P, shape, objs, frames, m):
     marks = m["marks"]
     nose = np.array([float(shape["landmarks"]["nose"][0]), marks["tip_y"], marks["tip_z"]])
     u, h, f = np.array([1.0, 0, 0]), UP, FRONT
-    shoe_top = P["collar_h"] + 0.01
+    shoe_top = P["foot_top"] + 0.01 if bare(P) else P["collar_h"] + 0.01
+    # a bare body: "hoodie" stands for the body above the briefs, "shorts" for the briefs, "shoes" for the feet
+    top_hem, low_hem = (P["briefs_top"], P["briefs_hem"]) if bare(P) else (P["hoodie_hem"], P["shorts_hem"])
     Vs, Fs, reg, part = [], [], [], []
     off = 0
     for name, (V, F) in objs.items():
@@ -1086,8 +1179,8 @@ def labels(P, shape, objs, frames, m):
                 near = (np.linalg.norm(c - e, axis=1) < 0.045) & (np.abs(U) > 0.05)
                 r[near] = REGIONS.index("head")
                 p[near] = PARTS.index(en)
-            r[(z >= P["shorts_hem"]) & (z < P["hoodie_hem"])] = REGIONS.index("shorts")
-            r[(z >= shoe_top) & (z < P["shorts_hem"])] = REGIONS.index("legs")
+            r[(z >= low_hem) & (z < top_hem)] = REGIONS.index("shorts")
+            r[(z >= shoe_top) & (z < low_hem)] = REGIONS.index("legs")
             shoe = z < shoe_top
             r[shoe] = REGIONS.index("shoes")
             p[shoe & (c[:, 0] > m["x0"])] = PARTS.index("shoe_L")

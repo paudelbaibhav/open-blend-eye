@@ -1,0 +1,54 @@
+gray human: 2819980 triangles (23 s)
+height 1.653 m (soles to cap top), hands 0.99 m apart, skin in 1 piece(s)
+outline match over 8 views: 90.3% (worst 84.3%, turn_01); the carved guide itself 91.9% (worst 85.9%)
+  00 93.7%, 01 84.3%, 02 92.9%, 03 90.8%, 04 90.4%, 05 85.8%, 06 92.4%, 07 92.2%
+
+Inside detail eye
+
+depth tolerance 2.0 cm, a region passes with 70% of its measured spots inside it and a shading match of at least 0.30
+
+region           score  measured  matched  within    median        model  shading  detail  verdict
+face                55       18%     100%     55%    1.6 cm   1.3 cm out     0.30    0.35  model sticks out (too big)
+head                34        5%     100%     37%    2.7 cm   2.5 cm out     0.24    0.44  model sticks out (too big); shading: flatter than the photo
+body                31        2%     100%     41%    2.9 cm   2.6 cm out     0.16    0.49  model sticks out (too big); shading: flatter than the photo
+forearms            30        5%     100%     30%    2.8 cm   2.8 cm out     0.41    0.40  model sticks out (too big)
+hands               35       10%     100%     36%    2.6 cm   2.5 cm out     0.28    0.33  model sticks out (too big); shading: flatter than the photo
+briefs              26        4%     100%     36%    2.6 cm   2.4 cm out     0.16    0.35  model sticks out (too big); shading: flatter than the photo
+legs                51        3%     100%     55%    1.7 cm   1.4 cm out     0.26    0.36  model sticks out (too big); shading: flatter than the photo
+feet                44        2%     100%     50%    2.1 cm   1.6 cm out     0.24    0.52  too little measured; shading: flatter than the photo
+
+measured = share of the region's spots with a depth; matched = share of those from photo matching (the rest from the depth guess); within = share inside the depth tolerance; median = median depth miss; model = median signed miss (out: the model sticks out past the photo's surface, in: it sinks in); shading = fine-detail correlation of photo and lit model; detail = model detail strength / photo detail strength (under 1: flatter than the photo)
+
+  face: 7 views, score 44
+  ear_L: 5 views, score 47
+  ear_R: 5 views, score 45
+  hand_L: 7 views, score 22
+  hand_R: 7 views, score 34
+  foot_L: 8 views, score 31
+  foot_R: 8 views, score 35
+
+Deep Detail Check (each small part zoomed in and scored on its own)
+
+whole outline for comparison: 90.3% overlap
+
+part           score views  shape  slide  detail  verdict (worst first)
+hand_L            22     7    66%     0%    0.12  outline off; detail doesn't match
+foot_L            31     8    73%    14%    0.12  outline off; detail doesn't match
+hand_R            34     7    69%     0%    0.41  outline off
+foot_R            35     8    74%     0%    0.36  outline off
+face              44     7    82%    30%    0.22  outline off; in the wrong place; detail doesn't match
+ear_R             45     5    93%     0%    0.23  detail doesn't match
+ear_L             47     5    86%     0%    0.15  outline off; detail doesn't match
+
+score = 100 x shape² x place x (0.5 + 0.5 x detail), median over the views that see the part; passes at 70. shape = local outline overlap round the part; slide = how far the part must move to sit on the photo, as a share of its size; detail = light and dark match inside it.
+
+face: to sit on the photos it would move 1.2 cm (mostly to his left, back)
+ear_L: to sit on the photos it would move 0 mm (none)
+ear_R: to sit on the photos it would move 1.0 cm (mostly back, up)
+hand_L: to sit on the photos it would move 8 mm (mostly forward, to his right)
+hand_R: to sit on the photos it would move 0 mm (none)
+foot_L: to sit on the photos it would move 1.6 cm (back, down, to his right)
+foot_R: to sit on the photos it would move 2.4 cm (to his right, forward)
+
+Blender checks: no problems (soles on the ground, one skin)
+whole check 104 s

@@ -42,23 +42,35 @@ def front_profile(shape, x=None, z0=1.30, z1=1.85, dz=0.002):
     return np.array(out)
 
 
-def head_marks(shape):
+def head_marks(shape, brow_above_nose=None):
     """Heights and depths of the face, read from the carved profile:
     top     top of the cap
     brim    the brim's height (where the profile juts furthest forward up top), and its reach
     tip     the nose's tip (furthest forward between the chin and the brim)
     chin    the chin's front, where the profile turns back toward the neck
     """
-    pr = front_profile(shape)
+    H = shape.get("height_m", 1.78)
+    pr = front_profile(shape, z0=H - 0.48, z1=H + 0.07)
     z, y = pr[:, 0], pr[:, 1]
     ok = np.isfinite(y)
     top = float(z[ok].max())
-    up = ok & (z > top - 0.12)
-    ib = np.where(up)[0][np.argmin(y[up])]
-    brim_z, brim_y = float(z[ib]), float(y[ib])
-    face = ok & (z < brim_z - 0.07) & (z > brim_z - 0.22)
-    it = np.where(face)[0][np.argmin(y[face])]
-    tip_z, tip_y = float(z[it]), float(y[it])
+    if brow_above_nose is None:
+        up = ok & (z > top - 0.12)
+        ib = np.where(up)[0][np.argmin(y[up])]
+        brim_z, brim_y = float(z[ib]), float(y[ib])
+        face = ok & (z < brim_z - 0.07) & (z > brim_z - 0.22)
+        it = np.where(face)[0][np.argmin(y[face])]
+        tip_z, tip_y = float(z[it]), float(y[it])
+    else:
+        # a bare head has no brim to read: the nose's tip is where the profile reaches furthest
+        # forward within 2.5 cm of the marked nose, and the brow (standing in for the brim) a set
+        # height above it
+        nz = float(shape["landmarks"]["nose"][2])
+        face = ok & (np.abs(z - nz) < 0.025)
+        it = np.where(face)[0][np.argmin(y[face])]
+        tip_z, tip_y = float(z[it]), float(y[it])
+        ib = int(np.argmin(np.abs(z - (tip_z + brow_above_nose))))
+        brim_z, brim_y = float(z[ib]), float(y[ib]) if np.isfinite(y[ib]) else tip_y + 0.02
     # the chin: going down from the tip, past the mouth, the last height before the profile
     # runs back steeply toward the neck
     below = np.where(ok & (z < tip_z - 0.035) & (z > tip_z - 0.13))[0][::-1]
@@ -73,7 +85,7 @@ def head_marks(shape):
 
 # ----------------------------------------------------------------------------- the head and cap
 
-def head(P, shape, marks):
+def head(P, shape, marks, cap=True):
     """Neck, head and the cap's crown as one lofted part, the nose's bump taken out of the
     carving (the sculpted nose replaces it) and the brim cut back to the crown (the brim is a
     plate of its own). Returns (V, F, centre line function)."""
@@ -106,7 +118,7 @@ def head(P, shape, marks):
         # remember the crown just under the brim; above it, the front may reach no further
         if brim_z - 0.026 < z <= brim_z - 0.018:
             ref["r"] = r.copy()
-        if brim_z - 0.018 < z < brim_z + 0.016 and "r" in ref:
+        if cap and brim_z - 0.018 < z < brim_z + 0.016 and "r" in ref:
             front = np.abs(a) < math.radians(95)
             grow = 1.0 + 0.04 * (z - (brim_z - 0.018)) / 0.034      # the crown leans out a little
             r = np.where(front & np.isfinite(ref["r"]), np.minimum(r, ref["r"] * grow), r)
@@ -123,11 +135,22 @@ def head(P, shape, marks):
             r = np.where(ok & np.isfinite(r), np.maximum(r, ref["rb"] * dome), r)
         return r
 
+    # under the chin the slices run into his shoulders: a stocky man's trapezius rises to his jaw,
+    # and a 0.16 m ray cap there left a round plate standing out of the slope. With neck_r set,
+    # below the chin the part is only a neck column (the torso carries the slope round it).
+    def neck_cap(s, th):
+        z = z0 + s
+        nr = P.get("neck_r", 0.0)
+        if not nr:
+            return np.full_like(th, 0.16)
+        t = np.clip((z - (marks["chin_z"] - 0.01)) / 0.03, 0, 1)
+        return np.full_like(th, nr + (0.16 - nr) * t)
+
     c = np.array([nose_x, 0.0, z0])
     path = [c, c + [0, 0, z1 - z0]]
     V, F, rings = hb.part(shape, path, FRONT, order=P["head_order"], step=P["head_step"], K=144,
                           M=P["head_ring"], pull=P["head_pull"], most_in=0.01,
-                          cap=lambda s, th: np.full_like(th, 0.16), along=P["head_along"], edit=edit)
+                          cap=neck_cap, along=P["head_along"], edit=edit)
     centres = np.array(hb.part.centres)
     zs = centres[:, 2]
 

@@ -1,7 +1,14 @@
 """Run the turnaround eye on the 14 views of the human scan (an A-pose man, a Sketchfab photo scan).
 
     python examples/human/run_human.py [--photos /mnt/project-files/open-blend-eye/human] [--out examples/human]
-                                       [--step 25]
+                                       [--step 25] [--ortho] [--az-sigma 3]
+
+--ortho: the views are an orthographic character sheet (a generated turnaround, no perspective, the
+camera level at chest height). A long fixed lens (400 mm) stands in for "no perspective", the cameras
+are held level (0 degrees, not the 3D viewer's 8 degrees down), and the lens is not fitted (with no
+perspective the lens and the distance can't be told apart).
+--az-sigma: degrees; hold each view's turn near its promised step (a drawn sheet that says 45 degrees
+between views). 3 let the stocky man's 8 drawn views all be used; free turns flagged two of them.
 
 Needs the views turn_00_*.png .. turn_NN_*.png and landmarks.json in --out (--step is about how far
 the viewer turned between views, in degrees; the solve tries both directions round). Writes:
@@ -33,6 +40,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # The views were turned by mouse drags of about 25 degrees each (the 14 drags came back about 10 degrees
 # short of the front). The solve only starts from these and tries both directions round.
 INIT_AZ = [25 * i for i in range(14)]
+
+
+ORTHO_LENS = 400.0     # mm; a long lens stands in for an orthographic sheet
+
+
+def ortho():
+    return "--ortho" in sys.argv or os.environ.get("OBE_ORTHO") == "1"
 
 
 def arg(name, default):
@@ -90,9 +104,13 @@ def main():
     # (pan=True); the camera height hardly changes between views (el_sigma), and the viewer looks a
     # little down from about chest height (init_el). Hands, toes, heels, the nose and the ears are
     # spread over the whole body in height, so the lens is fitted too.
-    sol, hull, scores, tot = turnaround.run(views, init_az, res=160, misses=1, init_el=8.0, lens=50.0,
-                                            fit_lens=True, pan=True, roll_sigma=0.5, el_sigma=0.5, flag_px=8.0,
-                                            log=log)
+    if ortho():
+        kw = dict(init_el=0.0, lens=ORTHO_LENS, fit_lens=False, init_dist=ORTHO_LENS / 50.0, el_abs_sigma=2.0,
+                  az_sigma=float(arg("--az-sigma", "0")) or None)
+    else:
+        kw = dict(init_el=8.0, lens=50.0, fit_lens=True)
+    sol, hull, scores, tot = turnaround.run(views, init_az, res=160, misses=1, pan=True, roll_sigma=0.5,
+                                            el_sigma=0.5, flag_px=8.0, log=log, **kw)
     log(f"solve and carve {time.perf_counter() - t:.1f} s")
     st = sol.stations()
     log("\nview     turn  height  tilt  dist   miss px  points  overlap  lone cut  note")

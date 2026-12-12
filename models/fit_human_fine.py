@@ -24,10 +24,12 @@ EX = os.environ.get("OBE_HUMAN", os.path.join(ROOT, "examples", "human"))   # on
 MISSES = int(fit_human.arg("--misses", "0"))
 HEAD_MISSES = int(fit_human.arg("--head-misses", str(MISSES)))  # a cube may fall outside this many outlines
 
-# boxes in his frame (metres) and the cube size for each
+# boxes in his frame (metres) and the cube size for each. The head's box was set for the 1.78 m
+# first human; it follows the person's height (the 1.65 m stocky man's head starts lower).
+H = fit_human.HEIGHT_M / 1.78
 BOXES = [
     ("body", None, 0.004),
-    ("head", ((-0.17, -0.24, 1.38), (0.15, 0.17, 1.83)), 0.0015),
+    ("head", ((-0.17, -0.24, 1.38 * H), (0.15, 0.17, 1.83 * H)), 0.0015),
     ("feet", ((-0.32, -0.24, -0.03), (0.32, 0.24, 0.20)), 0.002),
 ]
 

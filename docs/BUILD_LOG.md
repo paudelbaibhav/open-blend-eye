@@ -358,6 +358,36 @@ what the first person taught as defaults so the next one needs no fix rounds.
 other clothes needs those pieces swapped; on soft photo sets the face, ears and hands can't reach
 the Deep Detail pass mark.
 
+## 14. Generated character sheets and a bare base body (the stocky man)
+
+**What it does:** takes a turnaround sheet that an image model drew for an invented character and
+runs it through the human recipe, building a bare base body that clothes can later go on as
+separate pieces. The whole move, from the prompt to the final checks, is written up for replaying
+in [CHARACTER_SHEET_GUIDE.md](CHARACTER_SHEET_GUIDE.md).
+
+1. **The prompt** (in the guide): exactly 8 views at 45 degrees in a named order, one ground and
+   head line, an orthographic chest-height camera, an A-pose with fingers apart, a plain gray
+   background, matte skin, no labels, a bare body in tight briefs.
+2. **Orthographic sheets** (`--ortho` in `make_human.py` and `run_human.py`, `OBE_ORTHO=1`): the
+   360 eye uses a long fixed lens with level cameras and holds each view's turn near its step
+   (`az_sigma` in `turnaround.solve`, 3 degrees); the camera tune-up is skipped, since on drawn
+   views it pulls the cameras apart.
+3. **The bare outfit** (`"outfit": "bare"` in a person's `params.json`; `models/human_bare.py`):
+   no cap, hoodie, shorts or sneakers; a waistband and leg hems for the briefs; bare feet with
+   five toes; a beard layer; the brow placed from the nose; a neck column that the torso's top
+   closes onto as a slope; bare arms grown to the outlines. The hoodie outfit stays the default.
+4. **Any height and view count**: the fine carve's head box and the head's profile search scale
+   with the height; the check names parts by outfit, crops round the figure and lays out any
+   number of views.
+
+**Run it:** `python models/make_human.py --photos VIEWS --out examples/NAME --height 1.65 --step 45
+--ortho --az-sigma 3`, after cutting the sheet (`examples/stocky/split_sheet.py`) and marking the
+points.
+
+**Limits:** the head carves blocky from 8 level views; the briefs read like shorts' hems; creases
+where the arms and feet meet the body; drawn hands and feet are too small for their detail to be
+matched.
+
 ---
 
 # Part 2: Steps, in order
@@ -731,3 +761,40 @@ human_views.png, human_inside_depth.png, human_inside_regions.png, human_inside_
 human_deep_detail.png, checks.txt, LOG.md) and `/mnt/project-files/open-blend-eye/human/` (the same
 pictures, the stage pictures and human.blend).
 
+
+## Step 18: the stocky man from a generated sheet, as a bare base body
+
+**Goal:** the first real test of the human template and one-command recipe, on a different body:
+an invented short, stocky, bald man in his 50s with a gray beard, from an 8-view turnaround sheet
+Baibhav generated with an image model from a prompt written for it. A bare base body first, with
+clothes to come later as separate pieces. Run the recipe as intended, with the checks only as the
+final gate, record the time against the estimate (about 20 minutes of machine time and about 75
+marked points) and what in the template had to change, and write the whole move up so that a
+separate app on OpenBlendEye can replay it.
+
+**What happened:** the sheet was cut into 8 views and 48 points marked. Left free, the 360 eye
+placed the drawn views up to 27 degrees off their 45 degree steps and flagged two; holding each
+turn within 3 degrees of its step kept all 8 (87.3%). The camera tune-up hurt the drawn sheet, so
+it is skipped for orthographic sheets; the strict carve matched 91.9%. The template had no bare
+body, so one was added as a switch (`"outfit": "bare"`) and shaped in gray looks: a wider torso
+and shoulders for his build, a neck column with the torso sloping into it in place of a square
+plate the head part cut into his shoulders, bare feet with toes, a beard, thicker forearms and
+hands. Then the recipe ran end to end from the views in 10.1 minutes. Every change is lessons
+21-33 in `docs/HUMAN_LESSONS.md`; round by round in `examples/stocky/LOG.md`.
+
+**Result:** 90.3% outline over the 8 views (worst 84.3%) against the guide's 91.9%; 1.65 m (from
+the prompt); one skin of 2.8 million triangles, no Blender problems. Deep Detail: face 44, ears 47
+and 45, hands 22 and 34, feet 31 and 35 (pass 70). Time: 48 points against about 75; 10.1 minutes
+of machine time from the views to the gate against about 20 (7.5 minutes now that the gate skips a
+repeated check); a rebuild and gate 5.5 minutes. The new kinds of input cost about 45 minutes of
+template work once. Weak: a blocky head, briefs that read like shorts, creases where the arms and
+feet join.
+
+**Images:** `examples/stocky/` (stocky_preview.png, stocky_compare.png, stocky_views.png,
+stocky_deep_detail.png, stocky_inside_regions.png, checks.txt, LOG.md, REFERENCE.md and the eye's
+contact_sheet.png, cameras_top.png, hull_views.png) and
+`/mnt/project-files/open-blend-eye/character_stocky/` (the sheet, the views, stocky_views.png,
+stocky_compare.png, stocky_preview.png, stocky_closeups.png, stocky_deep_detail.png and
+stocky.blend).
+
+The whole move from the prompt to the final checks: [CHARACTER_SHEET_GUIDE.md](CHARACTER_SHEET_GUIDE.md).

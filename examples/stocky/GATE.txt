@@ -1,0 +1,29 @@
+outline match 90.3% (worst 84.3%)
+Deep Detail: face 44, ear_L 47, ear_R 45, hand_L 22, hand_R 34, foot_L 31, foot_R 35
+Blender: no problems
+SHORT: face 44, ear_L 47, ear_R 45, hand_L 22, hand_R 34, foot_L 31, foot_R 35
+total 331 s
+
+$ /home/user/venv/bin/python /home/user/open-blend-eye/models/check_human.py --tag gate1 --out /home/user/open-blend-eye/examples/stocky/gate1 --params /home/user/open-blend-eye/examples/stocky/params.json --sheets --blend
+    hand_L: to sit on the photos it would move 8 mm (mostly forward, to his right)
+    hand_R: to sit on the photos it would move 0 mm (none)
+    foot_L: to sit on the photos it would move 1.6 cm (back, down, to his right)
+    foot_R: to sit on the photos it would move 2.4 cm (to his right, forward)
+    Blender checks: no problems (soles on the ground, one skin)
+    whole check 104 s
+    (164 s)
+trying the Deep Detail Check's moves for: ear_R
+$ /home/user/venv/bin/python /home/user/open-blend-eye/models/check_human.py --tag gate2 --out /home/user/open-blend-eye/examples/stocky/gate2 --params /home/user/open-blend-eye/examples/stocky/params.json --sheets --blend
+    hand_L: to sit on the photos it would move 8 mm (mostly forward, to his right)
+    hand_R: to sit on the photos it would move 0 mm (none)
+    foot_L: to sit on the photos it would move 1.6 cm (back, down, to his right)
+    foot_R: to sit on the photos it would move 2.4 cm (to his right, forward)
+    Blender checks: no problems (soles on the ground, one skin)
+    whole check 105 s
+    (166 s)
+moves that made a part worse, undone: ear_R
+outline match 90.3% (worst 84.3%)
+Deep Detail: face 44, ear_L 47, ear_R 45, hand_L 22, hand_R 34, foot_L 31, foot_R 35
+Blender: no problems
+SHORT: face 44, ear_L 47, ear_R 45, hand_L 22, hand_R 34, foot_L 31, foot_R 35
+total 331 s

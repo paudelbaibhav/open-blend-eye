@@ -30,8 +30,32 @@ Read this before changing the recipe.
 | 19 | The eyes were round balls behind two tubes, the eyeball hidden. | Face close-ups. | A wider eyeball (`eye_w`) 4 mm proud of the socket, almond lids that meet at the corners (`lid_up`, `lid_lo`, `lid_span`), a fold above. |
 | 20 | The ears sat 7 mm inside the skin at only 8°, so only the rim showed, as a thin hook. | Side close-ups against the photos; ears at 22-33. | `ear_sink` 0, `ear_out` 22°, a ridge inside the rim and a tragus. |
 
+## What the second person taught: a generated sheet and a bare body
+
+The second person (examples/stocky) was an invented short, stocky, bald, bearded man from an
+8-view turnaround sheet that an image model drew (`docs/CHARACTER_SHEET_GUIDE.md`), built as a
+bare base body in tight briefs. Everything below is a knob or a switch, so the first human's
+build is unchanged (`outfit` "hoodie" is still the default) and the third person starts here.
+
+| # | What went wrong | How it was caught | The fix, now in the recipe |
+|---|---|---|---|
+| 21 | Left free, the 360 eye placed the drawn views up to 27° off their 45° steps (the back view at 194°) and flagged two views (81.2% mean, worst 67.8%). | The eye's table and flagged views. | `--ortho`: a long fixed lens (400 mm) for a sheet with no perspective, cameras held level, and each turn held near its step (`--az-sigma 3`, a new prior in `turnaround.solve`). All 8 views used, 87.3% (worst 82.2%). 1° held too tight and lost the back view; 8° let it drift. |
+| 22 | The camera tune-up made the carve worse on the drawn sheet (strict carve 91.7% fell to 74.1%): the drawn views' matched spots pulled the camera distances 1-2% apart. | The strict carve's match after the tune-up. | With `--ortho` the tune-up is skipped and the 360 eye's cameras are kept. Keep the tune-up for photos. |
+| 23 | Two places assumed a 1.78 m person: the fine carve's head box and the head's profile search. On a 1.65 m man the head box missed his chin. | The head carve's box against the marked nose. | Both now scale with the height (`fit_human_fine`, `human_head.head_marks`). |
+| 24 | With no cap, the brow line had to come from somewhere else. | The forehead sat in the wrong place. | `outfit` "bare": the brow is `brow_above_nose` (5 cm) above the nose tip, read from the head's front profile. No cap, brim or button. |
+| 25 | A wide, round body came out as a flat-sided vest with square shoulders. | Gray front and back looks. | For a stocky build: `torso_half` 0.30, `shoulder_x` 0.19, `arm_cap` 0.10 (the defaults suit a slim man). |
+| 26 | A flat lid closed the torso's bottom between the thighs. | Gray front look. | `torso_from` +0.02 m: the torso starts 2 cm above the crotch, inside the legs. |
+| 27 | A stocky man's shoulders rise to his jaw. The head part's slices below the chin took the shoulders in, and its 16 cm ray cap left a round plate standing out of the slope, front and back. Ending the torso lower left a flat shelf round the neck instead. | Gray front, back and three-quarter looks. | `neck_r` (8.5 cm for him): below the chin the head part is only a neck column, and the torso's top closes onto it as a shallow cone (`trap_slope` 3.5), ending 1 cm above the chin (`neck_below_chin` -0.01). |
+| 28 | With level views only, `crown_dome` built a wall round the forehead: the carve's crown was already round enough. | Head close-up. | `crown_dome` 0 for a sheet of level views. It is for photo sets where the crown carves to a cone. |
+| 29 | Bare feet: long finger-like toes, and a crack where the leg met the foot. | Foot close-up. | `human_bare.foot`: a loft to 93% of the foot's length with five short toe tubes; the leg ends low (`ankle_z` 0.05) inside a taller foot (`foot_top` 0.12). A faint crease is left at the ankle. |
+| 30 | The beard was missing: the carve gives the jaw's outline but not a beard's softness. | Face close-up against the sheet. | `beard` (1.2 cm for him): a soft layer on the jaw and chin, lips left bare, a moustache, thinner toward the ears. |
+| 31 | `check_human` assumed 14 views and hoodie parts: it cropped fixed boxes and named the sneakers. | Crash and empty pictures on the 8-view set. | It now crops round the figure, shows four spread views for other sets, names parts from `human.region_names`, and has `--quick` (outline and gray views only). |
+| 32 | Bare forearms and hands came out thinner than the drawings (hands 21 and 26), since the sleeves' 3 mm grow went with the hoodie. A constant grow then left a step at the wrist. | Red edges round the forearms and hands in the Deep Detail sheet; a cuff-like step in the gray look. | Bare arms grow by `arm_grow` too (8 mm for him), tapered to nothing over the last 4 cm before the wrist; stockier hands with `palm_w` 0.094, `palm_t` 0.037, `finger_r` 0.0108. The right hand rose 26 to 34. |
+| 33 | When the gate's only tried move was undone, it ran the whole check a third time on a model identical to the first gate's (2.7 minutes). | The run's own timings. | The first gate always saves its Blender file, and when every move is undone its checks stand as the final ones. |
+
 ## What still needs a look on a new person
 
 - **The marked points**: finger tips, toes, heels, nose and ears in every view that shows them. About 75 clicks for 14 views; still done by eye.
 - **One gate run, two at most**: the outline, inside-eye and Deep Detail checks at the end. The parts that fail on a soft photo set (ears, hand detail) are limited by the photos, not the recipe.
-- **Clothes that differ**: the base model wears a hoodie, cargo shorts, a cap and high-top sneakers. A person in other clothes needs those pieces swapped. The body, head, face, ears and hands carry over.
+- **Clothes that differ**: the base model wears a hoodie, cargo shorts, a cap and high-top sneakers (`outfit` "hoodie"), or nothing but tight briefs (`outfit` "bare", lessons 24-31). Other clothes are to be built as separate pieces on the bare body. The body, head, face, ears and hands carry over.
+- **A very different build**: lessons 25 and 27 are the knobs that set a body's width and its neck; check them in the first gray look.

@@ -38,7 +38,19 @@ from openblendeye import deep_detail, inside, photo_ref as pr, turnaround as ta 
 
 T0 = time.perf_counter()
 PHOTOS = os.environ.get("OBE_HUMAN_PHOTOS", "/mnt/project-files/open-blend-eye/human")
-SHOW = ["turn_00", "turn_03", "turn_07", "turn_11"]
+SHOW = ["turn_00", "turn_03", "turn_07", "turn_11"]   # for 14 views; other sets show four spread round
+
+
+def sheet_cols(n):
+    """Tiles per row in the views sheet: 7 for the first human's 14 views, two rows for up to 8."""
+    return 7 if n > 8 else max(1, -(-n // 2))
+
+
+def show_names(names):
+    if all(n in names for n in SHOW):
+        return SHOW
+    k = len(names)
+    return [names[int(round(i * k / 4)) % k] for i in range(4)]
 WORDS = (("to his left", "to his right"), ("back", "forward"), ("up", "down"))
 
 
@@ -119,8 +131,12 @@ def blender_checks(obs, P):
 def views_sheet(views, gray, sil, scores, path, w=230, cols=7, title=""):
     """Each view: the photo, the gray model from the same camera, and the outlines over each other."""
     tiles = []
+    # one frame for every tile: round what any photo or model outline covers (the first human's
+    # 784 x 950 views gave (60, 0, 724, 950))
+    ys, xs = np.nonzero(np.logical_or.reduce([v.mask | sil[v.name] for v in views]))
+    H0, W0 = views[0].mask.shape
+    box = (max(0, xs.min() - 20), max(0, ys.min() - 20), min(W0, xs.max() + 21), min(H0, ys.max() + 21))
     for v in views:
-        box = (60, 0, 724, 950)
         ph = Image.fromarray(v.rgb).crop(box)
         gm = Image.fromarray(gray[v.name]).crop(box)
         a, b = v.mask, sil[v.name]
@@ -129,7 +145,7 @@ def views_sheet(views, gray, sil, scores, path, w=230, cols=7, title=""):
         ov[a & ~b] = (225, 70, 60)
         ov[~a & b] = (70, 110, 230)
         ov = Image.fromarray(ov).crop(box)
-        h = int(w * 950 / 664)
+        h = int(w * (box[3] - box[1]) / (box[2] - box[0]))
         t = Image.new("RGB", (w * 3, h + 18), "white")
         for k, im in enumerate((ph, gm, ov)):
             t.paste(im.resize((w, h), Image.LANCZOS), (k * w, 18))
@@ -186,10 +202,24 @@ def main():
         f"the carved guide itself {shape['guide_mean']:.1%} (worst {shape['guide_worst']:.1%})")
     log("  " + ", ".join(f"{n[-2:]} {s:.1%}" for n, s in scores.items()))
 
+    if "--quick" in sys.argv:
+        # a quick look while changing the template: outlines and the gray views only
+        gray = {}
+        tmp = os.path.join(out, "_g.png")
+        for v in views:
+            gray[v.name] = pr.render_gray(scene, photo_ref_camera(scene, shape, v.name), size, tmp,
+                                          color=(0.62, 0.62, 0.62), background=(0.93, 0.93, 0.93))
+        os.remove(tmp)
+        views_sheet(views, gray, sil, scores, os.path.join(out, f"{tag}_views.png"), cols=sheet_cols(len(views)),
+                    title=f"Outline match {mean:.1%}, worst {worst:.1%} (green both, red photo only, blue model only)")
+        open(os.path.join(out, f"{tag}_checks.txt"), "w").write("\n".join(lines) + "\n")
+        return
+
     # 2. the inside eye, on the depth measured once by models/fit_human.py
     W = human.to_world(V, shape)
-    model = inside.Mesh(W, F, reg, human.REGIONS)
-    pmodel = inside.Mesh(W, F, np.where(part >= 0, part, len(human.PARTS)), human.PARTS + ["other"])
+    rnames, pnames = human.region_names(P)
+    model = inside.Mesh(W, F, reg, rnames)
+    pmodel = inside.Mesh(W, F, np.where(part >= 0, part, len(pnames)), pnames + ["other"])
     scale = shape["scale"]
     maps = fit_human.load_maps(os.path.join(human.EX, "depth_maps.npz"), len(views))
     bars = inside.Bars(depth_tol=0.02 / scale, within=0.70, shade_corr=0.30, flat_ratio=0.55, min_spots=60)
@@ -212,8 +242,8 @@ def main():
     dparts = [deep_detail.Part("face", ["face"], ["nose"]),
               deep_detail.Part("ear_L", ["ear_L"], ["ear_L"]), deep_detail.Part("ear_R", ["ear_R"], ["ear_R"]),
               deep_detail.Part("hand_L", ["hand_L"], ["hand_L"]), deep_detail.Part("hand_R", ["hand_R"], ["hand_R"]),
-              deep_detail.Part("shoe_L", ["shoe_L"], ["toe_L", "heel_L"]),
-              deep_detail.Part("shoe_R", ["shoe_R"], ["toe_R", "heel_R"])]
+              deep_detail.Part(pnames[5], [pnames[5]], ["toe_L", "heel_L"]),
+              deep_detail.Part(pnames[6], [pnames[6]], ["toe_R", "heel_R"])]
     deep = deep_detail.check(views, pmodel, dparts, scale=scale, landmarks=lm, whole={"overlap": mean}, log=log)
     R = np.array(shape["axes"])
     for p in deep.parts:
@@ -242,11 +272,11 @@ def main():
             gray[v.name] = pr.render_gray(scene, photo_ref_camera(scene, shape, v.name), size, tmp,
                                           color=(0.62, 0.62, 0.62), background=(0.93, 0.93, 0.93))
         os.remove(tmp)
-        views_sheet(views, gray, sil, scores, os.path.join(out, f"{tag}_views.png"),
+        views_sheet(views, gray, sil, scores, os.path.join(out, f"{tag}_views.png"), cols=sheet_cols(len(views)),
                     title=f"Gray human against the {len(views)} views: photo, gray model from the same camera, outlines "
                           f"(green both, red photo only, blue model only). Outline match {mean:.1%}, worst {worst:.1%}.")
         names = [v.name for v in views]
-        show = [names.index(n) for n in SHOW]
+        show = [names.index(n) for n in show_names(names)]
         inside.depth_sheet(res, os.path.join(out, f"{tag}_inside_depth.png"), show, width=260)
         inside.regions_sheet(res, os.path.join(out, f"{tag}_inside_regions.png"), show[:3], width=360)
         inside.shading_sheet(res, os.path.join(out, f"{tag}_inside_shading.png"), show, width=240)

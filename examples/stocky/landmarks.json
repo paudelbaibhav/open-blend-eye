@@ -1,0 +1,11 @@
+{
+ "_about": "Landmarks marked by eye on the 8 views cut from Baibhav's stocky-man sheet (pixels, origin top left, 460 x 724 per view, examples/stocky/split_sheet.py). hand_X: the tip of the middle finger; toe_X: the tip of the longest toe where it meets the ground; heel_X: the back of the heel at the ground; nose: tip of the nose where the face is seen from the front, three-quarter or in profile; ear_X: the middle of an ear where it is clearly seen. L/R = the man's own left/right. Marked only where the point is clearly seen.",
+ "turn_00": {"hand_R": [68, 395], "hand_L": [395, 395], "nose": [232, 142], "toe_R": [158, 642], "toe_L": [298, 643]},
+ "turn_01": {"hand_R": [115, 396], "hand_L": [352, 386], "nose": [190, 142], "toe_R": [127, 636], "toe_L": [247, 647], "ear_L": [247, 130]},
+ "turn_02": {"hand_L": [228, 400], "nose": [188, 142], "ear_L": [236, 135], "toe_L": [180, 648], "toe_R": [185, 627], "heel_L": [275, 645]},
+ "turn_03": {"hand_L": [125, 402], "hand_R": [332, 382], "ear_L": [227, 132], "toe_L": [155, 645], "heel_L": [235, 645], "heel_R": [315, 635]},
+ "turn_04": {"hand_L": [88, 395], "hand_R": [378, 397], "ear_L": [200, 140], "ear_R": [260, 138], "heel_L": [150, 642], "heel_R": [306, 642]},
+ "turn_05": {"hand_L": [130, 395], "hand_R": [340, 402], "ear_R": [240, 132], "toe_R": [310, 647], "heel_R": [230, 647], "heel_L": [152, 635], "toe_L": [212, 632]},
+ "turn_06": {"hand_R": [245, 402], "nose": [274, 142], "ear_R": [219, 132], "toe_R": [275, 648], "heel_R": [180, 645], "toe_L": [272, 628]},
+ "turn_07": {"hand_R": [105, 395], "hand_L": [355, 392], "nose": [268, 142], "ear_R": [208, 132], "toe_R": [208, 645], "toe_L": [322, 635]}
+}

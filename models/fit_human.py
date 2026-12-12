@@ -118,11 +118,18 @@ def main():
     views = load_views(photos)
     gV, gF = [np.array(a) for a in ta_load_obj(os.path.join(EX, "hull.obj"))]
     guide0 = inside.Mesh(gV, gF)
-    # 1. camera tune-up from automatic matches between neighbouring views
-    pairs = cam_tune.match_pairs(views, guide0, log=None)
-    cams, lens, rep = cam_tune.tune(views, pairs, fit_lens=True, log=None)
-    for ln in rep.lines():
-        log(ln)
+    # 1. camera tune-up from automatic matches between neighbouring views. Not on an orthographic
+    # sheet (OBE_ORTHO=1): its drawn views are smooth and only 45 degrees apart, the matches pulled the
+    # cameras' distances 1-2% apart (10 px on the figure) and the strict carve fell from 91.7% to 74.1%.
+    if os.environ.get("OBE_ORTHO") == "1":
+        cams, lens = [v.cam for v in views], views[0].lens
+        rep = None
+        log("camera tune-up skipped: orthographic sheet, the 360 eye's cameras kept")
+    else:
+        pairs = cam_tune.match_pairs(views, guide0, log=None)
+        cams, lens, rep = cam_tune.tune(views, pairs, fit_lens=True, log=None)
+        for ln in rep.lines():
+            log(ln)
     views = [inside.Photo(v.name, v.rgb, v.mask, c, lens, pan=True, turn=float(c[0])) for v, c in zip(views, cams)]
     # 2. carve again with the tuned cameras, finer and with no misses
     names = [v.name for v in views]
@@ -158,7 +165,8 @@ def main():
              "landmarks": {k: to_local(p, o, R, scale).tolist() for k, p in points.items()},
              "guide_overlap": {n: s["overlap"] for n, s in sc.items()},
              "guide_mean": tot["mean_overlap"], "guide_worst": tot["min_overlap"],
-             "camera_tune": {"before_px": rep.before_px, "after_px": rep.after_px, "matches": rep.matches},
+             "camera_tune": ({"before_px": rep.before_px, "after_px": rep.after_px, "matches": rep.matches}
+                             if rep is not None else "skipped (orthographic sheet)"),
              "log": lines}
     json.dump(shape, open(os.path.join(EX, "shape.json"), "w"), indent=1)
 

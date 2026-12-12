@@ -1,0 +1,28 @@
+{
+ "outfit": "bare",
+ "torso_from": 0.02,
+ "neck_below_chin": -0.01,
+ "shoulder_x": 0.19,
+ "torso_half": 0.3,
+ "arm_cap": 0.1,
+ "ankle_z": 0.05,
+ "foot_top": 0.12,
+ "beard": 0.012,
+ "crown_dome": 0.0,
+ "nose_len": 0.04,
+ "nose_out": 0.013,
+ "nose_r": 1.1,
+ "neck_len": 0.1,
+ "corner_top": 0.25,
+ "corner_back": -0.3,
+ "neck_r": 0.085,
+ "arm_grow": 0.008,
+ "palm_w": 0.094,
+ "palm_t": 0.037,
+ "finger_r": 0.0108,
+ "ear_move_R": [
+  0.0,
+  0.0,
+  0.0
+ ]
+}
