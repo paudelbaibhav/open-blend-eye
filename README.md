@@ -436,3 +436,15 @@ python models/clash.py --fire fire_rig.blend --storm storm_rig.blend --out clash
 ```
 
 **Result:** all seven hits touch (0.2 to 2.0 cm between the skins), the two skins never cross on any frame shown, nothing goes through the rock, and the fire dragon's feet sit 0.6 to 1.2 cm above the rock on take-off and landing. The long dragon flies as a trail (its body follows its head's path), and each hit slides the fire dragon along the line of the blow until it touches. The checks are in [clash_checks.txt](examples/dragon_fight/clash_checks.txt), the rough spots in step 23 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), and lessons 54 to 61 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
+
+## Beat 3 blocked: the finish
+
+![Contact sheet of the finish blocking](examples/dragon_fight/pictures/finish_contact.png)
+
+The last 6 seconds of the fight (shots 8 to 10) are blocked in slow motion, on ones: the storm dragon rears up and roars; the fire dragon makes one last charge, is struck from above in mid-air, hangs for a beat and falls limp into the clouds; the storm dragon glides over to hover above the peak as the camera pulls back to wide. It opens beat 2's saved file and carries on from its last frame, so the whole fight is one 20 s timeline.
+
+```
+python models/finish.py --blend dragon_fight.blend --out finish --render
+```
+
+**Result:** the two skins never cross on any of the 144 frames, nothing goes through the rock, the falling dragon passes the rock faces at 4.6 m or more and ends 95% below the cloud sea, and the fire dragon's feet sit 0.8 to 1.0 cm above the rock before the leap with no sliding. The checks are in [finish_checks.txt](examples/dragon_fight/finish_checks.txt), the rough spots in step 24 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), and lessons 62 to 68 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).

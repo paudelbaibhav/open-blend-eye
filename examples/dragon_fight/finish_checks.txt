@@ -1,0 +1,14 @@
+Beat 3 on ones: 144 frames (337 to 480).
+The two skins crossing each other: 0 triangle pairs
+Closest the two dragons come: 3.06 m at frame 431.
+Fire dragon through the rock: 0 pairs; storm dragon through the rock: 0 pairs.
+Falling fire dragon's closest pass to the rock faces (frames 409-480): 4.6 m at frame 480.
+Storm dragon's lowest point: 15.2 m above the cloud sea.
+At the last frame 95% of the fire dragon is below the cloud sea's mean height (its highest point +1.5 m from it).
+Feet on the plateau, frames 337-365 (lowest skin point of each foot above the rock top):
+  Front.L: 0.8 to 1.0 cm
+  Hind.L: 1.0 to 1.0 cm
+  Front.R: 0.8 to 1.0 cm
+  Hind.R: 1.0 to 1.0 cm
+Each skin crossing itself at the key poses (away from joints; at joints in brackets):
+  349: fire 1368 (4120), storm 1115 (0), 361: fire 3908 (5889), storm 1727 (1), 373: fire 1010 (5333), storm 2053 (2), 384: fire 7092 (4809), storm 2021 (3), 391: fire 7848 (4776), storm 2074 (2), 394: fire 1336 (4814), storm 2087 (2), 399: fire 1336 (4840), storm 1585 (2), 411: fire 879 (4343), storm 728 (0), 433: fire 878 (4326), storm 1026 (0), 463: fire 880 (4333), storm 599 (0), 480: fire 880 (4329), storm 609 (2)

@@ -1086,3 +1086,47 @@ impacts read only from the poses.
 `/mnt/project-files/open-blend-eye/dragon_fight/` (clash_preview.mp4, fight_beats_1_2.mp4 with
 both beats as one 14 s video, dragon_fight.blend, clash_contact.png, clash_checks.txt,
 contacts.json, clash_motion_report.txt and clash_speed_graph.png).
+
+## Step 24: beat 3 blocked, the finish
+
+**Goal:** block out beat 3, the last beat of the dragon fight (14 to 20 s, shots 8 to 10: the
+roar, the strike, the fall) as a rough gray preview, the same way as beats 1 and 2, with the same
+checks, and join the whole fight into one video. Blocking only: no detail, no effects, no changes
+to the earlier beats.
+
+**What happened:** a new script, `models/finish.py`, opens the fight as beat 2 saved it
+(`dragon_fight.blend`) and carries on from frame 336, so the whole fight is one timeline (frames 1
+to 480). The finish is slow motion and on ones: 144 frames, each its own pose. It reuses beat 2's
+tools: the fire dragon flies about its centre of gravity (`clash.fire_fly`) and the storm dragon
+flies as a trail (`clash.Storm`, run from frame 336). Shot 8: a low angle on the storm dragon from
+the peak's side of the gap; it rears up at about 55 degrees, throws its head back and roars, jaw
+wide. Off screen the fire dragon, breathing hard on the peak, looks up, crouches and leaps at it.
+Shot 9: side on across the gap; the fire dragon flies in with its jaw open, and at frame 392 it is
+struck from above (the bolt is not drawn): it arches, wings flung up, legs out stiff, and hangs
+there for the beat of silence. Shot 10: it goes limp, its wings trail, it tips nose down and rolls
+as it falls, still carried forward, into the cloud sea; the storm dragon watches it go, then glides
+over the gap to hover above the peak while the camera pulls back to wide. Five rounds fixed what
+the frames and checks showed: a vertical rear-up that made the body hang like a rope, the head
+turned the wrong way (checked with a side and a front render), wing tips in the plateau on the
+first wing beat after the leap, wing beats too fast for slow motion, and a fall that came within
+1.8 m of the rock faces and read as landing at the peak's foot (the fall now drifts further out
+and is filmed side on). Lessons 62 to 68 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Result:** on all 144 frames the two skins never cross (closest 3.1 m, frame 431), neither dragon
+goes through the rock, and the falling dragon passes the rock faces at 4.6 m or more. The storm
+dragon stays at least 15.2 m above the clouds. The fire dragon's feet sit 0.8 to 1.0 cm above the
+rock while it stands (frames 337 to 365) and the motion eye finds no slides. At the last frame 95%
+of the fire dragon is below the cloud sea. The script builds in 15 seconds; checks take about 12
+minutes and the render about 10. The whole fight is now one 20 s video. About 1 hour 15 minutes.
+Weak: there are no effects, so the strike reads only from the fire dragon's jolt (no bolt, no white
+frame, no smoke, no rain, no spiral in the clouds); the jolt is fast for slow motion (wing tips at
+37 m/s on frame 393); the fire dragon's leap happens off screen between shots 8 and 9; in flight
+its skin still crosses itself about 7,000 times on the wing down-strokes (as in beat 2); the storm
+dragon is small in the last wide shot and its whiskers pop a few centimetres on some frames;
+Workbench draws thin shadow streaks on the clouds under the fire dragon; the storm dragon's body
+hangs in a curve under its raised neck in shot 9.
+
+**Images:** `examples/dragon_fight/pictures/finish_contact.png` and
+`/mnt/project-files/open-blend-eye/dragon_fight/` (finish_preview.mp4, fight_full.mp4 with all
+three beats as one 20 s video, dragon_fight.blend, finish_contact.png, finish_checks.txt,
+finish_motion_report.txt and finish_speed_graph.png).

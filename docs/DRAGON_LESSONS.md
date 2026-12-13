@@ -267,3 +267,34 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     that is shown (odd frames here). Each hit gets two cameras, a wind-up and a strike, aimed at the
     contact point, placed by angle and distance from it; check each camera against the rock (one
     sat inside the peak) and keep 9 to 13 m back, or a wing fills the frame.
+
+## The finish: the roar, the strike and the fall (step 24)
+
+62. **Carry on from the saved file, don't build the film again.** Beat 3 opens beat 2's
+    `dragon_fight.blend`, takes each rig's action off while it poses at the origin (so the saved keys
+    don't pull the bones back on every update), puts the action back and keys only the new frames.
+    The earlier beats stay exactly as they were, and the build takes 15 seconds instead of the
+    40 minutes a rebuild of beats 1 and 2 would.
+63. **A trail that climbs straight up hangs the body like a rope.** The first roar had the long
+    dragon's head rise straight up: the neck became a pole, and when it later flew on, the body
+    climbed that same vertical column, so it looked as if it hung from its head. Rise at about 55
+    degrees while moving forward and the rear-up reads, and the body follows a curve it can glide on.
+64. **Check which way a turn goes from the side and the front, not from the shot camera.** Seen
+    from the low shot camera, the head turned -40 degrees looked level, so the sign was flipped,
+    and that pointed the snout down. Two plain renders, one side on and one from the front, showed
+    at once that negative lifts the storm dragon's snout. A low angle flattens up and down.
+65. **Slow motion means slow wings.** Wing beats keyed 5 frames apart drove the wing tips to 35 m/s
+    in a shot that is meant to be slow; at 7 frames a stroke they drop by half. The first key in the
+    air also matters: right after the spring, a down-stroke at 2.3 m above the rock put the wing
+    tips into the plateau (18 crossing pairs). Leave the rock with the wings up.
+66. **Fall away from the rock.** The peak's faces widen with depth (about 8 m out at the cloud
+    sea), so a straight drop from the middle of the gap meets the slope. Keep the forward speed from
+    the charge: the body drifts about 10 m further out as it falls and passes the faces at 4.6 m or
+    more (a 7 m drift left only 1.8 m and read as falling down the face). Measure the closest pass to the
+    rock on every frame of the fall.
+67. **Film a fall side on.** From behind, a dragon falling toward the camera drops straight down the
+    screen in front of the peak and reads as landing at its foot. From the side, the drift away from
+    the rock shows, and the storm dragon gliding the other way to the peak gives the shot its shape.
+68. **Find out what a streak is before fixing it.** Thin vertical lines under the falling dragon
+    looked like stretched skin. No skin edge was longer than 37 cm; hiding the clouds made the lines
+    go away. They are Workbench's shadows on the cloud sheet, a preview artefact, not the rig.
