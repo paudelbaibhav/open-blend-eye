@@ -1086,3 +1086,43 @@ impacts read only from the poses.
 `/mnt/project-files/open-blend-eye/dragon_fight/` (clash_preview.mp4, fight_beats_1_2.mp4 with
 both beats as one 14 s video, dragon_fight.blend, clash_contact.png, clash_checks.txt,
 contacts.json, clash_motion_report.txt and clash_speed_graph.png).
+
+## Step 25: the eye learns from other open-source eyes
+
+(Step 24 is the beat 3 blocking, built at the same time on its own branch.)
+
+**Goal:** stop keeping the eye at what we built ourselves: read the code of other open-source
+projects that give an AI eyes in Blender, compare them with ours, and bring in what makes ours
+better while staying light for simple users (no ML models, nothing beyond Blender and Python).
+Test it on models we already built and show before and after.
+
+**What happened:** seven projects read at the code level (blender-ai-mcp, BlenderLens, blender-mcp,
+VIGA, BlenderGym, sandraschi's blender-mcp, and BlenderAlchemy, whose code isn't public); LL3M left
+unread because reading it accepts its terms. Four ideas were worth having and were rewritten as our
+own code with credit: outline hints and a shot check (from blender-ai-mcp, Apache-2.0), a model
+health check (from BlenderLens, Apache-2.0) and a scene diff (from blender-mcp's world snapshot,
+MIT version). One front door, `python -m openblendeye.look`, runs the contents, health and shot
+check on a file in one report. Each piece has a test with planted faults of known size, and all
+four pass. Then every piece ran on our own files: outline hints on the gray human, the stocky man
+and both dragons; health on all of them, the two rigs and the fight file; the shot check over the
+whole 14 s fight; the scene diff on the rigs before and after step 22. The fight files were only
+read, never saved. The comparison, credits and what was skipped and why are in
+[EYE_UPGRADE.md](EYE_UPGRADE.md).
+
+**Result:** before, the outline check gave one number per view; now it also says where and by how
+much: 82 ranked hints over the human's 14 views (for example the back of the head and cap 3.8 cm
+short in turn_10), 39 for the stocky man, 133 and 165 for the dragons, with the overlap matching
+each gate (92.5%, 90.3%, 71.1%, 74.6%). New findings: the fire rig has 30 flipped edges near the
+left shoulder and an inside-out piece behind the right shoulder (likely the rebuilt wing), which the
+modelled dragon doesn't; the storm dragon in the fight's last shot isn't only small, it slides out
+of frame on the left (94% cut off by frame 336); in 8 of the 12 flurry shots the storm dragon is cut
+off by the frame edge (13% to 66%); the fire dragon hides 83% of it on the tail swing. The scene diff
+shows the step 22 fixes moved 4.5% of the fire dragon's surface and 0.6% of the storm dragon's
+(around the head) and touched no bones or keys. About 30 minutes. Weak: on a winged creature one
+outline hint can run across the wing and the tail together; the faults it found are reported, not
+fixed.
+
+**Images:** `examples/eye_upgrade/` (dragon_fight_shots.png, human_turn_10_hints.png,
+fire_turn_02_hints.png and every report as text) and
+`/mnt/project-files/open-blend-eye/eye_upgrade/` (all hint pictures per model, the full shot sheet,
+look_dragon_fight.txt and .json).

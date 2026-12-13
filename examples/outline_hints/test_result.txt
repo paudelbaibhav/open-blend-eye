@@ -1,0 +1,29 @@
+Outline hints test: a 3.1 m flat figure at 5 mm a pixel with four planted mistakes
+
+check                                     true     measured
+right arm short                           12.0 cm  12.0 cm                                   ok
+leg gap filled                            10.0 cm  10.0 cm                                   ok
+body out on the left                      6.0 cm   6.0 cm                                    ok
+head top lower                            5.0 cm   5.0 cm                                    ok
+anything else flagged                     none     0                                         ok
+biggest first                             leg gap  gap                                       ok
+10% bigger seen as too big                yes      6 sides out, top+bottom 2, overlap 76.1%  ok
+(box-normalised overlap, for comparison)  -        99.9%                                     info
+
+What the hints say:
+planted: outline overlap 89.0%; the model's middle sits 1.9 cm left, 7.5 cm down of the photo's
+  1. rows 61-100% down: the model fills a gap the photo shows, about 10.0 cm wide (1200 cm2)
+  2. rows 26-61% down: the model sticks out 6.0 cm past the photo on the image's left (660 cm2)
+  3. the model's top is 5.0 cm lower than the photo's (250 cm2)
+  4. rows 19-26% down: the model falls 12.0 cm short of the photo on the image's right (240 cm2)
+
+10% bigger: outline overlap 76.1%; the model's middle sits 0.0 cm left, 0.9 cm up of the photo's
+  1. the model's top is 15.5 cm higher than the photo's (775 cm2)
+  2. the model's bottom is 15.5 cm lower than the photo's (775 cm2)
+  3. rows 16-23% down: the model sticks out 7.0 cm past the photo on the image's left (558 cm2)
+  4. rows 16-23% down: the model sticks out 7.0 cm past the photo on the image's right (558 cm2)
+  ... and 8 smaller
+
+Hints: 15.0 ms; whole run 0.07 s (numpy and Pillow only)
+
+RESULT: PASS

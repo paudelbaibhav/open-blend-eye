@@ -1,0 +1,128 @@
+Outline hints for the human (14 views, 24 s)
+
+turn_00: overlap 93.7%, 6 hint(s), -0.00 cm per pixel
+turn_01: overlap 92.4%, 7 hint(s), -0.00 cm per pixel
+turn_02: overlap 90.4%, 12 hint(s), -0.00 cm per pixel
+turn_03: overlap 92.8%, 3 hint(s), -0.00 cm per pixel
+turn_04: overlap 92.4%, 6 hint(s), -0.00 cm per pixel
+turn_05: overlap 90.8%, 7 hint(s), -0.00 cm per pixel
+turn_06: overlap 92.9%, 4 hint(s), -0.00 cm per pixel
+turn_07: overlap 94.3%, 5 hint(s), -0.00 cm per pixel
+turn_08: overlap 93.5%, 6 hint(s), -0.00 cm per pixel
+turn_09: overlap 92.4%, 7 hint(s), -0.00 cm per pixel
+turn_10: overlap 88.8%, 7 hint(s), -0.00 cm per pixel
+turn_11: overlap 92.2%, 7 hint(s), -0.00 cm per pixel
+turn_12: overlap 94.2%, 1 hint(s), -0.00 cm per pixel
+turn_13: overlap 93.8%, 4 hint(s), -0.00 cm per pixel
+
+Biggest differences across all views:
+  turn_10: rows 3-22% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  turn_05: rows 42-60% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  turn_00: the model's bottom is -0.0 cm higher than the photo's (0 cm2)
+  turn_10: rows 23-41% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  turn_10: rows 49-67% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  turn_01: the model's bottom is -0.0 cm higher than the photo's (0 cm2)
+  turn_08: the model's bottom is -0.0 cm lower than the photo's (0 cm2)
+  turn_02: rows 52-65% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  turn_01: rows 37-50% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  turn_02: the model's bottom is -0.0 cm higher than the photo's (0 cm2)
+
+turn_00: outline overlap 93.7%; the model's middle sits -0.0 cm left, -0.0 cm up of the photo's
+  1. the model's bottom is -0.0 cm higher than the photo's (0 cm2)
+  2. rows 24-30% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  3. rows 48-53% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  4. rows 24-29% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  5. rows 49-51% down: the model sticks out -0.0 cm past the photo on the image's left (0 cm2)
+  ... and 1 smaller
+
+turn_01: outline overlap 92.4%; the model's middle sits -0.0 cm right, -0.0 cm up of the photo's
+  1. the model's bottom is -0.0 cm higher than the photo's (0 cm2)
+  2. rows 37-50% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  3. rows 24-31% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  4. rows 51-57% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  5. rows 44-49% down: the model falls -0.0 cm short of the photo on the image's left (0 cm2)
+  ... and 2 smaller
+
+turn_02: outline overlap 90.4%; the model's middle sits -0.0 cm right, -0.0 cm down of the photo's
+  1. rows 52-65% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  2. the model's bottom is -0.0 cm higher than the photo's (0 cm2)
+  3. rows 3-11% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  4. rows 37-43% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  5. rows 43-51% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  ... and 7 smaller
+
+turn_03: outline overlap 92.8%; the model's middle sits -0.0 cm right, -0.0 cm down of the photo's
+  1. rows 4-15% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  2. rows 17-22% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  3. rows 0-3% down: the model sticks out -0.0 cm past the photo on the image's right (0 cm2)
+
+turn_04: outline overlap 92.4%; the model's middle sits -0.0 cm left, -0.0 cm up of the photo's
+  1. rows 57-63% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  2. rows 51-57% down: the model falls -0.0 cm short of the photo on the image's right (0 cm2)
+  3. rows 97-99% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  4. rows 3-5% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  5. rows 65-70% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  ... and 1 smaller
+
+turn_05: outline overlap 90.8%; the model's middle sits -0.0 cm left, -0.0 cm down of the photo's
+  1. rows 42-60% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  2. rows 26-33% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  3. rows 3-5% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  4. rows 62-66% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  5. rows 46-53% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  ... and 2 smaller
+
+turn_06: outline overlap 92.9%; the model's middle sits -0.0 cm left, -0.0 cm down of the photo's
+  1. rows 24-32% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  2. rows 40-53% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  3. rows 97-99% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  4. rows 3-5% down: the model falls -0.0 cm short of the photo on the image's right (0 cm2)
+
+turn_07: outline overlap 94.3%; the model's middle sits -0.0 cm left, -0.0 cm down of the photo's
+  1. rows 24-31% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  2. rows 44-52% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  3. rows 42-46% down: the model falls -0.0 cm short of the photo on the image's right (0 cm2)
+  4. rows 25-29% down: the model falls -0.0 cm short of the photo on the image's left (0 cm2)
+  5. rows 49-51% down: the model sticks out -0.0 cm past the photo on the image's right (0 cm2)
+
+turn_08: outline overlap 93.5%; the model's middle sits -0.0 cm left, -0.0 cm down of the photo's
+  1. the model's bottom is -0.0 cm lower than the photo's (0 cm2)
+  2. rows 22-31% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  3. rows 24-30% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  4. rows 54-57% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  5. rows 40-43% down: the model falls -0.0 cm short of the photo on the image's right (0 cm2)
+  ... and 1 smaller
+
+turn_09: outline overlap 92.4%; the model's middle sits -0.0 cm left, -0.0 cm down of the photo's
+  1. rows 47-62% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  2. rows 23-28% down: the model falls -0.1 cm short of the photo on the image's right (0 cm2)
+  3. rows 40-46% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  4. rows 0-3% down: the model sticks out -0.1 cm past the photo on the image's left (0 cm2)
+  5. rows 45-48% down: the model falls -0.0 cm short of the photo on the image's right (0 cm2)
+  ... and 2 smaller
+
+turn_10: outline overlap 88.8%; the model's middle sits -0.0 cm right, -0.0 cm down of the photo's
+  1. rows 3-22% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  2. rows 23-41% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  3. rows 49-67% down: the model is open where the photo is solid, about -0.0 cm wide (0 cm2)
+  4. rows 56-61% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  5. rows 0-3% down: the model sticks out -0.1 cm past the photo on the image's right (0 cm2)
+  ... and 2 smaller
+
+turn_11: outline overlap 92.2%; the model's middle sits -0.0 cm right, -0.0 cm down of the photo's
+  1. rows 59-64% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  2. rows 3-6% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  3. rows 64-68% down: the model sticks out -0.1 cm past the photo on the image's left (0 cm2)
+  4. rows 95-97% down: the model sticks out -0.1 cm past the photo on the image's right (0 cm2)
+  5. rows 0-3% down: the model sticks out -0.0 cm past the photo on the image's right (0 cm2)
+  ... and 2 smaller
+
+turn_12: outline overlap 94.2%; the model's middle sits -0.0 cm left, -0.0 cm down of the photo's
+  1. rows 0-2% down: the model sticks out -0.0 cm past the photo on the image's right (0 cm2)
+
+turn_13: outline overlap 93.8%; the model's middle sits -0.0 cm right, -0.0 cm down of the photo's
+  1. rows 54-61% down: the model is open where the photo is solid, about -0.1 cm wide (0 cm2)
+  2. rows 3-5% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+  3. rows 87-90% down: the model fills a gap the photo shows, about -0.1 cm wide (0 cm2)
+  4. rows 24-27% down: the model falls -0.1 cm short of the photo on the image's left (0 cm2)
+

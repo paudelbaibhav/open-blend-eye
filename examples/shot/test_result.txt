@@ -1,0 +1,35 @@
+Shot check test: four 1 m cubes with planted framing faults, two cameras
+
+  ok     two shots, cut at frame 3
+  ok     Edge about 50% cut off
+  ok     Edge cut at the right only
+  ok     Edge flagged cut off
+  ok     Behind fully hidden
+  ok     Behind hidden by Wall
+  ok     Far small, about 3% tall
+  ok     Clear fine in shot 1
+  ok     Clear about 25% tall
+  ok     after the cut, Clear is fine and fills more
+  ok     after the cut, Edge is off screen
+
+Measured in frame 1:
+  Edge: 49.8% on screen, 50.2% cut off {'right': 0.502}, 0.0% hidden {}, 26.0% of the frame's height: cut off at the right
+  Behind: 100.0% on screen, 0.0% cut off {}, 100.0% hidden {'Wall': 1.0}, 22.4% of the frame's height: mostly hidden
+  Far: 100.0% on screen, 0.0% cut off {}, 0.0% hidden {}, 3.1% of the frame's height: small
+  Clear: 100.0% on screen, 0.0% cut off {}, 0.0% hidden {}, 26.0% of the frame's height: fine
+
+wide (frames 1-2, CamWide):
+  Edge: on screen 50%-50%, 26%-26% of the frame's height, up to 50% cut off, up to 0% hidden: cut off at the right in 1-2
+  Behind: on screen 100%-100%, 22%-22% of the frame's height, up to 0% cut off, up to 100% hidden: mostly hidden in 1-2
+  Far: on screen 100%-100%, 3%-3% of the frame's height, up to 0% cut off, up to 0% hidden: small in 1-2
+  Clear: on screen 100%-100%, 26%-26% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+close (frames 3-4, CamClose):
+  Edge: on screen 0%-0%, 0%-0% of the frame's height, up to 100% cut off, up to 0% hidden: off screen in 3-4
+  Behind: on screen 73%-73%, 41%-41% of the frame's height, up to 27% cut off, up to 100% hidden: cut off at the left in 3-4; mostly hidden in 3-4
+  Far: on screen 100%-100%, 3%-3% of the frame's height, up to 0% cut off, up to 100% hidden: mostly hidden in 3-4; small in 3-4
+  Clear: on screen 100%-100%, 55%-55% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+2 shot(s), 4 subject(s): 6 subject-shot(s) flagged (0 s)
+
+Whole run incl. loading Blender: 0.43 s
+
+RESULT: PASS

@@ -1,0 +1,87 @@
+Outline hints for the storm (8 views, 29 s)
+
+turn_00: overlap 82.7%, 21 hint(s), 1.99 cm per pixel
+turn_01: overlap 71.9%, 26 hint(s), 2.09 cm per pixel
+turn_02: overlap 74.5%, 20 hint(s), 2.15 cm per pixel
+turn_03: overlap 61.1%, 21 hint(s), 2.24 cm per pixel
+turn_04: overlap 74.4%, 14 hint(s), 2.12 cm per pixel
+turn_05: overlap 64.1%, 19 hint(s), 2.19 cm per pixel
+turn_06: overlap 73.5%, 23 hint(s), 1.97 cm per pixel
+turn_07: overlap 70.4%, 21 hint(s), 2.11 cm per pixel
+
+Biggest differences across all views:
+  turn_03: rows 26-97% down: the model sticks out 40.3 cm past the photo on the image's left (23994 cm2)
+  turn_05: rows 31-97% down: the model sticks out 37.3 cm past the photo on the image's right (23196 cm2)
+  turn_02: rows 34-68% down: the model falls 64.4 cm short of the photo on the image's right (21386 cm2)
+  turn_03: rows 69-96% down: the model is open where the photo is solid, about 76.1 cm wide (12784 cm2)
+  turn_02: rows 90-96% down: the model falls 4.46 m short of the photo on the image's right (12697 cm2)
+  turn_07: rows 33-54% down: the model sticks out 1.20 m past the photo on the image's right (12504 cm2)
+  turn_04: the model's bottom is 95.4 cm higher than the photo's (12340 cm2)
+  turn_06: rows 57-99% down: the model fills a gap the photo shows, about 41.4 cm wide (12295 cm2)
+  turn_01: rows 33-50% down: the model sticks out 1.36 m past the photo on the image's left (12227 cm2)
+  turn_06: rows 36-49% down: the model falls 1.06 m short of the photo on the image's left (11957 cm2)
+
+turn_00: outline overlap 82.7%; the model's middle sits 4.1 cm right, 6.2 cm down of the photo's
+  1. rows 38-54% down: the model sticks out 73.6 cm past the photo on the image's left (6649 cm2)
+  2. rows 37-53% down: the model sticks out 71.6 cm past the photo on the image's right (5561 cm2)
+  3. the model's top is 19.9 cm lower than the photo's (2850 cm2)
+  4. the model's bottom is 9.9 cm higher than the photo's (1425 cm2)
+  5. rows 59-79% down: the model falls 9.9 cm short of the photo on the image's left (1298 cm2)
+  ... and 16 smaller
+
+turn_01: outline overlap 71.9%; the model's middle sits 19.1 cm right, 5.4 cm down of the photo's
+  1. rows 33-50% down: the model sticks out 1.36 m past the photo on the image's left (12227 cm2)
+  2. rows 40-56% down: the model sticks out 48.0 cm past the photo on the image's right (6660 cm2)
+  3. rows 73-94% down: the model fills a gap the photo shows, about 43.8 cm wide (5135 cm2)
+  4. rows 64-89% down: the model is open where the photo is solid, about 32.4 cm wide (4546 cm2)
+  5. rows 44-54% down: the model fills a gap the photo shows, about 66.8 cm wide (4058 cm2)
+  ... and 21 smaller
+
+turn_02: outline overlap 74.5%; the model's middle sits 14.3 cm left, 9.2 cm down of the photo's
+  1. rows 34-68% down: the model falls 64.4 cm short of the photo on the image's right (21386 cm2)
+  2. rows 90-96% down: the model falls 4.46 m short of the photo on the image's right (12697 cm2)
+  3. rows 31-52% down: the model sticks out 75.1 cm past the photo on the image's left (8518 cm2)
+  4. rows 2-26% down: the model falls 46.1 cm short of the photo on the image's left (6148 cm2)
+  5. the model's bottom is 21.5 cm higher than the photo's (5016 cm2)
+  ... and 15 smaller
+
+turn_03: outline overlap 61.1%; the model's middle sits 10.8 cm left, 4.3 cm down of the photo's
+  1. rows 26-97% down: the model sticks out 40.3 cm past the photo on the image's left (23994 cm2)
+  2. rows 69-96% down: the model is open where the photo is solid, about 76.1 cm wide (12784 cm2)
+  3. rows 5-43% down: the model falls 35.8 cm short of the photo on the image's right (8073 cm2)
+  4. rows 43-63% down: the model sticks out 76.1 cm past the photo on the image's right (7357 cm2)
+  5. rows 81-95% down: the model fills a gap the photo shows, about 91.8 cm wide (6891 cm2)
+  ... and 16 smaller
+
+turn_04: outline overlap 74.4%; the model's middle sits 2.1 cm right, 37.9 cm up of the photo's
+  1. the model's bottom is 95.4 cm higher than the photo's (12340 cm2)
+  2. rows 24-46% down: the model sticks out 55.1 cm past the photo on the image's right (7683 cm2)
+  3. rows 28-42% down: the model sticks out 80.6 cm past the photo on the image's left (6559 cm2)
+  4. the model's top is 17.0 cm lower than the photo's (2194 cm2)
+  5. rows 8-15% down: the model falls 19.1 cm short of the photo on the image's left (764 cm2)
+  ... and 9 smaller
+
+turn_05: outline overlap 64.1%; the model's middle sits 5.9 cm right, 10.5 cm down of the photo's
+  1. rows 31-97% down: the model sticks out 37.3 cm past the photo on the image's right (23196 cm2)
+  2. rows 70-97% down: the model is open where the photo is solid, about 52.6 cm wide (9967 cm2)
+  3. rows 1-45% down: the model falls 30.7 cm short of the photo on the image's left (7450 cm2)
+  4. rows 70-97% down: the model fills a gap the photo shows, about 51.5 cm wide (6797 cm2)
+  5. rows 45-62% down: the model sticks out 63.6 cm past the photo on the image's left (4972 cm2)
+  ... and 14 smaller
+
+turn_06: outline overlap 73.5%; the model's middle sits 10.4 cm right, 7.1 cm down of the photo's
+  1. rows 57-99% down: the model fills a gap the photo shows, about 41.4 cm wide (12295 cm2)
+  2. rows 36-49% down: the model falls 1.06 m short of the photo on the image's left (11957 cm2)
+  3. rows 89-96% down: the model falls 61.1 cm short of the photo on the image's left (7825 cm2)
+  4. rows 3-28% down: the model falls 61.1 cm short of the photo on the image's right (7336 cm2)
+  5. rows 35-53% down: the model sticks out 41.4 cm past the photo on the image's right (5823 cm2)
+  ... and 18 smaller
+
+turn_07: outline overlap 70.4%; the model's middle sits 4.2 cm right, 5.0 cm down of the photo's
+  1. rows 33-54% down: the model sticks out 1.20 m past the photo on the image's right (12504 cm2)
+  2. rows 78-97% down: the model falls 54.9 cm short of the photo on the image's left (10473 cm2)
+  3. rows 43-68% down: the model sticks out 65.4 cm past the photo on the image's left (9733 cm2)
+  4. rows 62-98% down: the model sticks out 42.2 cm past the photo on the image's right (7372 cm2)
+  5. the model's top is 19.0 cm lower than the photo's (3328 cm2)
+  ... and 16 smaller
+
