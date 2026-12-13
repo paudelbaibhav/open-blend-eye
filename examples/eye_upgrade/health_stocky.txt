@@ -1,0 +1,7 @@
+Eye_R: 178 points, 192 faces, 1 piece(s), 1 closed
+  WARNING: 1 the origin is 1.50 m outside the mesh's box (rotating or scaling it swings it away) e.g. at [0.0, 0.0, 0.0]
+Eye_L: 178 points, 192 faces, 1 piece(s), 1 closed
+  WARNING: 1 the origin is 1.50 m outside the mesh's box (rotating or scaling it swings it away) e.g. at [0.0, 0.0, 0.0]
+Human: 1,409,632 points, 1,409,638 faces, 1 piece(s), 1 closed
+  WARNING: 38 points sitting on another point (0.01 mm) e.g. at [-0.3011, -0.0862, 0.0]
+3 mesh(es): 0 error kind(s), 3 warning kind(s), 4.4 s

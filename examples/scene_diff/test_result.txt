@@ -1,0 +1,23 @@
+Scene diff test: two versions of a small scene with six planted changes
+
+  ok     C removed
+  ok     D added
+  ok     A moved 30.0 cm
+  ok     B: 4 of 8 points moved, most 5.0 cm
+  ok     Rig: tip bone moved 10.0 cm
+  ok     one animation curve changed, bone tip
+  ok     nothing else reported
+
+6 difference(s), biggest first:
+- C (mesh) was removed
+- D (mesh) was added
+- B: 4 of 8 points moved (50.0%), most 5.0 cm
+    x -0.50 to -0.33 m: 2 points (50% of that slice), most 5.0 cm
+    x 0.33 to 0.50 m: 2 points (50% of that slice), most 5.0 cm
+- Rig: 1 bone(s) moved in the rest pose, most tip by 10.0 cm
+- action RigAction: 1 animation curve(s) changed, keys 2 -> 2, range [1.0, 10.0] -> [1.0, 10.0]; bones: tip
+- A moved 30.0 cm
+
+Whole run incl. loading Blender: 0.45 s
+
+RESULT: PASS

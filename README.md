@@ -448,3 +448,18 @@ python models/finish.py --blend dragon_fight.blend --out finish --render
 ```
 
 **Result:** the two skins never cross on any of the 144 frames, nothing goes through the rock, the falling dragon passes the rock faces at 4.6 m or more and ends 95% below the cloud sea, and the fire dragon's feet sit 0.8 to 1.0 cm above the rock before the leap with no sliding. The checks are in [finish_checks.txt](examples/dragon_fight/finish_checks.txt), the rough spots in step 24 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), and lessons 62 to 68 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
+
+## Eye upgrade: ideas from other open-source eyes
+
+![Shot check on the dragon fight: each shot's middle frame, each dragon boxed with how much is on screen, cut off or hidden](examples/eye_upgrade/dragon_fight_shots.png)
+
+We read the code of seven other projects that give an AI eyes in Blender and brought in the ideas that stay light (no ML models, nothing beyond Blender, numpy, Pillow and SciPy), each rewritten as our own code with credit. Four new checks and one front door:
+
+- **Outline hints** (`openblendeye/outline_hints.py`, idea from blender-ai-mcp): where and by how much, in cm, a model's outline differs from the photo, ranked, with a numbered picture.
+- **Model health** (`openblendeye/health.py`, idea from BlenderLens): holes, flipped patches, inside-out pieces, loose and doubled points, crumbs, unapplied scale, far origins.
+- **Shot check** (`openblendeye/shot.py`, idea from blender-ai-mcp): per camera cut, how much of each character is on screen, cut off and at which edge, hidden and by what, and how big.
+- **Scene diff** (`openblendeye/scene_diff.py`, idea from blender-mcp): what changed between two saved files, down to which part of a mesh moved.
+- **One look** (`openblendeye/look.py`): `python -m openblendeye.look --blend file.blend --pictures` runs the contents, health and shot check in one report.
+
+Each has a test with planted faults of known size (`tests/test_outline_hints.py`, `test_health.py`, `test_shot.py`, `test_scene_diff.py`). The comparison, credits, licenses, what we skipped and the numbers on our own models are in [docs/EYE_UPGRADE.md](docs/EYE_UPGRADE.md); the outputs are in [examples/eye_upgrade](examples/eye_upgrade).
+

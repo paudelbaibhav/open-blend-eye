@@ -1,0 +1,7 @@
+Fire_Dragon: 226,441 points, 227,070 faces, 13 piece(s), 13 closed
+  ERROR: 30 edges where two faces are wound against each other (a flipped patch) e.g. at [0.8503, -0.2904, 3.0638]
+  ERROR: 1 edges shared by 3 or more faces e.g. at [-0.6329, -0.0335, 2.3877]
+  ERROR: 1 closed pieces whose faces all point inwards e.g. at [-1.2482, 0.99, 2.3709]
+  WARNING: 204 points sitting on another point (0.01 mm) e.g. at [-0.832, -0.252, 3.0799]
+  WARNING: 35 points with no edge e.g. at [-0.6356, -0.0359, 2.4016]
+1 mesh(es): 3 error kind(s), 2 warning kind(s), 0.8 s

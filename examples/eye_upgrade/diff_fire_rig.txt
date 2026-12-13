@@ -1,0 +1,7 @@
+1 difference(s), biggest first:
+- Fire_Dragon: 360,576 -> 226,441 points, 360,600 -> 227,070 faces (rebuilt; 4.5% of the new surface is more than 2 mm from the old, most 19.6 cm)
+    y -1.90 to -0.97 m: 2,180 points (6% of that slice), most 19.6 cm
+    y -0.97 to -0.04 m: 1,221 points (1% of that slice), most 11.76 cm
+    y -0.04 to 0.89 m: 4,174 points (7% of that slice), most 12.05 cm
+    y 0.89 to 1.81 m: 2,343 points (7% of that slice), most 2.13 cm
+    y 1.81 to 2.74 m: 274 points (3% of that slice), most 2.07 cm

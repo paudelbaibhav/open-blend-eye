@@ -1,0 +1,4 @@
+1 difference(s), biggest first:
+- Storm_Dragon: 593,434 -> 596,794 points, 593,448 -> 596,818 faces (rebuilt; 0.6% of the new surface is more than 2 mm from the old, most 25.1 cm)
+    y -4.94 to -3.30 m: 3,466 points (6% of that slice), most 25.08 cm
+    y -3.30 to -1.65 m: 94 points (0% of that slice), most 21.41 cm

@@ -1,0 +1,2 @@
+Dragon: 360,576 points, 360,600 faces, 1 piece(s), 1 closed: healthy
+1 mesh(es): 0 error kind(s), 0 warning kind(s), 1.0 s

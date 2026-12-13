@@ -1,0 +1,44 @@
+Mesh health test: ten 1 m cubes and one open sheet, each with one planted fault or none
+
+cube       planted                             found
+Clean      healthy                             healthy                             ok
+Holed      open_edges 4                        open_edges 4                        ok
+Flipped    flipped 4                           flipped 4                           ok
+InsideOut  inside_out 1                        inside_out 1                        ok
+Fin        non_manifold_edges 1, open_edges 3  open_edges 3, non_manifold_edges 1  ok
+Stretched  unapplied_scale 1                   unapplied_scale 1                   ok
+Mirrored   mirrored_scale 1                    mirrored_scale 1                    ok
+Loose      loose_points 2, doubled_points 1    loose_points 2, doubled_points 1    ok
+Crumb      crumbs 1                            crumbs 1                            ok
+FarOrigin  far_origin 1                        far_origin 1                        ok
+Sheet      open_edges 4                        open_edges 4                        ok
+
+Clean: 8 points, 6 faces, 1 piece(s), 1 closed: healthy
+Holed: 8 points, 5 faces, 1 piece(s), 0 closed
+  ERROR: 4 edges with one face (holes in the skin); nothing in this mesh is closed, which is fine only if it is an open sheet such as ground, sky or cloth e.g. at [2.5, 0.0, -0.5]
+Flipped: 8 points, 6 faces, 1 piece(s), 1 closed
+  ERROR: 4 edges where two faces are wound against each other (a flipped patch) e.g. at [5.5, 0.0, -0.5]
+InsideOut: 8 points, 6 faces, 1 piece(s), 1 closed
+  ERROR: 1 closed pieces whose faces all point inwards e.g. at [9.0, 0.0, 0.0]
+Fin: 10 points, 7 faces, 1 piece(s), 0 closed
+  ERROR: 3 edges with one face (holes in the skin); nothing in this mesh is closed, which is fine only if it is an open sheet such as ground, sky or cloth e.g. at [11.5, -0.5, 1.0]
+  ERROR: 1 edges shared by 3 or more faces e.g. at [12.0, -0.5, 0.5]
+Stretched: 8 points, 6 faces, 1 piece(s), 1 closed
+  WARNING: 1 scale (2.0, 1.0, 1.0) is not applied (bevels, thickness and cloth come out wrong)
+Mirrored: 8 points, 6 faces, 1 piece(s), 1 closed
+  ERROR: 1 the object is mirrored by a negative scale (-1.0, 1.0, 1.0) (normals and modifiers flip)
+Loose: 10 points, 6 faces, 1 piece(s), 1 closed
+  WARNING: 2 points with no edge e.g. at [6.0, 3.0, 2.0]
+  WARNING: 1 points sitting on another point (0.01 mm) e.g. at [6.5, 3.5, 0.5]
+Crumb: 16 points, 12 faces, 2 piece(s), 2 closed
+  WARNING: 1 tiny separate pieces (often left over from a cut or a join) e.g. at [9.8, 3.0, 0.0]
+FarOrigin: 8 points, 6 faces, 1 piece(s), 1 closed
+  WARNING: 1 the origin is 9.50 m outside the mesh's box (rotating or scaling it swings it away) e.g. at [12.0, 3.0, 0.0]
+Sheet: 4 points, 1 faces, 1 piece(s), 0 closed
+  ERROR: 4 edges with one face (holes in the skin); nothing in this mesh is closed, which is fine only if it is an open sheet such as ground, sky or cloth e.g. at [0.0, 5.5, -0.5]
+11 mesh(es): 7 error kind(s), 5 warning kind(s), 0.0 s
+
+Whole run incl. loading Blender: 0.62 s
+Blender 5.3.1
+
+RESULT: PASS
