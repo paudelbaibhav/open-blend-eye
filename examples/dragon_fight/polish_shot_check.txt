@@ -1,0 +1,67 @@
+shot1 (frames 1-48, Cam_Shot1):
+  Fire_Dragon: on screen 97%-100%, 14%-17% of the frame's height, up to 3% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 0%-45%, 0%-38% of the frame's height, up to 100% cut off, up to 0% hidden: cut off at the left in 1-25; off screen in 27-48
+shot2 (frames 49-96, Cam_Shot2):
+  Fire_Dragon: on screen 100%-100%, 34%-70% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 0%-0%, 0%-0% of the frame's height, up to 0% cut off, up to 0% hidden: behind the camera in 49-96
+shot3 (frames 97-144, Cam_Shot3):
+  Fire_Dragon: on screen 0%-0%, 0%-0% of the frame's height, up to 0% cut off, up to 0% hidden: behind the camera in 97-144
+  Storm_Dragon: on screen 100%-100%, 52%-54% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+cut145 (frames 145-168, Cam_Shot4):
+  Fire_Dragon: on screen 0%-100%, 0%-68% of the frame's height, up to 100% cut off, up to 0% hidden: off screen in 155-168
+  Storm_Dragon: on screen 0%-100%, 0%-76% of the frame's height, up to 100% cut off, up to 0% hidden: behind the camera in 145-151; off screen in 153-155; cut off at the bottom in 159
+cut169 (frames 169-192, Cam_Shot5):
+  Fire_Dragon: on screen 81%-100%, 31%-61% of the frame's height, up to 19% cut off, up to 0% hidden: cut off at the right in 181-185
+  Storm_Dragon: on screen 34%-54%, 47%-60% of the frame's height, up to 66% cut off, up to 0% hidden: cut off at the left in 169-181, 187-192; cut off at the left/bottom in 183-185
+cut193 (frames 193-200, Cam_fire_claw_R_wind):
+  Fire_Dragon: on screen 100%-100%, 30%-64% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 100%-100%, 38%-46% of the frame's height, up to 0% cut off, up to 1% hidden: fine
+cut201 (frames 201-208, Cam_fire_claw_R_hit):
+  Fire_Dragon: on screen 89%-100%, 43%-50% of the frame's height, up to 11% cut off, up to 0% hidden: cut off at the right/top in 207
+  Storm_Dragon: on screen 59%-71%, 55%-59% of the frame's height, up to 41% cut off, up to 0% hidden: cut off at the left in 201-208
+cut209 (frames 209-216, Cam_storm_bite_wind):
+  Fire_Dragon: on screen 100%-100%, 29%-51% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 34%-41%, 43%-50% of the frame's height, up to 66% cut off, up to 0% hidden: cut off at the right in 209-216
+cut217 (frames 217-224, Cam_storm_bite_hit):
+  Fire_Dragon: on screen 98%-100%, 65%-92% of the frame's height, up to 2% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 54%-67%, 33%-53% of the frame's height, up to 46% cut off, up to 7% hidden: cut off at the right in 217-224
+cut225 (frames 225-232, Cam_storm_tail_wind):
+  Fire_Dragon: on screen 100%-100%, 38%-53% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 97%-100%, 35%-84% of the frame's height, up to 3% cut off, up to 0% hidden: fine
+cut233 (frames 233-240, Cam_storm_tail_hit):
+  Fire_Dragon: on screen 98%-100%, 47%-56% of the frame's height, up to 2% cut off, up to 4% hidden: fine
+  Storm_Dragon: on screen 88%-100%, 49%-98% of the frame's height, up to 12% cut off, up to 0% hidden: cut off at the bottom in 235-237
+cut241 (frames 241-248, Cam_fire_tail_wind):
+  Fire_Dragon: on screen 97%-100%, 58%-87% of the frame's height, up to 3% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 100%-100%, 69%-84% of the frame's height, up to 0% cut off, up to 82% hidden: mostly hidden in 247-248
+cut249 (frames 249-256, Cam_fire_tail_hit):
+  Fire_Dragon: on screen 98%-100%, 53%-69% of the frame's height, up to 2% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 62%-100%, 31%-74% of the frame's height, up to 38% cut off, up to 39% hidden: cut off at the left/top in 255-256
+cut257 (frames 257-264, Cam_fire_bite_wind):
+  Fire_Dragon: on screen 100%-100%, 30%-56% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 100%-100%, 29%-44% of the frame's height, up to 0% cut off, up to 12% hidden: fine
+cut265 (frames 265-272, Cam_fire_bite_hit):
+  Fire_Dragon: on screen 90%-100%, 33%-64% of the frame's height, up to 10% cut off, up to 8% hidden: cut off at the right in 271
+  Storm_Dragon: on screen 100%-100%, 54%-63% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+cut273 (frames 273-280, Cam_storm_claw_wind):
+  Fire_Dragon: on screen 100%-100%, 27%-51% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 67%-68%, 68%-82% of the frame's height, up to 33% cut off, up to 1% hidden: cut off at the right/bottom in 273-280
+cut281 (frames 281-288, Cam_storm_claw_hit):
+  Fire_Dragon: on screen 94%-100%, 75%-97% of the frame's height, up to 6% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 54%-64%, 71%-80% of the frame's height, up to 46% cut off, up to 22% hidden: cut off at the right/bottom in 281-288
+cut289 (frames 289-296, Cam_Shot7_clash):
+  Fire_Dragon: on screen 100%-100%, 51%-55% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 100%-100%, 39%-42% of the frame's height, up to 0% cut off, up to 16% hidden: fine
+cut297 (frames 297-336, Cam_Shot7_apart):
+  Fire_Dragon: on screen 100%-100%, 20%-34% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 6%-100%, 25%-30% of the frame's height, up to 94% cut off, up to 0% hidden: cut off at the left in 309-336
+cut337 (frames 337-384, Cam_Shot8_roar):
+  Fire_Dragon: on screen 0%-100%, 0%-52% of the frame's height, up to 100% cut off, up to 0% hidden: behind the camera in 337-363; off screen in 365-369
+  Storm_Dragon: on screen 0%-100%, 0%-68% of the frame's height, up to 100% cut off, up to 0% hidden: cut off at the right/bottom in 365; off screen in 367, 375-384; behind the camera in 369-373
+cut385 (frames 385-408, Cam_Shot9_strike):
+  Fire_Dragon: on screen 100%-100%, 18%-46% of the frame's height, up to 0% cut off, up to 0% hidden: fine
+  Storm_Dragon: on screen 99%-100%, 46%-54% of the frame's height, up to 1% cut off, up to 0% hidden: fine
+cut409 (frames 409-480, Cam_Shot10_fall):
+  Fire_Dragon: on screen 0%-100%, 0%-46% of the frame's height, up to 100% cut off, up to 0% hidden: cut off at the bottom in 449-459; off screen in 461-480
+  Storm_Dragon: on screen 0%-100%, 0%-85% of the frame's height, up to 100% cut off, up to 0% hidden: off screen in 409-413; cut off at the left in 415-429
+22 shot(s), 2 subject(s): 22 subject-shot(s) flagged (106 s)

@@ -463,3 +463,17 @@ We read the code of seven other projects that give an AI eyes in Blender and bro
 
 Each has a test with planted faults of known size (`tests/test_outline_hints.py`, `test_health.py`, `test_shot.py`, `test_scene_diff.py`). The comparison, credits, licenses, what we skipped and the numbers on our own models are in [docs/EYE_UPGRADE.md](docs/EYE_UPGRADE.md); the outputs are in [examples/eye_upgrade](examples/eye_upgrade).
 
+
+## Motion polish: the whole fight, smoothed
+
+![Contact sheet of the polished fight](examples/dragon_fight/pictures/polish_contact.png)
+
+The blocked fight (all three beats, frames 1 to 480) is now smooth motion. The tool is Blender's own Butterworth filter from the Graph Editor (Smooth > Butterworth, in Blender since 4.0; the free AnimAide add-on's ideas live on there), run from a script through our thin wrapper `openblendeye/curve_polish.py`: key every frame, smooth only the chosen curves and frames, keep quaternions whole, measure jolts and pops. `models/polish.py` then fixes the rough spots (wing down-strokes that read as folded wings, a strike reaction too fast for slow motion, a leap that happened off screen, a clash that read as a near miss), smooths the long storm dragon's spine where its joints are in the world, and fits every blow back onto its target without letting the skins cross.
+
+```
+python tests/test_curve_polish.py
+python models/polish.py --beats12 dragon_fight_beats_1_2.blend --out polish
+python models/polish.py --render-only polish/dragon_fight_polished.blend --out polish
+```
+
+**Result:** the biggest jolts drop by up to 85% (storm dragon's first impact 193 -> 28 cm, flurry 455 -> 148, launch 394 -> 86; fire dragon's strike 100 -> 38), the two skins never cross (before: 3,062 crossing pairs), nothing goes through the rock, all seven blows land within 5 cm and the feet stay 0.6 to 1.2 cm above the rock. Numbers in [polish_checks.txt](examples/dragon_fight/polish_checks.txt) and [polish_jolts.json](examples/dragon_fight/polish_jolts.json), what is still rough in step 26 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), lessons 69 to 80 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).

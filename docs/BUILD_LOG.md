@@ -1170,3 +1170,60 @@ fixed.
 fire_turn_02_hints.png and every report as text) and
 `/mnt/project-files/open-blend-eye/eye_upgrade/` (all hint pictures per model, the full shot sheet,
 look_dragon_fight.txt and .json).
+
+## Step 26: motion polish of the whole fight
+
+**Goal:** turn the gray blocking of all three beats (frames 1 to 480) into smooth motion: take out
+the sudden jerks so moves ease in and out, fix the rough spots the earlier steps listed, keep the
+storm dragon big and in frame in the last shot, and check every fix with the eye. Motion only: no
+textures, shading, lighting, effects, new shots or story changes. The old `dragon_fight.blend`
+stays as the before.
+
+**What happened:** first a look for a free add-on that smooths animation curves. AnimAide (aresdevo,
+GPL-3) is a set of sliders for a person at the Graph Editor, and its best tools are now in Blender
+itself: since 4.0 the Graph Editor has Smooth > Butterworth, a proper low-pass filter. That is the
+tool. It only runs with a Graph Editor open, so our part is a thin wrapper,
+`openblendeye/curve_polish.py`: it turns a screen area into a Graph Editor for the call, puts a key
+on every frame, smooths only the curves and frames asked for, keeps quaternions whole, and measures
+jolts (how much a bone point's step changes from one frame to the next) and pops. A test with a
+planted 60 cm pop passes (120 cm jolt down to 4 cm, the steady glide kept within 2 mm, a camera's
+shake left exactly as it was). Then a new script, `models/polish.py`, rebuilds beat 3 from beat 2's
+file with a slower strike reaction (the arch spread over 15 frames) and a storm-dragon glide that
+stays in the last shot, opens the wing down-strokes (they had hung the wings straight down, which
+read as folded wings), smooths every curve by group (fire body and feet 3 Hz, held where it stands
+on the peak; wings 5 Hz; storm legs 2 Hz; whiskers, jaw and head 4 Hz), and smooths the storm
+dragon's spine in the world (where its joints are, and its roll as an angle), because a spine
+fitted to a path can't be smoothed bone by bone. Then it fits each blow back onto its target and
+pushes apart any frame where the skins cross, in rounds, eased over the frames around so no fix
+makes a one-frame jump, with a last pass that puts the blows back on target only as far as stays
+clean. New cameras for shot 5 (closer, 32 mm), shot 8 (it now follows the fire dragon's leap
+instead of losing it off screen) and shot 10 (the storm dragon stays in frame). The eye caught two
+faults of our own on the way: the first full run also smoothed the flurry cameras' shake (the shot
+check found both dragons off screen in seven hit shots), and a separation push had pulled two blows
+off target again. Both fixed, the whole pass run again. Lessons 69 to 80 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Result:** jolts (cm, biggest in the span, before -> after): storm dragon launch 394 -> 86, first
+impact 193 -> 28, flurry 455 -> 148 (typical 98 -> 40), clash 103 -> 57, roar 41 -> 9, fall 47 ->
+12 with its 36 pops down to none; fire dragon landing wing beats 113 -> 79, launch 151 -> 91, first
+impact 115 -> 82, flurry 307 -> 274 (typical 94 -> 62), clash 136 -> 90 (typical 81 -> 40), the
+strike 100 -> 38. The skins never cross on any frame from 145 to 480 (before: 3,062 crossing pairs
+on 5 frames), nothing goes through the rock (before: the fire dragon's foot on frame 152), all
+seven blows land within 5 cm (the clash now meets head to head at 0.9 cm; before, the nearest
+striker was 2.9 m away and it read as a near miss), the feet sit 0.6 to 1.2 cm above the rock while
+it stands, and the falling dragon still passes the rock faces at 4.6 m. Per frame, only the shot 5,
+8, 9 and 10 cameras differ from before; every other camera is exactly the same. In the last shot
+the storm dragon is cut off only on frames 415 to 429 (before: 409 to 459, at the left and the
+top). The script builds and checks in about 47 minutes; the render takes about 40. About 4 hours.
+
+Weak: the fire dragon's tail spade still whips hard in the flurry (274 cm jolt on frame 247) and its
+body has small pops of 1 to 4 cm through the flurry; the storm dragon's whiskers still flick on
+frame 231; the launch on frame 150 jumps 15 cm; the storm dragon's long body is still cut off at the
+left in shot 5 and in shot 7's wide (from frame 309); in the last shot the fire dragon drops out of
+the bottom of the frame from frame 461, about 0.8 s before the end; the storm dragon's shoulders in
+the tight coil were not changed; the skins still cross themselves on the wing down-strokes as before.
+
+**Images:** `examples/dragon_fight/pictures/polish_contact.png` and
+`/mnt/project-files/open-blend-eye/dragon_fight/` (fight_full_polished.mp4, fight_polish_compare.mp4
+with before and after side by side, dragon_fight_polished.blend, polish_contact.png,
+polish_checks.txt, polish_jolts.json, polish_shot_check.txt, polish_motion_report.txt).

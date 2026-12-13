@@ -298,3 +298,63 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 68. **Find out what a streak is before fixing it.** Thin vertical lines under the falling dragon
     looked like stretched skin. No skin edge was longer than 37 cm; hiding the clouds made the lines
     go away. They are Workbench's shadows on the cloud sheet, a preview artefact, not the rig.
+
+
+## Polishing the motion (step 26)
+
+69. **Look for the tool inside Blender first.** The free add-on for smoothing animation curves,
+    AnimAide, is a set of sliders for a person at the Graph Editor, and its best ideas went into
+    Blender itself: since 4.0 the Graph Editor has Smooth > Butterworth, a proper low-pass filter.
+    It runs headless too, once a screen area is turned into a Graph Editor for the call. Our own
+    part is a thin wrapper (`openblendeye/curve_polish.py`): pick the curves and the frames to hold,
+    run the filter, keep quaternions whole, and measure.
+70. **A filter needs a key on every frame.** Butterworth treats each key as one sample in time. On
+    keys 4 to 8 frames apart it bent the fire dragon's path by up to 4 m. Put a key on every frame
+    first, and check the count: `keyframe_points.insert` with the REPLACE option only replaces keys
+    that are there and adds none, so the first bake changed nothing and said nothing.
+71. **Turn quaternions to one side before smoothing, not only after.** A quaternion and its
+    negative are the same turn, so a curve can flip sign between two frames and still look right.
+    Smooth it channel by channel across that flip and the bone spins through everything in
+    between. Make each key agree in sign with the one before, then smooth, then make them unit
+    length again.
+72. **Don't pin a hit frame while smoothing around it.** Holding the hit frames exactly and
+    smoothing their neighbours made each hit a kink of its own (15 to 18 cm pops at the tail hits).
+    Smooth everything, then fit the contact again, with the move eased over the frames around the
+    hit.
+73. **Contact and separation pull against each other near a hit.** Fitting a hit moves the fire
+    dragon toward the storm dragon; the frame before can then cross, and pushing that frame apart
+    opens the hit again. Do them in rounds, hits then pushes, each round only around what changed,
+    until both hold (three rounds here), then a last pass for the hits (lesson 79).
+74. **A chain fitted to a path can't be smoothed bone by bone.** Each of the storm dragon's 28
+    spine bones is fitted to its path on every frame. Their own turns jump about from frame to
+    frame while the body as a whole moves smoothly, because the jumps cancel along the chain.
+    Smoothing each bone's curve on its own broke the cancelling and the body wobbled by 1.5 m a
+    frame. Smooth where the joints are in the world, then lay the spine back along them.
+75. **Smooth a roll as an angle.** The storm dragon's neck rolled about its own length by up to 90
+    degrees in one frame, which swung the head and threw the whiskers 4.6 m. Averaging the
+    sideways direction of a fast roll passes through nothing and snaps back. Measure the roll as an
+    angle from a frame carried along without turning, unwrap it, filter it, and turn it back.
+76. **Down-strokes that hang the wings straight down read as folded wings.** In the blocking every
+    down-stroke dropped the wings to point at the ground, edge on to most cameras, so in flight the
+    fire dragon looked as if it had tucked them away. Stopping the stroke level or a little below
+    (and keeping the fingers spread) reads as flying.
+77. **Turn cameras the short way round.** A look-at gives angles between -180 and 180; a key at
+    -170 after one at 170 makes the camera spin the long way between them. Unwrap the camera's
+    angles after keying. Also name the subjects when a file is saved on a frame where they are
+    hidden, or a check picks the rock instead.
+78. **A Graph Editor tool works on every selected key it can see, not only yours.** New keys come
+    in selected, and our wrapper showed all objects in the Graph Editor, so the first full run also
+    smoothed the flurry cameras' shake keys: on the hit frames the cameras turned 30 degrees off and
+    both dragons left the frame. The shot check caught it (it said "off screen" in seven hit shots
+    that were fine before). Show only the object being smoothed and clear every key in every action
+    before selecting, and test it: the curve_polish test now keys a camera with a hard shake and
+    checks that smoothing the rig leaves it exactly as it was.
+79. **Let the hits have the last word, but only as much as stays clean.** After the rounds of hit
+    fits and pushes, the last pushes had pulled two blows off target again (the tail swipe 25 cm,
+    the clash 27 cm). A finishing pass takes each blow that misses by more than 4 cm and moves it the
+    largest share of the full fit that leaves no crossing on any frame of its window, trying a few
+    window widths. The tail swipe and the clash went back to 1.3 and 0.9 cm with no pass-through.
+80. **A shot that opens on its first key starts from rest.** Shot 2 opens on the fire dragon
+    already gliding in, but its first key eased out like a start, so the body crept 16 cm on the
+    first frame and then jumped to 48 cm a frame. Put the first frame on the line of the next two
+    and the shot opens at full speed.

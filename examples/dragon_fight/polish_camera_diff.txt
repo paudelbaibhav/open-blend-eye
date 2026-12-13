@@ -1,0 +1,22 @@
+Cam_Shot1 same
+Cam_Shot10_fall differs on 480 frames (1-480)
+Cam_Shot2 same
+Cam_Shot3 same
+Cam_Shot4 same
+Cam_Shot5 differs on 480 frames (1-480)
+Cam_Shot7_apart same
+Cam_Shot7_clash same
+Cam_Shot8_roar differs on 480 frames (1-480)
+Cam_Shot9_strike differs on 480 frames (1-480)
+Cam_fire_bite_hit same
+Cam_fire_bite_wind same
+Cam_fire_claw_R_hit same
+Cam_fire_claw_R_wind same
+Cam_fire_tail_hit same
+Cam_fire_tail_wind same
+Cam_storm_bite_hit same
+Cam_storm_bite_wind same
+Cam_storm_claw_hit same
+Cam_storm_claw_wind same
+Cam_storm_tail_hit same
+Cam_storm_tail_wind same

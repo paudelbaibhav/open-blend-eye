@@ -1,0 +1,266 @@
+{
+ "Fire_Rig": [
+  {
+   "span": [
+    1,
+    48
+   ],
+   "max_jolt_cm": 0.0,
+   "frame": 2,
+   "bone": "Root head",
+   "mean_peak_jolt_cm": 0.0,
+   "p95_jolt_cm": 0.0,
+   "pop_frames": 1,
+   "worst_pop_cm": 11.63
+  },
+  {
+   "span": [
+    49,
+    96
+   ],
+   "max_jolt_cm": 78.82,
+   "frame": 53,
+   "bone": "Wing_F2b.L tail",
+   "mean_peak_jolt_cm": 52.453,
+   "p95_jolt_cm": 30.375,
+   "pop_frames": 15,
+   "worst_pop_cm": 17.61
+  },
+  {
+   "span": [
+    97,
+    144
+   ],
+   "max_jolt_cm": 14.15,
+   "frame": 144,
+   "bone": "Wing_F4b.R tail",
+   "mean_peak_jolt_cm": 2.772,
+   "p95_jolt_cm": 0.961,
+   "pop_frames": 2,
+   "worst_pop_cm": 4.96
+  },
+  {
+   "span": [
+    145,
+    168
+   ],
+   "max_jolt_cm": 91.15,
+   "frame": 151,
+   "bone": "Wing_F2b.L tail",
+   "mean_peak_jolt_cm": 58.524,
+   "p95_jolt_cm": 59.29,
+   "pop_frames": 24,
+   "worst_pop_cm": 25.56
+  },
+  {
+   "span": [
+    169,
+    192
+   ],
+   "max_jolt_cm": 81.48,
+   "frame": 188,
+   "bone": "Wing_F2b.L tail",
+   "mean_peak_jolt_cm": 25.664,
+   "p95_jolt_cm": 47.045,
+   "pop_frames": 21,
+   "worst_pop_cm": 12.51
+  },
+  {
+   "span": [
+    193,
+    288
+   ],
+   "max_jolt_cm": 274.02,
+   "frame": 247,
+   "bone": "Spade tail",
+   "mean_peak_jolt_cm": 60.55,
+   "p95_jolt_cm": 61.629,
+   "pop_frames": 93,
+   "worst_pop_cm": 62.38
+  },
+  {
+   "span": [
+    289,
+    336
+   ],
+   "max_jolt_cm": 89.58,
+   "frame": 305,
+   "bone": "Wing_F2b.L tail",
+   "mean_peak_jolt_cm": 43.314,
+   "p95_jolt_cm": 39.468,
+   "pop_frames": 33,
+   "worst_pop_cm": 15.29
+  },
+  {
+   "span": [
+    337,
+    384
+   ],
+   "max_jolt_cm": 30.31,
+   "frame": 372,
+   "bone": "Wing_F2b.L tail",
+   "mean_peak_jolt_cm": 19.235,
+   "p95_jolt_cm": 17.777,
+   "pop_frames": 13,
+   "worst_pop_cm": 5.19
+  },
+  {
+   "span": [
+    385,
+    408
+   ],
+   "max_jolt_cm": 37.87,
+   "frame": 391,
+   "bone": "Wing_F1b.L tail",
+   "mean_peak_jolt_cm": 16.051,
+   "p95_jolt_cm": 18.211,
+   "pop_frames": 8,
+   "worst_pop_cm": 7.46
+  },
+  {
+   "span": [
+    409,
+    480
+   ],
+   "max_jolt_cm": 18.49,
+   "frame": 479,
+   "bone": "Wing_F2b.R tail",
+   "mean_peak_jolt_cm": 17.463,
+   "p95_jolt_cm": 6.078,
+   "pop_frames": 0,
+   "worst_pop_cm": 1.34
+  }
+ ],
+ "Storm_Rig": [
+  {
+   "span": [
+    1,
+    48
+   ],
+   "max_jolt_cm": 0.0,
+   "frame": 2,
+   "bone": "S00 head",
+   "mean_peak_jolt_cm": 0.0,
+   "p95_jolt_cm": 0.0,
+   "pop_frames": 0,
+   "worst_pop_cm": 0.0
+  },
+  {
+   "span": [
+    49,
+    96
+   ],
+   "max_jolt_cm": 0.0,
+   "frame": 49,
+   "bone": "S00 head",
+   "mean_peak_jolt_cm": 0.0,
+   "p95_jolt_cm": 0.0,
+   "pop_frames": 0,
+   "worst_pop_cm": 0.48
+  },
+  {
+   "span": [
+    97,
+    144
+   ],
+   "max_jolt_cm": 7.31,
+   "frame": 144,
+   "bone": "Whisker3.R tail",
+   "mean_peak_jolt_cm": 2.261,
+   "p95_jolt_cm": 1.382,
+   "pop_frames": 1,
+   "worst_pop_cm": 6.51
+  },
+  {
+   "span": [
+    145,
+    168
+   ],
+   "max_jolt_cm": 85.83,
+   "frame": 158,
+   "bone": "Hind_Pole.R tail",
+   "mean_peak_jolt_cm": 36.987,
+   "p95_jolt_cm": 38.084,
+   "pop_frames": 20,
+   "worst_pop_cm": 18.86
+  },
+  {
+   "span": [
+    169,
+    192
+   ],
+   "max_jolt_cm": 27.8,
+   "frame": 172,
+   "bone": "Hind_Foot.R tail",
+   "mean_peak_jolt_cm": 13.758,
+   "p95_jolt_cm": 15.282,
+   "pop_frames": 4,
+   "worst_pop_cm": 3.83
+  },
+  {
+   "span": [
+    193,
+    288
+   ],
+   "max_jolt_cm": 148.12,
+   "frame": 231,
+   "bone": "Whisker3.R tail",
+   "mean_peak_jolt_cm": 69.585,
+   "p95_jolt_cm": 40.388,
+   "pop_frames": 18,
+   "worst_pop_cm": 20.26
+  },
+  {
+   "span": [
+    289,
+    336
+   ],
+   "max_jolt_cm": 56.77,
+   "frame": 293,
+   "bone": "Whisker3.R tail",
+   "mean_peak_jolt_cm": 35.597,
+   "p95_jolt_cm": 28.794,
+   "pop_frames": 6,
+   "worst_pop_cm": 2.71
+  },
+  {
+   "span": [
+    337,
+    384
+   ],
+   "max_jolt_cm": 9.32,
+   "frame": 337,
+   "bone": "Whisker3.L tail",
+   "mean_peak_jolt_cm": 3.001,
+   "p95_jolt_cm": 2.653,
+   "pop_frames": 0,
+   "worst_pop_cm": 0.42
+  },
+  {
+   "span": [
+    385,
+    408
+   ],
+   "max_jolt_cm": 5.01,
+   "frame": 406,
+   "bone": "Whisker3.R tail",
+   "mean_peak_jolt_cm": 1.547,
+   "p95_jolt_cm": 2.095,
+   "pop_frames": 0,
+   "worst_pop_cm": 0.28
+  },
+  {
+   "span": [
+    409,
+    480
+   ],
+   "max_jolt_cm": 11.7,
+   "frame": 442,
+   "bone": "Hind_Hock.R tail",
+   "mean_peak_jolt_cm": 7.123,
+   "p95_jolt_cm": 6.826,
+   "pop_frames": 0,
+   "worst_pop_cm": 0.62
+  }
+ ]
+}

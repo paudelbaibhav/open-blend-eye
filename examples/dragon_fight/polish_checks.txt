@@ -1,0 +1,21 @@
+Checked on ones: every frame from 145 to 480 (336 frames); beat 1 (1-144) for the feet.
+The two skins crossing each other: 0 triangle pairs
+Fire dragon through the rock: 0 pairs; storm dragon through the rock: 0 pairs.
+Falling fire dragon's closest pass to the rock faces (frames 409-480): 4.6 m at frame 479.
+Storm dragon's lowest point: 11.7 m above the cloud sea.
+Hits (gap between the two skins at the hit frame):
+  frame 203 fire_claw_R: 2.0 cm, fire dragon's Front_Toes.R nearest; striker to target 2.0 cm
+  frame 219 storm_bite: 0.2 cm, fire dragon's Chest nearest; striker to target 0.2 cm
+  frame 237 storm_tail: 5.0 cm, fire dragon's Front_Upper.L nearest; striker to target 5.0 cm
+  frame 251 fire_tail: 1.3 cm, fire dragon's Tail7 nearest; striker to target 1.3 cm
+  frame 267 fire_bite: 2.4 cm, fire dragon's Head nearest; striker to target 55.8 cm
+  frame 283 storm_claw: 2.0 cm, fire dragon's Head nearest; striker to target 100.7 cm
+  frame 293 clash: 0.9 cm, fire dragon's Head nearest; striker to target 7.7 cm
+Feet on the plateau while it stands (61-150, 317-365), lowest skin point above the rock top, and the most a planted sole (within 3 cm of the rock) moves sideways in one frame:
+  Front.L: 0.6 to 1.2 cm, sideways at most 151.6 mm a frame (frame 146)
+  Hind.L: 1.0 to 1.0 cm, sideways at most 0.0 mm a frame (frame 0)
+  Front.R: 0.6 to 1.2 cm, sideways at most 146.1 mm a frame (frame 146)
+  Hind.R: 1.0 to 1.0 cm, sideways at most 0.0 mm a frame (frame 0)
+At the last frame 95% of the fire dragon is below the cloud sea.
+Each skin crossing itself (away from joints; at joints in brackets):
+  53: fire 1307 (5898), storm 382 (14), 161: fire 7253 (6000), storm 1721 (0), 177: fire 7119 (4560), storm 3436 (0), 203: fire 6404 (4757), storm 990 (0), 219: fire 6993 (4477), storm 698 (0), 237: fire 6998 (4525), storm 945 (0), 251: fire 7565 (6126), storm 1214 (2212), 267: fire 8356 (4839), storm 1575 (0), 283: fire 7090 (4643), storm 2330 (0), 293: fire 7109 (4697), storm 1520 (0), 301: fire 5727 (4716), storm 2616 (0), 378: fire 7501 (4815), storm 1951 (3), 391: fire 4790 (4688), storm 2071 (3), 398: fire 1340 (4826), storm 1878 (2), 411: fire 882 (4320), storm 688 (1), 433: fire 881 (4335), storm 898 (0)
