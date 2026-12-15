@@ -537,6 +537,50 @@ def soft_move(object, at, move=None, scale=None, radius=0.1, falloff="SMOOTH", p
     return {"picked": n, "radius": radius, "falloff": falloff, "carried": carried}
 
 
+def seat(objects, onto, up=(0, 0, 1), margin=0.003, reach=0.05):
+    """Push pieces back under the skin where a reshape left their root poking out on top (a tooth
+    root through the top of a lowered snout): any vertex with skin just below it and nothing above it
+    is outside; each such piece moves down until it is back inside, plus `margin`. Tips that hang
+    out below the lip have skin above them and are left alone."""
+    import numpy as np
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    sk = obj(onto)
+    _mode("OBJECT")
+    tree = BVHTree.FromPolygons([sk.matrix_world @ v.co for v in sk.data.vertices],
+                                [p.vertices[:] for p in sk.data.polygons])
+    u = Vector(up).normalized()
+    out = {}
+    for nm in objects:
+        o = obj(nm)
+        me = o.data
+        C = _coords(me)
+        N = np.array(o.matrix_world)
+        W = C @ N[:3, :3].T + N[:3, 3]
+        lab = _islands(me)
+        Ninv = np.linalg.inv(N[:3, :3])
+        moved = 0
+        for piece in np.unique(lab):
+            vs = np.nonzero(lab == piece)[0]
+            need = 0.0
+            for v in vs:
+                p = Vector(W[v])
+                below = tree.ray_cast(p, -u, reach)
+                if below[0] is None:
+                    continue
+                if tree.ray_cast(p + u * 1e-4, u, 1.0)[0] is None:  # open sky above: outside
+                    need = max(need, below[3])
+            if need > 0:
+                C[vs] += Ninv @ (-np.array(u) * (need + margin))
+                moved += 1
+        if moved:
+            me.vertices.foreach_set("co", C.ravel())
+            me.update()
+        out[nm] = moved
+    return {"seated": out}
+
+
 def render(path, camera=None, size=512, samples=16, engine="CYCLES"):
     sc = bpy.context.scene
     if camera:
@@ -610,7 +654,7 @@ def run(code):
 
 
 TOOLS = {f.__name__: f for f in (info, health, select, mode, op, modifier, brush, brushes, frame, sculpt,
-                                 soft_move, shot, render, rest_pose, checkpoint, restore, save, run)}
+                                 soft_move, seat, shot, render, rest_pose, checkpoint, restore, save, run)}
 
 
 def call(kind, params=None):

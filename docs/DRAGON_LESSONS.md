@@ -425,3 +425,28 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 100. **Score with both nets at the checkpoints, one net in the loop.** DreamSim alone on the cloud
     gave a try's score in 2 minutes; DISTS on the Acer at checkpoints kept the final number on the
     same method as the morning's, so before and after compare fairly.
+101. **Blender 5 moved sculpt settings.** The brush size lives in
+    `tool_settings.sculpt.unified_paint_settings`, brushes come from the Essentials library with
+    `brush.asset_activate`, and a stroke element has no `pen_flip`. Sculpt strokes need a real 3D
+    view, so they run in a Blender window, not in background Blender.
+102. **Detail strokes don't move a whole-head look score.** Eight Clay Strips and Inflate strokes on
+    the brow, snout and cheeks changed the score by 0.0 to 0.1. Big proportion moves (snout slope,
+    nose hook, jaw) gained about a point each. Block the big forms first, as artists do.
+103. **Soft selection is the artist's proportion tool and it works headless.** Edit Mode grab and
+    scale with proportional editing run in background Blender, so the cloud machine can reshape
+    while the Acer sculpts.
+104. **Separate pieces must ride along.** Teeth and spikes are their own objects; when the skin
+    moves under them they poke through. Moving each piece by the skin's move at its root keeps them
+    seated and keeps their shape.
+105. **A shot file can hide things from a camera render.** The fight scene keys `hide_render` per
+    shot and binds cameras to timeline markers, so a plain render showed a far camera and no skin.
+    Lift both for a working picture and put them back after.
+106. **Check that each machine's eye gives the same number.** The Acer first scored a different
+    head because a view failed to render and an old picture filled in; the score script now stops
+    when a view is missing.
+107. **Riding along is not enough when the skin pulls away.** After the snout was lowered, a few
+    tooth roots still showed above the skin. `seat` casts down from each piece to the skin and pushes
+    the piece under it. Use it on teeth only: run on the crown, it shoved 23 spikes that sit on top
+    of the skin on purpose.
+108. **The eye can reward a fault.** The head with poking tooth roots scored 44.3; the clean one
+    43.8. Look at a clay picture before trusting a gain, and report the clean number.

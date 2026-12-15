@@ -1447,3 +1447,67 @@ python models/lookdev_preview.py --blend fire_head.blend --out renders --transpa
 **Images:** `/mnt/project-files/open-blend-eye/fire_head/` (fire_head_compare.png: sheet, before and
 after; fire_look_alike_sheet.png; fire_head.blend). Lessons 95 to 100 in
 [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+## Step 30: the hand and eye (Blender's own tools, judged by the eye)
+
+**Why:** Baibhav stopped the score-chasing of step 29 by script. The new aim is a "hand" that uses
+Blender's real tools the way an artist does (sculpt brushes, proportional editing, modifiers), wired
+to the eye in a loop: act, look, judge, keep or undo. From scratch, no image-to-3D.
+
+**What exists already:** ahujasid/blender-mcp runs a socket server inside Blender that takes
+`{"type", "params"}`. We took that idea (our own code; its tools are mostly "run this Python" plus
+outside generators such as image-to-3D, which we don't use).
+
+**What we built:**
+
+| Piece | File | What it does |
+|---|---|---|
+| OBE Hand add-on | `addons/obe_hand/` | Socket server in Blender (port 9877, this computer only). In a Blender window the work runs on the main thread by a timer, so every stroke shows live on screen; in background Blender it serves one call at a time. |
+| Hand tools | `addons/obe_hand/tools.py` | info, health, select, mode, any operator, modifiers, pick an Essentials brush, frame a view, **sculpt** (a real brush stroke along world points, through Blender's own brush engine), **soft_move** (Edit Mode grab/scale with proportional editing; teeth and spikes ride along with the skin), **seat** (pushes pieces such as teeth that poke out through the skin back under it), shot (viewport picture; a clay render with a camera when there is no window), render, rest pose, checkpoint/restore, save |
+| Client | `openblendeye/hand.py` | `Hand().sculpt(...)` or `python -m openblendeye.hand KIND 'JSON'` |
+| Eye loop | `openblendeye/hand_eye.py` | for each planned step: act, picture, save, judge with the head score, keep if it gains more than 0.3, otherwise go back to the last kept checkpoint |
+| Plans | `models/hand_plans/fire_head_form.py`, `fire_head_shape.py` | moves measured in head lengths from the Head frame: brow, snout ridge, cheekbone, nostril strokes; snout slope, nose hook, snout narrow, brow overhang, cheek flare, jaw slim |
+| Report | `models/hand_eye_report.py` | sheet, before and after head views with scores, plus clay views |
+
+**Two machines:** Blender 5.3.1 now runs on the Acer with a window (sculpt strokes need a 3D view, so
+brushes run there, live on its screen). My cloud machine runs the bpy module in the background, so it
+takes the soft-selection moves. Both use the same eye, which gives the same 43.0 on the starting head.
+
+**Result on the fire dragon's head (start 43.0% alike):**
+
+| Run | Where | Moves tried | Kept | Head |
+|---|---|---|---|---|
+| Surface strokes (Clay Strips, Inflate) | Acer | 8 | none | 43.0 to 43.0 |
+| Shape moves, pass 1 | cloud | 13 | snout slope (big), nose hook (big), slimmer jaw (big) | 43.0 to 44.3 |
+| Shape moves, pass 2 (near misses again) | cloud | 6 | none | 44.3 to 44.3 |
+| Teeth roots pushed back under the lowered snout (`seat`) | cloud | 1 | yes, it is a fix | 44.3 to 43.8 |
+
+Final, clean head: **43.0 to 43.8**. Per view: side 43% to 45%, 3/4 43% to 46%, mouth open 45% to 44%,
+front 42% to 40% (the front view is framed with the wings, which the head moves don't touch). The head
+scored 44.3 before a few tooth roots, poking through the lowered snout, were pushed back under the skin;
+the eye liked the pokes, but they were a fault, so the clean 43.8 is the honest number. The snout now slopes down to a
+hooked nose and the lower jaw is slimmer, which you can see in the clay views.
+
+**Honest reading:** brush strokes the size an artist uses for detail did not move the eye at all;
+big proportion moves did, by about a point each. The eye still reads colour and framing first, so a
+form change has to be large to count. The hand works; the judgment of what to sculpt next is still
+the plan's, written from the sheet.
+
+**Companion add-ons (Baibhav's yes, 15 Dec):** VDM Brush Baker, LoopTools and Bool Tool installed
+and switched on in Blender on the Acer (all free, GPL, from extensions.blender.org), listed in
+`addons/obe_dragon_skin/companions.py`. Scouted and left out: brush, navigation and palette helpers
+made for a person at a tablet (the hand doesn't need them), RetopoFlow (mouse-driven; Blender's own
+remesh tools already work from the hand), Hardflow (free but very new), and paid dragon brush packs.
+
+**Run it:**
+
+```
+blender model.blend --python addons/obe_hand/__init__.py           # the hand, in a Blender window
+python addons/obe_hand/__init__.py                                  # or in background (bpy module)
+python models/hand_plans/fire_head_shape.py --blend start.blend --out plan.json
+python -m openblendeye.hand_eye --plan plan.json --work run --open start.blend --score "bash models/head_score.sh"
+```
+
+**Images:** `/mnt/project-files/open-blend-eye/hand_eye/`: `hand_eye_compare.png` (sheet, before, after, scores),
+`clay_side.png` and `clay_3q.png` (form only, before | after), `fire_head_hand.blend` (the improved head). Lessons 101 to 106 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).
