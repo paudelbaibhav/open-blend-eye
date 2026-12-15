@@ -8,6 +8,7 @@ Stages (what the sheet shows, against ours):
     snout_depth   the snout is a deep box at the front: lift the nose, drop the chin
     snout_len     a shorter snout: pull the front back toward the eye
     nose_hook     the nose curls over at the tip
+    wedge         taper the tall snout front to a wedge (added after the old eye's check)
     brow          a heavy brow ridge pushed out over each eye
     eyes_deep     the eyes sit in under the brow, not bulging out of the skull
     horns         the horns rise up and back from the skull
@@ -91,6 +92,19 @@ def main():
                 scv[ax_up] = k
                 cands[f"deepen {k} pick{pr}"] = [rest, soft(c, sc=scv, pick=pr * reach / L, rad=0.45 * reach / L,
                                                             pivot=c), seat_teeth]
+    elif stage == "wedge":
+        # the deepened snout ends in a tall flat front; taper it to a wedge: squash the front of the
+        # snout (upper and lower jaw) toward the lip line, most at the tip, nothing at the eye
+        tip = pick_pt(H.head & mid, lambda P: P @ f)
+        reach = float((tip - eye_c) @ f)
+        lipz = float(np.median(W[hd.lip_lines(H)[0]] @ up))
+        c = tip - (tip @ up) * up + lipz * up
+        for k in (0.85, 0.75, 0.65):
+            for rr in (0.6, 0.8):
+                scv = [1.0, 1.0, 1.0]
+                scv[2] = k
+                cands[f"wedge {k} reach{rr}"] = [rest, soft(c, sc=scv, rad=rr * reach / L, pivot=c,
+                                                            falloff="LINEAR"), seat_teeth]
     elif stage == "snout_len":
         tip = pick_pt(H.head & mid, lambda P: P @ f)
         e_f = float(eye_c @ f)
