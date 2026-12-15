@@ -8,7 +8,7 @@ moves on to the next stage. Every try, its score and its overlay picture are log
 person (and the artist's own look) can check what the eye chose.
 
     python -m openblendeye.form_loop --start head.blend --work out --stages snout_depth,brow [--min-gain 0.3]
-           [--jobs 4] [--jaw 28]
+           [--jobs 4] [--jaw 45]
 """
 
 import json
@@ -50,7 +50,7 @@ def main():
     cur = os.path.join(work, "current.blend")
     if arg("--start"):
         shutil.copy(arg("--start"), cur)
-    gain, jobs, jaw = float(arg("--min-gain", 0.3)), int(arg("--jobs", 4)), float(arg("--jaw", 28))
+    gain, jobs, jaw = float(arg("--min-gain", 0.3)), int(arg("--jobs", 4)), float(arg("--jaw", 45))
     logp = os.path.join(work, "log.json")
     log = json.load(open(logp)) if os.path.exists(logp) else {"steps": []}
     if "start" not in log:

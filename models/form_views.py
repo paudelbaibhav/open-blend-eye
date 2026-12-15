@@ -3,7 +3,7 @@ background, and the head's landmarks (snout tip, eye, chin, mouth corner, horns)
 each picture, so openblendeye/form_eye.py can compare shape alone with the sheet.
 
     python models/form_views.py --blend head.blend --out DIR [--size 512] [--samples 4] [--engine workbench]
-                                [--jaw 28] [--only side,mouth,34,front]
+                                [--jaw 45] [--lift 20] [--only side,mouth,34,front]
 
 Same view directions as the look-alike check (models/lookdev_preview.py): side, 3/4, front and
 the side with the jaw open. Wings, legs and the tail are cut away (only in these pictures, the file
@@ -113,7 +113,8 @@ def main():
 
     blend, outd = arg("--blend"), arg("--out", "form_views")
     size, samples = int(arg("--size", 512)), int(arg("--samples", 4))
-    jaw = float(arg("--jaw", 28))
+    jaw = float(arg("--jaw", 45))
+    lift = float(arg("--lift", 20))
     only = set(arg("--only", "side,mouth,34,front").split(","))
     os.makedirs(outd, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=blend)
@@ -169,7 +170,9 @@ def main():
         if name not in only:
             continue
         if jdeg:
-            LP.open_jaw(arm, jdeg)
+            LP.open_jaw(arm, jdeg, lift)
+            if lift:
+                P = np.r_[LP.posed_pts(ob, sel(["Head", "Horn_L", "Horn_R"])), LP.posed_pts(ob, sel(["Head"]))]
         else:
             arm.data.pose_position = "REST"
         bpy.context.view_layer.update()
@@ -208,7 +211,9 @@ def main():
     crown, teeth = bpy.data.objects.get("Fire_Dragon_Crown"), bpy.data.objects.get("Fire_Dragon_Teeth")
     for name, (mw, jdeg) in cams.items():
         if jdeg:
-            LP.open_jaw(arm, jdeg)
+            LP.open_jaw(arm, jdeg, lift)
+            if lift:
+                P = np.r_[LP.posed_pts(ob, sel(["Head", "Horn_L", "Horn_R"])), LP.posed_pts(ob, sel(["Head"]))]
         else:
             arm.data.pose_position = "REST"
         bpy.context.view_layer.update()

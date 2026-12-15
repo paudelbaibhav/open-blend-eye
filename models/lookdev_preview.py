@@ -10,7 +10,8 @@ every surface in one plain gray material with the fur hidden (a deliberately wor
 test that the look-alike check scores it lower), --prefix goes in front of each file name,
 --transparent saves the views with a see-through background (RGBA), so the look-alike check can cut
 the dragon out exactly.
-mouth_open is the side of the head with the jaw opened 28 degrees by the rig's Jaw bone.
+mouth_open is the side of the head in a roar: head raised 20 degrees, jaw opened 45 by the rig's Jaw bone
+(--lift, --jaw; before step 31 the jaw alone opened 28).
 
 Rest pose, plain gray studio like the sheets, Cycles on the CPU. These are checks of the look, not
 final frames: no lighting stage, no effects.
@@ -66,8 +67,27 @@ def head_axes(arm):
     return f, s
 
 
-def open_jaw(arm, deg):
-    """Rest pose everywhere except the jaw, opened by the rig's Jaw bone (pose_dragon.jaw_open)."""
+def posed_pts(ob, mask=None, step=1):
+    """World points of the posed (evaluated) mesh: frames a view whose pose moves the head."""
+    import bpy
+
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = ob.evaluated_get(dg).to_mesh()
+    V = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", V)
+    ob.evaluated_get(dg).to_mesh_clear()
+    V = V.reshape(-1, 3)
+    if mask is not None and len(mask) == len(V):   # a cut mesh (form_views) has only the head left
+        V = V[mask]
+    V = V[::step]
+    M = np.array(ob.matrix_world)
+    return V @ M[:3, :3].T + M[:3, 3]
+
+
+def open_jaw(arm, deg, lift=0.0):
+    """Rest pose everywhere except the jaw, opened by the rig's Jaw bone (pose_dragon.jaw_open).
+    lift raises the head that many degrees first (the sheet's roar: the snout goes up as the jaw
+    drops, so the mouth opens wide without the chin swinging back into the neck)."""
     import pose_dragon as PD
 
     if arm.animation_data:
@@ -81,6 +101,13 @@ def open_jaw(arm, deg):
     import bpy
 
     bpy.context.view_layer.update()
+    if lift:
+        pb = arm.pose.bones["Head"]
+        side = (arm.matrix_world.to_3x3() @ pb.matrix.to_3x3()).col[0]
+        before = (arm.matrix_world @ pb.tail).z
+        PD.turn(arm, "Head", side, lift)
+        if (arm.matrix_world @ arm.pose.bones["Head"].tail).z < before:
+            PD.turn(arm, "Head", side, -2 * lift)
     PD.jaw_open(arm, deg)
     bpy.context.view_layer.update()
 
@@ -216,7 +243,9 @@ def main():
             az, el = az_el(dv)
             lens = 50 if name == "full" else 70
             if name == "mouth_open":
-                open_jaw(arm, 28)
+                open_jaw(arm, float(arg("--jaw", 45)), float(arg("--lift", 20)))
+                hm = sel(head)
+                P = np.r_[posed_pts(ob, hm), posed_pts(ob, sel(["Head"]))]
             pv.aim_camera(sc, P, az, el, lens=lens, margin=margin)
             path = os.path.join(out, f"{prefix}{label}_{name}.png")
             pv.render(sc, path)
