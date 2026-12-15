@@ -466,3 +466,17 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     nose pad, so teeth grew there and read as tusks. Cut the rim where it turns upward.
 115. **Pose the view like the sheet.** The roar view had the jaw half open and the head level; raising
     the head and opening the jaw like the sheet fixed the horn and jaw angles without touching the mesh.
+116. **Rebuild, don't nudge, when the base is wrong.** Rounds of small fixes on a weak head moved it
+    about 1% each; one rebuild from the sheet moved it more than all of them together.
+117. **Every number comes from the sheet.** Map sheet pixels to world space once (eye, nose tip, jaw
+    hinge), then read stations, horn paths and spike bases as pixels. The model can then be checked
+    against the sheet at any time, and anyone can see where each number came from.
+118. **Check the outline before any detail.** Lay orthographic renders over the sheet's side and
+    front views. Detail on a wrong outline is wasted.
+119. **The jaw is its own piece from the start.** Built separately and hung on a hinge at the traced
+    joint, it opens cleanly for the roar; a jaw cut out of one shell later never does.
+120. **Big masses first, then merge.** Shells and clay-strip capsules joined by a voxel remesh and a
+    smooth give a clean surface to carve, the same as remesh-then-sculpt in a studio.
+121. **Old files hide parts in stills.** Shot markers switch cameras, animated visibility hides
+    meshes and object-linked material slots override new ones; clear all three before a still
+    render of an animated file.

@@ -1599,3 +1599,54 @@ after in colour and clay, both scores), `form_eye_overlay_before.png` and `_afte
 own picture: sheet outline and landmarks over ours), `fire_head_form.blend` (the improved head),
 `fire_head_form_frillrows.blend` (the same with the crown rows, kept for comparison). Lessons 109 to
 115 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+## Step 32: the fire dragon's head rebuilt from the sheet, studio style
+
+**Why:** small fixes to the old head moved it about 1% a round. Baibhav asked why there is no
+walkthrough for this and agreed to rebuild the head properly instead of nudging it: trace the sheet,
+block the big masses to the trace, then add detail, the way studio modellers work.
+
+**What was done:** a brand-new head, built by `models/sheet_head.py` in about 5 seconds from numbers
+read off the sheet (side view for the outline, front view for the widths). The order, written up as a
+reusable guide in [HEAD_WALKTHROUGH.md](HEAD_WALKTHROUGH.md):
+
+1. trace frame: eye, nose tip and jaw hinge mapped from sheet pixels to world space;
+2. stations along the upper head, the separate jaw and the neck;
+3. lofted shells plus mirrored clay-strip capsules (brow, nose bulb, cheeks, chin, jaw ridge);
+4. a blueprint check (`models/blueprint_check.py`) that lays orthographic renders over the sheet:
+   the side and front outlines now sit on the sheet's;
+5. voxel remesh and smooth, then carved eye sockets, nostrils, mouth corner and brow overhang;
+6. scale plates (Voronoi), chevron belly scutes, ridged horns;
+7. horns traced as C-shaped tubes, crown, cheek-frill and neck spikes as blades, teeth inside the lip,
+   eyes and tongue;
+8. the jaw, lower teeth and tongue hang on a hinge empty at the traced jaw joint, so the mouth opens.
+
+`models/clay_views.py` renders clay or colour (`--colour`: red skin with an orange belly and lips,
+brown horns, ivory teeth, amber eyes, crevices darkened) for both the new and the old head.
+
+**Result (my look, not a score):** a clear jump. The new head is the sheet's size and outline, with
+the C-shaped horns, crown, cheek frills, neck spikes and an opening jaw; the old head was a small
+blob with a stubby snout. Still rough: spikes are flat uniform blades (the sheet's are chunky,
+layered plates); the scale plates barely show in colour; eyes are small and do not read; the mouth
+inside is flat (no palate); the belly stripe is narrower than the sheet's.
+
+**Machines:** cloud CPU for the builds, blueprint checks and most renders (4 at once); the Acer
+built the same head from the script with its own Blender and rendered the four colour views at 24
+samples in 35 seconds. The Acer could not push its pictures (no GitHub sign-in there), so the
+comparison uses the cloud's colour renders. Nothing new installed.
+
+**Not touched:** the body, the rig and the storm dragon. The new head is not attached to the body.
+
+**Run it:**
+
+```
+python models/sheet_head.py --out head.blend
+python models/blueprint_check.py --blend head.blend --out bp.png
+python models/clay_views.py --blend head.blend --out views/ [--colour]
+python models/clay_views.py --blend old.blend --kind old --only side --out views_old/   # old head: one view a run
+```
+
+**Images:** `/mnt/project-files/open-blend-eye/sheet_head/`: `sheet_head_compare.png` (sheet, old
+head in colour and clay, new head in colour and clay; side, 3/4, front, roar),
+`sheet_head_blueprint.png` (new head's outline over the sheet), `fire_head_sheet.blend` (the new
+head; old files untouched). Lessons 116 to 121 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
