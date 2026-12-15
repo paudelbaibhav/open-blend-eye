@@ -474,6 +474,39 @@ def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12):
     return new_obj(name, bm, coll)
 
 
+
+# ---------------------------------------------------------------- knobs (step 34)
+# The fix loop turns these, one at a time, from what the gap eye flags. All are multipliers on the
+# traced numbers above (1.0 = the tuned head of step 33), except eye_orange (0 = the step 33 iris,
+# 1 = fully the sheet's deep orange). Given as JSON with --knobs.
+KNOBS = {"crown_len": 1.0, "horn_size": 1.0, "horn_radius": 1.0, "horn_spread": 1.0, "neck_scale": 1.0,
+         "eye_radius": 1.0, "eye_spacing": 1.0, "plate_size": 1.0, "belly_width": 1.0, "eye_orange": 0.0,
+         "jaw_depth": 1.0, "horn_tilt": 0.0, "mouth_walls": 0.0}
+
+
+def apply_knobs(k):
+    """Turn the knobs into the trace tables before build() reads them."""
+    global EYE, HORN, NECK, SPIKES, LOWER
+    KNOBS.update(k)
+    k = KNOBS
+    ex, ey, el, er = EYE
+    EYE = (ex, ey, el * k["eye_spacing"], er * k["eye_radius"])
+    # horns: grow from the root (first point), thicker, and spread out sideways
+    lat0, x0, y0, _ = HORN[0]
+    HORN = [(lat0 + (lat - lat0) * k["horn_size"] * k["horn_spread"], x0 + (x - x0) * k["horn_size"],
+             y0 + (y - y0) * k["horn_size"], r * k["horn_radius"]) for lat, x, y, r in HORN]
+    # horn_tilt (degrees): turn the horn back about its root, tips sweep back like the sheet's
+    a = math.radians(k["horn_tilt"])
+    ca, sa = math.cos(a), math.sin(a)
+    HORN = [(lat, x0 + (x - x0) * ca - (y - y0) * sa, y0 + (x - x0) * sa + (y - y0) * ca, r) for lat, x, y, r in HORN]
+    # jaw_depth: a deeper lower jaw (the sheet's snout is deep at the chin), bottom line pushed down
+    LOWER = [(x, top, top + (bot - top) * k["jaw_depth"], a1, a2, a3) for x, top, bot, a1, a2, a3 in LOWER]
+    NECK = [(x, y, d * k["neck_scale"], w * k["neck_scale"]) for x, y, d, w in NECK]
+    # crown plates (tagged "plate"): longer and a little broader
+    SPIKES = [(b, d, ln * k["crown_len"], wd * k["crown_len"] ** 0.5) + tuple(rest) if rest and rest[0] == "plate"
+              else (b, d, ln, wd) + tuple(rest) for (b, d, ln, wd, *rest) in SPIKES]
+
+
 def paint_spikes(ob):
     """Sheet colours on a plate: crimson body, orange-lit rim near the base, the tip burnt dark."""
     n = len(ob.data.vertices)
@@ -511,6 +544,7 @@ def eye_ball(name, c, r, side, coll):
     h = v @ horiz
     iris = np.array((0.95, 0.22, 0.01))
     iris_c = np.array((1.0, 0.55, 0.04))  # the sheet's iris is deep orange, yellow only at the pupil
+    iris_c = iris_c * (1 - KNOBS["eye_orange"]) + np.array((1.0, 0.30, 0.02)) * KNOBS["eye_orange"]
     dark = np.array((0.02, 0.01, 0.005))
     white = np.array((0.35, 0.08, 0.02))
     k = np.clip((cosang - 0.55) / 0.45, 0, 1)
@@ -605,11 +639,11 @@ def build(voxel=0.006):
     # 5b: tertiary detail, the sculptor's stamp pass: plates small on the snout, bigger on the skull
     # and neck sides; chevron belly plates down the front of the neck
     def plate_size(px):
-        return np.clip(6.0 + (px[:, 0] - 20.0) * 0.07, 6.0, 18.0)  # step 33: the sheet's plate sizes
+        return np.clip(6.0 + (px[:, 0] - 20.0) * 0.07, 6.0, 18.0) * KNOBS["plate_size"]  # step 33 sizes; step 34 knob
 
     co, nr = vert_arrays(upper)
     px = to_px(co)
-    belly = (px[:, 1] > 262) & (nr[:, 1] < -0.25) & (np.abs(px[:, 2]) < 40)
+    belly = (px[:, 1] > 262) & (nr[:, 1] < -0.25) & (np.abs(px[:, 2]) < 40 * KNOBS["belly_width"])
     plates(upper, plate_size, 1.7, seed=3, mask=~belly)  # step 33: 1.1 -> 1.7 and shingled
     belly_scutes(upper)
     co, nr = vert_arrays(lower)
@@ -707,6 +741,8 @@ def build(voxel=0.006):
                bpy.data.objects["Head_Spikes_Jaw"]):
         ob.parent = hinge
         ob.matrix_parent_inverse = hinge.matrix_world.inverted()
+    if KNOBS["mouth_walls"] > 0:
+        mouth_curtain(coll, hinge, KNOBS["mouth_walls"])
     mat = clay_material()
     for ob in coll.objects:
         if ob.type == "MESH":
@@ -715,6 +751,47 @@ def build(voxel=0.006):
             for p in ob.data.polygons:
                 p.use_smooth = True
     return coll
+
+
+def mouth_curtain(coll, hinge, k):
+    """Step 34: the inside of the mouth. A curtain of dark flesh down the middle of the mouth, from
+    the palate to the floor of the jaw, from the throat forward (k = how far: 1 reaches the front
+    fangs). Its lower edge is hooked to the jaw hinge, so it stretches as the jaw opens; closed, it
+    folds flat. Without it an open mouth is see-through from the side; the sheet's mouth is filled."""
+    xb, xf = 158.0, 158.0 - 118.0 * k
+    xs = np.linspace(xf, xb, 24)
+    rows = 8
+    bm = bmesh.new()
+    vs = []
+    for i, x in enumerate(xs):
+        top = interp_station(UPPER, x)[1] - 2  # the palate
+        bot = interp_station(LOWER, min(x, 158))[0] + 3  # the floor of the jaw (under the tongue)
+        col = []
+        for j in range(rows):
+            v = j / (rows - 1)
+            col.append(bm.verts.new(W(x, top + (bot - top) * v, 0)))
+        vs.append(col)
+    for i in range(len(xs) - 1):
+        for j in range(rows - 1):
+            bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+    ob = new_obj("Head_Mouth_Walls", bm, coll)
+    vg = ob.vertex_groups.new(name="jaw")
+    for i in range(len(xs)):
+        for j in range(rows):
+            vg.add([i * rows + j], j / (rows - 1), "REPLACE")
+    # colour: the mouth's red at the front, dark throat behind
+    co, _ = vert_arrays(ob)
+    px = to_px(co)
+    t = np.clip((px[:, 0] - 50) / 110.0, 0, 1)[:, None]
+    set_paint(ob, np.array((0.45, 0.07, 0.06))[None] * (1 - t) + np.array((0.10, 0.015, 0.012))[None] * t)
+    sol = ob.modifiers.new("thick", "SOLIDIFY")
+    sol.thickness = S * 4
+    hk = ob.modifiers.new("jaw", "HOOK")
+    hk.object = hinge
+    hk.vertex_group = "jaw"
+    hk.matrix_inverse = hinge.matrix_world.inverted()
+    ob.modifiers.move(1, 0)  # hook first, then thickness
+    return ob
 
 
 def open_jaw(deg):
@@ -726,6 +803,9 @@ if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     out = argv[argv.index("--out") + 1] if "--out" in argv else "sheet_head.blend"
     voxel = float(argv[argv.index("--voxel") + 1]) if "--voxel" in argv else 0.006
+    if "--knobs" in argv:
+        import json
+        apply_knobs(json.loads(argv[argv.index("--knobs") + 1]))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     build(voxel)
     bpy.ops.wm.save_as_mainfile(filepath=out)

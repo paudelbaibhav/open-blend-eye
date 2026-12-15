@@ -175,6 +175,16 @@ def paint_new():
                 m = principled("Eye", (1, 1, 1), 0.15, attr="paint", cavity=False, emit=0.35)
             else:
                 m = principled("Eye", (0.95, 0.55, 0.04), 0.2, cavity=False, emit=0.6)
+        elif n.startswith("Head_Mouth_Walls"):  # step 34: the mouth's inside, mouth red to dark throat
+            mw = np.array(o.matrix_world)
+            co = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", co)
+            x = ((co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3])[:, 1] - Y0) / S + NX
+            mt = np.clip((x - 50) / 110.0, 0, 1)[:, None]
+            c = (mouth * 0.7)[None] * (1 - mt) + throat[None] * mt
+            a = me.color_attributes.get("paint") or me.color_attributes.new("paint", "FLOAT_COLOR", "POINT")
+            a.data.foreach_set("color", np.hstack([c, np.ones((len(c), 1))]).ravel())
+            m = principled("MouthInside", (1, 1, 1), 0.5, attr="paint", cavity=False)
         elif n == "Tongue":
             m = principled("Tongue", (0.62, 0.18, 0.18), 0.35, cavity=False)
         else:
