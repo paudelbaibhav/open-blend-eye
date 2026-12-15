@@ -470,14 +470,17 @@ def _carry(ob, before, after, names):
     return out
 
 
-def soft_move(object, at, move=None, scale=None, radius=0.1, falloff="SMOOTH", pick=0.0,
-              connected=False, pivot=None, carry="auto"):
+def soft_move(object, at=None, move=None, scale=None, radius=0.1, falloff="SMOOTH", pick=0.0,
+              connected=False, pivot=None, carry="auto", rotate=None, part=None):
     """Reshape a big form with proportional editing, Blender's soft selection: pick the vertices
     at `at` (world point; within `pick` of it, or just the nearest one), then grab them by `move`
     (world vector) and/or scale them by `scale` ([sx, sy, sz] along world axes, about `pivot` or
     the picked vertices' middle), with the change fading out to nothing at `radius` (world units)
     along Blender's `falloff` curve (SMOOTH, SPHERE, ROOT, SHARP, LINEAR, CONSTANT...).
-    This is the Edit Mode G / S with O switched on that artists use to block in proportions.
+    rotate: [ax, ay, az, degrees], a turn about that world axis through `pivot` (Edit Mode R).
+    part: pick every vertex of a named part instead of a point (e.g. "Horn_L", from the rig's
+    part_names), so a horn can be turned as a whole with only its root blending into the skull.
+    This is the Edit Mode G / S / R with O switched on that artists use to block in proportions.
     carry: other objects whose pieces ride along with the skin ("auto": every mesh on the same rig)."""
     import bmesh
     from mathutils import Vector
@@ -494,7 +497,7 @@ def soft_move(object, at, move=None, scale=None, radius=0.1, falloff="SMOOTH", p
     bm = bmesh.from_edit_mesh(ob.data)
     bm.verts.ensure_lookup_table()
     inv = ob.matrix_world.inverted()
-    p = inv @ Vector(at)
+    p = inv @ Vector(at) if at is not None else None
     for v in bm.verts:
         v.select = False
     for e in bm.edges:
@@ -504,12 +507,22 @@ def soft_move(object, at, move=None, scale=None, radius=0.1, falloff="SMOOTH", p
     # world radius into object units (objects here are scaled evenly)
     s = ob.matrix_world.to_scale()[0]
     n = 0
-    if pick and pick > 0:
+    if part is not None:
+        rig = next((m.object for m in ob.modifiers if m.type == "ARMATURE" and m.object), None)
+        pn = list(rig["part_names"])
+        _pa = ob.data.attributes["part"]
+        lay = bm.verts.layers.int.get("part")
+        want = pn.index(part)
+        for v in bm.verts:
+            if v[lay] == want:
+                v.select = True
+                n += 1
+    elif pick and pick > 0:
         for v in bm.verts:
             if (v.co - p).length * s <= pick:
                 v.select = True
                 n += 1
-    if n == 0:
+    if n == 0 and at is not None:
         v = min(bm.verts, key=lambda v: (v.co - p).length)
         v.select = True
         n = 1
@@ -522,11 +535,26 @@ def soft_move(object, at, move=None, scale=None, radius=0.1, falloff="SMOOTH", p
               proportional_size=float(radius), use_proportional_connected=bool(connected))
     try:
         with override():
+            if pivot is not None:
+                bpy.context.scene.cursor.location = Vector(pivot)
+                ts.transform_pivot_point = "CURSOR"
             if scale is not None:
-                if pivot is not None:
-                    bpy.context.scene.cursor.location = Vector(pivot)
-                    ts.transform_pivot_point = "CURSOR"
                 bpy.ops.transform.resize(value=tuple(scale), orient_type="GLOBAL", **kw)
+            if rotate is not None:
+                import math
+                from mathutils import Matrix
+                # turn the 3D cursor so its Z is the axis, then rotate about the cursor's Z (a VIEW
+                # orientation has no view to read in background mode and turned about the wrong axis)
+                crs = bpy.context.scene.cursor
+                old_rot = (crs.rotation_mode, crs.rotation_quaternion.copy(), crs.rotation_euler.copy())
+                crs.rotation_mode = "QUATERNION"
+                crs.rotation_quaternion = Matrix(_axis_matrix(rotate[:3])).to_quaternion()
+                try:
+                    bpy.ops.transform.rotate(value=math.radians(rotate[3]), orient_axis="Z", orient_type="CURSOR",
+                                             **kw)
+                finally:
+                    crs.rotation_quaternion, crs.rotation_euler = old_rot[1], old_rot[2]
+                    crs.rotation_mode = old_rot[0]
             if move is not None:
                 bpy.ops.transform.translate(value=tuple(move), orient_type="GLOBAL", **kw)
     finally:
@@ -535,6 +563,35 @@ def soft_move(object, at, move=None, scale=None, radius=0.1, falloff="SMOOTH", p
     _mode("OBJECT")
     carried = _carry(ob, before, _coords(ob.data), carry or [])
     return {"picked": n, "radius": radius, "falloff": falloff, "carried": carried}
+
+
+def _axis_matrix(axis):
+    """An orientation whose Z is `axis`, so a turn about "Z" in it is a turn about that axis."""
+    from mathutils import Vector
+    z = Vector(axis).normalized()
+    x = z.orthogonal().normalized()
+    y = z.cross(x)
+    return ((x.x, y.x, z.x), (x.y, y.y, z.y), (x.z, y.z, z.z))
+
+
+def details(step, options=None, replace=None):
+    """Run one step of our own Dragon Skin add-on (obe_dragon_skin.head_details) on the fire head:
+    "teeth", "crown", "frills" ... with its options (e.g. {"tooth-len": 0.9}); `replace` names an old
+    piece (object) to delete first, so the step grows a fresh one."""
+    import sys
+    from obe_dragon_skin import head_details as hd
+    _mode("OBJECT")
+    if replace and replace in bpy.data.objects:
+        bpy.data.objects.remove(bpy.data.objects[replace], do_unlink=True)
+    keep = list(sys.argv)
+    for k, v in (options or {}).items():
+        sys.argv += ["--" + k] if v is True else ["--" + k, str(v)]
+    try:
+        H = hd.Head(bpy.data.objects["Fire_Dragon"], bpy.data.objects["Fire_Rig"])
+        out = getattr(hd, "step_" + step)(H)
+    finally:
+        sys.argv[:] = keep
+    return {"step": step, "made": getattr(out, "name", None)}
 
 
 def seat(objects, onto, up=(0, 0, 1), margin=0.003, reach=0.05):
@@ -654,7 +711,7 @@ def run(code):
 
 
 TOOLS = {f.__name__: f for f in (info, health, select, mode, op, modifier, brush, brushes, frame, sculpt,
-                                 soft_move, seat, shot, render, rest_pose, checkpoint, restore, save, run)}
+                                 soft_move, seat, details, shot, render, rest_pose, checkpoint, restore, save, run)}
 
 
 def call(kind, params=None):

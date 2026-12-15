@@ -1,0 +1,119 @@
+{
+ "layout": "fire_closeup.json",
+ "sheet": "fire_closeup_sheet.png",
+ "dragon": "fire",
+ "size": 320,
+ "panels": [
+  {
+   "name": "head_front",
+   "label": "Head - front",
+   "kind": "object",
+   "files": {
+    "sheet": "head_front_sheet.png",
+    "blur": "head_front_blur.png",
+    "blank": "head_front_blank.png",
+    "ours": "head_front_ours.png",
+    "gray": "head_front_gray.png",
+    "other": "head_front_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "head_side",
+   "label": "Head - side",
+   "kind": "object",
+   "files": {
+    "sheet": "head_side_sheet.png",
+    "blur": "head_side_blur.png",
+    "blank": "head_side_blank.png",
+    "ours": "head_side_ours.png",
+    "gray": "head_side_gray.png",
+    "other": "head_side_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "head_34",
+   "label": "Head - 3/4",
+   "kind": "object",
+   "files": {
+    "sheet": "head_34_sheet.png",
+    "blur": "head_34_blur.png",
+    "blank": "head_34_blank.png",
+    "ours": "head_34_ours.png",
+    "gray": "head_34_gray.png",
+    "other": "head_34_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "mouth_open",
+   "label": "Head - mouth open",
+   "kind": "object",
+   "files": {
+    "sheet": "mouth_open_sheet.png",
+    "blur": "mouth_open_blur.png",
+    "blank": "mouth_open_blank.png",
+    "ours": "mouth_open_ours.png",
+    "gray": "mouth_open_gray.png",
+    "other": "mouth_open_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "eye",
+   "label": "Eye close-up",
+   "kind": "texture",
+   "files": {
+    "sheet": "eye_sheet.png",
+    "blur": "eye_blur.png",
+    "blank": "eye_blank.png",
+    "ours": "eye_ours.png",
+    "gray": "eye_gray.png",
+    "other": "eye_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "scales",
+   "label": "Body scales",
+   "kind": "texture",
+   "files": {
+    "sheet": "scales_sheet.png",
+    "blur": "scales_blur.png",
+    "blank": "scales_blank.png",
+    "ours": "scales_ours.png",
+    "gray": "scales_gray.png",
+    "other": "scales_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "front_foot",
+   "label": "Front foot",
+   "kind": "object",
+   "files": {
+    "sheet": "front_foot_sheet.png",
+    "blur": "front_foot_blur.png",
+    "blank": "front_foot_blank.png",
+    "ours": "front_foot_ours.png",
+    "gray": "front_foot_gray.png",
+    "other": "front_foot_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "wing",
+   "label": "Wing",
+   "kind": "object",
+   "files": {
+    "sheet": "wing_sheet.png",
+    "blur": "wing_blur.png",
+    "blank": "wing_blank.png",
+    "ours": "wing_ours.png",
+    "gray": "wing_gray.png"
+   },
+   "flip": false
+  }
+ ]
+}

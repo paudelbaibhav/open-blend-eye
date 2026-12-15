@@ -398,6 +398,62 @@ def step_crown(hd, seed=3):
     return add_piece(hd, "Fire_Dragon_Crown", V, F, T, src_v, spike_material())
 
 
+def step_frills(hd):
+    """The sheet's crest in neat rows (build log step 31): the crown spikes and cheek frills set out
+    along rows that run back over the skull and down the cheeks, every spike in a row leaning the
+    same way and growing toward the back, so they fan out like the sheet's and don't cluster.
+    A row is an angle round the head's cross-section (0 = the top midline, 90 = the side)."""
+    N = vertex_normals(hd.ob)
+    idx = np.where(hd.head & (hd.part == hd.pn.index("Head")))[0]
+    P, Nn = hd.W[idx], N[idx]
+    t = hd.t(P)
+    side = P @ hd.s
+    cx = float(np.median(side))
+    hgt = (P - hd.eye_c) @ hd.up
+    eye_d = np.min(np.linalg.norm(P[:, None] - hd.eye_pts[None, ::8], axis=2), axis=1)
+    horn = np.isin(hd.part, [hd.pn.index("Horn_L"), hd.pn.index("Horn_R")])
+    hp = hd.W[horn][::16]
+    horn_d = np.min(np.linalg.norm(P[:, None] - hp[None], axis=2), axis=1)
+    ok = (eye_d > float(arg("--frill-eye", 0.08))) & (horn_d > 0.05)
+    k = fval("--crown-len", 1.5)
+    rk = fval("--crown-rad", 1.8)
+    back = -hd.f
+    # rows: (angle round the head in degrees, t from, t to, spikes per row, length, lean: how much
+    # the spike follows the skin normal against lying back)
+    rows = [(0, 0.48, 0.0, 7, 0.28, 0.4), (24, 0.46, 0.0, 7, 0.26, 0.45), (50, 0.44, 0.02, 6, 0.22, 0.55),
+            (80, 0.40, 0.02, 6, 0.19, 0.75), (108, 0.36, 0.04, 5, 0.16, 0.8)]
+    bases, dirs, lens, rads, svs, bends, src = [], [], [], [], [], [], []
+    for ang, t0, t1, n, L, lean in rows:
+        for sgn in ((1.0,) if ang == 0 else (1.0, -1.0)):
+            for j, tt in enumerate(np.linspace(t0, t1, n)):
+                band = ok & (np.abs(t - tt) < 0.025)
+                if band.sum() < 8:
+                    continue
+                bi = np.where(band)[0]
+                ch = float(np.median(hgt[bi]))
+                th = np.degrees(np.arctan2((side[bi] - cx) * sgn, hgt[bi] - ch))
+                rr = np.hypot(side[bi] - cx, hgt[bi] - ch)
+                near = np.abs(th - ang) < 8
+                if not near.any():
+                    continue
+                c = bi[near][np.argmax(rr[near])]
+                nrm = Nn[c]
+                g = j / max(n - 1, 1)                    # 0 at the front of the row, 1 at the back
+                d = lean * nrm + (1.0 - 0.3 * lean) * back + (0.25 if ang < 60 else -0.15) * hd.up
+                d /= np.linalg.norm(d)
+                bases.append(P[c] - nrm * 0.012)
+                dirs.append(d)
+                lens.append(L * k * (0.55 + 0.75 * g))
+                rads.append(0.03 * rk * (0.7 + 0.5 * g))
+                svs.append(np.cross(nrm, d))
+                bends.append(back * 0.6 + (hd.up * 0.3 if ang < 60 else -hd.up * 0.2))
+                src.append(idx[c])
+    V, F, T = spike_mesh(np.array(bases), np.array(dirs), lens, rads, np.array(svs), np.array(bends), flat=0.35)
+    nv = 6 * 5 + 1
+    print(f"frills: {len(bases)} spikes in rows")
+    return add_piece(hd, "Fire_Dragon_Crown", V, F, T, np.repeat(np.array(src), nv), spike_material())
+
+
 def rot(v, axis, ang):
     """Rodrigues rotation of rows of v about a unit axis by per-row angles."""
     ang = np.asarray(ang)[:, None]
@@ -573,20 +629,42 @@ def step_teeth(hd, seed=5):
     rng = np.random.default_rng(seed)
     up_v, lo_v = lip_lines(hd)
     k = fval("--tooth-len", 1.7)
+    cx_mid = float(np.median(hd.W[hd.head] @ hd.s))
     bases, dirs, lens, rads, svs, bends, src = [], [], [], [], [], [], []
     for vs, sgn in ((up_v, -1.0), (lo_v, 1.0)):
         P = hd.W[vs]
         t = hd.t(P)
         m = t > 0.42
+        if sgn < 0:
+            # at the very front the upper rim climbs the nose pad (the lowest skin of a thin slice
+            # there is the snout's front face): no teeth up there, only along the real lip
+            h = (P - hd.eye_c) @ hd.up
+            m &= h < np.median(h[m & (t > 0.7)]) + fval("--lip-climb", 0.03)
+        if sgn > 0:
+            # lower teeth only where the upper jaw is over them: past the upper lip's front they
+            # would stand up in front of the nose like tusks
+            m &= t < hd.t(hd.W[up_v]).max() - fval("--tooth-front", 0.03)
         vs, P, t = vs[m], P[m], t[m]
         pick = poisson(P, fval("--tooth-space", 0.045), rng)
         for i in pick:
             side = np.sign(P[i] @ hd.s + 1e-9)
             inward = -side * hd.s
             fang = np.exp(-((t[i] - 0.86) / 0.04) ** 2)
-            L = k * (0.045 + 0.02 * (t[i] - 0.42) / 0.5 + 0.075 * fang) * rng.uniform(0.85, 1.15)
+            L = k * (0.045 + 0.02 * (t[i] - 0.42) / 0.5 + (fval("--fang", 0.075) if sgn < 0 else fval("--lower-fang", fval("--fang", 0.075))) * fang) * rng.uniform(0.85, 1.15)
             d = sgn * hd.up + 0.15 * hd.f + 0.1 * inward
-            bases.append(P[i] + inward * 0.012 - sgn * hd.up * 0.01)
+            # --tooth-in sets the teeth further inside the lips, so they sit in the mouth, not like tusks
+            base = P[i] + inward * fval("--tooth-in", 0.012) - sgn * hd.up * 0.01
+            if sgn > 0:
+                # a lower tooth stands inside the upper lip's line: where the chin is wider than the
+                # snout it would rise in front of the upper jaw, so pull it in to the upper rim's width
+                U = hd.W[up_v]
+                same = (U @ hd.s) * side > 0
+                j = np.argmin(np.abs(hd.t(U[same]) - t[i]))
+                w_up = abs(float(U[same][j] @ hd.s) - cx_mid) - fval("--tooth-in", 0.012) - 0.01
+                w_lo = abs(float(base @ hd.s) - cx_mid)
+                if w_lo > w_up:
+                    base = base - side * (w_lo - w_up) * hd.s
+            bases.append(base)
             dirs.append(d / np.linalg.norm(d))
             lens.append(L)
             rads.append(fval("--tooth-rad", 1.4) * (0.011 + 0.008 * fang))
