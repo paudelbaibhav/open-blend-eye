@@ -64,3 +64,17 @@ inside, 46 ivory teeth with fangs, and a crown of blade spikes with cheek frills
 only because it raised the look-alike score of the head views (26% to 45%). From a script:
 `python models/fire_head.py --blend IN.blend --out OUT.blend [--steps colour,horn,snout,mouth,teeth,crown]`.
 
+
+## Companion add-ons (build log step 30)
+
+Three free add-ons from Blender's own extensions site, all GPL and all bundled with Blender until 4.1,
+are part of the bundle's toolkit. They are installed, not copied (`companions.py` lists them, what we
+use each for and their operators; `companions.status()` says which are switched on):
+
+- **VDM Brush Baker** (Robin Hohnsbeen): bake our own stamp brushes, such as one scale, a horn ridge
+  or a brow plate, from a sculpted plane, so the hand presses a whole shape in one dab.
+- **LoopTools** (community): relax, space, circle and flatten loops for edge-flow cleanup.
+- **Bool Tool** (Nika Kutsniashvili): quick boolean cuts and joins for hard-surface parts.
+
+Install once: `blender --online-mode -c extension install --enable vdm_brush_baker,looptools,bool_tool`.
+The OBE Hand (`addons/obe_hand`) calls them like any Blender tool.
