@@ -103,13 +103,19 @@ def _attr(me, name, default):
     return out
 
 
+# the paint colours (linear RGB); sheet_eye_views.py --paint and the find-fix-check loop override them
+PAINT = {"orange": (0.85, 0.34, 0.04), "crimson": (0.26, 0.014, 0.008), "bright": (0.62, 0.05, 0.015),
+         "mouth": (0.66, 0.16, 0.13), "throat": (0.12, 0.02, 0.02), "gum": (0.62, 0.20, 0.16),
+         "horn": (0.24, 0.12, 0.05), "eye": (0.95, 0.55, 0.04)}
+
+
 def paint_new():
     """Colour by part, from the sheet: red scales, orange belly and lips, brown horns, ivory teeth, amber eyes.
     Step 33: every scale gets its own shade, seams go dark (a few glow orange), the mouth inside is
     pink-red with a dark throat, the belly band is as wide as the sheet's."""
-    red, orange = np.array((0.55, 0.03, 0.012)), np.array((0.85, 0.34, 0.04))
-    crimson, bright = np.array((0.26, 0.014, 0.008)), np.array((0.62, 0.05, 0.015))
-    mouth, throat, gum = np.array((0.66, 0.16, 0.13)), np.array((0.12, 0.02, 0.02)), np.array((0.62, 0.20, 0.16))
+    P = {k: np.array(v) for k, v in PAINT.items()}
+    orange, crimson, bright = P["orange"], P["crimson"], P["bright"]
+    mouth, throat, gum = P["mouth"], P["throat"], P["gum"]
     skin = skin_material()
     for o in bpy.data.objects:
         if o.type != "MESH" or not o.data.vertices:
@@ -157,7 +163,7 @@ def paint_new():
                 a.data.foreach_set("color", np.hstack([arr, np.ones((len(arr), 1))]).ravel())
             m = skin
         elif n.startswith("Horn"):
-            m = principled("Horn", (0.24, 0.12, 0.05), 0.5)
+            m = principled("Horn", tuple(PAINT["horn"]), 0.5)
         elif n.startswith("Head_Spikes"):
             m = principled("Spike", (1, 1, 1), 0.45, attr="paint" if me.color_attributes.get("paint") else None)
         elif n.startswith("Head_Teeth"):
