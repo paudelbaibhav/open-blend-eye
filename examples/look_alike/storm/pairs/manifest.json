@@ -1,0 +1,125 @@
+{
+ "layout": "storm_closeup.json",
+ "sheet": "storm_closeup_sheet.png",
+ "dragon": "storm",
+ "size": 320,
+ "panels": [
+  {
+   "name": "head_front",
+   "label": "Head - front",
+   "kind": "object",
+   "files": {
+    "sheet": "head_front_sheet.jpg",
+    "blur": "head_front_blur.jpg",
+    "blank": "head_front_blank.jpg",
+    "ours": "head_front_ours.jpg",
+    "gray": "head_front_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "head_side",
+   "label": "Head - side",
+   "kind": "object",
+   "files": {
+    "sheet": "head_side_sheet.jpg",
+    "blur": "head_side_blur.jpg",
+    "blank": "head_side_blank.jpg",
+    "ours": "head_side_ours.jpg",
+    "gray": "head_side_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "head_34",
+   "label": "Head - 3/4",
+   "kind": "object",
+   "files": {
+    "sheet": "head_34_sheet.jpg",
+    "blur": "head_34_blur.jpg",
+    "blank": "head_34_blank.jpg",
+    "ours": "head_34_ours.jpg",
+    "gray": "head_34_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "mouth_open",
+   "label": "Head - mouth open",
+   "kind": "object",
+   "files": {
+    "sheet": "mouth_open_sheet.jpg",
+    "blur": "mouth_open_blur.jpg",
+    "blank": "mouth_open_blank.jpg",
+    "ours": "mouth_open_ours.jpg",
+    "gray": "mouth_open_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "eye",
+   "label": "Eye close-up",
+   "kind": "texture",
+   "files": {
+    "sheet": "eye_sheet.jpg",
+    "blur": "eye_blur.jpg",
+    "blank": "eye_blank.jpg",
+    "ours": "eye_ours.jpg",
+    "gray": "eye_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "whiskers_mane",
+   "label": "Whiskers and mane",
+   "kind": "object",
+   "files": {
+    "sheet": "whiskers_mane_sheet.jpg",
+    "blur": "whiskers_mane_blur.jpg",
+    "blank": "whiskers_mane_blank.jpg",
+    "ours": "whiskers_mane_ours.jpg",
+    "gray": "whiskers_mane_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "scales",
+   "label": "Body scales",
+   "kind": "texture",
+   "files": {
+    "sheet": "scales_sheet.jpg",
+    "blur": "scales_blur.jpg",
+    "blank": "scales_blank.jpg",
+    "ours": "scales_ours.jpg",
+    "gray": "scales_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "front_foot",
+   "label": "Front foot",
+   "kind": "object",
+   "files": {
+    "sheet": "front_foot_sheet.jpg",
+    "blur": "front_foot_blur.jpg",
+    "blank": "front_foot_blank.jpg",
+    "ours": "front_foot_ours.jpg",
+    "gray": "front_foot_gray.jpg"
+   },
+   "flip": false
+  },
+  {
+   "name": "tail_tip",
+   "label": "Tail tip",
+   "kind": "object",
+   "files": {
+    "sheet": "tail_tip_sheet.jpg",
+    "blur": "tail_tip_blur.jpg",
+    "blank": "tail_tip_blank.jpg",
+    "ours": "tail_tip_ours.jpg",
+    "gray": "tail_tip_gray.jpg"
+   },
+   "flip": false
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "name": "storm",
+ "about": "Storm dragon close-up sheet (1536 x 1024): 4 head views on top, eye, whiskers and mane, scales, foot, tail tip below. Pale fur on a light backdrop needs a low cut-out threshold.",
+ "size": [
+  1536,
+  1024
+ ],
+ "backdrop": [
+  213,
+  212,
+  214
+ ],
+ "render_prefix": "storm_",
+ "sheet_thresh": 9,
+ "render_thresh": 9,
+ "panels": [
+  {
+   "name": "head_front",
+   "label": "Head - front",
+   "kind": "object",
+   "box": [
+    0,
+    0,
+    381,
+    509
+   ],
+   "pill": [
+    79,
+    9,
+    286,
+    48
+   ],
+   "render": "head_front"
+  },
+  {
+   "name": "head_side",
+   "label": "Head - side",
+   "kind": "object",
+   "box": [
+    384,
+    0,
+    768,
+    509
+   ],
+   "pill": [
+    469,
+    9,
+    660,
+    48
+   ],
+   "render": "head_side"
+  },
+  {
+   "name": "head_34",
+   "label": "Head - 3/4",
+   "kind": "object",
+   "box": [
+    770,
+    0,
+    1153,
+    509
+   ],
+   "pill": [
+    858,
+    9,
+    1041,
+    48
+   ],
+   "render": "head_34"
+  },
+  {
+   "name": "mouth_open",
+   "label": "Head - mouth open",
+   "kind": "object",
+   "box": [
+    1156,
+    0,
+    1536,
+    509
+   ],
+   "pill": [
+    1246,
+    9,
+    1449,
+    48
+   ],
+   "render": "mouth_open"
+  },
+  {
+   "name": "eye",
+   "label": "Eye close-up",
+   "kind": "texture",
+   "box": [
+    0,
+    512,
+    328,
+    1024
+   ],
+   "pill": [
+    81,
+    519,
+    232,
+    557
+   ],
+   "render": "eye"
+  },
+  {
+   "name": "whiskers_mane",
+   "label": "Whiskers and mane",
+   "kind": "object",
+   "box": [
+    333,
+    512,
+    654,
+    1024
+   ],
+   "pill": [
+    400,
+    519,
+    577,
+    557
+   ],
+   "render": "whiskers_mane"
+  },
+  {
+   "name": "scales",
+   "label": "Body scales",
+   "kind": "texture",
+   "box": [
+    658,
+    512,
+    960,
+    1024
+   ],
+   "pill": [
+    690,
+    519,
+    889,
+    557
+   ],
+   "render": "scales"
+  },
+  {
+   "name": "front_foot",
+   "label": "Front foot",
+   "kind": "object",
+   "box": [
+    964,
+    512,
+    1236,
+    1024
+   ],
+   "pill": [
+    990,
+    519,
+    1121,
+    557
+   ],
+   "render": "front_foot"
+  },
+  {
+   "name": "tail_tip",
+   "label": "Tail tip",
+   "kind": "object",
+   "box": [
+    1240,
+    512,
+    1536,
+    1024
+   ],
+   "pill": [
+    1337,
+    519,
+    1442,
+    557
+   ],
+   "render": "tail_tip"
+  }
+ ]
+}

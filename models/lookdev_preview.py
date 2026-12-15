@@ -3,6 +3,14 @@ with the sheets, a short turntable of each dragon and one fight frame with the g
 
     python models/lookdev_preview.py --blend dragon_fight_lookdev.blend --sheets DIR --out OUT_DIR
            [--samples 24] [--size 512] [--turntable 48] [--fight-frame 300]
+           [--only head_front,mouth_open] [--gray] [--prefix gray_] [--transparent]
+
+--only renders just the named views (the look-alike check uses this to add a view), --gray renders
+every surface in one plain gray material with the fur hidden (a deliberately worse render, used to
+test that the look-alike check scores it lower), --prefix goes in front of each file name,
+--transparent saves the views with a see-through background (RGBA), so the look-alike check can cut
+the dragon out exactly.
+mouth_open is the side of the head with the jaw opened 28 degrees by the rig's Jaw bone.
 
 Rest pose, plain gray studio like the sheets, Cycles on the CPU. These are checks of the look, not
 final frames: no lighting stage, no effects.
@@ -57,6 +65,25 @@ def head_axes(arm):
     return f, s
 
 
+def open_jaw(arm, deg):
+    """Rest pose everywhere except the jaw, opened by the rig's Jaw bone (pose_dragon.jaw_open)."""
+    import pose_dragon as PD
+
+    if arm.animation_data:
+        arm.animation_data.action = None
+    for pb in arm.pose.bones:
+        pb.location = (0, 0, 0)
+        pb.rotation_quaternion = (1, 0, 0, 0)
+        pb.rotation_euler = (0, 0, 0)
+        pb.scale = (1, 1, 1)
+    arm.data.pose_position = "POSE"
+    import bpy
+
+    bpy.context.view_layer.update()
+    PD.jaw_open(arm, deg)
+    bpy.context.view_layer.update()
+
+
 def az_el(d):
     d = np.asarray(d, float)
     d /= np.linalg.norm(d)
@@ -71,6 +98,8 @@ def main():
     blend, out = arg("--blend"), arg("--out", "lookdev_preview")
     sheets = arg("--sheets")
     samples, size = int(arg("--samples", 24)), int(arg("--size", 512))
+    only = set(arg("--only").split(",")) if arg("--only") else None
+    gray, prefix = "--gray" in sys.argv, arg("--prefix", "")
     os.makedirs(out, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=blend)
     sc = bpy.context.scene
@@ -106,6 +135,20 @@ def main():
             o.animation_data_clear()
     pv.studio(sc)
     pv.cycles(sc, res=(size, size), samples=samples)
+    if "--transparent" in sys.argv:
+        sc.render.film_transparent = True
+        sc.render.image_settings.color_mode = "RGBA"
+    if gray:
+        # the worse render: no skin, no fur, one gray clay material on everything
+        mat = bpy.data.materials.new("OBE_Gray_Clay")
+        mat.use_nodes = True
+        bsdf = mat.node_tree.nodes.get("Principled BSDF")
+        bsdf.inputs["Base Color"].default_value = (0.5, 0.5, 0.5, 1)
+        bsdf.inputs["Roughness"].default_value = 0.6
+        sc.view_layers[0].material_override = mat
+        for o in bpy.data.objects:
+            if o.type == "CURVES":
+                o.hide_render = True
 
     def show(prefix):
         for o in bpy.data.objects:
@@ -158,14 +201,22 @@ def main():
             tail = tail[np.linalg.norm(tail - tc, axis=1) < 1.0]
             views.append(("tail_tip", tail, s + 0.25 * up, 1.05))
         views.append(("full", world_pts(ob, None, 25), f + 1.3 * s + 0.45 * up, 1.08))
+        # the sheet's "Head - Mouth Open": the side of the head a little toward the front, jaw open
+        views.append(("mouth_open", np.r_[H, neck_ctx], s + 0.3 * f + 0.1 * up, 1.25))
         show(d)
         shots[label] = []
         for name, P, dv, margin in views:
+            if only and name not in only:
+                continue
             az, el = az_el(dv)
             lens = 50 if name == "full" else 70
+            if name == "mouth_open":
+                open_jaw(arm, 28)
             pv.aim_camera(sc, P, az, el, lens=lens, margin=margin)
-            path = os.path.join(out, f"{label}_{name}.png")
+            path = os.path.join(out, f"{prefix}{label}_{name}.png")
             pv.render(sc, path)
+            if name == "mouth_open":
+                arm.data.pose_position = "REST"
             shots[label].append((name, path))
 
         nt = int(arg("--turntable", 0))
@@ -201,7 +252,7 @@ def compare(shots, sheets, out):
         font = ImageFont.load_default()
     names = {"head_front": "Head - Front", "head_side": "Head - Side", "head_34": "Head - 3/4", "eye": "Eye",
              "scales": "Body scales", "front_foot": "Front foot", "wing": "Wing", "whiskers_mane": "Whiskers & mane",
-             "tail_tip": "Tail tip", "full": "Whole body"}
+             "tail_tip": "Tail tip", "full": "Whole body", "mouth_open": "Mouth open"}
     for label, sheet in (("fire", "dragon_fire/closeup/fire_closeup_sheet.png"),
                          ("storm", "dragon_storm/closeup/storm_closeup_sheet.png")):
         ref = Image.open(os.path.join(sheets, sheet)).convert("RGB")

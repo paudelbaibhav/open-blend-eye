@@ -1,0 +1,162 @@
+{
+ "name": "fire",
+ "about": "Fire dragon close-up sheet (1536 x 1024): 4 head views on top, eye, scales, foot, wing below.",
+ "size": [
+  1536,
+  1024
+ ],
+ "backdrop": [
+  213,
+  212,
+  214
+ ],
+ "render_prefix": "fire_",
+ "sheet_thresh": 22,
+ "render_thresh": 14,
+ "panels": [
+  {
+   "name": "head_front",
+   "label": "Head - front",
+   "kind": "object",
+   "box": [
+    0,
+    0,
+    383,
+    510
+   ],
+   "pill": [
+    76,
+    9,
+    285,
+    49
+   ],
+   "render": "head_front"
+  },
+  {
+   "name": "head_side",
+   "label": "Head - side",
+   "kind": "object",
+   "box": [
+    384,
+    0,
+    768,
+    510
+   ],
+   "pill": [
+    466,
+    9,
+    655,
+    49
+   ],
+   "render": "head_side"
+  },
+  {
+   "name": "head_34",
+   "label": "Head - 3/4",
+   "kind": "object",
+   "box": [
+    770,
+    0,
+    1152,
+    510
+   ],
+   "pill": [
+    867,
+    9,
+    1041,
+    49
+   ],
+   "render": "head_34"
+  },
+  {
+   "name": "mouth_open",
+   "label": "Head - mouth open",
+   "kind": "object",
+   "box": [
+    1154,
+    0,
+    1536,
+    510
+   ],
+   "pill": [
+    1252,
+    9,
+    1454,
+    49
+   ],
+   "render": "mouth_open"
+  },
+  {
+   "name": "eye",
+   "label": "Eye close-up",
+   "kind": "texture",
+   "box": [
+    0,
+    512,
+    379,
+    1024
+   ],
+   "pill": [
+    81,
+    521,
+    226,
+    559
+   ],
+   "render": "eye"
+  },
+  {
+   "name": "scales",
+   "label": "Body scales",
+   "kind": "texture",
+   "box": [
+    385,
+    512,
+    729,
+    1024
+   ],
+   "pill": [
+    400,
+    521,
+    591,
+    559
+   ],
+   "render": "scales"
+  },
+  {
+   "name": "front_foot",
+   "label": "Front foot",
+   "kind": "object",
+   "box": [
+    735,
+    512,
+    1024,
+    1024
+   ],
+   "pill": [
+    776,
+    521,
+    899,
+    559
+   ],
+   "render": "front_foot"
+  },
+  {
+   "name": "wing",
+   "label": "Wing",
+   "kind": "object",
+   "box": [
+    1030,
+    512,
+    1536,
+    1024
+   ],
+   "pill": [
+    1168,
+    521,
+    1292,
+    559
+   ],
+   "render": "wing"
+  }
+ ]
+}
