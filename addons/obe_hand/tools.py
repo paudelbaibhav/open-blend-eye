@@ -230,7 +230,7 @@ def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", inver
     b.strength = float(strength)
     if spacing:
         b.spacing = int(spacing)
-    ups = ts.unified_paint_settings
+    ups = getattr(sc, "unified_paint_settings", None) or getattr(ts, "unified_paint_settings")
     stroke = []
     for i, p in enumerate(points):
         P = Vector(p)
@@ -247,6 +247,7 @@ def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", inver
         return {"dabs": 0, "note": "no point was in front of the view; frame the part first"}
     ups.use_unified_size = True
     ups.size = int(stroke[0]["size"])
+    ups.use_unified_strength = False
     with override(need_view=True, active_object=ob, object=ob):
         bpy.ops.sculpt.brush_stroke(stroke=stroke, mode="INVERT" if invert else "NORMAL")
     return {"dabs": len(stroke), "brush": b.name, "radius_px": round(stroke[0]["size"], 1)}
