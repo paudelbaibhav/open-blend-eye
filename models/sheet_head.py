@@ -1,0 +1,548 @@
+"""Build a dragon head the way a studio modeller does: from the sheet's own outlines (build log step 32).
+
+    python models/sheet_head.py --out head.blend [--voxel 0.006]
+
+The old heads were made from boxes and cones and then nudged a few millimetres at a time, so they
+could never become the sheet's head. This file starts over the way a modeller works with blueprints:
+
+1. Trace: the sheet's side and front head views are read on a grid, and the outline is written
+   down as numbers (TRACE below), in the sheet's own pixels. Nothing here is guessed from the old
+   model.
+2. Block the big masses: the skull and upper snout as one lofted shell (cross sections whose top,
+   bottom and widths come straight from the trace), the lower jaw as its own shell so the mouth can
+   open, and the neck.
+3. Add the secondary masses like clay strips: brow ridges over deep-set eyes, the nose bridge,
+   nostril bulbs, the cheek ridge, the chin.
+4. Fuse and smooth: one voxel remesh joins each shell into a single sculptable surface (the
+   "dyntopo/remesh then sculpt" step artists use), then a smoothing pass softens the joins.
+5. Carve: eye sockets and nostrils are pressed in, the way a sculpt brush would.
+6. Separate pieces: horns (ridged tubes along the traced curve), the crown, cheek and neck frills
+   (curved blades), teeth, eyes.
+
+All sizes are in the side view's pixels and turned into Blender units by S, so the new head is the
+size of the old one (nose 0.92 units in front of the jaw's back) and sits where the old head sits in
+the rig's rest pose (snout towards -Y, up is +Z). The untouched quad loft is kept in the file too
+(collection Sheet_Head_Base), for a later retopology and rig.
+"""
+
+import math
+import sys
+
+import bpy  # noqa: I001  (bpy first: it makes bmesh importable)
+import bmesh
+import numpy as np
+from mathutils import Vector
+
+# ---------------------------------------------------------------- trace (sheet pixels)
+# Side view: x to the right (back of the head), y down. Nose tip at (20, 238), eye at (117, 187).
+# Front view widths are already turned into side pixels (front pixels x 0.867, matched on eye-to-chin).
+S = 0.0066
+NX, NY = 20.0, 238.0
+Y0, Z0 = -1.82, 32.55
+CORNER_X = 140.0
+HINGE = (150.0, 247.0)
+
+# x, top y, bottom y, half width at top, middle, bottom
+UPPER = [
+    (17, 236, 250, 5, 7, 6),
+    (22, 222, 258, 12, 18, 16),
+    (32, 212, 262, 15, 24, 24),
+    (45, 205, 259, 14, 24, 27),
+    (60, 198, 256, 14, 22, 27),
+    (80, 189, 251, 17, 27, 31),
+    (95, 182, 248, 21, 33, 36),
+    (110, 175, 245, 27, 41, 41),
+    (125, 170, 242, 31, 47, 45),
+    (140, 165, 242, 33, 51, 48),
+    (155, 160, 246, 34, 52, 48),
+    (170, 158, 252, 33, 50, 45),
+    (185, 160, 256, 30, 45, 40),
+    (198, 166, 258, 26, 40, 36),
+    (206, 176, 254, 18, 30, 26),
+]
+LOWER = [
+    (31, 264, 269, 6, 7, 5),
+    (36, 262, 276, 14, 15, 10),
+    (45, 261, 280, 20, 20, 13),
+    (58, 260, 282, 24, 23, 15),
+    (75, 255, 280, 28, 27, 18),
+    (95, 251, 274, 33, 32, 22),
+    (115, 248, 267, 39, 37, 26),
+    (135, 246, 260, 44, 41, 29),
+    (152, 246, 256, 42, 38, 28),
+    (160, 247, 254, 30, 28, 20),
+]
+# neck: centre x, centre y, half depth (side), half width (front)
+NECK = [(180, 212, 45, 38), (205, 245, 60, 40), (225, 290, 72, 42), (240, 340, 82, 44), (248, 400, 88, 46),
+        (252, 480, 90, 47)]
+
+EYE = (117, 187, 27, 7.5)  # x, y, lateral, radius
+# clay strips: (x, y, lateral) start, end, radius start, radius end
+STRIPS = {
+    "brow": ((97, 184, 17), (142, 168, 43), 7.5, 10.5),
+    "brow_out": ((128, 174, 36), (162, 166, 46), 8, 6),
+    "bridge": ((30, 212, 0), (104, 180, 0), 5, 6),
+    "nose_bulb": ((30, 226, 14), (40, 222, 15), 9, 7),
+    "cheek": ((70, 250, 27), (152, 232, 49), 5, 8),
+    "cheek_low": ((100, 252, 36), (160, 244, 48), 5, 7),
+    "chin": ((36, 272, 0), (60, 278, 0), 9, 6),
+    "jaw_ridge": ((60, 274, 20), (140, 258, 40), 4, 6),
+}
+HORN = [  # lateral, x, y, radius (front view lateral, side view x and y)
+    (38, 150, 160, 16), (58, 166, 130, 16.5), (88, 190, 106, 15), (116, 216, 90, 12.5),
+    (128, 242, 72, 10), (120, 266, 52, 7), (102, 284, 36, 3.8), (86, 298, 26, 1.1),
+]
+# spikes: base (x, y, lateral), direction (dx, dy, dlat) in side pixels, length, width
+SPIKES = []
+for i, (x, ln) in enumerate([(98, 52), (112, 70), (126, 92), (140, 88), (154, 86), (168, 86), (182, 84), (196, 78)]):
+    top = np.interp(x, [u[0] for u in UPPER], [u[1] for u in UPPER])
+    SPIKES.append(((x, top + 4, 0), (0.35 + 0.005 * (x - 98), -1.0, 0.0), ln * 0.8, ln * 0.36))
+    for lat, out in ((14, 0.3), (28, 0.65)):
+        SPIKES.append(((x + 5, top + 6 + lat * 0.3, lat), (0.35 + 0.004 * (x - 98), -1.0, out), ln * (0.7 if lat < 20 else 0.6), ln * 0.36))
+for (x, y, lat, d, ln) in [  # brow, cheek frills, jaw
+    (100, 178, 30, (0.6, -1.0, 0.5), 18), (112, 174, 36, (0.7, -1.0, 0.7), 22),
+    (140, 188, 44, (0.8, -0.7, 1.0), 56), (150, 202, 47, (0.8, -0.35, 1.0), 72), (156, 216, 48, (0.8, 0.0, 1.0), 78),
+    (155, 231, 48, (0.85, 0.3, 0.95), 76), (148, 245, 46, (0.9, 0.6, 0.8), 64),
+    (132, 257, 40, (0.85, 0.6, 0.6), 48), (112, 263, 34, (0.8, 0.7, 0.45), 28),
+    (88, 268, 28, (0.7, 0.8, 0.4), 16),
+]:
+    SPIKES.append(((x, y, lat), d, ln, ln * 0.5))
+for (x, y, d, ln) in [(48, 280, (0.25, 1.0, 0.0), 22), (70, 280, (0.35, 1.0, 0.1), 14), (93, 274, (0.4, 1.0, 0.15), 11)]:
+    SPIKES.append(((x, y, 0 if x == 48 else 12), d, ln, ln * 0.4))
+    if x != 48:
+        SPIKES.append(((x, y, -12), (d[0], d[1], -d[2]), ln, ln * 0.4))
+SPIKES.append(((27, 215, 0), (0.45, -1.0, 0.0), 13, 6))
+for (x, y, ln) in [(208, 175, 80), (222, 205, 100), (236, 240, 110), (250, 280, 112), (262, 320, 108), (270, 365, 100), (276, 410, 92)]:
+    SPIKES.append(((x, y, 0), (1.0, -0.55, 0.0), ln, ln * 0.42))
+    SPIKES.append(((x - 4, y + 12, 24), (1.0, -0.35, 0.5), ln * 0.8, ln * 0.4))
+# teeth: x, upper length; lower teeth are shorter
+TEETH_UP = [(30, 6), (38, 10), (47, 6), (56, 5), (66, 9), (76, 5), (86, 5), (96, 4), (106, 4), (116, 3)]
+TEETH_LO = [(40, 7), (50, 10), (60, 6), (70, 6), (80, 8), (90, 5), (100, 5), (110, 4)]
+
+
+def W(x, y, lat=0.0):
+    """Sheet side pixels (and lateral pixels) to Blender world coordinates."""
+    return Vector((lat * S, Y0 + (x - NX) * S, Z0 - (y - NY) * S))
+
+
+HEAD_CENTRE = None
+
+
+def interp_station(table, x):
+    xs = [t[0] for t in table]
+    return [float(np.interp(x, xs, [t[i] for t in table])) for i in range(1, 6)]
+
+
+# ---------------------------------------------------------------- mesh helpers
+def new_obj(name, bm, coll):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    return ob
+
+
+def section_ring(x, top, bot, hwt, hwm, hwb, m=32, n=2.6):
+    """One cross section: a rounded box (superellipse) whose width changes from top to bottom."""
+    zc, hh = (top + bot) / 2.0, (bot - top) / 2.0
+    pts = []
+    for k in range(m):
+        t = 2 * math.pi * k / m
+        u, v = math.cos(t), math.sin(t)
+        su = math.copysign(abs(u) ** (2.0 / n), u)
+        sv = math.copysign(abs(v) ** (2.0 / n), v)
+        hw = hwm + (hwt - hwm) * sv if sv > 0 else hwm + (hwb - hwm) * (-sv)
+        pts.append(W(x, zc - hh * sv, hw * su))
+    return pts
+
+
+def loft(name, rings, coll):
+    """Quads between consecutive rings, with fan caps at both ends."""
+    bm = bmesh.new()
+    vr = [[bm.verts.new(p) for p in r] for r in rings]
+    m = len(rings[0])
+    for a, b in zip(vr, vr[1:]):
+        for k in range(m):
+            bm.faces.new((a[k], a[(k + 1) % m], b[(k + 1) % m], b[k]))
+    for r, rev in ((vr[0], True), (vr[-1], False)):
+        c = bm.verts.new(sum((v.co for v in r), Vector()) / m)
+        for k in range(m):
+            f = (r[(k + 1) % m], r[k], c) if rev else (r[k], r[(k + 1) % m], c)
+            bm.faces.new(f)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return new_obj(name, bm, coll)
+
+
+def shell(name, table, coll, step=4.0, m=32):
+    xs = np.arange(table[0][0], table[-1][0] + 0.01, step)
+    rings = [section_ring(x, *interp_station(table, x), m=m) for x in xs]
+    return loft(name, rings, coll)
+
+
+def tube(name, spine, radii, coll, m=16, ridges=0.0, flat=1.0, thin=None):
+    """A tube along a path of points; radius per point; optional ridge bands (horns) and flattening (blades)."""
+    spine = [Vector(p) for p in spine]
+    # Catmull-Rom resample
+    pts, rad = [], []
+    ext = [spine[0] * 2 - spine[1]] + spine + [spine[-1] * 2 - spine[-2]]
+    for i in range(1, len(ext) - 2):
+        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
+        for j in range(6):
+            t = j / 6.0
+            pts.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                              + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+            rad.append(radii[i - 1] + (radii[i] - radii[i - 1]) * t)
+    pts.append(spine[-1])
+    rad.append(radii[-1])
+    bm = bmesh.new()
+    rings = []
+    up = Vector((0, 0, 1))
+    for i, p in enumerate(pts):
+        tdir = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        if thin is not None:
+            nrm = (thin - tdir * thin.dot(tdir)).normalized()
+            side = tdir.cross(nrm).normalized()
+        else:
+            side = tdir.cross(up)
+            if side.length < 1e-4:
+                side = tdir.cross(Vector((0, 1, 0)))
+            side.normalize()
+            nrm = side.cross(tdir).normalized()
+        r = rad[i]
+        if ridges:
+            r *= 1.0 + ridges * (0.5 + 0.5 * math.cos(i * 2 * math.pi / 3.0))
+        ring = []
+        for k in range(m):
+            a = 2 * math.pi * k / m
+            ring.append(bm.verts.new(p + side * math.cos(a) * r + nrm * math.sin(a) * r * flat))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(m):
+            bm.faces.new((a[k], a[(k + 1) % m], b[(k + 1) % m], b[k]))
+    c0 = bm.verts.new(pts[0])
+    for k in range(m):
+        bm.faces.new((rings[0][(k + 1) % m], rings[0][k], c0))
+    c1 = bm.verts.new(pts[-1] + (pts[-1] - pts[-2]).normalized() * rad[-1])
+    for k in range(m):
+        bm.faces.new((rings[-1][k], rings[-1][(k + 1) % m], c1))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return new_obj(name, bm, coll)
+
+
+def capsule(name, a, b, ra, rb, coll):
+    pa, pb = W(*a), W(*b)
+    spine = [pa + (pb - pa) * t for t in (0.0, 0.33, 0.66, 1.0)]
+    radii = [S * (ra + (rb - ra) * t) for t in (0.0, 0.33, 0.66, 1.0)]
+    ob = tube(name, spine, radii, coll, m=16)
+    # round ends: add spheres
+    for p, r in ((pa, radii[0]), (pb, radii[-1])):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=r)
+        bmesh.ops.translate(bm, verts=bm.verts, vec=p)
+        s = new_obj(name + "_end", bm, coll)
+        join(ob, [s])
+    return ob
+
+
+def sphere(name, c, r, coll, scale=(1, 1, 1), turn=0.0):
+    from mathutils import Matrix
+
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=r)
+    bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
+    if turn:
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(turn, 3, "Z"))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=c)
+    return new_obj(name, bm, coll)
+
+
+def join(target, others):
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    for o in others + [target]:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.object.join()
+    return target
+
+
+def mirror_copy(ob):
+    """Mirror across X (the dragon's left/right) and join, like a Mirror modifier applied."""
+    me = ob.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    ret = bmesh.ops.duplicate(bm, geom=geom)
+    dv = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
+    bmesh.ops.scale(bm, vec=(-1, 1, 1), verts=dv)
+    df = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMFace)]
+    bmesh.ops.reverse_faces(bm, faces=df)
+    bm.to_mesh(me)
+    bm.free()
+
+
+def remesh(ob, voxel):
+    m = ob.modifiers.new("Remesh", "REMESH")
+    m.mode = "VOXEL"
+    m.voxel_size = voxel
+    m.adaptivity = 0.0
+    m.use_smooth_shade = True
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def smooth(ob, iters=6, factor=0.5):
+    """Laplacian smooth like a light Smooth brush over everything (keeps the volume roughly)."""
+    m = ob.modifiers.new("Smooth", "CORRECTIVE_SMOOTH")
+    m.iterations = iters
+    m.factor = factor
+    m.smooth_type = "SIMPLE"
+    m.use_only_smooth = True
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def press(ob, centre, radius, depth, normal_only=True):
+    """A sculpt stroke: push vertices inside a ball along their normals (negative depth carves)."""
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    nr = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("normal", nr)
+    nr = nr.reshape(-1, 3)
+    c = np.array(centre)
+    d = np.linalg.norm(co - c, axis=1) / radius
+    w = np.clip(1 - d, 0, 1)
+    w = w * w * (3 - 2 * w)
+    co += nr * (w * depth)[:, None]
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+
+
+def vert_arrays(ob):
+    me = ob.data
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    nr = np.empty(n * 3)
+    me.vertices.foreach_get("normal", nr)
+    return co.reshape(-1, 3), nr.reshape(-1, 3)
+
+
+def set_co(ob, co):
+    ob.data.vertices.foreach_set("co", co.ravel())
+    ob.data.update()
+
+
+def to_px(co):
+    """World back to sheet side pixels: (x, y, lateral)."""
+    return np.c_[NX + (co[:, 1] - Y0) / S, NY - (co[:, 2] - Z0) / S, co[:, 0] / S]
+
+
+def plates(ob, size_px, depth_px, seed=1, mask=None):
+    """Scale plates like a sculptor's stamp: Voronoi cells over the surface, a groove along every
+    cell edge and a slight dome in each cell. size_px may vary over the head (a function of pixels)."""
+    from mathutils import kdtree
+
+    co, nr = vert_arrays(ob)
+    px = to_px(co)
+    rng = np.random.default_rng(seed)
+    if mask is None:
+        mask = np.ones(len(co), bool)
+    idx = np.flatnonzero(mask)
+    # seeds: thin the vertices to roughly one per cell, denser where size is small
+    sz = size_px(px[idx])
+    keep = rng.random(len(idx)) < (1.0 / np.maximum(sz, 1.0) ** 2) * 6.0
+    seeds = co[idx[keep]]
+    kd = kdtree.KDTree(len(seeds))
+    for i, p in enumerate(seeds):
+        kd.insert(p, i)
+    kd.balance()
+    disp = np.zeros(len(co))
+    for j, i in enumerate(idx):
+        (p1, _, d1), (p2, _, d2) = kd.find_n(co[i], 2)
+        e = (d2 - d1) / S  # distance to the cell edge, pixels
+        w = sz[j] * 0.12
+        disp[i] = -depth_px * math.exp(-(e / w) ** 2) + depth_px * 0.35 * min(e / (sz[j] * 0.5), 1.0)
+    co += nr * (disp * S)[:, None]
+    set_co(ob, co)
+
+
+def belly_scutes(ob, depth_px=2.2, period=30.0):
+    """The neck's front: wide chevron plates, one groove every period pixels (the sheet's belly)."""
+    co, nr = vert_arrays(ob)
+    px = to_px(co)
+    front = (px[:, 1] > 262) & (nr[:, 1] < -0.25) & (np.abs(px[:, 2]) < 40)
+    t = (px[:, 1] - np.abs(px[:, 2]) * 0.55) / period
+    f = t - np.floor(t)
+    groove = np.exp(-((f - 0.0) / 0.08) ** 2) + np.exp(-((f - 1.0) / 0.08) ** 2)
+    edge = np.clip((40 - np.abs(px[:, 2])) / 10.0, 0, 1)
+    disp = (-depth_px * groove + depth_px * 0.4 * f) * edge
+    co[front] += nr[front] * (disp[front] * S)[:, None]
+    set_co(ob, co)
+
+
+def clay_material():
+    mat = bpy.data.materials.get("Clay") or bpy.data.materials.new("Clay")
+    mat.use_nodes = True
+    b = mat.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Base Color"].default_value = (0.62, 0.62, 0.62, 1)
+    b.inputs["Roughness"].default_value = 0.6
+    return mat
+
+
+def build(voxel=0.006):
+    global HEAD_CENTRE
+    HEAD_CENTRE = W(150, 215, 0)
+    scene = bpy.context.scene
+    base = bpy.data.collections.new("Sheet_Head_Base")
+    scene.collection.children.link(base)
+    coll = bpy.data.collections.new("Sheet_Head")
+    scene.collection.children.link(coll)
+    work = bpy.data.collections.new("_work")
+    scene.collection.children.link(work)
+
+    # 1-2: big masses, from the trace
+    upper = shell("Head_Upper", UPPER, work)
+    lower = shell("Head_Jaw", LOWER, work)
+    neck_spine = [W(x, y) for x, y, _, _ in NECK]
+    neck = tube("Neck", neck_spine, [S * d for _, _, d, _ in NECK], work, m=24,
+                flat=1.0)
+    # the neck is deeper than wide: squash it in X
+    neck.scale.x = float(np.mean([w / d for _, _, d, w in NECK]))
+    bpy.context.view_layer.objects.active = neck
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    neck.select_set(True)
+    bpy.ops.object.transform_apply(scale=True)
+    # keep a clean quad copy of the loft for retopo / rig later
+    for src in (upper, lower):
+        cp = src.copy()
+        cp.data = src.data.copy()
+        cp.name = src.name + "_Base"
+        base.objects.link(cp)
+    base.hide_render = True
+
+    # 3: clay strips (secondary masses), mirrored
+    strips = [capsule(k, a, b, ra, rb, work) for k, (a, b, ra, rb) in STRIPS.items()]
+    upper_parts = [s for s in strips if s.name not in ("chin", "jaw_ridge")]
+    jaw_parts = [s for s in strips if s.name in ("chin", "jaw_ridge")]
+    for s in strips:
+        if abs(s.location.x) < 1e-6:
+            mirror_copy(s)
+    join(upper, upper_parts + [neck])
+    join(lower, jaw_parts)
+
+    # 4: fuse and smooth
+    for ob in (upper, lower):
+        remesh(ob, voxel)
+        smooth(ob, iters=8, factor=0.5)
+
+    # 5: carve: eye sockets, nostrils, mouth corner
+    ex, ey, el, er = EYE
+    for side in (1, -1):
+        c = W(ex, ey, el * side)
+        press(upper, c, S * er * 2.2, -S * 4.5)
+        press(upper, W(31, 231, 16 * side), S * 7, -S * 5.0)  # nostril
+        press(upper, W(CORNER_X + 4, 243, 47 * side), S * 9, -S * 3.0)
+    for side in (1, -1):
+        press(upper, W(ex - 2, ey - 12, (el + 6) * side), S * 9, S * 2.5)  # brow overhang
+
+    # 5b: tertiary detail, the sculptor's stamp pass: plates small on the snout, bigger on the skull
+    # and neck sides; chevron belly plates down the front of the neck
+    def plate_size(px):
+        return np.clip(5.0 + (px[:, 0] - 20.0) * 0.06, 5.0, 14.0)
+
+    co, nr = vert_arrays(upper)
+    px = to_px(co)
+    belly = (px[:, 1] > 262) & (nr[:, 1] < -0.25) & (np.abs(px[:, 2]) < 40)
+    plates(upper, plate_size, 1.1, seed=3, mask=~belly)
+    belly_scutes(upper)
+    plates(lower, plate_size, 0.9, seed=5)
+
+    # 6: pieces
+    eyes = []
+    for side in (1, -1):
+        e = sphere("Eye_" + ("L" if side > 0 else "R"), W(ex, ey, (el - 1) * side), S * er, coll,
+                   scale=(0.75, 1.25, 0.8), turn=-0.35 * side)
+        eyes.append(e)
+    horns = []
+    for side in (1, -1):
+        h = tube("Horn_" + ("L" if side > 0 else "R"), [W(x, y, lat * side) for lat, x, y, _ in HORN],
+                 [S * r for *_, r in HORN], coll, m=16, ridges=0.12)
+        horns.append(h)
+    spikes = []
+    for i, ((x, y, lat), (dx, dy, dl), ln, wd) in enumerate(SPIKES):
+        for side in ((1,) if lat == 0 and dl == 0 else (1, -1)):
+            b = W(x, y, lat * side)
+            d = Vector((dl * side * S, dx * S, -dy * S)).normalized()
+            bend = Vector((0, 1, 0)) * 0.18  # tips curl back a little
+            path = [b - d * (S * wd * 0.5), b + d * (S * ln * 0.35), b + (d + bend * 0.5).normalized() * (S * ln * 0.7),
+                    b + (d + bend).normalized() * (S * ln)]
+            radii = [S * wd * 0.5, S * wd * 0.42, S * wd * 0.22, S * 0.5]
+            if abs(d.x) > 0.4:  # frills that fan out sideways: broad face to the front, like the sheet
+                thin = Vector((0, 1, 0))
+            else:  # crest and spine blades: broad face to the side
+                thin = d.cross(b - HEAD_CENTRE)
+                if thin.length < 1e-6:
+                    thin = Vector((1, 0, 0))
+            sp = tube("Spike_%02d" % i, path, radii, coll, m=8, flat=0.55, thin=thin.normalized())
+            spikes.append(sp)
+    teeth_up, teeth_lo = [], []
+    for side in (1, -1):
+        for x, ln in TEETH_UP:
+            _, _, bot, _, _, hwb = [x] + interp_station(UPPER, x)
+            lat = max(hwb - 4, 3)
+            p = W(x, bot - 3, lat * side)
+            teeth_up.append(tube("ToothU", [p, p + Vector((0, 0, -S * ln * 0.55)), p + Vector((0, 0, -S * ln))],
+                                 [S * 2.2, S * 1.6, S * 0.25], coll, m=8))
+        for x, ln in TEETH_LO:
+            _, top, _, hwt, _, _ = [x] + interp_station(LOWER, x)
+            lat = max(hwt - 6, 3)
+            p = W(x, top + 2, lat * side)
+            teeth_lo.append(tube("ToothL", [p, p + Vector((0, 0, S * ln * 0.55)), p + Vector((0, 0, S * ln))],
+                                 [S * 2.0, S * 1.5, S * 0.25], coll, m=8))
+    tongue = sphere("Tongue", W(95, 256, 0), S * 30, coll, scale=(0.55, 1.6, 0.18))
+
+    join(spikes[0], spikes[1:]).name = "Head_Spikes"
+    join(teeth_up[0], teeth_up[1:]).name = "Head_Teeth_Upper"
+    join(teeth_lo[0], teeth_lo[1:]).name = "Head_Teeth_Lower"
+    for ob in (upper, lower):
+        work.objects.unlink(ob)
+        coll.objects.link(ob)
+    bpy.data.collections.remove(work)
+    upper.name, lower.name = "Head_Skull", "Head_Jaw"
+
+    # jaw hinge: an empty the jaw and lower teeth and tongue can turn on (X axis)
+    hinge = bpy.data.objects.new("Jaw_Hinge", None)
+    hinge.location = W(*HINGE)
+    coll.objects.link(hinge)
+    bpy.context.view_layer.update()
+    for ob in (lower, tongue, bpy.data.objects["Head_Teeth_Lower"]):
+        ob.parent = hinge
+        ob.matrix_parent_inverse = hinge.matrix_world.inverted()
+    mat = clay_material()
+    for ob in coll.objects:
+        if ob.type == "MESH":
+            ob.data.materials.clear()
+            ob.data.materials.append(mat)
+            for p in ob.data.polygons:
+                p.use_smooth = True
+    return coll
+
+
+def open_jaw(deg):
+    h = bpy.data.objects["Jaw_Hinge"]
+    h.rotation_euler = (math.radians(deg), 0, 0)
+
+
+if __name__ == "__main__":
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    out = argv[argv.index("--out") + 1] if "--out" in argv else "sheet_head.blend"
+    voxel = float(argv[argv.index("--voxel") + 1]) if "--voxel" in argv else 0.006
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    build(voxel)
+    bpy.ops.wm.save_as_mainfile(filepath=out)
+    print("saved", out, {o.name: len(o.data.vertices) for o in bpy.data.objects if o.type == "MESH"})
