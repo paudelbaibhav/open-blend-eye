@@ -502,3 +502,17 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 131. **The eyes see only what they were taught.** For every gap my look sees and the eyes miss, add a
     named check (face width found the narrow face at once); style and how a surface reads still need
     a person.
+132. **Pick colours zone by zone, not for the whole head.** One "skin colour" number hid that the reds
+    were right and the orange bands were 12 units off. A palette per zone (shadow, mid, lit, band, rim,
+    ink) is what a painter mixes, and what a loop can move.
+133. **Paint is not what the camera sees.** Light and cavity shading change every colour, so the paint
+    is tuned from the render: pick the render, move the paint by the gap, render again.
+134. **A pencil sketch of both pictures shows the drawing.** Grey plus colour-dodge turns the sheet and
+    the render into line drawings; then "too geometric" becomes a number (how much of the outline's
+    bending sits in hard corners).
+135. **Pose for the picture you compare against.** A roar with only the jaw dropping hangs the teeth
+    down the throat; the sheet throws the head back. Same angle between the jaws, a different read.
+136. **Paint in the rest pose.** Paint that reads world positions must run before any pose, or it is
+    cut on the posed mesh (the jaw's lip band was cut on the opened jaw for two steps).
+137. **A measure that jumps is a fragile measure.** Crown height jumped between 0.5 and 4 on near-equal
+    renders; check a flag by eye before turning a knob on it.

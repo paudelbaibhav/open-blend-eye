@@ -1793,3 +1793,101 @@ python -m openblendeye.gap_eye VIEWS_DIR              # named problems, flags, G
 python -m openblendeye.fix_loop OUT --steps 14        # the loop from the step 33 head
 python -m openblendeye.fix_loop OUT2 --start state.json --stuck "snout depth,crown height"
 ```
+
+## Step 35: a big upgrade of the fire dragon head toward the sheet's look
+
+**Asked (Baibhav, Dec 16, by voice):** a big step, not a nudge: look closely at the sheet and fix the
+fangs, the colours and "the pattern separation of color", and the angles and curves, which were "too
+geometrical" where the sheet has calm hand-sketched curves; "go even hard on color scheme". Two ideas of
+his on top: turn the sheet to grey and find its pencil-sketch outlines, inside lines included, as a
+target; and go deep with a colour picker to get the dragon's colours region by region.
+
+**Two new eyes (his two ideas):**
+
+* **Colour picker eye** (`openblendeye/colour_picker.py`). Every pixel of the head goes in a zone by
+  its Lab colour: horn, iris, dark seams and tips, fangs, mouth inside, the big orange bands (belly,
+  lips), the small hot orange rims and seams, and the red skin cut by lightness into shadow, mid and lit
+  tops. Each zone's colour is its median (the picker) and its share of the head. The sheet's palette:
+  scale shadows #7d221d (23%), red skin #a72e26 (19%), lit tops #d84638 (8%), belly and lips #e06f2e
+  (15%), hot rims #e66130 (2%), dark ink #521311 (15%), horns #6f4230 (10%). Ours against it in
+  CIEDE2000 per zone, one PICKER score, and named checks for the loop. Sheet against itself: 99.9.
+* **Line eye** (`openblendeye/line_eye.py`). A pencil sketch of each panel (grey, colour-dodge over
+  its own blur, the dark strokes kept and thinned), the same for our render placed on the sheet by the
+  eye and snout points. It scores the outline and the inside lines (how many of the sheet's strokes
+  ours has near them), line density, how much of the outline's bending is in hard corners (the "too
+  geometric" measure: the sheet bends 49% in corners, step 34 bent 60%), and which way the inside
+  lines run (the scale arcs). Sheet against itself: 100.
+
+**What changed on the head** (`models/sheet_head.py`, each a knob, 0 gives the step 34 head):
+
+* scales: overlapping pointed shingles laid in rows like roof tiles, instead of cracked Voronoi tiles;
+* plates and spikes: the spine of each plate bends back along its length and the trailing edge
+  hollows, a flame or claw shape instead of a straight leaf; the cheek frills narrower and pointier;
+* crown: many jagged plates of mixed length in a centre row and three side rows, standing up;
+* mane: long layered curved plates down the back of the neck (the step 34 neck had a few short ones);
+* neck: leans forward to the chest and widens toward it, built as level slices (a bent tube folded);
+* fangs: the sheet's full rows, a long fang near the front of each jaw, every second tooth longer;
+* horns: ring segments, thicker at the root;
+* mouth: a hollow with cheek walls and a throat instead of one sheet;
+* the roar pose (`models/sheet_eye_views.py --lift`): the upper head lifts 25 degrees on the jaw
+  hinge, fading out into the neck, while the jaw drops; the angle between the jaws stays the same.
+  Before, only the jaw dropped and the lower teeth hung straight down the throat, so the roar read as
+  a closed mouth.
+
+**Colour:** the paint now uses the picked palette with crisp zone edges (each scale its own shade
+between shadow and mid red, lighter at the tip, a dark overlap line and a hot orange rim on its free
+edge; the belly and lip bands cut sharp; every spike with a dark ink edge, an orange lit edge and a
+burnt tip). Then the paint loop (`models/colour_match.py`): render, pick each zone off the render,
+move that zone's paint by the gap in Lab, darken the seams by how much ink the head shows; 7 rounds,
+PICKER 80.7 to 87.2. Add-ons searched for this stage: Color Helper and img2mat (free, Blender
+extensions site), Palette Grabber and Color Extractor (paid, Superhive). From their listings they take
+colours from a whole image; none checks a render against a reference zone by zone, so the loop is ours
+and nothing new went into the bundle. LoopTools and the rest of the bundle were not needed.
+
+**A bug found:** the eye views painted the head after the roar camera was set, so the paint (which
+reads world positions) cut the jaw's lip band and belly on the opened jaw. Now it paints in the rest
+pose. The step 34 head re-rendered with the fix scores colour eye 45.4, gap 71.5 (reported 44.7, 73.4).
+
+**Scores, step 34 head to step 35 head:**
+
+| eye | step 34 | step 35 |
+|---|---|---|
+| colour eye (Acer nets: DreamSim, DISTS, colour) | 44.7 | 53.9 |
+| gap eye (named checks) | 73.4 | 79.0 |
+| form eye (clay shape) | 55.7 | 55.5 |
+| line eye (pencil sketch) | 39.4 | 41.4 |
+| colour picker | 83.8 | 87.2 |
+
+Colour eye per view: front 44.2 to 54.9, side 43.7 to 55.4, 3/4 47.6 to 55.9, roar 43.1 to 49.2. Its
+colour part alone went from about 54 to 67.
+
+**My look against the eyes.** Better, and the eyes agree: colour and zone separation, the crown, the
+face width from the front, the broad chest, the open roar. Still off, the eyes flag it: the sheet has
+3 times as much dark ink (14% against 5%; the seam paint is at its limit, the sheet's shading is deep
+in the crevices), fewer inside lines than the sheet (x0.36), the outline still bends in hard corners
+(57% against 49%: many small spikes), the snout is shallow at the chin (the chin mark problem from step
+34). Still off, my look sees and the eyes do not: the fangs read as a comb (all the same white, no
+gum line showing), the belly plates are smooth with no dark outline, the neck scales are smaller and
+more even than the sheet's big ragged plates, the frills are flat blades seen edge on from the side,
+the horns are smooth with no plate edges, the tongue does not show in the roar. I did not add checks
+for these yet; the fangs and the tongue are the clearest next ones.
+
+**Machines:** cloud CPU for builds, renders, the four cloud eyes and the paint loop (two variants at a
+time); the Acer ran the colour eye's nets on the step 34 head (re-rendered) and the final head.
+
+**Images:** `/mnt/project-files/open-blend-eye/big_upgrade/`: `big_upgrade_compare.png` (sheet,
+before, after, four views, scores), `pencil_lines.png` (the line eye: sheet sketch, our sketch, both
+outlines), `palette_sheet_vs_ours.png` (the picked palette, ours beside it), `fire_head_s35.blend`
+(the head, unpainted; the paint is `paint_s35.json`, applied by the eye views), `state_s35.json`
+(knobs, jaw 80, lift 25). Lessons 132 to 137 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Run it:**
+
+```
+python -m openblendeye.colour_picker --sheet OUT                 # the sheet's palette
+python -m openblendeye.colour_picker VIEWS_DIR --swatch sw.png   # ours against it
+python -m openblendeye.line_eye VIEWS_DIR --draw lines.png       # pencil sketch eye
+python models/sheet_head.py --out head.blend --knobs "$(jq -c .knobs state_s35.json)"
+python models/colour_match.py --blend head.blend --state state_s35.json --out cm --rounds 4
+python models/sheet_eye_views.py --blend head.blend --out v --paint cm/paint.json --jaw 80 --lift 25
+```

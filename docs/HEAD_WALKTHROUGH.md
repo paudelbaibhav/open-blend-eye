@@ -139,10 +139,24 @@ same part on the sheet:
 4. **Compare the eyes with your own look** at the end. What you see and no check flags becomes a new
    check; what is stuck needs a person.
 
+## 13. A big step toward the sheet's look (step 35)
+
+1. **Read the sheet two more ways.** A colour picker per zone (`openblendeye/colour_picker.py`: the
+   palette and how much of the head each colour covers) and a pencil sketch (`openblendeye/line_eye.py`:
+   outline, inside lines, how calm the curves are). Run both on the sheet against itself first.
+2. **Change the kind of shape, not its size**: shingle scales instead of tiles, plates that bend like
+   flames, jagged crown rows, a layered mane, a leaning neck, full rows of fangs, a hollow mouth. Each
+   is a knob, so the old head is always one setting away.
+3. **Pose like the sheet** for each view (the roar throws the head back).
+4. **Paint from the picked palette** with crisp zone edges, then let the paint loop
+   (`models/colour_match.py`) match each zone's rendered colour to the sheet's.
+5. **All eyes on every change**, then your own look; write down what you see that no eye flags.
+
 ## Order in one line
 
 trace frame → stations → big masses → blueprint check → remesh and smooth → carve → plates →
-separate pieces → jaw hinge → clay compare → colour → named checks → knobs → find-fix-check loop.
+separate pieces → jaw hinge → clay compare → colour → named checks → knobs → find-fix-check loop →
+picked palette and pencil lines → shape kinds → pose → paint loop.
 
 ## Run it
 
