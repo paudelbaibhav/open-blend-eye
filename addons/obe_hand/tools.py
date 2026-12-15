@@ -291,7 +291,15 @@ def rest_pose(armature, rest=True):
 
 def brushes():
     """Names of the sculpt brushes in Blender's Essentials library, for brush(name)."""
-    p = bpy.utils.system_resource("DATAFILES", path="assets/brushes/essentials_brushes-mesh_sculpt.blend")
+    p = None
+    for kind in ("LOCAL", "SYSTEM"):
+        q = os.path.join(bpy.utils.resource_path(kind), "datafiles", "assets", "brushes",
+                         "essentials_brushes-mesh_sculpt.blend")
+        if os.path.exists(q):
+            p = q
+            break
+    if p is None:
+        raise FileNotFoundError("Blender's essentials sculpt brushes were not found")
     with bpy.data.libraries.load(p, assets_only=True) as (src, _):
         names = sorted(src.brushes)
     return {"brushes": names}
