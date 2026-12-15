@@ -405,3 +405,23 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 94. **The look check scores the light too.** Fire eye and scales lost all their colour points because
     the unlit renders are a third darker than the painting. Score look dev under light close to the
     sheet's, or the check blames the skin for the lighting.
+
+## Rebuilding a head toward its sheet (step 29)
+
+95. **Colour and silhouette pieces first, sculpting last.** Retuning the reds (+6 points) and adding
+    the crown of blade spikes (+11) did more than every snout and jaw reshape together (under 1).
+    The look model reads the big masses and colour before small changes of proportion.
+96. **Measure the colour gap by hue, not by eye.** Our reds looked "fine" but a Lab hue histogram
+    showed a quarter of our pixels sat at orange-red where the sheet is a deeper red. A small hue
+    turn (0.485 on the Hue/Saturation node) gained a point; a bigger one (0.47) went pink and lost 5.
+97. **A taller part changes the framing, and the framing changes the score.** Lifting the horns made
+    the auto-framed views zoom out and one view mirrored in the line-up. Keep the camera rules fixed
+    for before/after, and test a change that alters the outline's size on its own.
+98. **A jaw can be an open cup.** The mouth's inside wasn't faces at all: the jaw and the upper head
+    are open shells, so the open mouth showed the back of the belly skin. A Backfacing switch in the
+    shader coloured it red without touching the mesh.
+99. **Know the ceiling before chasing a number.** The sheet's own blurred copy scores 51 to 54% alike;
+    60% would need a render that beats it. Score the blurred sheet first and set targets under it.
+100. **Score with both nets at the checkpoints, one net in the loop.** DreamSim alone on the cloud
+    gave a try's score in 2 minutes; DISTS on the Acer at checkpoints kept the final number on the
+    same method as the morning's, so before and after compare fairly.

@@ -1380,3 +1380,70 @@ python -m openblendeye.look_alike score la/fire
 
 **Images:** `examples/look_alike/fire/look_alike_sheet.jpg`, `examples/look_alike/storm/look_alike_sheet.jpg`
 (the lined-up pairs are in `examples/look_alike/*/pairs/`), and `/mnt/project-files/open-blend-eye/look_alike/`.
+
+## Step 29: the fire dragon's head rebuilt toward its sheet
+
+**Goal:** only the fire dragon's head, so it looks like its close-up sheet: shape, crown and cheek
+spikes, mouth and teeth, eye, scales. Score the four head views with the look-alike check (step 28)
+after every step and keep a step only if the score goes up. Target: head views above 60% alike, or
+stop at a wall and say what blocks it. Body, storm dragon, lighting and the fight are not touched.
+
+**What happened:** the plan's first step, a head shape from the sheet with a free image-to-3D
+model on Hugging Face, did not happen: two models (TRELLIS.2 and Hunyuan3D-2.1) made heads from
+the sheet's crops, but this computer is not allowed to download files from Hugging Face Spaces, and
+having the Acer fetch them was refused by a safety check, so that route is closed. The head was
+shaped from the sheet by script instead, one step at a time, on Blender's own tools (no add-on for
+"crest spikes and teeth by body part" turned up; Geometry Nodes instancing could place them, but
+the per-part direction rules are simpler in Python). The cloud CPU rendered and scored each try
+with DreamSim (about 2 minutes a try); the Acer's CPU scored the checkpoints with DISTS, which the
+cloud can't download.
+
+| Step | Head views alike (DreamSim) | Kept? |
+|---|---|---|
+| Start (this morning's head) | 24% | |
+| Head skin colour: stronger, brighter reds | 30.5% | yes |
+| Crown of blade spikes and cheek frills | 41% | yes |
+| Horns dark brown | 41.2% | yes |
+| Horns lifted and curled like the sheet's | 35% | no: taller horns change the framing and one view mirrored |
+| Red mouth inside, 46 ivory teeth with fangs | 41.8% | yes |
+| Head views framed with the neck, like the sheet | +0.7 | no: too small to change the check's camera for |
+| Snout shorter and deeper (4 shapes) | 41.2 to 42.0% | yes (mild: 0.85 long, 1.2 deep) |
+| Head hue toward the sheet's deeper red | 43.0% | yes |
+| Spike frills down the neck | 42.6% | no |
+| Brighter glowing eye | head 43.0%, eye panel 7% to 0% | no |
+
+**Result (full check, DreamSim plus the Acer's DISTS, the same method as step 28):**
+
+| Head view | Before | After | Blurred sheet |
+|---|---|---|---|
+| Front | 22% | 42% | 54% |
+| Side | 23% | 44% | 52% |
+| 3/4 | 28% | 46% | 53% |
+| Mouth open | 31% | 47% | 51% |
+| **Head average** | **26%** | **45%** | 52% |
+
+The whole fire dragon went from 20% to 31% alike. Body panels did not move (scales 29% before and
+after), and the eye close-up went from -10% to 6% because the skin around it is now the sheet's red.
+
+**The wall:** 60% is above what the sheet's own blurred copy scores (51 to 54%). The blurred sheet has
+the sheet's exact shape, colours and framing and only loses fine detail, so a 3D head would have to
+match the painting better than a soft copy of itself. Shape steps moved the score less than a point
+each; what still holds it down is the surface (the sheet's small, sharp, painted scales: our detail
+is 70 to 76% of the sheet's) and the neck and body colours in every head view, which this task left
+alone. A fair next target is "as close as the blurred sheet" (about 52%).
+
+**Add-on:** the kept steps are `addons/obe_dragon_skin/head_details.py`, in the menu as
+Object > OBE Dragon Skin > Fire Head Details (after Dress Dragon). New pieces (Fire_Dragon_Crown,
+Fire_Dragon_Teeth) carry the Armature modifier and the nearest head vertex's weights, so they follow
+the Head and Jaw bones; the mouth's inside is the back of the skin, coloured red in the shader.
+
+**Run it:**
+
+```
+python models/fire_head.py --blend lookdev/dragon_fight_lookdev.blend --out fire_head.blend
+python models/lookdev_preview.py --blend fire_head.blend --out renders --transparent --dragons fire
+```
+
+**Images:** `/mnt/project-files/open-blend-eye/fire_head/` (fire_head_compare.png: sheet, before and
+after; fire_look_alike_sheet.png; fire_head.blend). Lessons 95 to 100 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).

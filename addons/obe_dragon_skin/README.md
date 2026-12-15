@@ -55,3 +55,12 @@ whiskers, white fur).
 - We looked at Mio3 UV for the unwrap; the spine UV made it unnecessary.
 
 Everything else here is our own code. Blender add-ons are GPL, so this one is GPL-3.0-or-later.
+
+## Fire Head Details (build log step 29)
+
+Object > OBE Dragon Skin > Fire Head Details, after Dress Dragon > Fire. It gives the head the close-up
+sheet's look: deeper red head skin, dark brown horns, a slightly shorter and deeper snout, a red mouth
+inside, 46 ivory teeth with fangs, and a crown of blade spikes with cheek frills. Each step was kept
+only because it raised the look-alike score of the head views (26% to 45%). From a script:
+`python models/fire_head.py --blend IN.blend --out OUT.blend [--steps colour,horn,snout,mouth,teeth,crown]`.
+

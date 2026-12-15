@@ -7,7 +7,7 @@ for the bpy pipeline (models/lookdev.py).
 Modules: spine_uv (scale UV along the bones), atlas_uv (paint atlas with Minimum Stretch),
 skin_nodes (the node groups), materials (presets), masks, fur (Geometry Nodes strands with
 Blender's hair groups), glow (compositor bloom), bake (to image textures), cleanup (Blender's
-3D Print Toolbox), preview (studio stills).
+3D Print Toolbox), preview (studio stills), head_details (fire head: crown, teeth, mouth, snout).
 """
 
 bl_info = {
@@ -69,18 +69,40 @@ if bpy is not None:
             glow.add_bloom(context.scene)
             return {"FINISHED"}
 
+    class OBE_OT_head_details(bpy.types.Operator):
+        """Fire preset: redder head skin, brown horns, deeper snout, red mouth, teeth and a crown of
+        blade spikes (run after Dress Dragon; new pieces follow the Head and Jaw bones)"""
+        bl_idname = "obe.head_details"
+        bl_label = "Fire Head Details"
+        bl_options = {"REGISTER", "UNDO"}
+
+        @classmethod
+        def poll(cls, context):
+            ob = context.active_object
+            return (ob is not None and ob.type == "MESH" and _rig_of(ob) is not None
+                    and "OBE Fire Skin" in bpy.data.materials)
+
+        def execute(self, context):
+            from . import head_details
+
+            ob = context.active_object
+            head_details.run(ob, _rig_of(ob), head_details.KEPT)
+            self.report({"INFO"}, f"Head details on {ob.name}: {', '.join(head_details.KEPT)}")
+            return {"FINISHED"}
+
     class OBE_MT_skin(bpy.types.Menu):
         bl_label = "OBE Dragon Skin"
         bl_idname = "OBE_MT_skin"
 
         def draw(self, context):
             self.layout.operator_menu_enum("obe.dress_dragon", "preset")
+            self.layout.operator("obe.head_details")
             self.layout.operator("obe.add_bloom")
 
     def _menu(self, context):
         self.layout.menu(OBE_MT_skin.bl_idname)
 
-    _classes = (OBE_OT_dress_dragon, OBE_OT_add_bloom, OBE_MT_skin)
+    _classes = (OBE_OT_dress_dragon, OBE_OT_head_details, OBE_OT_add_bloom, OBE_MT_skin)
 
     def register():
         for c in _classes:
