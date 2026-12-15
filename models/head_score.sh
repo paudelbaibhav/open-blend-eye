@@ -26,6 +26,9 @@ if [ -n "$BLENDER" ]; then   # a Blender install instead of the bpy module (the 
 else
   python models/lookdev_preview.py $ARGS > $W/render.log 2>&1
 fi
+for v in head_front head_side head_34 mouth_open; do   # a head view that failed to render must not
+  [ -e $W/renders/${DRAGON}_$v.png ] || { echo "render failed: $v (see $W/render.log)"; exit 1; }
+done                                                  # be scored from an old picture
 for f in $KEEP/${DRAGON}_*.png $KEEP/gray_${DRAGON}_*.png; do
   b=$(basename $f); [ -e $W/renders/$b ] || cp $f $W/renders/
 done
