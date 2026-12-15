@@ -32,9 +32,14 @@ import os
 import time
 from dataclasses import asdict, dataclass, replace
 
-import bpy
 import numpy as np
-from mathutils import Euler, Matrix, Vector
+
+try:  # the picture-only parts (cut_out, fill_holes) also run outside Blender
+    import bpy
+    from mathutils import Euler, Matrix, Vector
+except ImportError:
+    bpy = None
+    Euler = Matrix = Vector = None
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 GREEN = (40, 170, 70)
