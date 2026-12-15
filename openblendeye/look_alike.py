@@ -335,6 +335,32 @@ def _open(folder, f):
     return np.asarray(Image.open(os.path.join(folder, f)).convert("RGB"))
 
 
+def add_other(folder, other_folder):
+    """Add a 'different subject' yardstick: the other sheet's panel for the same part
+    (e.g. the storm dragon's head scored against the fire dragon's sheet). It shows where
+    'a whole other character in the same art style' lands on the 0-100 scale."""
+    import shutil
+    with open(os.path.join(folder, "manifest.json")) as fh:
+        man = json.load(fh)
+    with open(os.path.join(other_folder, "manifest.json")) as fh:
+        oth = {e["name"]: e for e in json.load(fh)["panels"]}
+    n = 0
+    for e in man["panels"]:
+        o = oth.get(e["name"])
+        if not o or e["kind"] != o["kind"]:
+            continue
+        tag = e["files"]["sheet"].rsplit("_sheet", 1)[0]
+        for suf in (".png", "_mask.png"):
+            src = os.path.join(other_folder, o["files"]["sheet"].replace(".png", suf))
+            if os.path.exists(src):
+                shutil.copy(src, os.path.join(folder, f"{tag}_other{suf}"))
+        e["files"]["other"] = f"{tag}_other.png"
+        n += 1
+    with open(os.path.join(folder, "manifest.json"), "w") as fh:
+        json.dump(man, fh, indent=1)
+    return n
+
+
 def _mask(folder, f):
     p = os.path.join(folder, f.replace(".png", "_mask.png"))
     return np.asarray(Image.open(p)) > 127 if os.path.exists(p) else np.ones((SIZE, SIZE), bool)
@@ -380,29 +406,63 @@ def score_pair(folder, entry, vname, net):
            "dists": None if dists is None else round(dists, 1), "colour": round(col, 1),
            "outline": round(100 * iou(sm, om), 1) if obj else None,
            "neural": look is not None}
-    res["note"] = most_different(res, lab_s, lab_o, bs, bo, entry)
+    full = np.ones((SIZE, SIZE), bool)
+    res["note"] = most_different(res, s, o, sm if obj else full, om if obj else full, lab_s, lab_o, bs, bo, entry)
     return res
 
 
-def most_different(res, lab_s, lab_o, bs, bo, entry):
-    """A short note on what is most different, from whichever score is lowest."""
+def where(weight):
+    """Where in the square most of a weight map is: 'top left' ... 'bottom right', 'middle'."""
+    h, w = weight.shape
+    cells = np.array([[weight[i * h // 3:(i + 1) * h // 3, j * w // 3:(j + 1) * w // 3].sum() for j in range(3)]
+                      for i in range(3)])
+    i, j = np.unravel_index(int(np.argmax(cells)), cells.shape)
+    rows, cols = ("top", "middle", "bottom"), ("left", "middle", "right")
+    if (i, j) == (1, 1):
+        return "middle"
+    return (rows[i] + " " + cols[j]) if i != 1 and j != 1 else (rows[i] if j == 1 else cols[j])
+
+
+def shape_note(sm, om):
+    """What the outline misses and adds, and where most of the missing part is."""
+    miss = sm & ~om
+    extra = om & ~sm
+    ms, ex = miss.sum() / max(sm.sum(), 1), extra.sum() / max(sm.sum(), 1)
+    if ms < 0.15 and ex < 0.15:
+        return ""
+    t = f"misses {100 * ms:.0f}% of the sheet's shape"
+    if ms >= 0.15:
+        t += f" (most at {where(miss)})"
+    if ex >= 0.15:
+        t += f", adds {100 * ex:.0f}%"
+    return t
+
+
+def flat_note(s, o, sm, om):
+    """Where ours is smoothest compared with the sheet (fine and middle detail, tile by tile)."""
+    ts = _tile_energy(s, sm, 1.0) + _tile_energy(s, sm, 2.5)
+    to = _tile_energy(o, om, 1.0) + _tile_energy(o, om, 2.5)
+    gap = np.maximum(ts - to, 0)
+    if gap.sum() < 0.15 * ts.sum():
+        return ""
+    big = np.kron(gap, np.ones((3, 3)))  # 4 x 4 tiles on a 12 x 12 grid for where()
+    return f"flatter than the sheet, most at {where(big)}"
+
+
+def most_different(res, s, o, sm, om, lab_s, lab_o, bs, bo, entry):
+    """A short note on what is most different: the lowest score's reason first, then the others."""
     scores = {k: res[k] for k in ("look", "detail", "colour") if res[k] is not None}
     if not scores or min(scores.values()) > 90:
         return "very close"
-    worst = min(scores, key=scores.get)
-    cn, dn = colour_note(lab_s, lab_o), detail_note(bs, bo)
-    if worst == "colour":
-        head = "colour: " + (cn or "different colour mix")
-    elif worst == "detail":
-        head = "detail: " + (dn or "different texture")
-    else:
-        head = "overall look"
-        if res.get("outline") is not None and res["outline"] < 60:
-            head += f": shape differs (outline overlap {res['outline']:.0f}%)"
-        elif dn:
-            head += f": shape and surface ({dn})"
-    extra = [x for x in (cn if worst != "colour" else "", dn if worst != "detail" and "detail" not in head else "") if x]
-    return head + ("; " + "; ".join(extra) if extra else "")
+    notes = {"colour": colour_note(lab_s, lab_o) or ("different colour mix" if res["colour"] < 60 else ""),
+             "detail": "; ".join(x for x in (flat_note(s, o, sm, om), detail_note(bs, bo)) if x),
+             "look": shape_note(sm, om) if entry["kind"] == "object" else ""}
+    names = {"look": "shape", "detail": "surface", "colour": "colour"}
+    order = sorted(scores, key=scores.get)
+    parts = [f"{names[k]}: {notes[k]}" for k in order if notes[k]]
+    if not parts:
+        return f"overall look (lowest: {order[0]} {scores[order[0]]:.0f})"
+    return "; ".join(parts[:3])
 
 
 def score(folder):
@@ -420,10 +480,24 @@ def score(folder):
                 continue
             row["scores"][vname] = score_pair(folder, e, vname, net)
         out["panels"].append(row)
-    for vname in ("sheet", "blur", "ours", "gray"):
+    for vname in ("sheet", "blur", "ours", "gray", "other"):
         vals = [p["scores"][vname]["total"] for p in out["panels"] if vname in p["scores"]]
         if vals:
             out.setdefault("overall", {})[vname] = round(float(np.mean(vals)), 1)
+    # the human-sized number: how far ours has come from "a different character" toward the sheet
+    ov = out.get("overall", {})
+    if "other" in ov and "ours" in ov:
+        yard = ov["other"]
+        for p in out["panels"]:
+            if "ours" not in p["scores"]:
+                continue
+            o = p["scores"]["other"]["total"] if "other" in p["scores"] else yard
+            p["scores"]["ours"]["likeness"] = round(100.0 * (p["scores"]["ours"]["total"] - o) / max(100.0 - o, 1e-9), 1)
+        vals = [p["scores"]["ours"]["likeness"] for p in out["panels"] if "likeness" in p["scores"].get("ours", {})]
+        out["likeness"] = round(float(np.mean(vals)), 1)
+        # the same yardstick for the test images, from the overall scores
+        out["likeness_overall"] = {k: round(100.0 * (v - yard) / max(100.0 - yard, 1e-9), 1)
+                                   for k, v in ov.items() if k != "other"}
     with open(os.path.join(folder, "look_alike.json"), "w") as fh:
         json.dump(out, fh, indent=1)
     write_report(folder, out)
@@ -438,6 +512,10 @@ def write_report(folder, out):
          "" if out["neural"] else "NOTE: no net.json, so look and DISTS are missing; totals use detail and colour only.",
          ""]
     L.append("overall: " + ", ".join(f"{k} {v}" for k, v in out.get("overall", {}).items()))
+    if "likeness" in out:
+        L.append(f"likeness: {out['likeness']:.0f}%  (0% = no closer than a different character in the same style, "
+                 "100% = the sheet; a negative part is less like the sheet than the other character is)")
+        L.append("likeness from overall scores: " + ", ".join(f"{k} {v:.0f}%" for k, v in out["likeness_overall"].items()))
     L.append("")
     for p in out["panels"]:
         s = p["scores"].get("ours")
@@ -445,9 +523,12 @@ def write_report(folder, out):
             L.append(f"{p['label']}: no render of ours")
             continue
         g = p["scores"].get("gray")
-        L.append(f"{p['label']}: {s['total']:.0f}  (look {s['look']}, detail {s['detail']}, colour {s['colour']}"
+        L.append(f"{p['label']}: {s['total']:.0f}" + (f" = likeness {s['likeness']:.0f}%" if "likeness" in s else "")
+                 + f"  (look {s['look']}, detail {s['detail']}, colour {s['colour']}"
                  + (f", outline {s['outline']}" if s['outline'] is not None else "") + ")"
-                 + (f"  gray {g['total']:.0f}" if g else "") + f"  blurred sheet {p['scores']['blur']['total']:.0f}"
+                 + (f"  gray {g['total']:.0f}" if g else "")
+                 + (f"  other character {p['scores']['other']['total']:.0f}" if "other" in p["scores"] else "")
+                 + f"  blurred sheet {p['scores']['blur']['total']:.0f}"
                  + ("  [ours mirrored]" if p["flip"] else ""))
         L.append(f"    most different: {s['note']}")
     with open(os.path.join(folder, "look_alike_report.txt"), "w") as fh:
@@ -488,8 +569,13 @@ def contact_sheet(folder, man, out, variant="ours", name="look_alike_sheet.png")
     img = Image.new("RGB", (W, 70 + H * len(rows)), (238, 238, 240))
     dr = ImageDraw.Draw(img)
     ov = out.get("overall", {})
-    dr.text((14, 12), f"{out['dragon']} dragon: looks like the sheet {ov.get(variant, 0):.0f} / 100", fill=(20, 20, 20), font=_font(26))
-    dr.text((14, 44), "left: close-up sheet   right: ours, same view   (100 = the sheet itself)", fill=(70, 70, 70), font=small)
+    head = f"{out['dragon']} dragon: looks like the sheet {ov.get(variant, 0):.0f} / 100"
+    sub = "left: close-up sheet   right: ours, same view   (100 = the sheet itself, 0 = a blank)"
+    if variant == "ours" and "likeness" in out:
+        head = f"{out['dragon']} dragon: likeness {out['likeness']:.0f}%  (score {ov.get('ours', 0):.0f}, another dragon {ov['other']:.0f})"
+        sub = "left: sheet, right: ours.  Likeness 0% = no closer than another dragon, 100% = the sheet"
+    dr.text((14, 12), head, fill=(20, 20, 20), font=_font(24))
+    dr.text((14, 44), sub, fill=(70, 70, 70), font=small)
     ents = {e["name"]: e for e in man["panels"]}
     for k, p in enumerate(rows):
         y = 70 + k * H
@@ -505,9 +591,11 @@ def contact_sheet(folder, man, out, variant="ours", name="look_alike_sheet.png")
                  f"detail {s['detail']:.0f}", f"colour {s['colour']:.0f}"]
         if s["outline"] is not None:
             parts.append(f"outline {s['outline']:.0f} (not counted)")
-        dr.text((x + 70, y + 46), "   ".join(parts[:3]), fill=(60, 60, 60), font=small)
+        if "likeness" in s:
+            dr.text((x + 70, y + 30), f"likeness {s['likeness']:.0f}%", fill=_tone(max(s["likeness"], 0) * 0.7 + 30), font=mid)
+        dr.text((x + 70, y + 52), "   ".join(parts[:3]), fill=(60, 60, 60), font=small)
         if len(parts) > 3:
-            dr.text((x + 70, y + 66), parts[3], fill=(110, 110, 110), font=small)
+            dr.text((x + 70, y + 72), parts[3], fill=(110, 110, 110), font=small)
         yy = y + 96
         for line in _wrap(dr, "Most different: " + s["note"], small, W - x - 14)[:5]:
             dr.text((x, yy), line, fill=(40, 40, 40), font=small)
@@ -526,10 +614,15 @@ def main(argv=None):
     p.add_argument("--renders", required=True)
     p.add_argument("--variant", action="append", default=[], help="name=file prefix, e.g. gray=gray_")
     p.add_argument("--out", required=True)
+    o = sub.add_parser("other", help="add the other sheet's panels as a 'different character' yardstick")
+    o.add_argument("folder")
+    o.add_argument("--from", dest="other", required=True)
     s = sub.add_parser("score")
     s.add_argument("folder")
     a = ap.parse_args(argv)
-    if a.cmd == "prepare":
+    if a.cmd == "other":
+        print(f"added {add_other(a.folder, a.other)} 'other character' panels")
+    elif a.cmd == "prepare":
         prepare(a.layout, a.sheet, a.renders, a.out, dict(v.split("=", 1) for v in a.variant))
     else:
         out = score(a.folder)

@@ -9,11 +9,12 @@
    "label": "Head - front",
    "kind": "object",
    "files": {
-    "sheet": "head_front_sheet.jpg",
-    "blur": "head_front_blur.jpg",
-    "blank": "head_front_blank.jpg",
-    "ours": "head_front_ours.jpg",
-    "gray": "head_front_gray.jpg"
+    "sheet": "head_front_sheet.png",
+    "blur": "head_front_blur.png",
+    "blank": "head_front_blank.png",
+    "ours": "head_front_ours.png",
+    "gray": "head_front_gray.png",
+    "other": "head_front_other.png"
    },
    "flip": false
   },
@@ -22,11 +23,12 @@
    "label": "Head - side",
    "kind": "object",
    "files": {
-    "sheet": "head_side_sheet.jpg",
-    "blur": "head_side_blur.jpg",
-    "blank": "head_side_blank.jpg",
-    "ours": "head_side_ours.jpg",
-    "gray": "head_side_gray.jpg"
+    "sheet": "head_side_sheet.png",
+    "blur": "head_side_blur.png",
+    "blank": "head_side_blank.png",
+    "ours": "head_side_ours.png",
+    "gray": "head_side_gray.png",
+    "other": "head_side_other.png"
    },
    "flip": false
   },
@@ -35,11 +37,12 @@
    "label": "Head - 3/4",
    "kind": "object",
    "files": {
-    "sheet": "head_34_sheet.jpg",
-    "blur": "head_34_blur.jpg",
-    "blank": "head_34_blank.jpg",
-    "ours": "head_34_ours.jpg",
-    "gray": "head_34_gray.jpg"
+    "sheet": "head_34_sheet.png",
+    "blur": "head_34_blur.png",
+    "blank": "head_34_blank.png",
+    "ours": "head_34_ours.png",
+    "gray": "head_34_gray.png",
+    "other": "head_34_other.png"
    },
    "flip": false
   },
@@ -48,11 +51,12 @@
    "label": "Head - mouth open",
    "kind": "object",
    "files": {
-    "sheet": "mouth_open_sheet.jpg",
-    "blur": "mouth_open_blur.jpg",
-    "blank": "mouth_open_blank.jpg",
-    "ours": "mouth_open_ours.jpg",
-    "gray": "mouth_open_gray.jpg"
+    "sheet": "mouth_open_sheet.png",
+    "blur": "mouth_open_blur.png",
+    "blank": "mouth_open_blank.png",
+    "ours": "mouth_open_ours.png",
+    "gray": "mouth_open_gray.png",
+    "other": "mouth_open_other.png"
    },
    "flip": false
   },
@@ -61,11 +65,12 @@
    "label": "Eye close-up",
    "kind": "texture",
    "files": {
-    "sheet": "eye_sheet.jpg",
-    "blur": "eye_blur.jpg",
-    "blank": "eye_blank.jpg",
-    "ours": "eye_ours.jpg",
-    "gray": "eye_gray.jpg"
+    "sheet": "eye_sheet.png",
+    "blur": "eye_blur.png",
+    "blank": "eye_blank.png",
+    "ours": "eye_ours.png",
+    "gray": "eye_gray.png",
+    "other": "eye_other.png"
    },
    "flip": false
   },
@@ -74,11 +79,11 @@
    "label": "Whiskers and mane",
    "kind": "object",
    "files": {
-    "sheet": "whiskers_mane_sheet.jpg",
-    "blur": "whiskers_mane_blur.jpg",
-    "blank": "whiskers_mane_blank.jpg",
-    "ours": "whiskers_mane_ours.jpg",
-    "gray": "whiskers_mane_gray.jpg"
+    "sheet": "whiskers_mane_sheet.png",
+    "blur": "whiskers_mane_blur.png",
+    "blank": "whiskers_mane_blank.png",
+    "ours": "whiskers_mane_ours.png",
+    "gray": "whiskers_mane_gray.png"
    },
    "flip": false
   },
@@ -87,11 +92,12 @@
    "label": "Body scales",
    "kind": "texture",
    "files": {
-    "sheet": "scales_sheet.jpg",
-    "blur": "scales_blur.jpg",
-    "blank": "scales_blank.jpg",
-    "ours": "scales_ours.jpg",
-    "gray": "scales_gray.jpg"
+    "sheet": "scales_sheet.png",
+    "blur": "scales_blur.png",
+    "blank": "scales_blank.png",
+    "ours": "scales_ours.png",
+    "gray": "scales_gray.png",
+    "other": "scales_other.png"
    },
    "flip": false
   },
@@ -100,11 +106,12 @@
    "label": "Front foot",
    "kind": "object",
    "files": {
-    "sheet": "front_foot_sheet.jpg",
-    "blur": "front_foot_blur.jpg",
-    "blank": "front_foot_blank.jpg",
-    "ours": "front_foot_ours.jpg",
-    "gray": "front_foot_gray.jpg"
+    "sheet": "front_foot_sheet.png",
+    "blur": "front_foot_blur.png",
+    "blank": "front_foot_blank.png",
+    "ours": "front_foot_ours.png",
+    "gray": "front_foot_gray.png",
+    "other": "front_foot_other.png"
    },
    "flip": false
   },
@@ -113,11 +120,11 @@
    "label": "Tail tip",
    "kind": "object",
    "files": {
-    "sheet": "tail_tip_sheet.jpg",
-    "blur": "tail_tip_blur.jpg",
-    "blank": "tail_tip_blank.jpg",
-    "ours": "tail_tip_ours.jpg",
-    "gray": "tail_tip_gray.jpg"
+    "sheet": "tail_tip_sheet.png",
+    "blur": "tail_tip_blur.png",
+    "blank": "tail_tip_blank.png",
+    "ours": "tail_tip_ours.png",
+    "gray": "tail_tip_gray.png"
    },
    "flip": false
   }
