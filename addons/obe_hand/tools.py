@@ -204,7 +204,7 @@ def _need_view():
 
 
 def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", invert=False,
-           spacing=None, pressure=1.0):
+           spacing=None, pressure=1.0, passes=1):
     """A real sculpt stroke: the brush is dragged through the viewport along world points.
 
     points: [[x, y, z], ...] on (or near) the surface, in world space, in stroke order.
@@ -249,9 +249,11 @@ def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", inver
     ups.size = int(stroke[0]["size"])
     ups.use_unified_strength = False
     with override(need_view=True, active_object=ob, object=ob):
-        bpy.ops.sculpt.brush_stroke(stroke=stroke, mode="INVERT" if invert else "NORMAL",
-                                    override_location=True)
-    return {"dabs": len(stroke), "brush": b.name, "radius_px": round(stroke[0]["size"], 1)}
+        for _ in range(int(passes)):  # an artist goes over a stroke again to build it up
+            bpy.ops.sculpt.brush_stroke(stroke=stroke, mode="INVERT" if invert else "NORMAL",
+                                        override_location=True)
+    return {"dabs": len(stroke), "passes": int(passes), "brush": b.name,
+            "radius_px": round(stroke[0]["size"], 1)}
 
 
 def shot(path, size=900):

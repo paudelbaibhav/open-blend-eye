@@ -74,45 +74,52 @@ def main():
 
     F = Frame()
     steps = []
+    # (name, brush, points, radius) -- where the sheet's head has bony form that ours lacks
     for side, nm in ((1, "left"), (-1, "right")):
         ed = eye_dir(side)
-        steps.append(("brow ridge " + nm, "Clay Strips",
-                      path(F, P, te + 0.05, te - 0.09, lambda t, ed=ed: ed + 0.7 * up), 0.035 * L))
-        steps.append(("cheek ridge " + nm, "Draw Sharp",
-                      path(F, P, te - 0.01, te - 0.17, lambda t, ed=ed: ed - 0.5 * up, n=12), 0.02 * L))
+        steps.append(("brow mass " + nm, "Clay Strips",
+                      path(F, P, te + 0.04, te - 0.10, lambda t, ed=ed: ed + 1.0 * up), 0.045 * L))
+        steps.append(("snout ridge " + nm, "Clay Strips",
+                      path(F, P, te + 0.02, 0.90, lambda t, side=side: side * s + 0.9 * up, n=16), 0.03 * L))
+        steps.append(("cheekbone " + nm, "Clay Strips",
+                      path(F, P, te - 0.05, te - 0.22, lambda t, ed=ed: ed - 0.6 * up, n=12), 0.04 * L))
         steps.append(("nostril " + nm, "Inflate/Deflate",
-                      path(F, P, 0.95, 0.93, lambda t, side=side: up + 0.8 * side * s, n=3), 0.025 * L))
-    steps.append(("snout bridge groove", "Crease Sharp",
-                  path(F, P, 0.84, 0.58, lambda t: up, n=14), 0.015 * L))
+                      path(F, P, 0.95, 0.92, lambda t, side=side: up + 0.8 * side * s, n=3), 0.03 * L))
     plan = {"about": "fire dragon head form moves, made by models/hand_plans/fire_head_form.py",
             "object": ob.name, "armature": arm.name, "head_length": round(float(L), 4), "steps": []}
     setup = [{"type": "rest_pose", "params": {"armature": arm.name, "rest": True}},
              {"type": "select", "params": {"objects": [ob.name]}},
              {"type": "mode", "params": {"mode": "SCULPT"}}]
-    for name, brush, pts, rad in steps:
-        if len(pts) < 2 and "nostril" not in name:
-            continue
+    def look_at(pts):
         A = np.array(pts)
         c = A.mean(0)
         hc = P[np.abs(F.t(P) - F.t(c[None])[0]) < 0.012].mean(0)
-        out_d = c - hc
-        out_d -= (out_d @ f) * f
-        out_d /= np.linalg.norm(out_d)
-        for k, strength in (("light", 0.35), ("strong", 0.7)):
-            invert = "groove" in name
-            steps_calls = setup + [
-                {"type": "frame", "params": {"direction": [round(float(x), 4) for x in -out_d],
-                                             "target": [round(float(x), 4) for x in c],
-                                             "distance": round(float(0.9 * L), 4)}},
-                {"type": "sculpt", "params": {"object": ob.name, "points": pts, "radius": round(float(rad), 4),
-                                              "strength": strength, "brush": brush, "symmetry": "",
-                                              "invert": invert}}]
-            plan["steps"].append({"name": "%s %s" % (name, k), "calls": steps_calls})
+        o = c - hc
+        o -= (o @ f) * f
+        o /= np.linalg.norm(o)
+        return {"type": "frame", "params": {"direction": [round(float(x), 4) for x in -o],
+                                            "target": [round(float(x), 4) for x in c],
+                                            "distance": round(float(0.9 * L), 4)}}
+
+    # both sides of a move go in one step, so the eye judges a symmetric head
+    moves = {}
+    for name, brush, pts, rad in steps:
+        if len(pts) >= 2:
+            moves.setdefault(name.rsplit(" ", 1)[0], []).append((brush, pts, rad))
+    for move, sides in moves.items():
+        for k, strength, passes in (("light", 0.6, 1), ("strong", 0.8, 3)):
+            calls = list(setup)
+            for brush, pts, rad in sides:
+                calls.append(look_at(pts))
+                calls.append({"type": "sculpt", "params": {
+                    "object": ob.name, "points": pts, "radius": round(float(rad), 4), "strength": strength,
+                    "passes": passes, "brush": brush, "symmetry": "", "invert": False}})
+            plan["steps"].append({"name": "%s %s" % (move, k), "calls": calls})
     with open(out, "w") as fh:
         json.dump(plan, fh, indent=1)
     print("plan", out, len(plan["steps"]), "steps; head length", plan["head_length"])
     for st in plan["steps"]:
-        print(" ", st["name"], len(st["calls"][-1]["params"]["points"]), "points")
+        print(" ", st["name"], [len(c["params"]["points"]) for c in st["calls"] if c["type"] == "sculpt"])
     _ = bpy
 
 
