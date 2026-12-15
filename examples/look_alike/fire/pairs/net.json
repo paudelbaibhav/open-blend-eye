@@ -1,0 +1,214 @@
+{
+ "head_front": {
+  "sheet": {
+   "dreamsim": 0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.15669,
+   "dists": 0.31277
+  },
+  "blank": {
+   "dreamsim": 0.83062,
+   "dists": 0.71728
+  },
+  "ours": {
+   "dreamsim": 0.36282,
+   "dists": 0.3105
+  },
+  "gray": {
+   "dreamsim": 0.68776,
+   "dists": 0.45392
+  },
+  "other": {
+   "dreamsim": 0.44554,
+   "dists": 0.34688
+  }
+ },
+ "head_side": {
+  "sheet": {
+   "dreamsim": -0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.17222,
+   "dists": 0.3254
+  },
+  "blank": {
+   "dreamsim": 0.81942,
+   "dists": 0.7425
+  },
+  "ours": {
+   "dreamsim": 0.35655,
+   "dists": 0.29943
+  },
+  "gray": {
+   "dreamsim": 0.72082,
+   "dists": 0.46484
+  },
+  "other": {
+   "dreamsim": 0.43409,
+   "dists": 0.3289
+  }
+ },
+ "head_34": {
+  "sheet": {
+   "dreamsim": 0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.15357,
+   "dists": 0.3332
+  },
+  "blank": {
+   "dreamsim": 0.83902,
+   "dists": 0.74255
+  },
+  "ours": {
+   "dreamsim": 0.31909,
+   "dists": 0.29513
+  },
+  "gray": {
+   "dreamsim": 0.68162,
+   "dists": 0.45141
+  },
+  "other": {
+   "dreamsim": 0.43975,
+   "dists": 0.30868
+  }
+ },
+ "mouth_open": {
+  "sheet": {
+   "dreamsim": 0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.15875,
+   "dists": 0.3229
+  },
+  "blank": {
+   "dreamsim": 0.83499,
+   "dists": 0.73429
+  },
+  "ours": {
+   "dreamsim": 0.30065,
+   "dists": 0.26465
+  },
+  "gray": {
+   "dreamsim": 0.66722,
+   "dists": 0.42511
+  },
+  "other": {
+   "dreamsim": 0.42395,
+   "dists": 0.30419
+  }
+ },
+ "eye": {
+  "sheet": {
+   "dreamsim": 0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.17317,
+   "dists": 0.38152
+  },
+  "blank": {
+   "dreamsim": 0.77922,
+   "dists": 0.70308
+  },
+  "ours": {
+   "dreamsim": 0.51168,
+   "dists": 0.41393
+  },
+  "gray": {
+   "dreamsim": 0.94535,
+   "dists": 0.6787
+  },
+  "other": {
+   "dreamsim": 0.43389,
+   "dists": 0.3892
+  }
+ },
+ "scales": {
+  "sheet": {
+   "dreamsim": 0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.17036,
+   "dists": 0.33641
+  },
+  "blank": {
+   "dreamsim": 0.73803,
+   "dists": 0.6732
+  },
+  "ours": {
+   "dreamsim": 0.30784,
+   "dists": 0.37975
+  },
+  "gray": {
+   "dreamsim": 0.87285,
+   "dists": 0.62966
+  },
+  "other": {
+   "dreamsim": 0.5732,
+   "dists": 0.42687
+  }
+ },
+ "front_foot": {
+  "sheet": {
+   "dreamsim": 0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.18494,
+   "dists": 0.32521
+  },
+  "blank": {
+   "dreamsim": 0.77829,
+   "dists": 0.7276
+  },
+  "ours": {
+   "dreamsim": 0.31703,
+   "dists": 0.30109
+  },
+  "gray": {
+   "dreamsim": 0.68855,
+   "dists": 0.45101
+  },
+  "other": {
+   "dreamsim": 0.46257,
+   "dists": 0.32209
+  }
+ },
+ "wing": {
+  "sheet": {
+   "dreamsim": -0.0,
+   "dists": 0.0
+  },
+  "blur": {
+   "dreamsim": 0.13977,
+   "dists": 0.31137
+  },
+  "blank": {
+   "dreamsim": 0.71803,
+   "dists": 0.72761
+  },
+  "ours": {
+   "dreamsim": 0.34149,
+   "dists": 0.30773
+  },
+  "gray": {
+   "dreamsim": 0.56691,
+   "dists": 0.42813
+  }
+ },
+ "_about": {
+  "vm": [
+   "dreamsim: ensemble, DINO via checkpoint"
+  ],
+  "incri (Acer, CPU)": [
+   "dists: piq"
+  ]
+ }
+}

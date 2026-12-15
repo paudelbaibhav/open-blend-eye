@@ -1,0 +1,527 @@
+{
+ "dragon": "fire",
+ "sheet": "fire_closeup_sheet.png",
+ "neural": true,
+ "weights": {
+  "look": 0.55,
+  "detail": 0.25,
+  "colour": 0.2
+ },
+ "panels": [
+  {
+   "name": "head_front",
+   "label": "Head - front",
+   "kind": "object",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 72.6,
+     "look": 81.1,
+     "detail": 57.0,
+     "detail_own": 57.9,
+     "dists": 56.4,
+     "colour": 68.7,
+     "outline": 100.0,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at middle; fine detail 18% of the sheet's"
+    },
+    "ours": {
+     "total": 54.1,
+     "look": 56.3,
+     "detail": 62.1,
+     "detail_own": 70.2,
+     "dists": 56.7,
+     "colour": 37.9,
+     "outline": 45.5,
+     "neural": true,
+     "note": "colour: duller colour (80% of the sheet's); shape: misses 31% of the sheet's shape (most at bottom), adds 52%; surface: flatter than the sheet, most at bottom; middle detail 75% of the sheet's",
+     "likeness": 22.2
+    },
+    "gray": {
+     "total": 18.9,
+     "look": 17.2,
+     "detail": 37.6,
+     "detail_own": 38.9,
+     "dists": 36.7,
+     "colour": 0.0,
+     "outline": 45.5,
+     "neural": true,
+     "note": "colour: lighter (71 vs 38 lightness), duller colour (1% of the sheet's); shape: misses 31% of the sheet's shape (most at bottom), adds 52%; surface: flatter than the sheet, most at middle; fine detail 23% of the sheet's"
+    },
+    "other": {
+     "total": 41.0,
+     "look": 46.4,
+     "detail": 62.1,
+     "detail_own": 77.8,
+     "dists": 51.6,
+     "colour": 0.0,
+     "outline": 72.0,
+     "neural": true,
+     "note": "colour: lighter (67 vs 38 lightness), duller colour (22% of the sheet's), hue off by 122 degrees; shape: misses 24% of the sheet's shape (most at top); surface: flatter than the sheet, most at top; coarse detail 79% of the sheet's"
+    }
+   }
+  },
+  {
+   "name": "head_side",
+   "label": "Head - side",
+   "kind": "object",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 72.0,
+     "look": 79.0,
+     "detail": 55.9,
+     "detail_own": 55.6,
+     "dists": 56.2,
+     "colour": 73.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at middle; fine detail 17% of the sheet's"
+    },
+    "ours": {
+     "total": 55.2,
+     "look": 56.5,
+     "detail": 65.1,
+     "detail_own": 73.3,
+     "dists": 59.7,
+     "colour": 39.2,
+     "outline": 59.8,
+     "neural": true,
+     "note": "colour: duller colour (74% of the sheet's); shape: misses 26% of the sheet's shape (most at bottom), adds 24%; surface: flatter than the sheet, most at top",
+     "likeness": 22.6
+    },
+    "gray": {
+     "total": 16.4,
+     "look": 12.0,
+     "detail": 39.1,
+     "detail_own": 41.6,
+     "dists": 37.4,
+     "colour": 0.0,
+     "outline": 59.8,
+     "neural": true,
+     "note": "colour: lighter (62 vs 35 lightness), duller colour (1% of the sheet's); shape: misses 26% of the sheet's shape (most at bottom), adds 24%; surface: flatter than the sheet, most at top; fine detail 20% of the sheet's"
+    },
+    "other": {
+     "total": 42.1,
+     "look": 47.0,
+     "detail": 65.0,
+     "detail_own": 78.9,
+     "dists": 55.7,
+     "colour": 0.0,
+     "outline": 71.5,
+     "neural": true,
+     "note": "colour: lighter (62 vs 35 lightness), duller colour (28% of the sheet's), hue off by 123 degrees; shape: misses 22% of the sheet's shape (most at top); surface: flatter than the sheet, most at top"
+    }
+   }
+  },
+  {
+   "name": "head_34",
+   "label": "Head - 3/4",
+   "kind": "object",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 73.3,
+     "look": 81.7,
+     "detail": 55.8,
+     "detail_own": 56.7,
+     "dists": 55.1,
+     "colour": 72.4,
+     "outline": 100.0,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at middle; fine detail 17% of the sheet's"
+    },
+    "ours": {
+     "total": 58.9,
+     "look": 62.0,
+     "detail": 62.6,
+     "detail_own": 66.1,
+     "dists": 60.3,
+     "colour": 45.7,
+     "outline": 57.8,
+     "neural": true,
+     "note": "colour: different colour mix; shape: misses 17% of the sheet's shape (most at bottom), adds 44%; surface: flatter than the sheet, most at bottom; middle detail 73% of the sheet's",
+     "likeness": 28.1
+    },
+    "gray": {
+     "total": 19.8,
+     "look": 18.8,
+     "detail": 38.1,
+     "detail_own": 36.5,
+     "dists": 39.2,
+     "colour": 0.0,
+     "outline": 57.8,
+     "neural": true,
+     "note": "colour: lighter (61 vs 37 lightness), duller colour (1% of the sheet's); shape: misses 17% of the sheet's shape (most at bottom), adds 44%; surface: flatter than the sheet, most at middle; fine detail 21% of the sheet's"
+    },
+    "other": {
+     "total": 42.8,
+     "look": 47.6,
+     "detail": 66.6,
+     "detail_own": 79.0,
+     "dists": 58.4,
+     "colour": 0.0,
+     "outline": 70.5,
+     "neural": true,
+     "note": "colour: lighter (65 vs 37 lightness), duller colour (27% of the sheet's), hue off by 122 degrees; shape: misses 21% of the sheet's shape (most at top left); surface: flatter than the sheet, most at top"
+    }
+   }
+  },
+  {
+   "name": "mouth_open",
+   "label": "Head - mouth open",
+   "kind": "object",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 72.6,
+     "look": 81.0,
+     "detail": 56.5,
+     "detail_own": 57.1,
+     "dists": 56.0,
+     "colour": 69.8,
+     "outline": 100.0,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at middle; fine detail 16% of the sheet's"
+    },
+    "ours": {
+     "total": 61.2,
+     "look": 64.0,
+     "detail": 66.7,
+     "detail_own": 70.7,
+     "dists": 64.0,
+     "colour": 46.8,
+     "outline": 55.0,
+     "neural": true,
+     "note": "colour: different colour mix; shape: misses 23% of the sheet's shape (most at bottom), adds 40%; surface: flatter than the sheet, most at top; middle detail 78% of the sheet's",
+     "likeness": 30.8
+    },
+    "gray": {
+     "total": 21.8,
+     "look": 20.1,
+     "detail": 42.8,
+     "detail_own": 43.9,
+     "dists": 42.1,
+     "colour": 0.0,
+     "outline": 55.0,
+     "neural": true,
+     "note": "colour: lighter (60 vs 36 lightness), duller colour (1% of the sheet's); shape: misses 23% of the sheet's shape (most at bottom), adds 40%; surface: flatter than the sheet, most at middle; fine detail 24% of the sheet's"
+    },
+    "other": {
+     "total": 43.9,
+     "look": 49.2,
+     "detail": 67.2,
+     "detail_own": 80.2,
+     "dists": 58.6,
+     "colour": 0.0,
+     "outline": 79.0,
+     "neural": true,
+     "note": "colour: lighter (64 vs 36 lightness), duller colour (26% of the sheet's), hue off by 123 degrees; surface: flatter than the sheet, most at top"
+    }
+   }
+  },
+  {
+   "name": "eye",
+   "label": "Eye close-up",
+   "kind": "texture",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": null,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 71.4,
+     "look": 77.8,
+     "detail": 48.6,
+     "detail_own": 52.9,
+     "dists": 45.7,
+     "colour": 82.5,
+     "outline": null,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at top; fine detail 15% of the sheet's"
+    },
+    "ours": {
+     "total": 32.5,
+     "look": 34.3,
+     "detail": 54.5,
+     "detail_own": 74.5,
+     "dists": 41.1,
+     "colour": 0.0,
+     "outline": null,
+     "neural": true,
+     "note": "colour: duller colour (52% of the sheet's); surface: flatter than the sheet, most at top; fine detail 72% of the sheet's",
+     "likeness": -9.9
+    },
+    "gray": {
+     "total": 3.1,
+     "look": 0.0,
+     "detail": 12.4,
+     "detail_own": 25.7,
+     "dists": 3.5,
+     "colour": 0.0,
+     "outline": null,
+     "neural": true,
+     "note": "colour: lighter (64 vs 36 lightness), duller colour (1% of the sheet's); surface: flatter than the sheet, most at middle; fine detail 4% of the sheet's"
+    },
+    "other": {
+     "total": 38.6,
+     "look": 44.3,
+     "detail": 56.9,
+     "detail_own": 75.3,
+     "dists": 44.6,
+     "colour": 0.0,
+     "outline": null,
+     "neural": true,
+     "note": "colour: duller colour (42% of the sheet's), hue off by 121 degrees; surface: fine detail 156% of the sheet's"
+    }
+   }
+  },
+  {
+   "name": "scales",
+   "label": "Body scales",
+   "kind": "texture",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": null,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 71.6,
+     "look": 76.9,
+     "detail": 51.1,
+     "detail_own": 52.7,
+     "dists": 50.0,
+     "colour": 82.7,
+     "outline": null,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at top; fine detail 17% of the sheet's"
+    },
+    "ours": {
+     "total": 46.9,
+     "look": 58.3,
+     "detail": 59.3,
+     "detail_own": 83.0,
+     "dists": 43.6,
+     "colour": 0.0,
+     "outline": null,
+     "neural": true,
+     "note": "colour: darker (28 vs 39 lightness), duller colour (65% of the sheet's)",
+     "likeness": 29.3
+    },
+    "gray": {
+     "total": 3.6,
+     "look": 0.0,
+     "detail": 14.2,
+     "detail_own": 25.8,
+     "dists": 6.5,
+     "colour": 0.0,
+     "outline": null,
+     "neural": true,
+     "note": "colour: lighter (55 vs 39 lightness), duller colour (1% of the sheet's); surface: flatter than the sheet, most at top; fine detail 6% of the sheet's"
+    },
+    "other": {
+     "total": 24.9,
+     "look": 22.3,
+     "detail": 50.3,
+     "detail_own": 70.8,
+     "dists": 36.6,
+     "colour": 0.0,
+     "outline": null,
+     "neural": true,
+     "note": "colour: duller colour (39% of the sheet's), hue off by 123 degrees; surface: fine detail 157% of the sheet's"
+    }
+   }
+  },
+  {
+   "name": "front_foot",
+   "label": "Front foot",
+   "kind": "object",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 70.6,
+     "look": 76.2,
+     "detail": 56.8,
+     "detail_own": 59.0,
+     "dists": 55.3,
+     "colour": 72.5,
+     "outline": 100.0,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at middle; fine detail 18% of the sheet's"
+    },
+    "ours": {
+     "total": 52.8,
+     "look": 59.3,
+     "detail": 62.1,
+     "detail_own": 67.2,
+     "dists": 58.6,
+     "colour": 23.2,
+     "outline": 47.5,
+     "neural": true,
+     "note": "colour: duller colour (65% of the sheet's); shape: misses 27% of the sheet's shape (most at bottom), adds 54%; surface: flatter than the sheet, most at bottom",
+     "likeness": 23.1
+    },
+    "gray": {
+     "total": 15.6,
+     "look": 11.5,
+     "detail": 36.8,
+     "detail_own": 35.1,
+     "dists": 38.0,
+     "colour": 0.0,
+     "outline": 47.5,
+     "neural": true,
+     "note": "colour: lighter (58 vs 31 lightness), duller colour (1% of the sheet's); shape: misses 27% of the sheet's shape (most at bottom), adds 54%; surface: flatter than the sheet, most at bottom; fine detail 22% of the sheet's"
+    },
+    "other": {
+     "total": 38.6,
+     "look": 40.6,
+     "detail": 65.2,
+     "detail_own": 79.5,
+     "dists": 55.7,
+     "colour": 0.0,
+     "outline": 59.0,
+     "neural": true,
+     "note": "colour: lighter (42 vs 31 lightness), duller colour (46% of the sheet's), hue off by 118 degrees; shape: misses 38% of the sheet's shape (most at top); surface: flatter than the sheet, most at top; fine detail 134% of the sheet's"
+    }
+   }
+  },
+  {
+   "name": "wing",
+   "label": "Wing",
+   "kind": "object",
+   "flip": false,
+   "scores": {
+    "sheet": {
+     "total": 100.0,
+     "look": 100.0,
+     "detail": 100.0,
+     "detail_own": 100.0,
+     "dists": 100.0,
+     "colour": 100.0,
+     "outline": 100.0,
+     "neural": true,
+     "note": "very close"
+    },
+    "blur": {
+     "total": 74.0,
+     "look": 80.5,
+     "detail": 58.4,
+     "detail_own": 60.1,
+     "dists": 57.2,
+     "colour": 75.7,
+     "outline": 100.0,
+     "neural": true,
+     "note": "surface: flatter than the sheet, most at left; fine detail 21% of the sheet's"
+    },
+    "ours": {
+     "total": 45.0,
+     "look": 52.4,
+     "detail": 62.6,
+     "detail_own": 70.0,
+     "dists": 57.7,
+     "colour": 2.3,
+     "outline": 49.3,
+     "neural": true,
+     "note": "colour: duller colour (65% of the sheet's); shape: misses 27% of the sheet's shape (most at right), adds 49%; surface: flatter than the sheet, most at top right",
+     "likeness": 10.1
+    },
+    "gray": {
+     "total": 22.2,
+     "look": 21.0,
+     "detail": 42.5,
+     "detail_own": 44.5,
+     "dists": 41.2,
+     "colour": 0.0,
+     "outline": 49.3,
+     "neural": true,
+     "note": "colour: lighter (67 vs 41 lightness), duller colour (1% of the sheet's); shape: misses 27% of the sheet's shape (most at right), adds 49%; surface: flatter than the sheet, most at bottom left; fine detail 44% of the sheet's"
+    }
+   }
+  }
+ ],
+ "overall": {
+  "sheet": 100.0,
+  "blur": 72.3,
+  "ours": 50.8,
+  "gray": 15.2,
+  "other": 38.8
+ },
+ "likeness": 19.5,
+ "likeness_overall": {
+  "sheet": 100.0,
+  "blur": 54.7,
+  "ours": 19.6,
+  "gray": -38.6
+ }
+}

@@ -1292,3 +1292,91 @@ Lessons 81 to 88 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
 **Images:** `examples/lookdev/` (compare_fire.jpg, compare_storm.jpg) and
 `/mnt/project-files/open-blend-eye/lookdev/` (dragon_fight_lookdev.blend, the preview stills,
 turntable_fire.mp4, turntable_storm.mp4, the fight frame, the baked maps, the check reports).
+
+## Step 28: the eye learns "looks like the sheet"
+
+**Goal:** the eye scored our dragons' outlines at 80 to 90% while, to a person, they look about 20%
+like their close-up sheets. One new check, nothing else (no model fixes, no renders of the fight):
+for every close-up on each sheet, render the same view of our model, line the two up, and score how
+alike they look, part by part, with a short note on what is most different.
+
+**What happened:** first a look for an existing tool. Image likeness is a solved problem in research,
+so nothing of ours was needed for the hard part: **DreamSim** (MIT licence, NeurIPS 2023) is a
+DINO + CLIP + OpenCLIP ensemble tuned on thousands of human "which of these two looks more like the
+first" answers, which is exactly our question. **DISTS** (via `piq`) is the classic texture-aware
+quality score; we use it for detail when its VGG weights are at hand. LPIPS and SSIM were set aside:
+they need pixel-aligned images, and a 3D render never lines up with a painting pixel for pixel.
+What we wrote ourselves: the panel layouts of the two sheets, the cut-out and lining-up, a colour
+score (Lab histograms) and a detail score (fine, middle and coarse texture per tile and its
+direction), the yardsticks, the notes and the contact sheet.
+
+1. **Panels** (`openblendeye/sheet_layouts/*.json`): where each close-up sits on the sheet, whether it
+   is an object (a head, a foot) or a texture (eye, scales), and which of our views matches it.
+   `models/lookdev_preview.py` gained `--transparent`, `--gray`, `--prefix`, `--only` and a mouth-open
+   view (the jaw bone opened 28 degrees for that still, then put back).
+2. **Lining up** (`look_alike.py prepare`): the sheet panel cut from its flat backdrop, ours cut by
+   the render's alpha; both centred in the same square at the same size. Texture panels are a centre
+   square of each. Ours is mirrored if the sheet faces the other way (the outline decides; none were).
+3. **Scores**, each 100 for the sheet itself and 0 for a blank square of the sheet's average colour:
+   look (DreamSim) 55%, detail 25% (DISTS and our tile detail), colour 20%. The outline match is shown
+   but not counted, because it is what fooled us before.
+4. **Yardsticks:** a blurred sheet (shape and colour kept, detail gone), a gray clay render of ours
+   (a deliberately worse version), and **another dragon**: the other sheet's panel of the same part.
+   That last one turned out to matter most (below).
+5. **Output** (`look_alike.py score`): `look_alike.json`, a text report and `look_alike_sheet.png`, one
+   row per close-up: sheet, ours, score, likeness and the "most different" note.
+
+**Result:**
+
+| | sheet | blurred sheet | ours | another dragon | gray clay |
+|---|---|---|---|---|---|
+| fire, score | 100 | 72 | 51 | 39 | 15 |
+| storm, score | 100 | 69 | 51 | 40 | 24 |
+
+The raw score of ours, 51, reads like "half right", but a completely different dragon painted in the
+same style already gets about 40. So the honest number is how far ours has come from "another dragon"
+toward the sheet: **likeness 20% for the fire dragon and 18% for the storm dragon** (the blurred
+sheet is about 50%, the gray clay is below zero). That matches what a person sees.
+
+Per part, likeness: fire head 22 to 31%, body scales 29%, foot 23%, wing 10%, eye -10% (less like the
+sheet than the storm dragon's eye is). Storm head 11 to 30%, scales 37%, mane 26%, foot 20%,
+eye 12%, tail tip -11%.
+
+**What the check says is most different:** for the fire dragon, colour first: ours is duller and
+darker (the eye and scales are a third darker than the sheet), then shape (the sheet's heads have
+crowns of spikes and a long jaw ours doesn't; ours adds wings and neck in the frame) and flatter
+surface detail. For the storm dragon, shape first on the side and mouth views (a third of the
+sheet's head outline is missing, most at the top, the mane and antlers), then flatter detail (half
+the middle-size detail of the sheet), and a tail tip that is far off in both colour and shape.
+
+**Checks:** `tests/test_look_alike.py` builds a small painted "sheet" and a model of it and checks
+known answers: same image 100, a duller or flatter copy loses colour or detail points, the pill
+label isn't cut as part of the subject, and sheet > ours > gray. It passes.
+
+**Network notes:** the cloud computer can't reach Hugging Face or torch.hub, so DreamSim's DINO part
+is built from the weights inside DreamSim's own checkpoint (a GitHub release, which is reachable):
+`look_alike_net.py` does this by itself when the hub fails. DISTS ran on the Acer's CPU, which could
+download its 553 MB of VGG16 weights (slowly, about 20 minutes today); its numbers were merged into
+the cloud's DreamSim results by image name. The Acer's MX130 GPU was not used: the whole job is
+about a minute on a CPU, and the GPU build of torch (about 2.5 GB) would have taken hours on its line.
+
+**Weak:** the score measures the render, so light counts: the fire close-ups are darker than the
+sheet partly because look dev has no lighting yet; the storm gray render still shows a few dark fur
+strands; the note names shape, surface and colour changes by area, not by body part ("misses the
+spikes" is for a person to read off the contact sheet); "another dragon" needs a second sheet in the
+same style, which we have here but a single character won't. Lessons 89 to 94 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Run it:**
+
+```
+python models/lookdev_preview.py --blend lookdev/dragon_fight_lookdev.blend --out renders --transparent
+python models/lookdev_preview.py --blend lookdev/dragon_fight_lookdev.blend --out renders --transparent --gray --prefix gray_
+python -m openblendeye.look_alike prepare --layout fire_closeup.json --sheet fire_closeup_sheet.png --renders renders --variant gray=gray_ --out la/fire
+python -m openblendeye.look_alike other la/fire --from la/storm      # optional "another dragon" yardstick
+python -m openblendeye.look_alike_net la/fire                        # DreamSim (and DISTS if its weights load)
+python -m openblendeye.look_alike score la/fire
+```
+
+**Images:** `examples/look_alike/fire/look_alike_sheet.jpg`, `examples/look_alike/storm/look_alike_sheet.jpg`
+(the lined-up pairs are in `examples/look_alike/*/pairs/`), and `/mnt/project-files/open-blend-eye/look_alike/`.

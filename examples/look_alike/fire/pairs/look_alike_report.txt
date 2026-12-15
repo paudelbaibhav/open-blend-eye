@@ -1,0 +1,25 @@
+Look-alike check: fire against fire_closeup_sheet.png
+100 = the sheet itself, 0 = no more like it than a blank backdrop of its average colour.
+total = 0.55 x look + 0.25 x detail + 0.20 x colour; outline shown, not counted.
+
+
+overall: sheet 100.0, blur 72.3, ours 50.8, gray 15.2, other 38.8
+likeness: 20%  (0% = no closer than a different character in the same style, 100% = the sheet; a negative part is less like the sheet than the other character is)
+likeness from overall scores: sheet 100%, blur 55%, ours 20%, gray -39%
+
+Head - front: 54 = likeness 22%  (look 56.3, detail 62.1, colour 37.9, outline 45.5)  gray 19  other character 41  blurred sheet 73
+    most different: colour: duller colour (80% of the sheet's); shape: misses 31% of the sheet's shape (most at bottom), adds 52%; surface: flatter than the sheet, most at bottom; middle detail 75% of the sheet's
+Head - side: 55 = likeness 23%  (look 56.5, detail 65.1, colour 39.2, outline 59.8)  gray 16  other character 42  blurred sheet 72
+    most different: colour: duller colour (74% of the sheet's); shape: misses 26% of the sheet's shape (most at bottom), adds 24%; surface: flatter than the sheet, most at top
+Head - 3/4: 59 = likeness 28%  (look 62.0, detail 62.6, colour 45.7, outline 57.8)  gray 20  other character 43  blurred sheet 73
+    most different: colour: different colour mix; shape: misses 17% of the sheet's shape (most at bottom), adds 44%; surface: flatter than the sheet, most at bottom; middle detail 73% of the sheet's
+Head - mouth open: 61 = likeness 31%  (look 64.0, detail 66.7, colour 46.8, outline 55.0)  gray 22  other character 44  blurred sheet 73
+    most different: colour: different colour mix; shape: misses 23% of the sheet's shape (most at bottom), adds 40%; surface: flatter than the sheet, most at top; middle detail 78% of the sheet's
+Eye close-up: 32 = likeness -10%  (look 34.3, detail 54.5, colour 0.0)  gray 3  other character 39  blurred sheet 71
+    most different: colour: duller colour (52% of the sheet's); surface: flatter than the sheet, most at top; fine detail 72% of the sheet's
+Body scales: 47 = likeness 29%  (look 58.3, detail 59.3, colour 0.0)  gray 4  other character 25  blurred sheet 72
+    most different: colour: darker (28 vs 39 lightness), duller colour (65% of the sheet's)
+Front foot: 53 = likeness 23%  (look 59.3, detail 62.1, colour 23.2, outline 47.5)  gray 16  other character 39  blurred sheet 71
+    most different: colour: duller colour (65% of the sheet's); shape: misses 27% of the sheet's shape (most at bottom), adds 54%; surface: flatter than the sheet, most at bottom
+Wing: 45 = likeness 10%  (look 52.4, detail 62.6, colour 2.3, outline 49.3)  gray 22  blurred sheet 74
+    most different: colour: duller colour (65% of the sheet's); shape: misses 27% of the sheet's shape (most at right), adds 49%; surface: flatter than the sheet, most at top right

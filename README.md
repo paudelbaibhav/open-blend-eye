@@ -492,3 +492,18 @@ python models/lookdev_preview.py --blend lookdev/dragon_fight_lookdev.blend --sh
 ```
 
 The scene diff against the polished fight lists only the new fur, the cleaned fire dragon mesh and the materials: the motion is untouched. What is still rough is in step 27 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), lessons 81 to 88 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
+
+## Look-alike check: does it look like the sheet?
+
+![Fire dragon against its close-up sheet, part by part](examples/look_alike/fire/look_alike_sheet.jpg)
+
+The eye's outline checks said 80 to 90%; a person said about 20%. The new check (`openblendeye/look_alike.py`) puts each close-up of a character sheet beside the same view of our model, lines them up and scores how alike they look: DreamSim (a likeness model trained on people's judgments) for the overall look, DISTS and our own tile score for surface detail, Lab histograms for colour. Each part gets a score, a likeness and a note on what is most different. Likeness is measured from "another character in the same style" (0%) to the sheet itself (100%): today the fire dragon is 20% and the storm dragon 18%.
+
+```
+python -m openblendeye.look_alike prepare --layout fire_closeup.json --sheet fire_closeup_sheet.png --renders renders --variant gray=gray_ --out la/fire
+python -m openblendeye.look_alike other la/fire --from la/storm
+python -m openblendeye.look_alike_net la/fire
+python -m openblendeye.look_alike score la/fire
+```
+
+Details and the numbers for every part are in step 28 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), lessons 89 to 94 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).

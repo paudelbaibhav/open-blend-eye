@@ -387,3 +387,21 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 88. **Prove "look only" with the scene diff.** After a look pass, the diff against the motion file
     must list only new objects, materials and the cleaned mesh: no keys, bones, cameras or markers.
     It did, so the motion is untouched by construction, not by hope.
+89. **An outline score is not a look score.** Outlines matched 80 to 90% while the dragons looked
+    about 20% like their sheets. Spikes, scale shape, colour and surface detail all live inside the
+    outline. Show the outline, but don't count it toward "looks like".
+90. **Every score needs a zero and a ruler.** Our raw score of 51 sounded like "half right" until the
+    other dragon's painting of the same part scored about 40. Score a known-bad thing next to ours (here:
+    another character in the same style) and report how far ours has come from it: 20% and 18%.
+91. **Cut renders by their alpha, never by colour.** A gray clay dragon on a gray backdrop can't be
+    cut by colour. Render with a transparent film and use the alpha; cut only the painting by its
+    known flat backdrop.
+92. **Use a likeness model trained on people's answers.** Plain DINO or CLIP distances say how alike
+    two images are to a network; DreamSim was tuned on human choices. With it the totals came out in
+    the order a person would put them (sheet > blurred sheet > ours > gray clay) on every part.
+93. **When a model hub is blocked, look inside the checkpoint you can get.** torch.hub's DINO was out
+    of reach from the cloud, but DreamSim's own release zip carries the DINO weights; building the
+    network and loading them gave the same model without the hub.
+94. **The look check scores the light too.** Fire eye and scales lost all their colour points because
+    the unlit renders are a third darker than the painting. Score look dev under light close to the
+    sheet's, or the check blames the skin for the lighting.
