@@ -24,11 +24,39 @@ import numpy as np
 
 # the steps that raised the look-alike score, in the order they run (the snout reshapes the skin,
 # so the pieces that sit on it come after). horn lift, neck frills and the eye were tried and dropped.
+REF_L = 1.0890  # the fire dragon's head length (back of skull to snout tip), the unit for all sizes
+
+# the reference sheet (sheet_match.Sheet) the colours come from; None = the fire values found by hand
+SHEET = None
+
+
+def sheet_ramp():
+    """Four skin colours light to dark: from the sheet when there is one."""
+    if SHEET is not None:
+        cols, _ = SHEET.skin_ramp()
+        g = fval("--skin-gain", 1.0)
+        return [tuple(float(min(v * g, 1.0)) for v in c) for c in cols]
+    return [(0.86, 0.10, 0.02), (0.68, 0.035, 0.012), (0.45, 0.018, 0.008), (0.28, 0.012, 0.006)]
+
+
+def sheet_pick(name, fallback, gain=1.0):
+    c = SHEET.pick(name) if SHEET is not None else None
+    if c is None:
+        return tuple(fallback)
+    return tuple(float(min(v * gain, 1.0)) for v in c)
+
+
 KEPT = ["colour", "horn", "snout", "mouth", "teeth", "crown"]
 
 
+# a sheet's recipe: tuned settings by name ("--hue": 0.485), set by run() or --recipe; the command line wins
+RECIPE = {}
+
+
 def arg(name, default=None):
-    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+    if name in sys.argv:
+        return sys.argv[sys.argv.index(name) + 1]
+    return RECIPE.get(name, default)
 
 
 def fval(name, default):
@@ -81,6 +109,15 @@ class Head:
         E = self.W[eye.reshape(-1, 3)[:, 2] > 0.3]
         self.eye_c = E.mean(0)
         self.eye_pts = E
+        # work in fire-head units: scale about the eye so every head is as long as the fire dragon's,
+        # then the lengths in the steps (spike size, spacing, bands) fit any creature's head
+        self.U = self.L / REF_L
+        if abs(self.U - 1) > 1e-9:
+            self.W = self.unit(self.W)
+            self.eye_pts = self.unit(E)
+            H = self.W[self.head]
+            self.tip, self.back = (H @ self.f).max(), (H @ self.f).min()
+            self.L = self.tip - self.back
         jaw = self.head & (self.w["Jaw"] > 0.5)
         up_ = self.head & (self.w["Jaw"] < 0.5)
         self.jaw, self.upper = jaw, up_
@@ -90,8 +127,17 @@ class Head:
         """0 at the back of the skull, 1 at the snout tip."""
         return (P @ self.f - self.back) / self.L
 
+    def unit(self, P):
+        """World points to fire-head units (about the eye)."""
+        return self.eye_c + (np.asarray(P) - self.eye_c) / self.U
+
+    def real(self, P):
+        """Fire-head units back to world points."""
+        return self.eye_c + (np.asarray(P) - self.eye_c) * self.U
+
     def write(self, W):
         """Put new world positions (all vertices) back into the mesh."""
+        W = self.real(W)
         Minv = np.linalg.inv(self.M)
         V = W @ Minv[:3, :3].T + Minv[:3, 3]
         self.ob.data.vertices.foreach_set("co", V.ravel())
@@ -117,7 +163,8 @@ def step_colour(hd):
     nt = mat.node_tree
     for n in nt.nodes:
         if n.type == "VALTORGB" and n.name == "Color Ramp":
-            cols = [(0.0, (0.86, 0.10, 0.02)), (0.38, (0.68, 0.035, 0.012)), (0.75, (0.45, 0.018, 0.008)),
+            cols = list(zip((0.0, 0.38, 0.75, 1.0), sheet_ramp()))
+            _unused = [(0.0, (0.86, 0.10, 0.02)), (0.38, (0.68, 0.035, 0.012)), (0.75, (0.45, 0.018, 0.008)),
                     (1.0, (0.28, 0.012, 0.006))]
             for e, (p, c) in zip(n.color_ramp.elements, cols):
                 e.position = p
@@ -236,10 +283,15 @@ def spike_material(name="OBE Fire Spike"):
     at.attribute_name = "spike_t"
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     el = ramp.color_ramp.elements
-    el[0].position, el[0].color = 0.0, (0.80, 0.06, 0.015, 1)
-    el[1].position, el[1].color = 1.0, (0.16, 0.02, 0.01, 1)
+    if SHEET is not None:
+        r = sheet_ramp()
+        c0, c1, c2 = r[0], r[1], tuple(v * 2.0 for v in r[3])
+    else:
+        c0, c1, c2 = (0.80, 0.06, 0.015), (0.55, 0.035, 0.012), (0.16, 0.02, 0.01)
+    el[0].position, el[0].color = 0.0, (*c0, 1)
+    el[1].position, el[1].color = 1.0, (*c2, 1)
     mid = el.new(0.55)
-    mid.color = (0.55, 0.035, 0.012, 1)
+    mid.color = (*c1, 1)
     nt.links.new(at.outputs["Fac"], ramp.inputs["Fac"])
     tc = nt.nodes.new("ShaderNodeTexCoord")
     wave = nt.nodes.new("ShaderNodeTexWave")
@@ -271,6 +323,7 @@ def add_piece(hd, name, V, F, T, src_idx, mat):
     if old:
         bpy.data.objects.remove(old)
     me = bpy.data.meshes.new(name)
+    V = hd.real(V)
     me.from_pydata([tuple(v) for v in V], [], F)
     me.update()
     at = me.attributes.new("spike_t", "FLOAT", "POINT")
@@ -375,12 +428,12 @@ def step_horn(hd):
     mat = bpy.data.materials["OBE Fire Horn"]
     nt = mat.node_tree
     r = nt.nodes["Color Ramp"].color_ramp.elements
-    r[0].color = (0.05, 0.022, 0.01, 1)
-    r[1].color = (0.30, 0.15, 0.06, 1)
+    r[0].color = (*sheet_pick("horn", (0.05, 0.022, 0.01), 0.8), 1)
+    r[1].color = (*sheet_pick("horn", (0.30, 0.15, 0.06), fval("--horn-light", 4.5)), 1)
     mix = nt.nodes["Mix.001"]
     for i in mix.inputs:
         if i.name == "B" and i.type == "RGBA" and not i.is_linked:
-            i.default_value = (0.42, 0.24, 0.11, 1)
+            i.default_value = (*sheet_pick("horn", (0.42, 0.24, 0.11), 6.0), 1)
     bs = nt.nodes["Principled BSDF"]
     bs.inputs["Roughness"].default_value = 0.4
     bs.inputs["Coat Weight"].default_value = 0.0
@@ -425,7 +478,7 @@ def mouth_material():
     mat.use_nodes = True
     nt = mat.node_tree
     bs = nt.nodes.get("Principled BSDF")
-    bs.inputs["Base Color"].default_value = (0.42, 0.05, 0.05, 1)
+    bs.inputs["Base Color"].default_value = (*sheet_pick("mouth", (0.42, 0.05, 0.05), fval("--mouth-gain", 2.5)), 1)
     bs.inputs["Roughness"].default_value = 0.28
     bs.inputs["Subsurface Weight"].default_value = 0.25
     bs.inputs["Subsurface Radius"].default_value = (0.4, 0.08, 0.05)
@@ -506,9 +559,9 @@ def tooth_material():
     at = nt.nodes.new("ShaderNodeAttribute")
     at.attribute_name = "spike_t"
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.55, 0.42, 0.25, 1)
+    ramp.color_ramp.elements[0].color = (*sheet_pick("tooth", (0.55, 0.42, 0.25), 0.6), 1)
     ramp.color_ramp.elements[1].position = 0.35
-    ramp.color_ramp.elements[1].color = (0.92, 0.86, 0.70, 1)
+    ramp.color_ramp.elements[1].color = (*sheet_pick("tooth", (0.92, 0.86, 0.70)), 1)
     nt.links.new(at.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], bs.inputs["Base Color"])
     bs.inputs["Roughness"].default_value = 0.3
@@ -591,7 +644,7 @@ def step_neck(hd, seed=11):
     su = np.empty(len(me.vertices)); me.attributes["spine_u"].data.foreach_get("value", su)
     N = vertex_normals(hd.ob)
     A = np.array(hd.arm.matrix_world)
-    root = A[:3, :3] @ np.array(hd.arm.data.bones["Head"].head_local) + A[:3, 3]
+    root = hd.unit(A[:3, :3] @ np.array(hd.arm.data.bones["Head"].head_local) + A[:3, 3])
     body = hd.part == hd.pn.index("Body")
     reach = fval("--neck-reach", 1.6)
     near = body & (np.linalg.norm(hd.W - root, axis=1) < reach) & ((hd.W - root) @ hd.f < 0.05)
@@ -645,9 +698,12 @@ def step_eye(hd):
 STEPS = {"colour": step_colour, "crown": step_crown, "horn": step_horn, "mouth": step_mouth, "teeth": step_teeth, "snout": step_snout, "neck": step_neck, "eye": step_eye}
 
 
-def run(ob, arm, steps):
-    """Run head steps on a rigged creature (Fire preset). The rig is left in its rest pose state
-    as it was found."""
+def run(ob, arm, steps, sheet=None, recipe=None):
+    """Run head steps on a rigged creature. sheet: a sheet_match.Sheet to take colours from (None =
+    the fire values found by hand). The rig is left in its rest pose state as it was found."""
+    global SHEET, RECIPE
+    SHEET = sheet
+    RECIPE = dict(recipe or {})
     pose = arm.data.pose_position
     hd = Head(ob, arm)
     for st in steps:
@@ -661,7 +717,22 @@ def main():
     import bpy
 
     ob, arm = open_scene(arg("--blend"))
-    run(ob, arm, [s for s in arg("--steps", ",".join(KEPT)).split(",") if s])
+    sheet = None
+    if arg("--sheet"):
+        try:
+            from . import sheet_match
+        except ImportError:
+            import sheet_match
+        sheet = sheet_match.Sheet(arg("--sheet"), arg("--layout"))
+    recipe = {}
+    if arg("--recipe"):
+        import json
+
+        with open(arg("--recipe")) as fh:
+            recipe = json.load(fh).get("settings", {})
+    global RECIPE
+    RECIPE = recipe
+    run(ob, arm, [s for s in arg("--steps", ",".join(KEPT)).split(",") if s], sheet, recipe)
     bpy.ops.wm.save_as_mainfile(filepath=arg("--out"), compress=False)
 
 

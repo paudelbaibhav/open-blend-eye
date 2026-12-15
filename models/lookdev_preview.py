@@ -129,7 +129,8 @@ def main():
         if nm in bpy.data.objects:
             bpy.data.objects[nm].hide_render = True
     for r in ("Fire_Rig", "Storm_Rig"):
-        bpy.data.objects[r].data.pose_position = "REST"
+        if r in bpy.data.objects:
+            bpy.data.objects[r].data.pose_position = "REST"
     for o in bpy.data.objects:
         if o.type in ("MESH", "CURVES") and o.animation_data:
             o.animation_data_clear()

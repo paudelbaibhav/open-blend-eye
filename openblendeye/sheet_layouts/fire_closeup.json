@@ -158,5 +158,23 @@
    ],
    "render": "wing"
   }
- ]
+ ],
+ "picks": {
+  "horn": [
+   1330,
+   105,
+   5
+  ],
+  "mouth": [
+   1250,
+   240,
+   5
+  ],
+  "tooth": [
+   1222,
+   212,
+   1
+  ]
+ },
+ "picks_about": "Colour picks [x, y, radius] on the sheet for the head steps (addons/obe_dragon_skin/sheet_match.py): horn on the mouth-open view's horn, mouth inside its throat, tooth on its biggest upper fang."
 }
