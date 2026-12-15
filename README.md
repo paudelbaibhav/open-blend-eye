@@ -477,3 +477,18 @@ python models/polish.py --render-only polish/dragon_fight_polished.blend --out p
 ```
 
 **Result:** the biggest jolts drop by up to 85% (storm dragon's first impact 193 -> 28 cm, flurry 455 -> 148, launch 394 -> 86; fire dragon's strike 100 -> 38), the two skins never cross (before: 3,062 crossing pairs), nothing goes through the rock, all seven blows land within 5 cm and the feet stay 0.6 to 1.2 cm above the rock. Numbers in [polish_checks.txt](examples/dragon_fight/polish_checks.txt) and [polish_jolts.json](examples/dragon_fight/polish_jolts.json), what is still rough in step 26 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), lessons 69 to 80 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).
+
+## Look dev: skin, horns, eyes and fur (first add-on of the bundle)
+
+![Fire dragon: close-up sheet above, our look below](examples/lookdev/compare_fire.jpg)
+
+![Storm dragon: close-up sheet above, our look below](examples/lookdev/compare_storm.jpg)
+
+The two dragons now have their skin. The tools are Blender's own where they fit (3D Print Toolbox for the mesh cleanup, Minimum Stretch for the paint atlas, the Essentials hair node groups for the fur, the compositor's Glare for the glow) and our own add-on, [addons/obe_dragon_skin](addons/obe_dragon_skin/README.md), where nothing did: a UV laid out by the rig so scales keep one size and point down the body, node groups for scales with glowing cracks, belly plates and eyes, presets for both dragons, fur strands that ride the rig, and a bake to images for a weak GPU. It installs in Blender 4.2+ as an extension (Object > OBE Dragon Skin).
+
+```
+OBE_PRINT3D_PATH=/path/to/blender-addons python models/lookdev.py --blend dragon_fight_polished.blend --out lookdev
+python models/lookdev_preview.py --blend lookdev/dragon_fight_lookdev.blend --sheets SHEETS_DIR --out lookdev/preview --turntable 36 --fight-frame 293
+```
+
+The scene diff against the polished fight lists only the new fur, the cleaned fire dragon mesh and the materials: the motion is untouched. What is still rough is in step 27 of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), lessons 81 to 88 in [docs/DRAGON_LESSONS.md](docs/DRAGON_LESSONS.md).

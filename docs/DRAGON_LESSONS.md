@@ -358,3 +358,32 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     already gliding in, but its first key eased out like a start, so the body crept 16 cm on the
     first frame and then jumped to 48 cm a frame. Put the first frame on the line of the next two
     and the shot opens at full speed.
+81. **Let the rig lay out the scales.** A general unwrap cuts a creature into pieces of different
+    sizes turned every which way, and scales follow the pieces. A UV made from the bone chains (u
+    along the chain in metres, v round the body as angle times a smoothed radius) keeps every scale
+    the same size and pointing down the body, with the seam hidden under the belly. Use a smoothed
+    radius per point, not per face: a per-face radius broke the UV into 52,000 islands.
+82. **Smooth the length coordinate a long way.** Where the neck bends sharply into the head, all
+    the skin on the outside of the bend projects onto the joint and gets one u, so the scales there
+    stretch into stripes. A few smoothing passes don't reach far enough; 200 passes (a sparse matrix
+    makes them take a second) spread the joint out. It still shows a little behind the skull.
+83. **Minimum Stretch only solves islands that open flat.** On the dragons' long islands with
+    slits and loops of seam it gave up on 93% of the faces and left them flat; conformal (LSCM)
+    then Smart Project catch the rest. Count the flat faces after every unwrap instead of trusting it.
+84. **After edit mode, fetch layers again.** Toggling edit mode rebuilds a mesh's layers; a UV layer
+    kept from before is a dead pointer, and setting it crashed Blender outright (a malloc of
+    4 exabytes), not with a Python error. Look it up by name after every mode switch.
+85. **Hair has to be a hair object.** Curves made by Geometry Nodes on a mesh object render as
+    legacy curves, which draw nothing without a bevel: 64,000 strands, an empty picture. On a Curves
+    (hair) object the same tree renders as hair in Cycles and EEVEE.
+86. **Scatter fur in the rest pose.** Points scattered on the moving mesh shift every frame (face
+    areas change as it bends), so the fur would crawl. Scatter on the rest positions, then carry
+    each root to its spot on the deformed skin and grow it along the flow there.
+87. **Bright studio light turns red into pink.** With a bright gray world and strong suns, AgX
+    pulled the fire dragon's reds to pastel pink and orange, and glow strengths that looked right
+    alone washed everything out. Light the check renders at the level of the sheet, keep the base
+    colours' green and blue low (a crimson in linear is about 0.55, 0.03, 0.01) and let the cracks
+    glow in a few places only.
+88. **Prove "look only" with the scene diff.** After a look pass, the diff against the motion file
+    must list only new objects, materials and the cleaned mesh: no keys, bones, cameras or markers.
+    It did, so the motion is untouched by construction, not by hope.

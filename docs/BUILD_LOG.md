@@ -1227,3 +1227,68 @@ the tight coil were not changed; the skins still cross themselves on the wing do
 `/mnt/project-files/open-blend-eye/dragon_fight/` (fight_full_polished.mp4, fight_polish_compare.mp4
 with before and after side by side, dragon_fight_polished.blend, polish_contact.png,
 polish_checks.txt, polish_jolts.json, polish_shot_check.txt, polish_motion_report.txt).
+
+## Step 27: look dev of both dragons (skin, horns, eyes, belly, fur)
+
+**Goal:** the first stage after motion: give the two gray dragons their skin from the close-up
+sheets (`dragon_fire/closeup/fire_closeup_sheet.png`, `dragon_storm/closeup/storm_closeup_sheet.png`)
+without touching the motion. Fire dragon: red scales with glowing orange cracks, orange belly, brown
+horns. Storm dragon: blue scales, white-gray belly, gold antlers, white fur. Following the add-on
+rule, at each step we looked for an existing tool first, used it where it fit, and made our own where
+none did; what we made is the first add-on of the bundle, `addons/obe_dragon_skin`. No lighting,
+effects or final render: those are later stages.
+
+**What we did, step by step:**
+
+1. **Fire dragon cleanup** with Blender's own 3D Print Toolbox (found, used as is): Check Solid saw
+   the same faults as our eye (1 edge with three faces, 30 flipped edges); Clean Non-manifold merged
+   214 doubled points, dropped 35 loose points and the inside face, and fixed the flipped edges. After:
+   0 and 0 in the toolbox, 0 errors in our model health check (226,441 -> 225,940 points). The
+   toolbox leaves the mesh in edit mode, and attributes are only written back in object mode, so
+   `cleanup.py` switches back before saving.
+2. **UVs.** No add-on gave scales that keep one size and point down the body, so we made the
+   **spine UV** (`spine_uv.py`): u runs along the bone chains from nose to tail, v round the body,
+   both in metres; legs, wings and whiskers get their own chains; the seam runs under the belly
+   plates. Then a normal packed **paint atlas** ("UVMap") cut along the same seams with Blender's
+   built-in Minimum Stretch unwrap (found, used); where Minimum Stretch can't solve an island it falls
+   back to conformal, then Smart Project. Mio3 UV was not needed.
+3. **Our node groups** (`skin_nodes.py`): `OBE Dragon Scales` (Voronoi scales that lift toward the
+   tail, dark gaps, cracks that glow where a noise lets them, thin veins), `OBE Belly Plates`
+   (overlapping plates, straight or chevron) and `OBE Creature Eye` (iris, slit pupil, dark rim:
+   our meshes have no eyeballs, so the eye is a shader mask under the brow). `materials.py` holds the
+   FIRE and STORM presets and the horn, antler, membrane, whisker and fur materials; masks for horn
+   and spike tips, claws and eyes are attributes on the mesh, so they ride the rig.
+4. **Fur** (`fur.py`): strands on their own hair object, made by Geometry Nodes from the storm
+   dragon's moving mesh: roots scattered in the rest pose (so they never jump as the body bends),
+   carried to where the skin is on each frame, grown along the body's flow, then shaped by Blender's
+   own Essentials hair groups (Hair Curves Noise, Clump, Frizz: found, used). 115,856 strands.
+5. **Glow** (`glow.py`): a compositor Bloom (Glare node), because EEVEE in Blender 4.2+ has no bloom.
+6. **Bake** (`bake.py`): the fire dragon's colour and glow baked to 2K images on the atlas in about
+   20 s each on the CPU, for a weak GPU or a game engine. The procedural skin stays the source.
+
+`models/lookdev.py` runs it all on `dragon_fight_polished.blend` and saves
+`dragon_fight_lookdev.blend` (about 18 minutes on 4 CPU cores; 15 of them are the storm dragon's atlas).
+`models/lookdev_preview.py` renders the sheets' views beside the sheets, a turntable of each dragon
+and one fight frame with the glow on.
+
+**Checks with the eye:** model health after: fire dragon 0 errors (a warning for 2 tiny separate
+pieces), storm dragon 0 errors (310 doubled points, as before; we didn't clean it). Scene diff
+against the polished file: 4 differences only, the new fur object, the fire dragon's cleaned mesh
+(0.0% of its surface moved more than 2 mm) and the two dragons' materials. No key, bone, camera or
+marker changed, so the motion is exactly as it was.
+`tests/test_dragon_skin.py` builds the add-on on a 2 m rigged tube with known answers: u grows
+1.00 m per metre along the body, v wraps 1.88 m round (2πr = 1.88), the back reads as back and the
+belly as belly, and all three node groups and both presets build. It passes.
+
+**Weak:** a swirl of scales at the nose tip and where the legs meet the body (the spine UV's poles);
+stretched scales behind the fire dragon's skull and up its neck, where the neck bends sharply into
+the head; the fire scales are rounded Voronoi cells, not the sheet's pointed overlapping scales;
+the storm dragon's fur locks are faceted meshes under the strands, and in close-ups the strands
+bristle out at the lock tips; Minimum Stretch solved only about 7% of the fire dragon's faces (the
+rest are conformal), so the atlas is in many pieces with some long thin ones, fine for baking but
+not yet for hand painting; no teeth, tongue or mouth inside; the eyes are flat masks.
+Lessons 81 to 88 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Images:** `examples/lookdev/` (compare_fire.jpg, compare_storm.jpg) and
+`/mnt/project-files/open-blend-eye/lookdev/` (dragon_fight_lookdev.blend, the preview stills,
+turntable_fire.mp4, turntable_storm.mp4, the fight frame, the baked maps, the check reports).
