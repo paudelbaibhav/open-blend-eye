@@ -107,5 +107,37 @@ def unregister():
         bpy.app.timers.unregister(_tick)
 
 
+def serve_here():
+    """Background Blender (no window, no timers): serve one client at a time on this thread.
+    Used on a machine with no screen; sculpt strokes need a window, the other tools work."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s.bind((HOST, PORT))
+    s.listen(4)
+    print("OBE Hand (background) listening on %s:%d" % (HOST, PORT), flush=True)
+    while True:
+        conn, _ = s.accept()
+        f = conn.makefile("rwb")
+        try:
+            for line in f:
+                try:
+                    req = json.loads(line)
+                    reply = {"status": "ok", "result": tools.call(req.get("type"), req.get("params"))}
+                except Exception as e:
+                    reply = {"status": "error", "message": "%s: %s" % (type(e).__name__, e),
+                             "trace": traceback.format_exc(limit=4)}
+                f.write((json.dumps(reply, default=str) + "\n").encode())
+                f.flush()
+        except (ConnectionError, OSError):
+            pass
+        finally:
+            conn.close()
+
+
 if __name__ == "__main__":
-    register()
+    import bpy
+
+    if bpy.app.background:
+        serve_here()
+    else:
+        register()

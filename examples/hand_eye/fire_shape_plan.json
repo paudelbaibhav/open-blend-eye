@@ -1,0 +1,481 @@
+{
+ "about": "fire dragon head shape moves (soft selection), made by models/hand_plans/fire_head_shape.py",
+ "object": "Fire_Dragon",
+ "armature": "Fire_Rig",
+ "head_length": 1.0031,
+ "side_axis": 0,
+ "steps": [
+  {
+   "name": "snout slope small",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.00586,
+       -1.65139,
+       32.76106
+      ],
+      "radius": 0.3511,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.0,
+       -0.0,
+       -0.03009
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "snout slope medium",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.00586,
+       -1.65139,
+       32.76106
+      ],
+      "radius": 0.3511,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.0,
+       -0.0,
+       -0.06019
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "snout slope big",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.00586,
+       -1.65139,
+       32.76106
+      ],
+      "radius": 0.3511,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.0,
+       -0.0,
+       -0.10031
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "nose hook small",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.0031,
+       -1.76925,
+       32.67822
+      ],
+      "radius": 0.1505,
+      "falloff": "SMOOTH",
+      "move": [
+       0.0,
+       -0.01003,
+       -0.02508
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "nose hook big",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.0031,
+       -1.76925,
+       32.67822
+      ],
+      "radius": 0.1505,
+      "falloff": "SMOOTH",
+      "move": [
+       0.0,
+       -0.01003,
+       -0.05016
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "snout narrow small",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       2e-05,
+       -1.61085,
+       32.66638
+      ],
+      "radius": 0.3511,
+      "falloff": "SMOOTH",
+      "scale": [
+       0.88,
+       1.0,
+       1.0
+      ],
+      "pivot": [
+       2e-05,
+       -1.61085,
+       32.66638
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "snout narrow big",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       2e-05,
+       -1.61085,
+       32.66638
+      ],
+      "radius": 0.3511,
+      "falloff": "SMOOTH",
+      "scale": [
+       0.78,
+       1.0,
+       1.0
+      ],
+      "pivot": [
+       2e-05,
+       -1.61085,
+       32.66638
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "brow overhang small",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.22766,
+       -1.29747,
+       32.97549
+      ],
+      "radius": 0.1204,
+      "falloff": "SMOOTH",
+      "move": [
+       0.01505,
+       -0.01806,
+       -0.01505
+      ]
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       -0.22766,
+       -1.29747,
+       32.97549
+      ],
+      "radius": 0.1204,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.01505,
+       -0.01806,
+       -0.01505
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "brow overhang big",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.22766,
+       -1.29747,
+       32.97549
+      ],
+      "radius": 0.1204,
+      "falloff": "SMOOTH",
+      "move": [
+       0.03009,
+       -0.03611,
+       -0.03009
+      ]
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       -0.22766,
+       -1.29747,
+       32.97549
+      ],
+      "radius": 0.1204,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.03009,
+       -0.03611,
+       -0.03009
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "cheek flare small",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.25882,
+       -1.19391,
+       32.65814
+      ],
+      "radius": 0.1806,
+      "falloff": "SMOOTH",
+      "move": [
+       0.03009,
+       0.0,
+       -0.0
+      ]
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       -0.25844,
+       -1.19405,
+       32.65815
+      ],
+      "radius": 0.1806,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.03009,
+       -0.0,
+       0.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "cheek flare big",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       0.25882,
+       -1.19391,
+       32.65814
+      ],
+      "radius": 0.1806,
+      "falloff": "SMOOTH",
+      "move": [
+       0.06019,
+       0.0,
+       -0.0
+      ]
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       -0.25844,
+       -1.19405,
+       32.65815
+      ],
+      "radius": 0.1806,
+      "falloff": "SMOOTH",
+      "move": [
+       -0.06019,
+       -0.0,
+       0.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "jaw slim small",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       -0.006,
+       -1.40734,
+       32.34481
+      ],
+      "radius": 0.3009,
+      "falloff": "SMOOTH",
+      "move": [
+       0.0,
+       0.0,
+       0.02508
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "jaw slim big",
+   "calls": [
+    {
+     "type": "rest_pose",
+     "params": {
+      "armature": "Fire_Rig",
+      "rest": true
+     }
+    },
+    {
+     "type": "soft_move",
+     "params": {
+      "object": "Fire_Dragon",
+      "at": [
+       -0.006,
+       -1.40734,
+       32.34481
+      ],
+      "radius": 0.3009,
+      "falloff": "SMOOTH",
+      "move": [
+       0.0,
+       0.0,
+       0.05016
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
