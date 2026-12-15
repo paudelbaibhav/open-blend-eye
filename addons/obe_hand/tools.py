@@ -240,7 +240,7 @@ def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", inver
         side = view3d_utils.location_3d_to_region_2d(reg, rv3d, P + rv3d.view_rotation @ Vector((radius, 0, 0)))
         px = max(2.0, (side - xy).length) if side is not None else 20.0
         stroke.append({"name": "", "location": tuple(P), "mouse": (xy.x, xy.y),
-                       "mouse_event": (xy.x, xy.y), "pen_flip": bool(invert), "is_start": i == 0,
+                       "mouse_event": (xy.x, xy.y), "is_start": i == 0,
                        "pressure": float(pressure), "size": px, "time": float(i), "x_tilt": 0.0,
                        "y_tilt": 0.0})
     if not stroke:
@@ -249,7 +249,8 @@ def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", inver
     ups.size = int(stroke[0]["size"])
     ups.use_unified_strength = False
     with override(need_view=True, active_object=ob, object=ob):
-        bpy.ops.sculpt.brush_stroke(stroke=stroke, mode="INVERT" if invert else "NORMAL")
+        bpy.ops.sculpt.brush_stroke(stroke=stroke, mode="INVERT" if invert else "NORMAL",
+                                    override_location=True)
     return {"dabs": len(stroke), "brush": b.name, "radius_px": round(stroke[0]["size"], 1)}
 
 
