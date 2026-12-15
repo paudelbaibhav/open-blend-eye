@@ -24,6 +24,9 @@ VIEWS = {  # camera direction from the target, distance, lens
     "34": (Vector((0.62, -0.78, 0.06)), 7.4, 85),
     "front": (Vector((0, -1, 0.05)), 7.4, 85),
     "roar": (Vector((1, 0, 0.02)), 7.4, 85),
+    # step 33 close-ups for judging detail: the eye from the 3/4 front, the open mouth from the 3/4
+    "eye": (Vector((0.85, -0.5, 0.12)), 2.0, 85, Vector((0.18, -1.18, 32.89))),
+    "mouth": (Vector((0.55, -0.8, 0.25)), 4.2, 85, Vector((0.0, -1.35, 32.42))),
 }
 
 
@@ -79,46 +82,99 @@ def principled(name, rgb, rough=0.5, attr=None, cavity=True, emit=0.0):
     return mat
 
 
+def skin_material():
+    """Step 33: skin paint from per-vertex attributes: 'paint' is the colour, 'glow' lights the hot
+    seams between some scales (the sheet's orange cracks), crevices darkened by pointiness."""
+    mat = principled("Skin", (1, 1, 1), 0.42, attr="paint")
+    nt = mat.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    g = nt.nodes.new("ShaderNodeAttribute")
+    g.attribute_name = "glow"
+    nt.links.new(g.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 2.5
+    return mat
+
+
+def _attr(me, name, default):
+    a = me.attributes.get(name)
+    out = np.full(len(me.vertices), default, float)
+    if a is not None and a.domain == "POINT":
+        a.data.foreach_get("value", out)
+    return out
+
+
 def paint_new():
-    """Colour by part, from the sheet: red scales, orange belly and lips, brown horns, ivory teeth, amber eyes."""
+    """Colour by part, from the sheet: red scales, orange belly and lips, brown horns, ivory teeth, amber eyes.
+    Step 33: every scale gets its own shade, seams go dark (a few glow orange), the mouth inside is
+    pink-red with a dark throat, the belly band is as wide as the sheet's."""
     red, orange = np.array((0.55, 0.03, 0.012)), np.array((0.85, 0.34, 0.04))
-    skin = principled("Skin", (1, 1, 1), 0.45, attr="paint")
+    crimson, bright = np.array((0.26, 0.014, 0.008)), np.array((0.62, 0.05, 0.015))
+    mouth, throat, gum = np.array((0.66, 0.16, 0.13)), np.array((0.12, 0.02, 0.02)), np.array((0.62, 0.20, 0.16))
+    skin = skin_material()
     for o in bpy.data.objects:
         if o.type != "MESH" or not o.data.vertices:
             continue
         n = o.name
+        me = o.data
         if n.startswith(("Head_Skull", "Head_Jaw")) and not n.endswith("_Base"):
-            me = o.data
+            mw = np.array(o.matrix_world)
             co = np.empty(len(me.vertices) * 3)
             me.vertices.foreach_get("co", co)
-            co = co.reshape(-1, 3) @ np.array(o.matrix_world)[:3, :3].T + np.array(o.matrix_world)[:3, 3]
+            co = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+            nr = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("normal", nr)
+            nr = nr.reshape(-1, 3) @ mw[:3, :3].T
             x = (co[:, 1] - Y0) / S + NX
             y = NY - (co[:, 2] - Z0) / S
             lat = np.abs(co[:, 0]) / S
+            cell = _attr(me, "scale_cell", 0.5)
+            edge = _attr(me, "scale_edge", 0.0)
+            # one shade per scale, between crimson and bright red, lighter in the middle of the plate
+            base = crimson[None] * (1 - cell[:, None]) + bright[None] * cell[:, None]
+            base = base * (1.0 + 0.12 * (1 - edge))[:, None]
             if n.startswith("Head_Jaw"):
-                t = np.clip((y - 262) / 8.0, 0, 1)  # lower lip and chin underside orange
+                t = np.clip((y - 262) / 8.0, 0, 1)
+                ltop = np.interp(x, [31, 45, 75, 115, 152, 160], [264, 261, 255, 248, 246, 247])
+                inside = (nr[:, 2] > 0.45) & (y < ltop + 6) & (lat < 30)  # top of the jaw: inside the mouth
             else:
-                belly = np.clip((40 - lat) / 12.0, 0, 1) * np.clip((y - 262) / 12.0, 0, 1) * (x < 205)
+                belly = np.clip((46 - lat) / 10.0, 0, 1) * np.clip((y - 256) / 12.0, 0, 1) * (x < 205)
                 lip = np.clip((y - 246) / 6.0, 0, 1) * (x < 150) * np.clip((lat - 6) / 6, 0, 1)
                 t = np.maximum(belly, lip)
-            c = red[None] * (1 - t[:, None]) + orange[None] * t[:, None]
-            a = me.color_attributes.new("paint", "FLOAT_COLOR", "POINT")
-            a.data.foreach_set("color", np.hstack([c, np.ones((len(c), 1))]).ravel())
+                bot = np.interp(x, [16, 60, 110, 150, 210], [250, 256, 245, 246, 258])
+                inside = (nr[:, 2] < -0.55) & (y > bot - 10) & (x > 26) & (x < 165) & (lat < 40)
+            c = base * (1 - t[:, None]) + orange[None] * t[:, None]
+            # seams dark, and every fourth or so seam glows orange like the sheet's hot cracks
+            hot = (cell > 0.93) & (t < 0.5)
+            c = c * (1 - 0.5 * edge[:, None] * (~hot)[:, None])
+            glow = np.zeros_like(c)
+            glow[hot] = np.array((1.0, 0.32, 0.02))[None] * (edge[hot] ** 2)[:, None] * 0.35
+            mt = np.clip((x - 50) / 110.0, 0, 1)[:, None]
+            mcol = mouth[None] * (1 - mt) + throat[None] * mt
+            c[inside] = mcol[inside]
+            glow[inside] = 0
+            for nm, arr in (("paint", c), ("glow", glow)):
+                a = me.color_attributes.get(nm) or me.color_attributes.new(nm, "FLOAT_COLOR", "POINT")
+                a.data.foreach_set("color", np.hstack([arr, np.ones((len(arr), 1))]).ravel())
             m = skin
         elif n.startswith("Horn"):
             m = principled("Horn", (0.24, 0.12, 0.05), 0.5)
         elif n.startswith("Head_Spikes"):
-            m = principled("Spike", (0.50, 0.035, 0.012), 0.45)
+            m = principled("Spike", (1, 1, 1), 0.45, attr="paint" if me.color_attributes.get("paint") else None)
         elif n.startswith("Head_Teeth"):
             m = principled("Tooth", (0.80, 0.74, 0.58), 0.35, cavity=False)
+        elif n.startswith("Head_Gums"):
+            m = principled("Gum", tuple(gum), 0.4, cavity=False)
         elif n.startswith("Eye"):
-            m = principled("Eye", (0.95, 0.55, 0.04), 0.2, cavity=False, emit=0.6)
+            if me.color_attributes.get("paint"):
+                m = principled("Eye", (1, 1, 1), 0.15, attr="paint", cavity=False, emit=0.35)
+            else:
+                m = principled("Eye", (0.95, 0.55, 0.04), 0.2, cavity=False, emit=0.6)
         elif n == "Tongue":
-            m = principled("Tongue", (0.45, 0.12, 0.12), 0.4, cavity=False)
+            m = principled("Tongue", (0.62, 0.18, 0.18), 0.35, cavity=False)
         else:
             continue
-        o.data.materials.clear()
-        o.data.materials.append(m)
+        me.materials.clear()
+        me.materials.append(m)
 
 
 def setup(kind, jaw=0.0, colour=False):
@@ -222,13 +278,14 @@ def open_mouth(kind, deg):
 
 
 def render(sc, view, path, size, samples):
-    d, dist, lens = VIEWS[view]
+    d, dist, lens = VIEWS[view][:3]
+    target = VIEWS[view][3] if len(VIEWS[view]) > 3 else TARGET
     cam_d = bpy.data.cameras.new("C")
     cam_d.lens = lens
     cam = bpy.data.objects.new("C", cam_d)
     sc.collection.objects.link(cam)
-    cam.location = TARGET + d.normalized() * dist
-    cam.rotation_euler = (TARGET - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam.location = target + d.normalized() * dist
+    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = cam
     sc.render.resolution_x = sc.render.resolution_y = size
     sc.cycles.samples = samples
@@ -255,7 +312,7 @@ def main():
     else:
         sc = setup(kind, colour=colour)
     for v in only:
-        if v == "roar" and kind == "new":
+        if v in ("roar", "mouth") and kind == "new":
             open_mouth(kind, jaw)
         render(sc, v, os.path.join(out, v + ".png"), size, samples)
 
