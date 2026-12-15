@@ -110,6 +110,22 @@ A flat colour per part (skin with a painted belly mask, horns, spikes, teeth, ey
 darkening from Cycles' pointiness is enough to compare against the sheet. Real look dev comes after
 the form is approved.
 
+## 11. Tune toward the sheet (step 33)
+
+Once the outline is right, tune one part at a time with a close-up camera on that part next to the
+same part on the sheet:
+
+- **If a part does not read, check what covers it first.** Our eyes were hidden by crown plates
+  rooted at a moving outline. Root spike rows on landmarks (start them behind the eye).
+- **Spikes are plates, not blades:** a leaf outline, a diamond section with a ridge, the tip curled
+  back, a few overlapping rows, rim lit and tip dark.
+- **Eyes:** almond ball with lids on its surface, a heavy brow above, and a painted iris with a slit
+  pupil. The pupil and the dark rim are what make an eye read from far away.
+- **Mouth:** tongue in the jaw, gum rolls, hooked teeth with a fang pair, ridged palate, no scales
+  inside the lip line, colour going dark toward the throat. Anything on the jaw rides the hinge.
+- **Scales:** check the stamp's real cell size; make each plate rise toward its back edge so they
+  overlap; give every plate its own shade and keep the seam distance for the paint.
+
 ## Order in one line
 
 trace frame → stations → big masses → blueprint check → remesh and smooth → carve → plates →

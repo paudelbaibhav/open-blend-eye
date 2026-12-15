@@ -509,8 +509,8 @@ def eye_ball(name, c, r, side, coll):
     horiz = np.cross(gaze, up)
     horiz /= np.linalg.norm(horiz)
     h = v @ horiz
-    iris = np.array((0.95, 0.38, 0.02))
-    iris_c = np.array((1.0, 0.72, 0.12))
+    iris = np.array((0.95, 0.22, 0.01))
+    iris_c = np.array((1.0, 0.55, 0.04))  # the sheet's iris is deep orange, yellow only at the pupil
     dark = np.array((0.02, 0.01, 0.005))
     white = np.array((0.35, 0.08, 0.02))
     k = np.clip((cosang - 0.55) / 0.45, 0, 1)

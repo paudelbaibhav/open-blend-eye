@@ -480,3 +480,14 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 121. **Old files hide parts in stills.** Shot markers switch cameras, animated visibility hides
     meshes and object-linked material slots override new ones; clear all three before a still
     render of an animated file.
+122. **When a part does not read, look for what covers it before resizing it.** The eyes were not too
+    small: a row of crown plates grew out of the socket. A close-up camera on the part finds this in
+    one render.
+123. **Root rows of spikes on landmarks, not on an outline that moves.** A row placed at "the skull's
+    top line plus an offset" slides down wherever the outline drops (over the eye).
+124. **Check a stamp's real size, not its formula.** The plate stamp made cells a third of the
+    intended size because its seed density ignored the vertex spacing; measure the cells it made.
+125. **Overlap is what makes scales read.** Grooves alone look like cracked tiles; a plate that rises
+    toward its back edge (a shingle) reads as a scale.
+126. **Parts on the jaw go on the hinge.** Spikes along the jaw line are separate from the skull's and
+    hang on the same hinge as the jaw, or they float when the mouth opens.

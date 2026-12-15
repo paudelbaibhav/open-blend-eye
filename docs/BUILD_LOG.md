@@ -1650,3 +1650,64 @@ python models/clay_views.py --blend old.blend --kind old --only side --out views
 head in colour and clay, new head in colour and clay; side, 3/4, front, roar),
 `sheet_head_blueprint.png` (new head's outline over the sheet), `fire_head_sheet.blend` (the new
 head; old files untouched). Lessons 116 to 121 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+## Step 33: the rebuilt fire head tuned toward the sheet
+
+**Why:** after step 32 Baibhav said the new head was close and asked to tune it the rest of the way.
+The four gaps from step 32: flat blade spikes, small eyes that did not read, a flat mouth inside,
+and scale plates that barely showed. One thing at a time, this head only.
+
+**What changed (all in `models/sheet_head.py`, colours in `models/clay_views.py`):**
+
+1. **Crown and frills as chunky plates.** A new `plate_blade` builds every spike as a thick horn
+   plate: a leaf outline (widest a quarter of the way up, long point), a diamond cross section with a
+   ridge, the tip curling back. The crown has overlapping rows (centre, inner side, outer side, short
+   under-plates between) like roof tiles. Each plate is painted crimson with an orange-lit rim near the
+   base and a burnt dark tip. Jaw spikes are now their own object on the jaw hinge (they used to float
+   when the mouth opened).
+2. **Eyes that read.** The real reason the eyes vanished: the crown's outer side row was rooted at the
+   skull's top line, which drops near the eye, so its plates grew right out of the eye socket and
+   covered it (this was true of the old head too). That row now starts behind the eye. The eye is
+   bigger (radius 7.5 to 9 sheet px), almond shaped, with a heavy upper lid and a thin lower lid on its
+   surface, a heavier brow strip and brow overhang, and per-vertex colour: deep orange iris, yellow
+   at the centre, black slit pupil, dark rim, a little glow.
+3. **Mouth inside.** A long flat tongue lying in the jaw (was a squashed ball), gum rolls along both
+   jaws, longer teeth that hook back with a fang pair up and down, ridges across the roof of the mouth,
+   no scale plates inside the lip line, and paint that goes pink-red inside and dark toward the throat.
+4. **Scales that show.** The plate stamp was making cells a third of the intended size (one seed per
+   vertex area was multiplied by 6), so it read as noise. Now one seed per plate, plates 6 to 18 sheet
+   px (snout to neck), seams measured to the true cell edge, plates deeper (1.1 to 1.7 px) and
+   shingled: each plate rises toward its back edge so they overlap. Each vertex keeps its plate's id
+   and seam distance (`scale_cell`, `scale_edge`), and the skin paint gives every plate its own shade
+   of red, darkens the seams, and makes a few seams glow orange like the sheet's hot cracks. The belly
+   band is wider, as on the sheet.
+
+**Add-on search (his rule):** looked for ready Blender add-ons for creature scales, spikes, teeth and
+eyes. The ones that fit (Scales And Spikes, Procedural Teeth on Superhive) are paid, so nothing was
+bought or installed; the plate, eye and shingle builders above are our own and are candidates for the
+OBE Dragon Skin bundle later.
+
+**Machines:** cloud CPU for the build passes and the colour renders (3 views at a time); the Acer
+built the same head from the pushed script with its own Blender 5.3.1 and rendered the four clay
+views (the form check in the comparison picture's last column).
+
+**Result (my look):** eyes now read in every view, the crown and frills read as layered plates, the
+scales show on the skull and neck, and the open mouth has a tongue, gums and fangs.
+**Still off:** the scales read more like cracked tiles than the sheet's rounded overlapping scales;
+the crown is lower and narrower than the sheet's tall fan, and its spikes have no brown tips; the
+skin is browner and flatter than the sheet's bright red with orange highlights; the eye is smaller
+and yellower than the sheet's big orange eye; the roar opens less wide than the sheet (rendered at 58
+degrees here) and the lower jaw is narrow; the snout lacks the sheet's hooked nose and orange lip frill.
+
+**Run it:**
+
+```
+python models/sheet_head.py --out head.blend
+python models/clay_views.py --blend head.blend --out colour/ --colour --only side,34,front,eye
+python models/clay_views.py --blend head.blend --out colour/ --colour --only roar,mouth --jaw 58
+```
+
+**Images:** `/mnt/project-files/open-blend-eye/sheet_head/`: `tune_compare.png` (sheet, previous
+rebuild, tuned colour, tuned clay; side, 3/4, front, roar), `tune_closeups.png` (eye and open mouth
+against the sheet), `fire_head_tuned.blend` (the tuned head; `fire_head_sheet.blend` kept as it was).
+Lessons 122 to 126 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
