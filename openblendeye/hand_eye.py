@@ -11,7 +11,7 @@ A move is kept only if the score rises by more than --min-gain (render noise is 
 otherwise the hand goes back to the last kept state. Every move, its score and its picture are
 logged, so a move that works can become a reusable tool and one that fails becomes a lesson.
 
-    python -m openblendeye.hand_eye --plan plan.json --work out/hand_eye [--min-gain 0.3]
+    python -m openblendeye.hand_eye --plan plan.json --work out/hand_eye [--min-gain 0.3] [--open start.blend]
         [--score "bash models/head_score.sh"]
 
 plan.json
@@ -56,6 +56,9 @@ def main():
     view = arg("--view")  # optional frame call params as json, used for every viewport picture
     os.makedirs(work, exist_ok=True)
     h = Hand()
+    if arg("--open"):  # start from this file (the hand's Blender keeps its window and view)
+        h.run(code="import bpy\nbpy.ops.wm.open_mainfile(filepath=%r, load_ui=False)\nresult = 1"
+              % os.path.abspath(arg("--open")))
     log = {"plan": arg("--plan"), "min_gain": gain, "steps": []}
 
     def look(tag):
