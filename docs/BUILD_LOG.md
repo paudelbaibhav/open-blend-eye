@@ -1511,3 +1511,91 @@ python -m openblendeye.hand_eye --plan plan.json --work run --open start.blend -
 **Images:** `/mnt/project-files/open-blend-eye/hand_eye/`: `hand_eye_compare.png` (sheet, before, after, scores),
 `clay_side.png` and `clay_3q.png` (form only, before | after), `fire_head_hand.blend` (the improved head). Lessons 101 to 106 in
 [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+## Step 31: the form eye (shape, not colour) and the fire head fixed by it
+
+**Why:** step 30 showed the look-alike eye reads colour and framing first: eight sculpt strokes moved
+it by nothing. Baibhav pointed at four mistakes you can see by comparing the head with its sheet:
+
+1. the snout is long, flat and blunt (sheet: a short deep wedge with a hooked tip);
+2. no brow ridge and the eyes bulge (sheet: a heavy brow, the eye set in under it);
+3. the horns lie flat and the spikes are a messy cluster (sheet: horns up and back, spikes fan back);
+4. the teeth hang outside like tusks and the jaw barely drops (sheet: teeth inside, the jaw opens wide).
+
+**The form eye** (`openblendeye/form_eye.py`, pictures by `models/form_views.py`). No AI models. Clay
+renders of the head (side, 3/4, front, roar) plus a skull-only and a teeth-only pass, and 3D
+landmarks on the mesh (snout tip, nose, chin, eyes, brow ridge, horn root and tip, jaw corner)
+projected into each picture. Against hand-marked landmarks and traced outlines on the sheet it
+measures, per view: landmark fit after lining both up (Procrustes), outline overlap and distance,
+the skull outline alone, the side profile, ratios (snout length and depth, how far the brow drops
+over the eye), the horn angle, the jaw angle in the roar, and how far teeth hang outside the lip.
+FORM = 0.6 view fit + 0.15 crest + 0.25 the measured extras, 0 to 100. All 12 pictures and the score
+take about 5 seconds on my cloud machine (Cycles, 4 samples, 512 px; the coordinator's Workbench grey
+preview idea was tried, but Workbench needs a GPU and stops on my cloud machine, so it stays an option,
+`--engine workbench`, for the Acer).
+
+**Checked before trusting it:** a snout made longer (wrong way) scored below the start; the jaw opened
+28, 45, 60 and 75 degrees scored 52.8, 54.5, 53.8, 51.7, so it peaks near the sheet's own gape and
+falls off past it.
+
+**The loop** (`openblendeye/form_loop.py`, `models/apply_calls.py`, plan `models/hand_plans/fire_head_fix.py`):
+for each stage the plan offers a few amounts of one artist's move, done with the hand's tools
+(soft-selection grab, scale and rotate, our Dragon Skin add-on steps); four candidates are built and
+scored side by side; the best is kept only if it gains and my own look at the clay agrees.
+
+**Each step, scored by both eyes** (form eye at the final settings; old look-alike eye = DreamSim on
+the colour pictures, run on the Acer, which has torch; it gives the same 43.8 as step 30 on the start):
+
+| Step | Move | Form eye | Old eye | Kept |
+|---|---|---|---|---|
+| start | step 30's hand head | 46.5 | 43.8 | |
+| 1 | snout deepened from the lip line (scale 1.5 up) | 55.0 | 44.0 | yes |
+| 2 | snout shorter (0.85), nose bump, eyes set in | 55.5 | 45.4 | yes |
+| 3 | brow shelf over each eye | 58.8 | 44.1 | yes (my look; 1.1 scored a little higher but was lumpy) |
+| 4 | horns turned up and back 20 degrees | 59.6 | 43.3 | yes |
+| 5 | crown spikes in neat rows (new `step_frills`) | 59.5 | 40.9 | **no** (see below) |
+| 6 | teeth inside, no teeth on the nose pad | 59.2 | 39.7 | replaced by 9 |
+| 7 | snout front tapered to a wedge (0.65) | 59.5 | 39.8 | yes, small |
+| 8 | the old crown copied back (`models/swap_piece.py`) | 59.6 | 42.9 | yes |
+| 9 | teeth again: length 1.25, short fangs, inside the lip | **59.7** | **43.1** | yes, final |
+
+The roar view is now a real roar: head raised 20 degrees and the jaw opened 45 by the rig's Jaw bone
+(`lookdev_preview.py --lift --jaw`, also used by the form eye). Measured against the sheet: snout depth
+0.15 to 0.59 (sheet 0.61), roar jaw 60 to 75 degrees (sheet 78), roar horn angle 20 to 29 (sheet 29),
+teeth hanging out 0.12 to 0.04 (the sheet's small teeth show a little, 0.10).
+
+**What the two eyes say:** the form eye went 46.5 to 59.7 (the step 29 head is 50.7). The old colour
+eye stayed flat, 43.8 to 43.1. Running it on every in-between head showed why: it liked the snout
+(up to 45.4), shrugged at the brow and horns, and clearly disliked the thin crown rows (40.9), which
+the form eye saw no gain in either. So the rows were dropped and the old chunkier crown came back; the
+`step_frills` step stays in the add-on as an option. With the rows gone the colour eye is back to the
+start, not above it, so the shape fixes cost nothing in colour likeness but did not raise it.
+
+**Honest limits:** the brow is only halfway (the brow drop ratio went 0.33 to 0.29, the sheet is
+0.13); the front view's outline is still far off (the sheet's front is a mane, ours is wings and
+spikes); horns in the side view now lean a little more than the sheet (41 against 37). The form eye
+was neutral on teeth and crown, so those choices are mine, checked by the colour eye.
+
+**Fixes made on the way:** the hand's `soft_move` rotate used the view orientation, which in
+background Blender turned about the wrong axis and broke horn symmetry; it now rotates about the 3D
+cursor set to the axis. Teeth: the upper lip line climbed the nose pad and put teeth there (the
+"tusks" from the front); the rim now stops below it, lower teeth sit inside the upper rim's width,
+and fang length is an option.
+
+**Machines:** cloud CPU for the clay renders, the form eye and the loop (4 jobs in parallel); Acer CPU
+for the DreamSim checks (pairs folders in `examples/fire_head/pairs/` sent by git); the Acer GPU was not
+needed. Nothing new installed.
+
+**Run it:**
+
+```
+python models/form_views.py --blend head.blend --out views/        # clay pictures and landmarks
+python -m openblendeye.form_eye views/ --json form.json --overlay ov.png
+python -m openblendeye.form_loop --start head.blend --work run --stages snout_depth,snout_len,nose_hook,brow,eyes_deep,horns,wedge,teeth
+```
+
+**Images:** `/mnt/project-files/open-blend-eye/form_eye/`: `form_eye_compare.png` (sheet, before and
+after in colour and clay, both scores), `form_eye_overlay_before.png` and `_after.png` (the form eye's
+own picture: sheet outline and landmarks over ours), `fire_head_form.blend` (the improved head),
+`fire_head_form_frillrows.blend` (the same with the crown rows, kept for comparison). Lessons 109 to
+115 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).

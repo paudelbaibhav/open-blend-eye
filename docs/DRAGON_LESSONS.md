@@ -450,3 +450,19 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     of the skin on purpose.
 108. **The eye can reward a fault.** The head with poking tooth roots scored 44.3; the clean one
     43.8. Look at a clay picture before trusting a gain, and report the clean number.
+109. **Judge form with a form eye.** A colour eye can't see a snout get deeper; clay pictures, the
+    outline, landmarks and a few ratios can. Big shape fixes that moved the colour eye by a point
+    moved the form eye by eight.
+110. **Prove an eye on a change you know before trusting it.** Opening the jaw past the sheet's gape
+    made the form score fall again; a wrong-way snout scored lower. Only then did the loop use it.
+111. **Two eyes beat one.** Scoring every in-between head with both eyes found the one step that the
+    form eye was blind to and the colour eye hated (thin crown rows). Run both on each step, not only
+    on the start and the end.
+112. **Neat is not the same as like the sheet.** The rows were tidier, but the sheet's spikes are
+    big chunky plates; the old crown, messier, looked and scored closer.
+113. **Rotate about an axis you set, never the view.** In background Blender the view orientation is
+    not the camera's; set the 3D cursor to the axis and rotate in cursor space.
+114. **Know where the lip runs before placing teeth.** The upper lip line climbed the front of the
+    nose pad, so teeth grew there and read as tusks. Cut the rim where it turns upward.
+115. **Pose the view like the sheet.** The roar view had the jaw half open and the head level; raising
+    the head and opening the jaw like the sheet fixed the horn and jaw angles without touching the mesh.
