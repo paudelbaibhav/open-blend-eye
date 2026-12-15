@@ -254,15 +254,25 @@ def sculpt(object, points, radius, strength=0.5, brush=None, symmetry="X", inver
     return {"dabs": len(stroke), "brush": b.name, "radius_px": round(stroke[0]["size"], 1)}
 
 
-def shot(path, size=None):
-    """Picture of the viewport as the artist sees it (solid/material shading, overlays off)."""
+def shot(path, size=900):
+    """Picture of the viewport as the artist sees it: Blender's viewport render of the 3D view
+    (solid shading with cavity, no overlays or popups), square, size pixels."""
     win, area, reg, sp = _need_view()
+    sc = bpy.context.scene
+    r = sc.render
+    old = (r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath, r.film_transparent)
     ov = sp.overlay.show_overlays
+    r.resolution_x = r.resolution_y = int(size)
+    r.resolution_percentage = 100
+    r.film_transparent = False
     sp.overlay.show_overlays = False
     try:
         with override(need_view=True):
-            bpy.ops.screen.screenshot_area(filepath=path)
+            bpy.ops.render.opengl(view_context=True)
+        img = bpy.data.images["Render Result"]
+        img.save_render(filepath=path)
     finally:
+        r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath, r.film_transparent = old
         sp.overlay.show_overlays = ov
     return {"path": path}
 
