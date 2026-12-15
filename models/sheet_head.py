@@ -116,7 +116,7 @@ for (x, y, lat, d, ln) in [  # brow, cheek frills, jaw
     (132, 257, 40, (0.85, 0.6, 0.6), 48), (112, 263, 34, (0.8, 0.7, 0.45), 28),
     (88, 268, 28, (0.7, 0.8, 0.4), 16),
 ]:
-    SPIKES.append(((x, y, lat), d, ln, ln * 0.5))
+    SPIKES.append(((x, y, lat), d, ln, ln * 0.5, "frill"))
 for (x, y, d, ln) in [(48, 280, (0.25, 1.0, 0.0), 22), (70, 280, (0.35, 1.0, 0.1), 14), (93, 274, (0.4, 1.0, 0.15), 11)]:
     SPIKES.append(((x, y, 0 if x == 48 else 12), d, ln, ln * 0.4))
     if x != 48:
@@ -481,7 +481,8 @@ def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12):
 # 1 = fully the sheet's deep orange). Given as JSON with --knobs.
 KNOBS = {"crown_len": 1.0, "horn_size": 1.0, "horn_radius": 1.0, "horn_spread": 1.0, "neck_scale": 1.0,
          "eye_radius": 1.0, "eye_spacing": 1.0, "plate_size": 1.0, "belly_width": 1.0, "eye_orange": 0.0,
-         "jaw_depth": 1.0, "horn_tilt": 0.0, "mouth_walls": 0.0}
+         "jaw_depth": 1.0, "horn_tilt": 0.0, "mouth_walls": 0.0,
+         "frill_len": 1.0}
 
 
 def apply_knobs(k):
@@ -504,6 +505,7 @@ def apply_knobs(k):
     NECK = [(x, y, d * k["neck_scale"], w * k["neck_scale"]) for x, y, d, w in NECK]
     # crown plates (tagged "plate"): longer and a little broader
     SPIKES = [(b, d, ln * k["crown_len"], wd * k["crown_len"] ** 0.5) + tuple(rest) if rest and rest[0] == "plate"
+              else (b, d, ln * k["frill_len"], wd * k["frill_len"] ** 0.5) + tuple(rest) if rest and rest[0] == "frill"
               else (b, d, ln, wd) + tuple(rest) for (b, d, ln, wd, *rest) in SPIKES]
 
 

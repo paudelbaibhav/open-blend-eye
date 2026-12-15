@@ -48,7 +48,8 @@ FIXES = {
     "eye_radius": ("knobs", "eye_radius", "mul", (0.12, 0.25), +1),
     "eye_spacing": ("knobs", "eye_spacing", "mul", (0.1, 0.2), +1),
     "belly_width": ("knobs", "belly_width", "mul", (0.12, 0.25), +1),
-    "mouth_walls": ("knobs", "mouth_walls", "add", (0.6, 1.0), +1),
+    "mouth_walls": ("knobs", "mouth_walls", "add", (0.25, 0.6), +1),
+    "frill_len": ("knobs", "frill_len", "mul", (0.2, 0.4), +1),
     "jaw_depth": ("knobs", "jaw_depth", "mul", (0.25, 0.5), +1),
     "horn_tilt": ("knobs", "horn_tilt", "add", (8.0, 16.0), -1),
     "roar_deg": ("jaw", None, "add", (6.0, 12.0), +1),
@@ -155,9 +156,9 @@ def main():
     cache = os.path.join(out, "blends")
     os.makedirs(cache, exist_ok=True)
     state = json.load(open(a("--start"))) if a("--start") else json.loads(json.dumps(START))
+    fails = {k: 2 for k in (a("--stuck") or "").split(",") if k}  # problems a run before already gave up on
     cur = evaluate(state, os.path.join(out, "r00_start"), cache)
-    log = {"start": {"form": cur["form"], "gap": cur["gap"], "flags": cur["flags"], "checks": cur["checks"]}, "rounds": []}
-    fails = {}
+    log = {"stuck_before": sorted(fails), "start": {"form": cur["form"], "gap": cur["gap"], "flags": cur["flags"], "checks": cur["checks"]}, "rounds": []}
     print("start FORM %.1f GAP %.1f flags %d" % (cur["form"], cur["gap"], cur["flags"]), flush=True)
     for rnd in range(1, steps + 1):
         todo = sorted([c for c in cur["checks"] if c["flag"] and fails.get(c["check"], 0) < 2 and c["fix"] in FIXES],
@@ -169,7 +170,14 @@ def main():
         direction = -c["sign"] * FIXES[fix][4]
         if c["check"] == "skin colour":  # a colour distance: the words say which way (duller -> more vivid)
             direction = +1 if "duller" in c["says"] else -1
-        tries = [turned(cur["state"], fix, direction, st) for st in FIXES[fix][3]]
+        # a second go at a problem turns the knob twice as far; a try that is the head as it stands
+        # (a knob at its end stop) is dropped
+        grow = 2.0 if fails.get(c["check"]) else 1.0
+        tries = [turned(cur["state"], fix, direction, st * grow) for st in FIXES[fix][3]]
+        tries = [t for t in tries if t != cur["state"]]
+        if not tries:
+            fails[c["check"]] = 2
+            continue
         with ThreadPoolExecutor(2) as ex:
             res = list(ex.map(lambda it: evaluate(it[1], os.path.join(out, "r%02d_%s_%d" % (rnd, fix, it[0])), cache),
                               enumerate(tries)))

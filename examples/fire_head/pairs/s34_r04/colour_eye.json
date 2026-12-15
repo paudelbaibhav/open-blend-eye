@@ -1,0 +1,31 @@
+{
+ "head_front": {
+  "likeness": 40.2,
+  "look": 75.4,
+  "detail": 64.4,
+  "colour": 36.0,
+  "note": "colour: lighter (48 vs 38 lightness), hue off by 15 degrees; surface: flatter than the sheet, most at bottom; shape: misses 43% of the sheet's shape (most at bottom)"
+ },
+ "head_side": {
+  "likeness": 39.4,
+  "look": 72.4,
+  "detail": 67.2,
+  "colour": 41.6,
+  "note": "colour: duller colour (80% of the sheet's); surface: flatter than the sheet, most at top; middle detail 73% of the sheet's; shape: misses 26% of the sheet's shape (most at bottom)"
+ },
+ "head_34": {
+  "likeness": 42.7,
+  "look": 77.7,
+  "detail": 64.8,
+  "colour": 41.1,
+  "note": "colour: different colour mix; surface: flatter than the sheet, most at bottom; middle detail 73% of the sheet's; shape: misses 34% of the sheet's shape (most at top)"
+ },
+ "mouth_open": {
+  "likeness": 38.9,
+  "look": 73.7,
+  "detail": 66.1,
+  "colour": 43.0,
+  "note": "colour: different colour mix; surface: flatter than the sheet, most at top; middle detail 71% of the sheet's; shape: misses 25% of the sheet's shape (most at top)"
+ },
+ "COLOUR": 40.3
+}

@@ -1,0 +1,17 @@
+Look-alike check: fire against fire_closeup_sheet.png
+100 = the sheet itself, 0 = no more like it than a blank backdrop of its average colour.
+total = 0.55 x look + 0.25 x detail + 0.20 x colour; outline shown, not counted.
+
+
+overall: sheet 100.0, blur 72.6, ours 65.6, other 42.4
+likeness: 40%  (0% = no closer than a different character in the same style, 100% = the sheet; a negative part is less like the sheet than the other character is)
+likeness from overall scores: sheet 100%, blur 52%, ours 40%
+
+Head - front: 65 = likeness 40%  (look 75.4, detail 64.4, colour 36.0, outline 55.3)  other character 41  blurred sheet 73
+    most different: colour: lighter (48 vs 38 lightness), hue off by 15 degrees; surface: flatter than the sheet, most at bottom; shape: misses 43% of the sheet's shape (most at bottom)
+Head - side: 65 = likeness 39%  (look 72.4, detail 67.2, colour 41.6, outline 71.6)  other character 42  blurred sheet 72
+    most different: colour: duller colour (80% of the sheet's); surface: flatter than the sheet, most at top; middle detail 73% of the sheet's; shape: misses 26% of the sheet's shape (most at bottom)
+Head - 3/4: 67 = likeness 43%  (look 77.7, detail 64.8, colour 41.1, outline 61.8)  other character 43  blurred sheet 73
+    most different: colour: different colour mix; surface: flatter than the sheet, most at bottom; middle detail 73% of the sheet's; shape: misses 34% of the sheet's shape (most at top)
+Head - mouth open: 66 = likeness 39%  (look 73.7, detail 66.1, colour 43.0, outline 68.3)  other character 44  blurred sheet 73
+    most different: colour: different colour mix; surface: flatter than the sheet, most at top; middle detail 71% of the sheet's; shape: misses 25% of the sheet's shape (most at top)

@@ -275,6 +275,16 @@ def measure(view, d=None):
             out["eye_size"], out["eye_hue"] = 0.0, 0.0
     if view == "front":
         out["eye_spacing"] = float(np.linalg.norm(pts["eye_L"] - pts["eye_R"]) / D)
+        # face width: how wide the head reads from the front, cheek frills and all, across the middle
+        # of the face (a check added in step 34: my look saw a narrow face that no check measured)
+        ym = int((pts["eye_L"][1] + pts["eye_R"][1]) / 2 + 0.35 * D)
+        ws = []
+        for r in (ym - int(0.1 * D), ym, ym + int(0.1 * D)):
+            if 0 <= r < m.shape[0]:
+                xs = np.where(m[r])[0]
+                if len(xs):
+                    ws.append((xs.max() - xs.min()) / D)
+        out["face_width"] = float(np.mean(ws)) if ws else 0.0
         # belly band: the orange run's width across the throat, a little below the chin
         r = int(pts["chin"][1] + 0.5 * D)
         if 0 <= r < m.shape[0]:
@@ -322,6 +332,7 @@ CHECKS = [
     ("eye size", ("side", "34"), "eye_size", "log", 0.25, "the eye is {small_big}", "eye_radius"),
     ("eye colour", ("side", "34"), "eye_hue", "abs", 6.0, "the eye is {yellow_red} than the sheet's", "paint_eye"),
     ("eye spacing", ("front",), "eye_spacing", "log", 0.15, "the eyes sit {narrow_wide} apart", "eye_spacing"),
+    ("face width", ("front",), "face_width", "log", 0.12, "the face is {narrow_wide} from the front (cheek frills)", "frill_len"),
     ("belly width", ("front",), "belly_width", "log", 0.25, "the belly band is {narrow_wide}", "belly_width"),
     ("mouth filled", ("mouth",), "mouth_fill", "abs", 0.15, "the open mouth shows {less_more} inside (see-through gaps)", "mouth_walls"),
     ("mouth inside", ("mouth",), "mouth_L", "abs", 10.0, "the inside of the mouth is {dark_light}", "paint_mouth"),
