@@ -25,6 +25,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "addons"))
+sys.path.insert(0, HERE)  # models/ (pose_dragon), also when run by a Blender program
 
 
 def arg(name, default=None):
