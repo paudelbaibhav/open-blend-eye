@@ -1711,3 +1711,85 @@ python models/clay_views.py --blend head.blend --out colour/ --colour --only roa
 rebuild, tuned colour, tuned clay; side, 3/4, front, roar), `tune_closeups.png` (eye and open mouth
 against the sheet), `fire_head_tuned.blend` (the tuned head; `fire_head_sheet.blend` kept as it was).
 Lessons 122 to 126 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+## Step 34: eyes that name the mistakes, and a loop that fixes the head on its own
+
+**His ask (voice):** one more upgrade round on the rebuilt fire head, with both eyes run after every
+change; compare the eyes with my own look (do they see what I see, what do they miss); and the real
+goal: the eyes should find the same mistakes my look finds, so Blender can keep going on its own (find
+a problem, fix one step, check) until no problem is left. Head only.
+
+**1. My look first, then the eyes (baseline, the step 33 head).** I wrote my list before running any
+eye: skin browner and duller than the sheet's red, horns too long, thin and upright, thin neck and
+narrow belly, big cracked tiles for scales, a low narrow crown, a narrow roar with a light mouth
+inside, small yellow eyes, no hooked nose or lip frill, a small head for its neck. Form eye 53.2,
+colour eye 36.6 (new views without the rig: `models/sheet_eye_views.py`; the colour eye pairs are
+made by `models/colour_eye_pairs.py` and its nets run on the Acer, `models/colour_eye_acer.sh`).
+
+**2. The gap eye (`openblendeye/gap_eye.py`).** The form eye and the colour eye each give one number;
+neither can say *what* is wrong, so a loop cannot act on them. The gap eye measures named things the
+same way on the sheet and on ours (in units of the eye-to-snout distance, Lab colour classes, horns
+found by their brown), and flags each one past its line, with words and the knob that fixes it:
+skin colour, orange share, horn mass, thickness and spread, crown height, neck depth, scale size, lip
+orange, eye size, colour and spacing, face width, belly width, and three for the open mouth (filled,
+how light, how pink). Self test: the sheet against itself flags nothing. Three more named checks come
+from the form eye's own numbers: snout depth, horn angle, roar angle. `gap_eye.draw()` paints what it
+measured over both pictures, which is how I checked each measure against my own eye (crown and horn
+measures were wrong at first and were fixed before the loop ran).
+
+**3. Knobs on the head.** `models/sheet_head.py --knobs '{...}'`: crown_len, horn_size, horn_radius,
+horn_spread, horn_tilt, neck_scale, eye_radius, eye_spacing, eye_orange, plate_size, belly_width,
+frill_len, jaw_depth, and mouth_walls (new: a curtain of dark flesh down the middle of the mouth, hooked
+to the jaw hinge, so the open mouth is no longer see-through). Paint knobs (skin, orange, mouth) and the
+roar angle are set at render time.
+
+**4. The find-fix-check loop (`openblendeye/fix_loop.py`).** Each round: worst flagged problem, turn
+its knob a small and a bigger step (two tries side by side), run both eyes on each, keep a try only if
+that problem got smaller, no new problem appeared and neither eye's total dropped; a problem that two
+rounds could not fix is marked stuck (it needs a person's look). Two runs, 24 rounds, no hand edits
+between rounds.
+
+| | before (step 33) | after the loop |
+|---|---|---|
+| problems flagged (20 checks) | 12 | 4 |
+| gap eye | 54.8 | 73.4 |
+| form eye | 53.2 | 55.7 |
+| colour eye (Acer nets) | 36.6 | 44.7 |
+
+Kept steps, in order: crown plates 1.6 then 2.56 times longer (crown error 6.0 to 2.5; colour eye 36.6
+to 40.3 on this step alone), mouth curtain (see-through mouth 4.0 to 2.4, then 1.1), horns turned back
+16 degrees (horn angle 2.5 to 0.2), skin redder (1.36 to 1.17), eyes 20% wider apart (1.35 to 0.12),
+cheek frills 1.8 times longer (face width 3.7 to 0.85), more orange (lip orange 1.23 to 0.82), iris
+deeper orange (1.22 to 0.26), roar closed from 75 to 69 degrees (1.12 to 0.20).
+Stuck (the loop gave up, needs my look): snout depth (the knob deepened the jaw but the chin mark sits
+at the jaw's front point, so the measure never moved), crown height (back to 3.6 once the horns lay
+back over the crown), skin colour (vivid enough for my eye, the measure wants more chroma than paint
+alone gives), mouth filled (the curtain fills it but stays a flat sheet).
+
+**5. Eyes against my look.** They agree on: crown low, skin dull, eyes yellow, mouth inside wrong,
+horns too upright. They caught what my list missed: the open mouth was see-through, the eyes sat too
+close together, the chin is shallow, the roar opened too wide. They miss what my look sees: the head
+is narrow from the front (no check had it; I added "face width" and it flagged 3.7 at once, then the
+loop fixed it), the mouth curtain is a flat sheet, the crown is smooth fins where the sheet has jagged
+spikes, the frills now ring the face like a mane, scales still read as cracked tiles (the scale-size
+measure moves for reasons other than the plates, so it is not trusted), the neck is a straight tube,
+no hooked nose. Verdict: the eyes are better than my look at measuring (they put a number on every
+named gap and never skip one), and worse at seeing: they only see what someone has taught them to
+measure, and nothing about style or how a surface reads.
+
+**Machines:** cloud CPU for builds, renders and both eye passes (two tries at a time); the Acer ran
+the colour eye's nets (DreamSim, DISTS) on the baseline, the crown step and the final head.
+
+**Images:** `/mnt/project-files/open-blend-eye/fix_loop/`: `loop_compare.png` (sheet, before, after,
+four views, scores), `gap_eye_overlay.png` (what the gap eye measured, sheet over ours),
+`fire_head_loop.blend` (the head after the loop, painted, jaw at 69 degrees),
+`fire_head_loop_paint.json`, `loop_run1_log.json`, `loop_run2_log.json` (every round's tries and
+scores). Lessons 127 to 131 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Run it:**
+
+```
+python -m openblendeye.gap_eye VIEWS_DIR              # named problems, flags, GAP score
+python -m openblendeye.fix_loop OUT --steps 14        # the loop from the step 33 head
+python -m openblendeye.fix_loop OUT2 --start state.json --stuck "snout depth,crown height"
+```

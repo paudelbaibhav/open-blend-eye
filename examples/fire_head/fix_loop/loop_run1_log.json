@@ -1,0 +1,1544 @@
+{
+ "start": {
+  "form": 53.21,
+  "gap": 58.3,
+  "flags": 11,
+  "checks": [
+   {
+    "check": "skin colour",
+    "err": 1.42,
+    "flag": true,
+    "says": "skin is duller than the sheet's red",
+    "fix": "paint_skin",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "dL": -0.4,
+      "dC": -9.0,
+      "dh": -0.4
+     },
+     {
+      "view": "34",
+      "dL": 0.0,
+      "dC": -8.9,
+      "dh": -0.3
+     },
+     {
+      "view": "front",
+      "dL": 7.1,
+      "dC": -3.0,
+      "dh": 0.1
+     }
+    ]
+   },
+   {
+    "check": "orange share",
+    "err": 0.77,
+    "flag": false,
+    "says": "less orange (belly, lips, lit scales)",
+    "fix": "paint_orange",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.047,
+      "sheet": 0.106
+     },
+     {
+      "view": "34",
+      "ours": 0.05,
+      "sheet": 0.108
+     },
+     {
+      "view": "front",
+      "ours": 0.065,
+      "sheet": 0.088
+     }
+    ]
+   },
+   {
+    "check": "horn mass",
+    "err": 0.72,
+    "flag": false,
+    "says": "horns have less mass than the sheet's",
+    "fix": "horn_size",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.626,
+      "sheet": 0.901
+     },
+     {
+      "view": "front",
+      "ours": 0.848,
+      "sheet": 0.907
+     }
+    ]
+   },
+   {
+    "check": "horn thickness",
+    "err": 0.56,
+    "flag": false,
+    "says": "horns are thinner than the sheet's",
+    "fix": "horn_radius",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.321,
+      "sheet": 0.376
+     },
+     {
+      "view": "front",
+      "ours": 0.301,
+      "sheet": 0.339
+     }
+    ]
+   },
+   {
+    "check": "horn spread",
+    "err": 0.09,
+    "flag": false,
+    "says": "horns spread too wide from the front",
+    "fix": "horn_spread",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "front",
+      "ours": 2.675,
+      "sheet": 2.638
+     }
+    ]
+   },
+   {
+    "check": "crown height",
+    "err": 6.02,
+    "flag": true,
+    "says": "the crown is too low (spikes over the head)",
+    "fix": "crown_len",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.398,
+      "sheet": 0.983
+     }
+    ]
+   },
+   {
+    "check": "neck depth",
+    "err": 0.99,
+    "flag": false,
+    "says": "the neck is thinner for the head",
+    "fix": "neck_scale",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 1.476,
+      "sheet": 1.801
+     }
+    ]
+   },
+   {
+    "check": "scale size",
+    "err": 1.88,
+    "flag": true,
+    "says": "scales are too big for the sheet",
+    "fix": "plate_size",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.136,
+      "sheet": 0.077
+     }
+    ]
+   },
+   {
+    "check": "lip orange",
+    "err": 0.99,
+    "flag": false,
+    "says": "less orange along the lips",
+    "fix": "paint_orange",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.167,
+      "sheet": 0.317
+     }
+    ]
+   },
+   {
+    "check": "eye size",
+    "err": 0.42,
+    "flag": false,
+    "says": "the eye is too small",
+    "fix": "eye_radius",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.078,
+      "sheet": 0.086
+     },
+     {
+      "view": "34",
+      "ours": 0.078,
+      "sheet": 0.088
+     }
+    ]
+   },
+   {
+    "check": "eye colour",
+    "err": 1.16,
+    "flag": true,
+    "says": "the eye is yellower than the sheet's",
+    "fix": "paint_eye",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 71.053,
+      "sheet": 65.528
+     },
+     {
+      "view": "34",
+      "ours": 71.053,
+      "sheet": 62.623
+     }
+    ]
+   },
+   {
+    "check": "eye spacing",
+    "err": 1.4,
+    "flag": true,
+    "says": "the eyes sit too narrow apart",
+    "fix": "eye_spacing",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "front",
+      "ours": 0.569,
+      "sheet": 0.703
+     }
+    ]
+   },
+   {
+    "check": "belly width",
+    "err": 0.45,
+    "flag": false,
+    "says": "the belly band is too wide",
+    "fix": "belly_width",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "front",
+      "ours": 0.853,
+      "sheet": 0.763
+     }
+    ]
+   },
+   {
+    "check": "mouth filled",
+    "err": 4.01,
+    "flag": true,
+    "says": "the open mouth shows less inside (see-through gaps)",
+    "fix": "mouth_walls",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 0.035,
+      "sheet": 0.636
+     }
+    ]
+   },
+   {
+    "check": "mouth inside",
+    "err": 1.75,
+    "flag": true,
+    "says": "the inside of the mouth is too light",
+    "fix": "paint_mouth",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 50.392,
+      "sheet": 32.941
+     }
+    ]
+   },
+   {
+    "check": "mouth pink",
+    "err": 1.43,
+    "flag": true,
+    "says": "more pink inside the mouth",
+    "fix": "paint_mouth",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 0.348,
+      "sheet": 0.133
+     }
+    ]
+   },
+   {
+    "check": "snout depth",
+    "err": 5.03,
+    "flag": true,
+    "sign": -1,
+    "fix": "jaw_depth",
+    "says": "the snout is too shallow at the chin",
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.286,
+      "sheet": 0.608
+     }
+    ]
+   },
+   {
+    "check": "horn angle",
+    "err": 2.47,
+    "flag": true,
+    "sign": 1,
+    "fix": "horn_tilt",
+    "says": "the horns stand too upright",
+    "detail": [
+     {
+      "view": "side",
+      "ours": 52.2,
+      "sheet": 37.4
+     }
+    ]
+   },
+   {
+    "check": "roar angle",
+    "err": 1.12,
+    "flag": true,
+    "sign": 1,
+    "fix": "roar_deg",
+    "says": "the jaw opens too wide",
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 83.4,
+      "sheet": 77.8
+     }
+    ]
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "problem": "crown height",
+   "says": "the crown is too low (spikes over the head)",
+   "err": 6.02,
+   "fix": "crown_len",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.3
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 4.69,
+     "form": 53.42,
+     "gap": 58.0,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r01_crown_len_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 4.0,
+     "form": 53.64,
+     "gap": 57.8,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r01_crown_len_1/v"
+    }
+   ],
+   "before": {
+    "form": 53.21,
+    "gap": 58.3,
+    "flags": 11
+   },
+   "kept": "/home/user/work/loop/r01_crown_len_1/v",
+   "after": {
+    "form": 53.64,
+    "gap": 57.8,
+    "flags": 11
+   }
+  },
+  {
+   "round": 2,
+   "problem": "snout depth",
+   "says": "the snout is too shallow at the chin",
+   "err": 5.03,
+   "fix": "jaw_depth",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6,
+       "jaw_depth": 1.25
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 5.31,
+     "form": 53.08,
+     "gap": 57.9,
+     "flags": 10,
+     "dir": "/home/user/work/loop/r02_jaw_depth_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6,
+       "jaw_depth": 1.5
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 5.0,
+     "form": 52.95,
+     "gap": 57.7,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r02_jaw_depth_1/v"
+    }
+   ],
+   "before": {
+    "form": 53.64,
+    "gap": 57.8,
+    "flags": 11
+   },
+   "kept": null,
+   "after": {
+    "form": 53.64,
+    "gap": 57.8,
+    "flags": 11
+   }
+  },
+  {
+   "round": 3,
+   "problem": "snout depth",
+   "says": "the snout is too shallow at the chin",
+   "err": 5.03,
+   "fix": "jaw_depth",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6,
+       "jaw_depth": 1.25
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 5.31,
+     "form": 53.08,
+     "gap": 57.9,
+     "flags": 10,
+     "dir": "/home/user/work/loop/r03_jaw_depth_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6,
+       "jaw_depth": 1.5
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 5.0,
+     "form": 52.95,
+     "gap": 57.7,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r03_jaw_depth_1/v"
+    }
+   ],
+   "before": {
+    "form": 53.64,
+    "gap": 57.8,
+    "flags": 11
+   },
+   "kept": null,
+   "after": {
+    "form": 53.64,
+    "gap": 57.8,
+    "flags": 11
+   }
+  },
+  {
+   "round": 4,
+   "problem": "mouth filled",
+   "says": "the open mouth shows less inside (see-through gaps)",
+   "err": 4.01,
+   "fix": "mouth_walls",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6,
+       "mouth_walls": 0.6
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 2.61,
+     "form": 53.71,
+     "gap": 62.1,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r04_mouth_walls_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 1.6,
+       "mouth_walls": 1.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 2.43,
+     "form": 53.73,
+     "gap": 63.4,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r04_mouth_walls_1/v"
+    }
+   ],
+   "before": {
+    "form": 53.64,
+    "gap": 57.8,
+    "flags": 11
+   },
+   "kept": "/home/user/work/loop/r04_mouth_walls_1/v",
+   "after": {
+    "form": 53.73,
+    "gap": 63.4,
+    "flags": 9
+   }
+  },
+  {
+   "round": 5,
+   "problem": "crown height",
+   "says": "the crown is too low (spikes over the head)",
+   "err": 4.0,
+   "fix": "crown_len",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.08,
+       "mouth_walls": 1.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 2.63,
+     "form": 54.18,
+     "gap": 64.0,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r05_crown_len_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 2.45,
+     "form": 54.7,
+     "gap": 64.3,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r05_crown_len_1/v"
+    }
+   ],
+   "before": {
+    "form": 53.73,
+    "gap": 63.4,
+    "flags": 9
+   },
+   "kept": "/home/user/work/loop/r05_crown_len_1/v",
+   "after": {
+    "form": 54.7,
+    "gap": 64.3,
+    "flags": 9
+   }
+  },
+  {
+   "round": 6,
+   "problem": "horn angle",
+   "says": "the horns stand too upright",
+   "err": 2.47,
+   "fix": "horn_tilt",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 8.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.48,
+     "form": 54.75,
+     "gap": 63.8,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r06_horn_tilt_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 0.22,
+     "form": 54.41,
+     "gap": 64.9,
+     "flags": 8,
+     "dir": "/home/user/work/loop/r06_horn_tilt_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.7,
+    "gap": 64.3,
+    "flags": 9
+   },
+   "kept": "/home/user/work/loop/r06_horn_tilt_1/v",
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 7,
+   "problem": "crown height",
+   "says": "the crown is too low (spikes over the head)",
+   "err": 3.52,
+   "fix": "crown_len",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 3.328,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.79,
+     "form": 55.23,
+     "gap": 64.9,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r07_crown_len_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 4.096,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.94,
+     "form": 55.49,
+     "gap": 60.4,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r07_crown_len_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": null,
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 8,
+   "problem": "crown height",
+   "says": "the crown is too low (spikes over the head)",
+   "err": 3.52,
+   "fix": "crown_len",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 3.328,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.79,
+     "form": 55.23,
+     "gap": 64.9,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r08_crown_len_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 4.096,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.94,
+     "form": 55.49,
+     "gap": 60.4,
+     "flags": 11,
+     "dir": "/home/user/work/loop/r08_crown_len_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": null,
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 9,
+   "problem": "mouth filled",
+   "says": "the open mouth shows more inside (see-through gaps)",
+   "err": 2.43,
+   "fix": "mouth_walls",
+   "direction": -1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 0.4,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 3.79,
+     "form": 54.35,
+     "gap": 63.0,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r09_mouth_walls_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 0.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 4.02,
+     "form": 54.33,
+     "gap": 59.3,
+     "flags": 10,
+     "dir": "/home/user/work/loop/r09_mouth_walls_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": null,
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 10,
+   "problem": "mouth filled",
+   "says": "the open mouth shows more inside (see-through gaps)",
+   "err": 2.43,
+   "fix": "mouth_walls",
+   "direction": -1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 0.4,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 3.79,
+     "form": 54.35,
+     "gap": 63.0,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r10_mouth_walls_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 0.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 4.02,
+     "form": 54.33,
+     "gap": 59.3,
+     "flags": 10,
+     "dir": "/home/user/work/loop/r10_mouth_walls_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": null,
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 11,
+   "problem": "scale size",
+   "says": "scales are too big for the sheet",
+   "err": 1.44,
+   "fix": "plate_size",
+   "direction": -1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0,
+       "plate_size": 0.8
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.73,
+     "form": 55.22,
+     "gap": 62.5,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r11_plate_size_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0,
+       "plate_size": 0.65
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.52,
+     "form": 55.37,
+     "gap": 63.0,
+     "flags": 10,
+     "dir": "/home/user/work/loop/r11_plate_size_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": null,
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 12,
+   "problem": "scale size",
+   "says": "scales are too big for the sheet",
+   "err": 1.44,
+   "fix": "plate_size",
+   "direction": -1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0,
+       "plate_size": 0.8
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.73,
+     "form": 55.22,
+     "gap": 62.5,
+     "flags": 9,
+     "dir": "/home/user/work/loop/r12_plate_size_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0,
+       "plate_size": 0.65
+      },
+      "paint": {
+       "skin_sat": 1.0,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.52,
+     "form": 55.37,
+     "gap": 63.0,
+     "flags": 10,
+     "dir": "/home/user/work/loop/r12_plate_size_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": null,
+   "after": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   }
+  },
+  {
+   "round": 13,
+   "problem": "skin colour",
+   "says": "skin is duller than the sheet's red",
+   "err": 1.36,
+   "fix": "paint_skin",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.15,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.22,
+     "form": 54.41,
+     "gap": 65.1,
+     "flags": 8,
+     "dir": "/home/user/work/loop/r13_paint_skin_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0
+      },
+      "paint": {
+       "skin_sat": 1.3,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 1.17,
+     "form": 54.41,
+     "gap": 65.6,
+     "flags": 8,
+     "dir": "/home/user/work/loop/r13_paint_skin_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 64.9,
+    "flags": 8
+   },
+   "kept": "/home/user/work/loop/r13_paint_skin_1/v",
+   "after": {
+    "form": 54.41,
+    "gap": 65.6,
+    "flags": 8
+   }
+  },
+  {
+   "round": 14,
+   "problem": "eye spacing",
+   "says": "the eyes sit too narrow apart",
+   "err": 1.35,
+   "fix": "eye_spacing",
+   "direction": 1,
+   "tries": [
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0,
+       "eye_spacing": 1.1
+      },
+      "paint": {
+       "skin_sat": 1.3,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 0.71,
+     "form": 54.77,
+     "gap": 66.9,
+     "flags": 7,
+     "dir": "/home/user/work/loop/r14_eye_spacing_0/v"
+    },
+    {
+     "state": {
+      "knobs": {
+       "crown_len": 2.56,
+       "mouth_walls": 1.0,
+       "horn_tilt": 16.0,
+       "eye_spacing": 1.2
+      },
+      "paint": {
+       "skin_sat": 1.3,
+       "mouth_dark": 1.0,
+       "orange": 1.0
+      },
+      "jaw": 75.0
+     },
+     "err": 0.12,
+     "form": 55.1,
+     "gap": 68.0,
+     "flags": 7,
+     "dir": "/home/user/work/loop/r14_eye_spacing_1/v"
+    }
+   ],
+   "before": {
+    "form": 54.41,
+    "gap": 65.6,
+    "flags": 8
+   },
+   "kept": "/home/user/work/loop/r14_eye_spacing_1/v",
+   "after": {
+    "form": 55.1,
+    "gap": 68.0,
+    "flags": 7
+   }
+  }
+ ],
+ "end": {
+  "form": 55.1,
+  "gap": 68.0,
+  "flags": 7,
+  "state": {
+   "knobs": {
+    "crown_len": 2.56,
+    "mouth_walls": 1.0,
+    "horn_tilt": 16.0,
+    "eye_spacing": 1.2
+   },
+   "paint": {
+    "skin_sat": 1.3,
+    "mouth_dark": 1.0,
+    "orange": 1.0
+   },
+   "jaw": 75.0
+  },
+  "blend": "/home/user/work/loop/blends/6881fd37a8.blend",
+  "views": "/home/user/work/loop/r14_eye_spacing_1/v",
+  "checks": [
+   {
+    "check": "skin colour",
+    "err": 1.16,
+    "flag": true,
+    "says": "skin is duller than the sheet's red",
+    "fix": "paint_skin",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "dL": 0.8,
+      "dC": -6.5,
+      "dh": 0.0
+     },
+     {
+      "view": "34",
+      "dL": 1.2,
+      "dC": -6.2,
+      "dh": 0.1
+     },
+     {
+      "view": "front",
+      "dL": 7.8,
+      "dC": 1.3,
+      "dh": 0.1
+     }
+    ]
+   },
+   {
+    "check": "orange share",
+    "err": 0.62,
+    "flag": false,
+    "says": "less orange (belly, lips, lit scales)",
+    "fix": "paint_orange",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.056,
+      "sheet": 0.106
+     },
+     {
+      "view": "34",
+      "ours": 0.069,
+      "sheet": 0.108
+     },
+     {
+      "view": "front",
+      "ours": 0.112,
+      "sheet": 0.088
+     }
+    ]
+   },
+   {
+    "check": "horn mass",
+    "err": 0.95,
+    "flag": false,
+    "says": "horns have less mass than the sheet's",
+    "fix": "horn_size",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.705,
+      "sheet": 0.901
+     },
+     {
+      "view": "front",
+      "ours": 0.655,
+      "sheet": 0.907
+     }
+    ]
+   },
+   {
+    "check": "horn thickness",
+    "err": 0.57,
+    "flag": false,
+    "says": "horns are thinner than the sheet's",
+    "fix": "horn_radius",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.318,
+      "sheet": 0.376
+     },
+     {
+      "view": "front",
+      "ours": 0.302,
+      "sheet": 0.339
+     }
+    ]
+   },
+   {
+    "check": "horn spread",
+    "err": 0.01,
+    "flag": false,
+    "says": "horns spread too wide from the front",
+    "fix": "horn_spread",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "front",
+      "ours": 2.644,
+      "sheet": 2.638
+     }
+    ]
+   },
+   {
+    "check": "crown height",
+    "err": 3.56,
+    "flag": true,
+    "says": "the crown is too low (spikes over the head)",
+    "fix": "crown_len",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.576,
+      "sheet": 0.983
+     }
+    ]
+   },
+   {
+    "check": "neck depth",
+    "err": 1.0,
+    "flag": false,
+    "says": "the neck is thinner for the head",
+    "fix": "neck_scale",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 1.476,
+      "sheet": 1.801
+     }
+    ]
+   },
+   {
+    "check": "scale size",
+    "err": 1.54,
+    "flag": true,
+    "says": "scales are too big for the sheet",
+    "fix": "plate_size",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.123,
+      "sheet": 0.077
+     }
+    ]
+   },
+   {
+    "check": "lip orange",
+    "err": 0.93,
+    "flag": false,
+    "says": "less orange along the lips",
+    "fix": "paint_orange",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.177,
+      "sheet": 0.317
+     }
+    ]
+   },
+   {
+    "check": "eye size",
+    "err": 0.33,
+    "flag": false,
+    "says": "the eye is too small",
+    "fix": "eye_radius",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.082,
+      "sheet": 0.086
+     },
+     {
+      "view": "34",
+      "ours": 0.078,
+      "sheet": 0.088
+     }
+    ]
+   },
+   {
+    "check": "eye colour",
+    "err": 1.22,
+    "flag": true,
+    "says": "the eye is yellower than the sheet's",
+    "fix": "paint_eye",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "side",
+      "ours": 71.301,
+      "sheet": 65.528
+     },
+     {
+      "view": "34",
+      "ours": 71.433,
+      "sheet": 62.623
+     }
+    ]
+   },
+   {
+    "check": "eye spacing",
+    "err": 0.12,
+    "flag": false,
+    "says": "the eyes sit too narrow apart",
+    "fix": "eye_spacing",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "front",
+      "ours": 0.69,
+      "sheet": 0.703
+     }
+    ]
+   },
+   {
+    "check": "belly width",
+    "err": 0.38,
+    "flag": false,
+    "says": "the belly band is too wide",
+    "fix": "belly_width",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "front",
+      "ours": 0.839,
+      "sheet": 0.763
+     }
+    ]
+   },
+   {
+    "check": "mouth filled",
+    "err": 2.43,
+    "flag": true,
+    "says": "the open mouth shows more inside (see-through gaps)",
+    "fix": "mouth_walls",
+    "sign": 1,
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 1.0,
+      "sheet": 0.636
+     }
+    ]
+   },
+   {
+    "check": "mouth inside",
+    "err": 0.24,
+    "flag": false,
+    "says": "the inside of the mouth is too dark",
+    "fix": "paint_mouth",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 30.588,
+      "sheet": 32.941
+     }
+    ]
+   },
+   {
+    "check": "mouth pink",
+    "err": 0.87,
+    "flag": false,
+    "says": "less pink inside the mouth",
+    "fix": "paint_mouth",
+    "sign": -1,
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 0.004,
+      "sheet": 0.133
+     }
+    ]
+   },
+   {
+    "check": "snout depth",
+    "err": 5.03,
+    "flag": true,
+    "sign": -1,
+    "fix": "jaw_depth",
+    "says": "the snout is too shallow at the chin",
+    "detail": [
+     {
+      "view": "side",
+      "ours": 0.286,
+      "sheet": 0.608
+     }
+    ]
+   },
+   {
+    "check": "horn angle",
+    "err": 0.2,
+    "flag": false,
+    "sign": 1,
+    "fix": "horn_tilt",
+    "says": "the horns stand too upright",
+    "detail": [
+     {
+      "view": "side",
+      "ours": 38.6,
+      "sheet": 37.4
+     }
+    ]
+   },
+   {
+    "check": "roar angle",
+    "err": 1.12,
+    "flag": true,
+    "sign": 1,
+    "fix": "roar_deg",
+    "says": "the jaw opens too wide",
+    "detail": [
+     {
+      "view": "mouth",
+      "ours": 83.4,
+      "sheet": 77.8
+     }
+    ]
+   }
+  ],
+  "stuck": [
+   "crown height",
+   "mouth filled",
+   "scale size",
+   "snout depth"
+  ]
+ }
+}

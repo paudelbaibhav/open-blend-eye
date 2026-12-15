@@ -491,3 +491,14 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     toward its back edge (a shingle) reads as a scale.
 126. **Parts on the jaw go on the hinge.** Spikes along the jaw line are separate from the skull's and
     hang on the same hinge as the jaw, or they float when the mouth opens.
+127. **A score cannot drive a loop; a named problem can.** One number says "worse" but not what to
+    turn. Each check needs a name, a direction and the knob that moves it.
+128. **Measure the sheet and ours with the same code.** Then the sheet against itself scores zero, and
+    every error is a real difference, not a quirk of the measure.
+129. **Draw what the eye measured before trusting it.** The crown and horn measures were wrong until
+    they were painted over the pictures and checked by eye.
+130. **A stuck problem is information.** When a knob cannot move a measure, either the knob is wrong or
+    the measure is (snout depth: the chin mark, not the jaw). That is where a person looks.
+131. **The eyes see only what they were taught.** For every gap my look sees and the eyes miss, add a
+    named check (face width found the narrow face at once); style and how a surface reads still need
+    a person.

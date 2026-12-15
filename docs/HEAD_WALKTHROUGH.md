@@ -126,10 +126,23 @@ same part on the sheet:
 - **Scales:** check the stamp's real cell size; make each plate rise toward its back edge so they
   overlap; give every plate its own shade and keep the seam distance for the paint.
 
+## 12. Let Blender find and fix on its own (step 34)
+
+1. **Name the mistakes.** Write down what your own eye sees wrong first. For each one, write a check
+   that measures it on the sheet and on the model with the same code (`openblendeye/gap_eye.py`): a
+   name, a tolerance, which way is wrong, and the knob that fixes it. Run it on the sheet against
+   itself: nothing should flag.
+2. **Give the model knobs.** Every number the check can ask for is a knob on the build
+   (`sheet_head.py --knobs`), so a fix is one rebuild, not a hand edit.
+3. **Loop** (`openblendeye/fix_loop.py`): worst problem first, two sizes of fix side by side, both eyes
+   on each, keep only what fixes the problem without making another; two failures mark it stuck.
+4. **Compare the eyes with your own look** at the end. What you see and no check flags becomes a new
+   check; what is stuck needs a person.
+
 ## Order in one line
 
 trace frame → stations → big masses → blueprint check → remesh and smooth → carve → plates →
-separate pieces → jaw hinge → clay compare → colour.
+separate pieces → jaw hinge → clay compare → colour → named checks → knobs → find-fix-check loop.
 
 ## Run it
 
