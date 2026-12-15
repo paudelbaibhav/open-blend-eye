@@ -41,9 +41,18 @@ SCULPT_BRUSHES = "brushes/essentials_brushes-mesh_sculpt.blend/Brush/"
 
 
 # ---------------------------------------------------------------- context
-def view3d():
-    """(window, area, region, space) of the biggest 3D view, or None in background Blender."""
+def view3d(create=True):
+    """(window, area, region, space) of the biggest 3D view, or None in background Blender.
+    When the open file shows no 3D view, the biggest area of the window becomes one, the way an
+    artist switches an editor to the 3D Viewport, with solid shading and cavity to read the form."""
     wm = bpy.context.window_manager
+    if create and wm.windows and not any(a.type == "VIEW_3D" for w in wm.windows for a in w.screen.areas):
+        area = max(wm.windows[0].screen.areas, key=lambda a: a.width * a.height)
+        area.type = "VIEW_3D"
+        sp = area.spaces.active
+        sp.shading.type = "SOLID"
+        sp.shading.show_cavity = True
+        sp.overlay.show_overlays = True
     best = None
     for win in wm.windows:
         for area in win.screen.areas:
