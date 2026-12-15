@@ -138,7 +138,12 @@ def main():
     import clay_views as CV
 
     if arg("--paint"):
-        CV.PAINT.update(json.load(open(arg("--paint"))))
+        pj = json.load(open(arg("--paint")))
+        # step 35: the picked palette and the seam knobs ride in the same file under their own keys
+        CV.PAINT35.update(pj.pop("_p35", {}))
+        CV.SEAM35.update(pj.pop("_seam35", {}))
+        CV.GLOW35 = pj.pop("_glow35", CV.GLOW35)
+        CV.PAINT.update(pj)
     sc = bpy.context.scene
     sc.render.use_compositing = sc.render.use_sequencer = False
     sc.timeline_markers.clear()
@@ -153,8 +158,44 @@ def main():
     sc.view_settings.view_transform = "Standard"
     hinge = bpy.data.objects["Jaw_Hinge"]
 
+    # step 35: in the sheet's roar the head is thrown back: the upper head lifts on the jaw hinge while
+    # the lower jaw drops, so the open mouth faces forward (with the jaw alone dropping 70 degrees the
+    # lower teeth hang straight down the throat and the mouth reads closed). --lift DEG turns the upper
+    # head up by DEG about the hinge, fading out into the neck; the jaw then opens by jaw - lift from
+    # level, so the angle between the jaws stays --jaw.
+    lift = float(arg("--lift", 0.0))
+    lifted = {}
+    if lift:
+        piv = np.array(hinge.matrix_world.translation)
+        th = -math.radians(lift)
+        R = np.array([[1, 0, 0], [0, math.cos(th), -math.sin(th)], [0, math.sin(th), math.cos(th)]])
+
+        def sm(x):
+            x = np.clip(x, 0, 1)
+            return x * x * (3 - 2 * x)
+
+        def lift_of(o):
+            n = len(o.data.vertices)
+            co = np.empty(n * 3)
+            o.data.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3)
+            M = np.array(o.matrix_world)
+            P = co @ M[:3, :3].T + M[:3, 3]
+            px = to_px(P)
+            w = sm((205 - px[:, 0]) / 40.0) * sm((268 - px[:, 1]) / 14.0)
+            Q = P + w[:, None] * ((P - piv) @ R.T + piv - P)
+            Mi = np.linalg.inv(M)
+            lifted[o.name] = (co.ravel().copy(), (Q @ Mi[:3, :3].T + Mi[:3, 3]).ravel())
+
+        for o in objs:
+            if not o.hide_render and o.parent != hinge and o.type == "MESH":
+                lift_of(o)
+
     def pose(open_):
-        hinge.rotation_euler = (math.radians(jaw if open_ else 0.0), 0, 0)
+        for nm, (rest, up) in lifted.items():
+            bpy.data.objects[nm].data.vertices.foreach_set("co", up if open_ else rest)
+            bpy.data.objects[nm].data.update()
+        hinge.rotation_euler = (math.radians((jaw - lift) if open_ else 0.0), 0, 0)
         bpy.context.view_layer.update()
 
     # cameras, fitted on the head (skull, jaw, horns, crown) in each pose
@@ -182,6 +223,10 @@ def main():
 
     # 1 colour (the painted head), 2 clay, 3 skull alone, 4 teeth alone
     sc.view_layers[0].material_override = None
+    # step 35 fix: paint in the rest pose (the paint reads world positions; painted after the mouth
+    # view's camera, the jaw's lip band and belly were cut on the opened jaw, and with --lift the
+    # upper lip band on the lifted head)
+    pose(False)
     CV.paint_new()
     sc.cycles.samples = max(samples * 3, 12)
     sc.cycles.use_denoising = True
@@ -205,7 +250,10 @@ def main():
     shoot("")
     skin = [bpy.data.objects["Head_Skull"], bpy.data.objects["Head_Jaw"], bpy.data.objects["Head_Skull_Lids"],
             bpy.data.objects["Eye_L"], bpy.data.objects["Eye_R"]]
+    pose(False)
     cut_neck(bpy.data.objects["Head_Skull"])
+    if lift:
+        lift_of(bpy.data.objects["Head_Skull"])
     for o in show:
         o.hide_render = o not in skin
     shoot("skull_")

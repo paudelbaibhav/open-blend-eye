@@ -109,6 +109,155 @@ PAINT = {"orange": (0.85, 0.34, 0.04), "crimson": (0.26, 0.014, 0.008), "bright"
          "horn": (0.24, 0.12, 0.05), "eye": (0.95, 0.55, 0.04)}
 
 
+def _lin(hexs):
+    c = np.array([int(hexs[i:i + 2], 16) / 255.0 for i in (1, 3, 5)])
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+# step 35: the sheet's own colours, picked zone by zone (openblendeye/colour_picker.py, palette.json),
+# as linear paint. The paint loop (models/colour_match.py) scales each one until the rendered zone
+# matches the picked colour.
+PAINT35 = {"red_shadow": "#7d221d", "red_mid": "#a72e26", "red_light": "#d84638", "orange_band": "#e06f2e",
+           "orange_lit": "#e66130", "dark": "#521311", "horn": "#6f4230", "teeth": "#e4d6bc", "mouth": "#c26359",
+           "eye": "#f48911"}
+GAIN35 = {k: 1.0 for k in PAINT35}  # per-zone multipliers from the paint loop
+GLOW35 = 0.6  # how hard the hot seams glow
+# the dark lines between scales (the sheet's ink: 14% of its head is near-black red, ours had 5%):
+# how far in from the free edge the overlap shadow starts (width), how dark it gets (strength),
+# the dark at each scale's root, and the dark outline on the belly plates and the spikes
+SEAM35 = {"width": 0.25, "strength": 0.75, "root": 0.6, "band": 0.35, "spike": 0.0}
+
+
+def p35(k):
+    return np.clip(_lin(PAINT35[k]) * GAIN35.get(k, 1.0), 0, 1)
+
+
+def _smooth(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+def paint_skin35(o, me, co, nr):
+    """Step 35 skin paint, on the shingle scales: zones with clean edges like the sheet's.
+    Each scale: its own shade between shadow red and mid red, lighter toward its tip, a hot orange
+    rim along its free edge and a dark line just inside the rim (the overlap's shadow). The belly and
+    lip bands are cut sharp (two pixels) instead of a soft ramp."""
+    x = (co[:, 1] - Y0) / S + NX
+    y = NY - (co[:, 2] - Z0) / S
+    lat = np.abs(co[:, 0]) / S
+    cell = _attr(me, "scale_cell", 0.5)
+    edge = _attr(me, "scale_edge", 0.0)
+    u = _attr(me, "scale_u", 0.5)
+    sh, md, lt = p35("red_shadow"), p35("red_mid"), p35("red_light")
+    band, hot, dark = p35("orange_band"), p35("orange_lit"), p35("dark")
+    base = sh[None] * (1 - cell[:, None]) + md[None] * cell[:, None]
+    tip = _smooth((u - 0.45) / 0.45) * (0.35 + 0.5 * cell)
+    base = base * (1 - tip[:, None]) + lt[None] * tip[:, None]
+    root = _smooth((0.22 - u) / 0.22) * SEAM35["root"]
+    base = base * (1 - root[:, None]) + dark[None] * root[:, None]
+    rim = _smooth((edge - 0.55) / 0.25)
+    w0 = 0.5 - SEAM35["width"]
+    shade = _smooth((edge - w0) / max(SEAM35["width"], 0.05)) * (1 - rim)
+    sk = min(SEAM35["strength"], 1.0)
+    c = base * (1 - shade[:, None] * sk) + dark[None] * (shade[:, None] * sk)
+    hotk = rim * (0.55 + 0.45 * (cell > 0.5))
+    c = c * (1 - hotk[:, None]) + hot[None] * hotk[:, None]
+    glow = hot[None] * (GLOW35 * rim * (cell > 0.72))[:, None]
+    if o.name.startswith("Head_Jaw"):
+        t = _smooth((y - 263) / 2.5)
+        ltop = np.interp(x, [31, 45, 75, 115, 152, 160], [264, 261, 255, 248, 246, 247])
+        inside = (nr[:, 2] > 0.45) & (y < ltop + 6) & (lat < 30)
+    else:
+        bw = 46
+        belly = _smooth((bw - lat) / 2.5) * _smooth((y - 258) / 3.0) * (x < 205)
+        # the neck's front (step 35: the neck leans forward, so the band follows the front edge)
+        nb = (nr[:, 1] < -0.35) & (y > 262) & (lat < 44)
+        belly = np.maximum(belly, nb * _smooth((44 - lat) / 2.5))
+        lip = _smooth((y - 247) / 2.0) * (x < 150) * _smooth((lat - 6) / 2.0)
+        t = np.maximum(belly, lip)
+        bot = np.interp(x, [16, 60, 110, 150, 210], [250, 256, 245, 246, 258])
+        inside = (nr[:, 2] < -0.55) & (y > bot - 10) & (x > 26) & (x < 165) & (lat < 40)
+    # the band: orange, lighter in each plate's middle, the groove between plates darker
+    bandc = band[None] * (1.0 + 0.10 * (1 - edge))[:, None]
+    bandc = bandc * (1 - SEAM35["band"] * edge[:, None]) + p35("dark")[None] * (SEAM35["band"] * 0.5 * _smooth((edge - 0.7) / 0.3))[:, None]
+    c = c * (1 - t[:, None]) + bandc * t[:, None]
+    glow = glow * (1 - t[:, None])
+    mouth, throat = p35("mouth"), p35("dark") * 0.35
+    mt = np.clip((x - 50) / 110.0, 0, 1)[:, None]
+    mcol = mouth[None] * (1 - mt) + throat[None] * mt
+    c[inside] = mcol[inside]
+    glow[inside] = 0
+    return c, glow
+
+
+def _set_col(me, nm, arr):
+    a = me.color_attributes.get(nm) or me.color_attributes.new(nm, "FLOAT_COLOR", "POINT")
+    a.data.foreach_set("color", np.hstack([arr, np.ones((len(arr), 1))]).ravel())
+
+
+def _world(o):
+    me = o.data
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    mw = np.array(o.matrix_world)
+    return co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+
+
+def paint_part35(o, n, me):
+    """Step 35 paint for the pieces (spikes, horns, teeth, mouth), from the picked palette."""
+    if n.startswith("Head_Spikes"):
+        tl, tr = _attr(me, "t_len", 0.5), _attr(me, "t_rim", 0.5)
+        P = _world(o)
+        # one shade per plate (from where it sits), crimson body, orange lit edge low on the plate,
+        # the tip burnt to the dark zone's colour over its last third (the sheet's dark tips)
+        hsh = np.sin(np.round(P[:, 1] / 0.05) * 12.9898 + np.round(P[:, 2] / 0.05) * 78.233) * 43758.5
+        cell = hsh - np.floor(hsh)
+        body = p35("red_shadow")[None] * (1 - cell[:, None]) + p35("red_mid")[None] * cell[:, None]
+        lit = _smooth((tr - 0.6) / 0.3) * _smooth((0.75 - tl) / 0.35)
+        c = body * (1 - lit[:, None]) + p35("orange_lit")[None] * lit[:, None]
+        mid = _smooth((tl - 0.15) / 0.3) * (1 - lit) * 0.45
+        c = c * (1 - mid[:, None]) + p35("red_light")[None] * mid[:, None]
+        # step 35: a dark ink line along both edges of each plate (the sheet outlines every spike)
+        ink = SEAM35["spike"] * _smooth((tr - 0.85) / 0.12) * (1 - lit)
+        c = c * (1 - ink[:, None]) + p35("dark")[None] * ink[:, None]
+        tip = _smooth((tl - 0.62) / 0.3)
+        c = c * (1 - tip[:, None]) + (p35("dark") * 0.55)[None] * tip[:, None]
+        _set_col(me, "paint", c)
+        m = principled("Spike35", (1, 1, 1), 0.45, attr="paint")
+    elif n.startswith("Horn"):
+        P = _world(o)
+        root = P[np.argsort(np.abs(P[:, 0]))[:30]].mean(0)
+        d = np.linalg.norm(P - root, axis=1)
+        u = (d - d.min()) / max(np.ptp(d), 1e-6)
+        hn = p35("horn")
+        c = hn[None] * (0.75 + 0.5 * _smooth(u / 0.6))[:, None]
+        c = c * (1 - _smooth((u - 0.8) / 0.2) * 0.55)[:, None]
+        _set_col(me, "paint", c)
+        m = principled("Horn35", (1, 1, 1), 0.5, attr="paint")
+    elif n.startswith("Head_Teeth"):
+        P = _world(o)
+        c = np.tile(p35("teeth"), (len(P), 1))
+        _set_col(me, "paint", c)
+        m = principled("Tooth35", (1, 1, 1), 0.3, attr="paint", cavity=False)
+    elif n.startswith("Head_Gums"):
+        m = principled("Gum35", tuple(p35("mouth") * 0.85), 0.4, cavity=False)
+    elif n == "Tongue":
+        m = principled("Tongue35", tuple(p35("mouth") * np.array((1.0, 0.8, 0.8))), 0.35, cavity=False)
+    elif n.startswith("Head_Mouth_Walls"):
+        P = _world(o)
+        x = (P[:, 1] - Y0) / S + NX
+        # the sheet's roar is pink-red deep into the mouth, only the throat goes dark
+        mt = _smooth((x - 85) / 90.0)[:, None]
+        c = (p35("mouth") * 0.9)[None] * (1 - mt) + (p35("dark") * 0.4)[None] * mt
+        _set_col(me, "paint", c)
+        m = principled("MouthInside35", (1, 1, 1), 0.5, attr="paint", cavity=False)
+    else:
+        return False
+    me.materials.clear()
+    me.materials.append(m)
+    return True
+
+
 def paint_new():
     """Colour by part, from the sheet: red scales, orange belly and lips, brown horns, ivory teeth, amber eyes.
     Step 33: every scale gets its own shade, seams go dark (a few glow orange), the mouth inside is
@@ -117,11 +266,15 @@ def paint_new():
     orange, crimson, bright = P["orange"], P["crimson"], P["bright"]
     mouth, throat, gum = P["mouth"], P["throat"], P["gum"]
     skin = skin_material()
+    sk = bpy.data.objects.get("Head_Skull")
+    s35 = bool(sk and sk.data.attributes.get("scale_u") is not None)
     for o in bpy.data.objects:
         if o.type != "MESH" or not o.data.vertices:
             continue
         n = o.name
         me = o.data
+        if s35 and paint_part35(o, n, me):
+            continue
         if n.startswith(("Head_Skull", "Head_Jaw")) and not n.endswith("_Base"):
             mw = np.array(o.matrix_world)
             co = np.empty(len(me.vertices) * 3)
@@ -133,6 +286,14 @@ def paint_new():
             x = (co[:, 1] - Y0) / S + NX
             y = NY - (co[:, 2] - Z0) / S
             lat = np.abs(co[:, 0]) / S
+            if me.attributes.get("scale_u") is not None:
+                c, glow = paint_skin35(o, me, co, nr)
+                for nm, arr in (("paint", c), ("glow", glow)):
+                    a = me.color_attributes.get(nm) or me.color_attributes.new(nm, "FLOAT_COLOR", "POINT")
+                    a.data.foreach_set("color", np.hstack([arr, np.ones((len(arr), 1))]).ravel())
+                me.materials.clear()
+                me.materials.append(skin)
+                continue
             cell = _attr(me, "scale_cell", 0.5)
             edge = _attr(me, "scale_edge", 0.0)
             # one shade per scale, between crimson and bright red, lighter in the middle of the plate

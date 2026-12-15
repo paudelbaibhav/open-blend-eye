@@ -190,7 +190,7 @@ def shell(name, table, coll, step=4.0, m=32):
     return loft(name, rings, coll)
 
 
-def tube(name, spine, radii, coll, m=16, ridges=0.0, flat=1.0, thin=None):
+def tube(name, spine, radii, coll, m=16, ridges=0.0, flat=1.0, thin=None, ring_k=0.0, sub=6):
     """A tube along a path of points; radius per point; optional ridge bands (horns) and flattening (blades)."""
     spine = [Vector(p) for p in spine]
     # Catmull-Rom resample
@@ -198,8 +198,8 @@ def tube(name, spine, radii, coll, m=16, ridges=0.0, flat=1.0, thin=None):
     ext = [spine[0] * 2 - spine[1]] + spine + [spine[-1] * 2 - spine[-2]]
     for i in range(1, len(ext) - 2):
         p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
-        for j in range(6):
-            t = j / 6.0
+        for j in range(sub):
+            t = j / float(sub)
             pts.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
                               + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
             rad.append(radii[i - 1] + (radii[i] - radii[i - 1]) * t)
@@ -222,6 +222,11 @@ def tube(name, spine, radii, coll, m=16, ridges=0.0, flat=1.0, thin=None):
         r = rad[i]
         if ridges:
             r *= 1.0 + ridges * (0.5 + 0.5 * math.cos(i * 2 * math.pi / 3.0))
+        if ring_k:
+            # step 35: the sheet's horn is a stack of rings, each one flaring at its root end and
+            # tucking under the next, so every ring is a ledge (a sawtooth along the horn)
+            f = (i / 5.0) % 1.0
+            r *= 1.0 + ring_k * (0.16 * (1 - f) ** 2 - 0.05)
         ring = []
         for k in range(m):
             a = 2 * math.pi * k / m
@@ -238,6 +243,30 @@ def tube(name, spine, radii, coll, m=16, ridges=0.0, flat=1.0, thin=None):
         bm.faces.new((rings[-1][k], rings[-1][(k + 1) % m], c1))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return new_obj(name, bm, coll)
+
+
+def neck_loft(coll, m=40):
+    """Step 35: the leaning neck as level slices (a tube along a bent spine folds into itself where the
+    spine turns). Each slice: front and back edge from the NECK table, width from the front view, a
+    rounded section a little fuller at the back."""
+    ys = np.arange(200.0, 492.0, 5.0)
+    ny = [n[1] for n in NECK]
+    fr = np.interp(ys, ny, [n[0] - n[2] for n in NECK])
+    bk = np.interp(ys, ny, [n[0] + n[2] for n in NECK])
+    hw = np.interp(ys, ny, [n[3] for n in NECK])
+    rings = []
+    for y, f, b, w in zip(ys, fr, bk, hw):
+        xc, hd = (f + b) / 2, (b - f) / 2
+        ring = []
+        for k in range(m):
+            t = 2 * math.pi * k / m
+            u, v = math.cos(t), math.sin(t)
+            su = math.copysign(abs(u) ** (2 / 2.3), u)
+            sv = math.copysign(abs(v) ** (2 / 2.3), v)
+            ww = w * (1.0 + 0.08 * su)  # fuller toward the back (muscle), the throat a little narrower
+            ring.append(W(xc + hd * su, y, ww * sv))
+        rings.append(ring)
+    return loft("Neck", rings, coll)
 
 
 def capsule(name, a, b, ra, rb, coll):
@@ -405,6 +434,88 @@ def plates(ob, size_px, depth_px, seed=1, mask=None, shingle=0.7):
     set_float(ob, "scale_cell", cell)
 
 
+def shingle_scales(ob, size_px, depth_px, seed=1, mask=None):
+    """Step 35: the sheet's scales: pointed plates in staggered rows that overlap like roof tiles, the
+    tip of each row lying over the root of the next (where the step 33 stamp gave Voronoi cells, which
+    read as cracked tiles). Scales point back along the head and down the neck.
+
+    Each vertex is mapped to a flat (a, b) page by the way its surface faces (side, top/bottom,
+    back), b running the way the tips point. Rows sit every 0.55 scale along b, scales every 0.9 across,
+    every other row shifted by half. A scale is a pointed arch from its root (u 0) to its tip (u 1);
+    where scales overlap, the one from the row nearer the root lies on top. The plate rises toward its
+    tip (it lifts off the skin like a real scale), a groove runs around its free edge, a low keel runs
+    down its middle. Kept per vertex for the paint: scale_cell (a shade per scale), scale_edge (near
+    the free edge), scale_u (root to tip)."""
+    co, nr = vert_arrays(ob)
+    px = to_px(co)
+    if mask is None:
+        mask = np.ones(len(co), bool)
+    sz = size_px(px)
+    neck = (px[:, 0] > 185) & (px[:, 1] > 205)
+    ax = np.abs(nr)
+    side = ax[:, 0] >= np.maximum(ax[:, 1], ax[:, 2]) * 0.9
+    topbot = (ax[:, 2] > ax[:, 1]) & ~side
+    # pages: (a across, b along the tips)
+    a = np.where(side, px[:, 1], px[:, 2])
+    b = px[:, 0].copy()
+    a = np.where(neck & side, px[:, 0], a)
+    b = np.where(neck & side, px[:, 1], b)
+    a = np.where(neck & ~side, px[:, 2], a)
+    b = np.where(neck & ~side, px[:, 1] + 0.3 * px[:, 0], b)
+    a = np.where(~neck & topbot, px[:, 2], a)
+    # a different page per facing: shift so the seams between pages do not line up rows
+    page = np.where(side, 0, np.where(topbot, 1, 2)) + np.where(neck, 3, 0)
+    a = a + page * 7.31
+    w = sz * 0.9
+    h = sz * 0.55
+    Lh = sz * 1.0
+    rng = np.random.default_rng(seed)
+    best_j = np.full(len(co), np.inf)
+    u_out = np.zeros(len(co))
+    v_out = np.zeros(len(co))
+    e_out = np.full(len(co), 9.0)
+    cell = np.full(len(co), 0.5)
+    jn = np.floor(b / h)
+    for dj in range(0, 3):
+        j = jn - dj
+        b0 = j * h
+        off = (j % 2) * 0.5
+        i = np.round(a / w - off)
+        a0 = (i + off) * w
+        u = (b - b0) / Lh
+        hw = w * 0.62 * np.interp(u, [0, 0.15, 0.45, 0.75, 1.0], [0.55, 0.9, 1.0, 0.62, 0.0])
+        d = np.abs(a - a0)
+        inside = (u >= 0) & (u <= 1) & (d < hw)
+        take = inside & (j < best_j)
+        best_j[take] = j[take]
+        u_out[take] = u[take]
+        v_out[take] = (d / np.maximum(hw, 1e-6))[take]
+        # distance (pixels) to the free edge: across to the side edge, or down to the tip
+        e = np.minimum(hw - d, (1 - u) * Lh * 0.6)
+        e_out[take] = e[take]
+        hsh = np.sin(i * 12.9898 + j * 78.233 + page * 3.7) * 43758.5453
+        cell[take] = (hsh - np.floor(hsh))[take]
+    got = np.isfinite(best_j)
+    wgt = np.clip(e_out / (sz * 0.09), 0, 1)
+    groove = 1 - wgt ** 0.6
+    lift = np.clip(u_out, 0, 1) ** 1.3
+    keel = np.exp(-(v_out / 0.25) ** 2) * np.clip(u_out * 1.4, 0, 1)
+    disp = depth_px * (0.85 * lift + 0.25 * keel - 1.0 * groove)
+    disp[~got] = -depth_px * 0.6
+    disp[~mask] = 0.0
+    co += nr * (disp * S)[:, None]
+    set_co(ob, co)
+    edge = np.where(mask, groove * got, 0.0)
+    old_e = ob.data.attributes.get("scale_edge")
+    if old_e is not None:
+        prev = np.empty(len(co))
+        old_e.data.foreach_get("value", prev)
+        edge = np.where(mask, edge, prev)
+    set_float(ob, "scale_edge", edge)
+    set_float(ob, "scale_cell", np.where(mask, cell, 0.5))
+    set_float(ob, "scale_u", np.where(mask & got, u_out, 0.5))
+
+
 def belly_scutes(ob, depth_px=2.2, period=30.0):
     """The neck's front: wide chevron plates, one groove every period pixels (the sheet's belly)."""
     co, nr = vert_arrays(ob)
@@ -430,21 +541,38 @@ def set_float(ob, name, vals):
     a.data.foreach_set("value", np.asarray(vals, dtype=float))
 
 
-def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12):
+def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12, sweep=0.0, droop=1.0):
     """Step 33: a chunky horn-plate (the sheet's crown and frills), not a thin blade.
     Leaf outline (widest a quarter of the way up, then a long point), a diamond cross section with a
     ridge down the middle, the tip curling back. Each vertex keeps how far up the plate it is (t_len)
     and how near the rim (t_rim), so the paint can darken the tip and light the edges like the sheet."""
     bend = Vector((0, 1, 0)) * curl
-    ts = np.linspace(0.0, 1.0, 9)
+    nseg = 9
+    ts = np.linspace(0.0, 1.0, nseg)
     prof = np.interp(ts, [0, 0.22, 0.45, 0.7, 0.88, 1.0], [0.8, 1.0, 0.82, 0.48, 0.2, 0.02])
+    if sweep:
+        # step 35: a hand-drawn plate is a flame or a claw, not a leaf: the spine bends back along its
+        # whole length (more toward the tip), the leading edge bulges and the trailing edge hollows
+        nseg = 17
+        ts = np.linspace(0.0, 1.0, nseg)
+        prof = np.interp(ts, [0, 0.15, 0.4, 0.65, 0.85, 1.0], [0.85, 1.0, 0.8, 0.5, 0.22, 0.02])
+        back = Vector((0, 1.0, -0.35 * droop)).normalized()
+        bend = (back - d * back.dot(d)) * (0.9 * sweep) + Vector((0, 0, -1)) * 0.25 * sweep * droop
     bm = bmesh.new()
     tl = bm.verts.layers.float.new("t_len")
     tr = bm.verts.layers.float.new("t_rim")
     rings = []
-    pts = [base - d * (S * wd * 0.35) + (d + bend * t * t).normalized() * (S * ln * t) for t in ts]
+    if sweep:
+        # integrate the bent spine so the plate keeps its length
+        pts, p, step = [], base - d * (S * wd * 0.35), S * ln / (nseg - 1)
+        for t in ts:
+            pts.append(p.copy())
+            p = p + (d + bend * (t ** 1.6) * 1.6).normalized() * step
+    else:
+        pts = [base - d * (S * wd * 0.35) + (d + bend * t * t).normalized() * (S * ln * t) for t in ts]
+    last = nseg - 1
     for i, (t, p) in enumerate(zip(ts, pts)):
-        tdir = (pts[min(i + 1, 8)] - pts[max(i - 1, 0)]).normalized()
+        tdir = (pts[min(i + 1, last)] - pts[max(i - 1, 0)]).normalized()
         nrm = (thin - tdir * thin.dot(tdir)).normalized()
         side = tdir.cross(nrm).normalized()
         r = S * wd * 0.5 * prof[i]
@@ -453,6 +581,8 @@ def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12):
             a = 2 * math.pi * k / m
             u, v = math.cos(a), math.sin(a)
             su = math.copysign(abs(u) ** 0.8, u)
+            if sweep:  # leading edge (toward the head) full, trailing edge hollowed
+                su = su * (1.12 if u < 0 else 0.86 - 0.25 * math.sin(math.pi * t))
             sv = math.copysign(abs(v) ** 1.25, v)  # diamond: thick ridge in the middle, thin edges
             q = bm.verts.new(p + side * su * r + nrm * sv * r * thick)
             q[tl] = t
@@ -467,6 +597,7 @@ def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12):
     for k in range(m):
         bm.faces.new((rings[0][(k + 1) % m], rings[0][k], c0))
     c1 = bm.verts.new(pts[-1] + (pts[-1] - pts[-2]).normalized() * S * 1.0)
+    c1[tr] = 0.0
     c1[tl] = 1.0
     for k in range(m):
         bm.faces.new((rings[-1][k], rings[-1][(k + 1) % m], c1))
@@ -482,7 +613,21 @@ def plate_blade(name, base, d, ln, wd, coll, thin, curl=0.18, thick=0.42, m=12):
 KNOBS = {"crown_len": 1.0, "horn_size": 1.0, "horn_radius": 1.0, "horn_spread": 1.0, "neck_scale": 1.0,
          "eye_radius": 1.0, "eye_spacing": 1.0, "plate_size": 1.0, "belly_width": 1.0, "eye_orange": 0.0,
          "jaw_depth": 1.0, "horn_tilt": 0.0, "mouth_walls": 0.0,
-         "frill_len": 1.0}
+         "frill_len": 1.0,
+         # step 35 (0 = the step 34 head): the big upgrade toward the sheet's hand-drawn look
+         "shingle": 0.0,      # 1: overlapping pointed scales (roof tiles) instead of Voronoi cracked tiles
+         "spike_curve": 0.0,  # how far plates and spikes sweep back and hook (0 straight, 1 the sheet's)
+         "neck_lean": 0.0,    # 1: the neck's front leans forward and widens toward the chest, an S curve
+         "fangs": 0.0,        # 1: the sheet's full rows of long hooked teeth with fang pairs
+         "horn_rings": 0.0,   # ring segments on the horns (0 smooth ridges, 1 the sheet's stacked rings)
+         "mouth_cavity": 0.0, # 1: the inside of the mouth is a hollow (cheek walls and a throat), not a sheet
+         "mane": 0.0,         # 1: the sheet's mane: long layered curved plates down the back of the neck
+         "crown_rows": 0.0,   # 1: the crown as many jagged plates of mixed length, not a few long fins
+         "crown_sweep": 0.45,  # how far the crown plates bend back (with spike_curve)
+         "crown_droop": 1.0,   # 0: crown plates bend back only, not down (they stand up like the sheet's)
+         "crown_up": 0.0,      # tilt of the crown plates toward straight up (0 as drawn, 1 upright)
+         "neck_wide": 0.0,     # the neck widens toward the chest in the front view (the sheet's broad chest)
+         "frill_wd": 1.0}      # width of the cheek frill plates (below 1: narrower, pointier, like the sheet's)
 
 
 def apply_knobs(k):
@@ -503,9 +648,71 @@ def apply_knobs(k):
     # jaw_depth: a deeper lower jaw (the sheet's snout is deep at the chin), bottom line pushed down
     LOWER = [(x, top, top + (bot - top) * k["jaw_depth"], a1, a2, a3) for x, top, bot, a1, a2, a3 in LOWER]
     NECK = [(x, y, d * k["neck_scale"], w * k["neck_scale"]) for x, y, d, w in NECK]
+    if k["neck_lean"]:
+        # step 35: on the sheet the neck's front edge runs from the throat down and FORWARD (x 160 at the
+        # throat to x 112 at the panel's bottom) while the back edge stays; the neck gets deeper and a
+        # little wider toward the chest. Front and back edges read off the sheet's side panel.
+        L = k["neck_lean"]
+        new = []
+        for x, y, d, w in NECK:
+            front, back = x - d, x + d
+            t = min(max((y - 250.0) / 230.0, 0.0), 1.0)
+            front_s = front - L * t * 52.0
+            back_s = back + L * t * 6.0
+            new.append(((front_s + back_s) / 2, y, (back_s - front_s) / 2, w * (1 + 0.18 * L * t + k["neck_wide"] * t)))
+        NECK = new
+    if k["fangs"]:
+        global TEETH_UP, TEETH_LO
+        # step 35: the sheet's roar shows a full row: a long fang near the front of each jaw, then
+        # teeth that shorten toward the corner with every second one a little longer
+        TEETH_UP = [(26, 12), (33, 27), (41, 12), (48, 15), (56, 11), (64, 15), (72, 10), (81, 13), (90, 9),
+                    (99, 11), (108, 8), (117, 8), (126, 6), (134, 5)]
+        TEETH_LO = [(37, 12), (44, 24), (52, 11), (60, 13), (69, 10), (78, 12), (87, 9), (96, 10), (105, 8),
+                    (114, 7), (123, 6), (131, 5)]
+    if k["crown_rows"] or k["mane"]:
+        SPIKES = [sp for sp in SPIKES if not (len(sp) > 4 and sp[4] == "plate" and k["crown_rows"])
+                  and not (len(sp) == 4 and sp[0][0] >= 200 and k["mane"])]
+        rng = np.random.default_rng(35)
+    if k["crown_rows"]:
+        # many plates of mixed length over the skull, standing up and back, three rows each side,
+        # longest at the back of the skull, a jagged edge (lengths jitter 0.65 to 1.15)
+        for x in np.arange(96, 206, 9.0):
+            top = float(np.interp(x, [u[0] for u in UPPER], [u[1] for u in UPPER]))
+            base_len = float(np.interp(x, [96, 120, 150, 180, 205], [26, 44, 58, 62, 54])) * k["crown_rows"]
+            j = 0.65 + 0.5 * rng.random()
+            fwd = (0.55 + 0.004 * (x - 96)) * (1 - 0.6 * k["crown_up"])
+            SPIKES.append(((x, top + 3, 0), (fwd, -1.0, 0.0), base_len * j, base_len * 0.42, "crown"))
+            for lat, out, lf in ((10, 0.25, 0.85), (21, 0.55, 0.7), (31, 0.9, 0.55)):
+                if x < 120 + lat * 0.8:  # side rows start behind the eye
+                    continue
+                j = 0.6 + 0.55 * rng.random()
+                SPIKES.append(((x + 3 * rng.random(), top + 4 + lat * 0.35, lat),
+                               ((0.6 + 0.004 * (x - 96)) * (1 - 0.6 * k["crown_up"]), -1.0, out),
+                               base_len * lf * j, base_len * 0.4, "crown"))
+    if k["mane"]:
+        # the mane down the back of the neck: long plates that sweep back and droop at the tip, in
+        # three layers (middle, and two side rows a little shorter), lengths read off the side panel
+        ys_m = [172, 196, 222, 250, 280, 310, 340, 370, 400, 430, 458]
+        ny, bx = [n[1] for n in NECK], [n[0] + n[2] for n in NECK]
+        top_b = [(u[0], u[1]) for u in UPPER]
+        backs = []
+        for y in ys_m:
+            if y < NECK[0][1]:  # above the neck: the back of the skull
+                xb = 196 + (NECK[0][1] - y) * 0.2
+            else:
+                xb = float(np.interp(y, ny, bx)) - 6
+            backs.append((xb, y))
+        for i, (x, y) in enumerate(backs):
+            ln = float(np.interp(y, [172, 230, 300, 380, 450], [70, 104, 112, 98, 84])) * k["mane"]
+            j = 0.8 + 0.35 * rng.random()
+            SPIKES.append(((x, y, 0), (1.0, -0.45 + 0.004 * (y - 172), 0.0), ln * j, ln * 0.36, "mane"))
+            j = 0.75 + 0.35 * rng.random()
+            SPIKES.append(((x - 6, y + 10, 20), (1.0, -0.30 + 0.004 * (y - 172), 0.45), ln * 0.78 * j, ln * 0.34, "mane"))
+            if i % 2 == 0:
+                SPIKES.append(((x - 14, y + 16, 34), (1.0, -0.15 + 0.003 * (y - 172), 0.9), ln * 0.55, ln * 0.3, "mane"))
     # crown plates (tagged "plate"): longer and a little broader
     SPIKES = [(b, d, ln * k["crown_len"], wd * k["crown_len"] ** 0.5) + tuple(rest) if rest and rest[0] == "plate"
-              else (b, d, ln * k["frill_len"], wd * k["frill_len"] ** 0.5) + tuple(rest) if rest and rest[0] == "frill"
+              else (b, d, ln * k["frill_len"], wd * k["frill_len"] ** 0.5 * k["frill_wd"]) + tuple(rest) if rest and rest[0] == "frill"
               else (b, d, ln, wd) + tuple(rest) for (b, d, ln, wd, *rest) in SPIKES]
 
 
@@ -595,11 +802,14 @@ def build(voxel=0.006):
     # 1-2: big masses, from the trace
     upper = shell("Head_Upper", UPPER, work)
     lower = shell("Head_Jaw", LOWER, work)
-    neck_spine = [W(x, y) for x, y, _, _ in NECK]
-    neck = tube("Neck", neck_spine, [S * d for _, _, d, _ in NECK], work, m=24,
-                flat=1.0)
-    # the neck is deeper than wide: squash it in X
-    neck.scale.x = float(np.mean([w / d for _, _, d, w in NECK]))
+    if KNOBS["neck_lean"]:
+        neck = neck_loft(work)
+    else:
+        neck_spine = [W(x, y) for x, y, _, _ in NECK]
+        neck = tube("Neck", neck_spine, [S * d for _, _, d, _ in NECK], work, m=24,
+                    flat=1.0)
+        # the neck is deeper than wide: squash it in X
+        neck.scale.x = float(np.mean([w / d for _, _, d, w in NECK]))
     bpy.context.view_layer.objects.active = neck
     for o in bpy.context.selected_objects:
         o.select_set(False)
@@ -646,14 +856,20 @@ def build(voxel=0.006):
     co, nr = vert_arrays(upper)
     px = to_px(co)
     belly = (px[:, 1] > 262) & (nr[:, 1] < -0.25) & (np.abs(px[:, 2]) < 40 * KNOBS["belly_width"])
-    plates(upper, plate_size, 1.7, seed=3, mask=~belly)  # step 33: 1.1 -> 1.7 and shingled
+    if KNOBS["shingle"]:
+        shingle_scales(upper, plate_size, 1.9, seed=3, mask=~belly)
+    else:
+        plates(upper, plate_size, 1.7, seed=3, mask=~belly)  # step 33: 1.1 -> 1.7 and shingled
     belly_scutes(upper)
     co, nr = vert_arrays(lower)
     px = to_px(co)
     ltop = np.interp(px[:, 0], [u[0] for u in LOWER], [u[1] for u in LOWER])
     lhw = np.interp(px[:, 0], [u[0] for u in LOWER], [u[3] for u in LOWER])
     in_mouth = (nr[:, 2] > 0.45) & (px[:, 1] < ltop + 6) & (np.abs(px[:, 2]) < lhw - 3)
-    plates(lower, plate_size, 1.4, seed=5, mask=~in_mouth)
+    if KNOBS["shingle"]:
+        shingle_scales(lower, plate_size, 1.5, seed=5, mask=~in_mouth)
+    else:
+        plates(lower, plate_size, 1.4, seed=5, mask=~in_mouth)
     palate_ridges(upper)
 
     # 6: pieces
@@ -669,7 +885,9 @@ def build(voxel=0.006):
     horns = []
     for side in (1, -1):
         h = tube("Horn_" + ("L" if side > 0 else "R"), [W(x, y, lat * side) for lat, x, y, _ in HORN],
-                 [S * r for *_, r in HORN], coll, m=16, ridges=0.12)
+                 [S * r for *_, r in HORN], coll, m=24 if KNOBS["horn_rings"] else 16,
+                 ridges=0.0 if KNOBS["horn_rings"] else 0.12, ring_k=KNOBS["horn_rings"],
+                 sub=14 if KNOBS["horn_rings"] else 6)
         horns.append(h)
     spikes = []
     for i, sp_def in enumerate(SPIKES):
@@ -683,8 +901,11 @@ def build(voxel=0.006):
                 thin = d.cross(b - HEAD_CENTRE)
                 if thin.length < 1e-6:
                     thin = Vector((1, 0, 0))
+            tag = sp_def[4] if len(sp_def) > 4 else ""
             # step 33: every spike is a thick layered plate (the sheet has no thin blades)
-            sp = plate_blade("Spike_%02d" % i, b, d, ln, wd * 1.15, coll, thin.normalized())
+            sp = plate_blade("Spike_%02d" % i, b, d, ln, wd * 1.15, coll, thin.normalized(),
+                             sweep=KNOBS["spike_curve"] * {"frill": 0.6, "crown": KNOBS["crown_sweep"]}.get(tag, 1.0),
+                             droop=KNOBS["crown_droop"] if tag == "crown" else 1.0)
             sp["on_jaw"] = bool(y >= 256 and x < 150)
             spikes.append(sp)
     teeth_up, teeth_lo = [], []
@@ -744,7 +965,7 @@ def build(voxel=0.006):
         ob.parent = hinge
         ob.matrix_parent_inverse = hinge.matrix_world.inverted()
     if KNOBS["mouth_walls"] > 0:
-        mouth_curtain(coll, hinge, KNOBS["mouth_walls"])
+        mouth_curtain(coll, hinge, KNOBS["mouth_walls"], cavity=KNOBS["mouth_cavity"])
     mat = clay_material()
     for ob in coll.objects:
         if ob.type == "MESH":
@@ -755,7 +976,7 @@ def build(voxel=0.006):
     return coll
 
 
-def mouth_curtain(coll, hinge, k):
+def mouth_curtain(coll, hinge, k, cavity=0.0):
     """Step 34: the inside of the mouth. A curtain of dark flesh down the middle of the mouth, from
     the palate to the floor of the jaw, from the throat forward (k = how far: 1 reaches the front
     fangs). Its lower edge is hooked to the jaw hinge, so it stretches as the jaw opens; closed, it
@@ -764,23 +985,30 @@ def mouth_curtain(coll, hinge, k):
     xs = np.linspace(xf, xb, 24)
     rows = 8
     bm = bmesh.new()
-    vs = []
-    for i, x in enumerate(xs):
-        top = interp_station(UPPER, x)[1] - 2  # the palate
-        bot = interp_station(LOWER, min(x, 158))[0] + 3  # the floor of the jaw (under the tongue)
-        col = []
-        for j in range(rows):
-            v = j / (rows - 1)
-            col.append(bm.verts.new(W(x, top + (bot - top) * v, 0)))
-        vs.append(col)
-    for i in range(len(xs) - 1):
-        for j in range(rows - 1):
-            bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+    sheets = (0,) if not cavity else (1, -1)
+    for side in sheets:
+        vs = []
+        for i, x in enumerate(xs):
+            top = interp_station(UPPER, x)[1] - 2  # the palate
+            bot = interp_station(LOWER, min(x, 158))[0] + 3  # the floor of the jaw (under the tongue)
+            hw = interp_station(UPPER, x)[4] - 7  # step 35: inside the lips, the cheek's own width
+            col = []
+            for j in range(rows):
+                v = j / (rows - 1)
+                # step 35: a cheek wall bows out sideways in the middle (a hollow, not a flat sheet),
+                # deeper toward the throat
+                lat = side * cavity * max(hw, 4) * math.sin(math.pi * v) * (0.55 + 0.45 * (x - xf) / max(xb - xf, 1))
+                col.append(bm.verts.new(W(x, top + (bot - top) * v, lat)))
+            vs.append(col)
+        for i in range(len(xs) - 1):
+            for j in range(rows - 1):
+                bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
     ob = new_obj("Head_Mouth_Walls", bm, coll)
     vg = ob.vertex_groups.new(name="jaw")
-    for i in range(len(xs)):
-        for j in range(rows):
-            vg.add([i * rows + j], j / (rows - 1), "REPLACE")
+    for si in range(len(sheets)):
+        for i in range(len(xs)):
+            for j in range(rows):
+                vg.add([si * len(xs) * rows + i * rows + j], j / (rows - 1), "REPLACE")
     # colour: the mouth's red at the front, dark throat behind
     co, _ = vert_arrays(ob)
     px = to_px(co)

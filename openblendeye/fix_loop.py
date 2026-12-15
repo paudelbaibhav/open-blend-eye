@@ -132,7 +132,8 @@ def evaluate(state, out, cache):
     pj = os.path.join(out, "paint.json")
     json.dump(paint_json(state["paint"]), open(pj, "w"))
     v = os.path.join(out, "v")
-    run([PY, "models/sheet_eye_views.py", "--blend", blend, "--out", v, "--paint", pj, "--jaw", str(state["jaw"])],
+    run([PY, "models/sheet_eye_views.py", "--blend", blend, "--out", v, "--paint", pj, "--jaw", str(state["jaw"])]
+        + (["--lift", str(state["lift"])] if state.get("lift") else []),
         os.path.join(out, "views.log"))
     sys.path.insert(0, HERE)
     from openblendeye import form_eye, gap_eye
