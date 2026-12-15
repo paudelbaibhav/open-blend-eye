@@ -3,7 +3,7 @@ with the sheets, a short turntable of each dragon and one fight frame with the g
 
     python models/lookdev_preview.py --blend dragon_fight_lookdev.blend --sheets DIR --out OUT_DIR
            [--samples 24] [--size 512] [--turntable 48] [--fight-frame 300]
-           [--only head_front,mouth_open] [--gray] [--prefix gray_] [--transparent]
+           [--only head_front,mouth_open] [--dragons fire] [--gray] [--prefix gray_] [--transparent]
 
 --only renders just the named views (the look-alike check uses this to add a view), --gray renders
 every surface in one plain gray material with the fur hidden (a deliberately worse render, used to
@@ -156,7 +156,10 @@ def main():
                 o.hide_render = not o.name.startswith(prefix)
 
     shots = {}
+    which = set(arg("--dragons", "fire,storm").split(","))
     for d, rig, label in (("Fire_Dragon", "Fire_Rig", "fire"), ("Storm_Dragon", "Storm_Rig", "storm")):
+        if label not in which:
+            continue
         ob, arm = bpy.data.objects[d], bpy.data.objects[rig]
         me = ob.data
         pn = list(arm["part_names"])
