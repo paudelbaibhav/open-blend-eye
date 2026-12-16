@@ -530,3 +530,16 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 143. **Lofts and blobs build mass, not muscle.** Bigger muscle balls read as a gorilla, then as two
     round pecs; the sheet's power is in crevices and round shoulders, which needs sculpted forms or a
     shading eye, not bigger spheres.
+144. **Draw the model into the sheet's own frame before trusting any score.** The look-alike pairs fit
+    each cut-out to its own box, so a long wing shifts everything else; the trace overlay (same ruler,
+    no fitting) showed in one picture that the horns were twice too long and the chest stuck 0.2 m out.
+145. **A pot belly is a cross-section problem, not a size problem.** Shrinking the chest did nothing;
+    the barrel came from round torso stations (widest at mid-height) and a fat neck root. Two rows of
+    stations (wide back, narrow breastbone) gave the V the sheet has.
+146. **A cookie-cutter trim is a crutch.** Carving clay by the sheet's outline matched the outline but
+    left flat slabs on round shoulders. Once the masses were right, trim off scored the same or better.
+    The trim stays as a tool, off by default; the overlay is what guides the masses.
+147. **Muscle must not scale with the limb.** muscle x leg multiplied into 1.2 m slabs. Muscle now
+    grows with the square root-ish of the limb (s ** 0.6).
+148. **Look up close every round.** At whole-body size the eyes saw nothing of a smiling mouth, a dog's
+    round nose, ram-ringed horns, stair-stepped belly plates or floating crumbs; close-ups showed all five.
