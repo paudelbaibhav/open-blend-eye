@@ -75,9 +75,17 @@ KNOBS = {"voxel": 0.012,
          "spike_n": 40,        # how many crest spikes from the neck to the tail tip
          "seams": 1.0,         # depth of the creases between muscle masses (0 = off)
          "seam_in": 0,         # 1: muscles of one limb crease against each other too; 0: only limb vs body
+         "frill_out": 1.1,    # how far the cheek frills fan out sideways (front view face width)
+         "frill_len": 1.2,
+         "claw": 1.0,          # foot claw length (1.5 ran through the floor in the overlay; keep 1)
          "hard": 1.0,          # depth of the chisel planes on the head (0 = smooth clay)
          "lip": 0.8,           # width of the lip line groove (0 = none)
          "rump_w": 0.8,        # hips against the shoulders (back view: the sheet's hips are narrower)
+         "sculpt": 2.5,        # sculpt pass strength: muscle bellies and fibre grooves (0 = off)
+         "fibres": 7,
+         "fibre_d": 0.5,       # fibre groove depth (x 6 mm); deep grooves paint as dark slashes
+         "p_relief": 0.006,      # scale and plate relief height in metres (true displacement; 0 = bump only)
+         "relief_sub": 1,      # subdivision levels under the relief
          "hind_in": 1.0,       # hind legs drawn in toward the centre line (1 = on the trace)
          "belly_w": 0.55,      # width of the lower torso row (ribcage floor) against the upper
          "chest_drop": 3,     # px the chest and belly hang lower (front view clearance)
@@ -271,8 +279,8 @@ def head_parts(K):
         # cheek frills: blades fanning back and out from the jaw hinge and cheek
         for j, (z, ln) in enumerate(((0.02, 0.24), (-0.06, 0.30), (-0.14, 0.27), (-0.22, 0.2))):
             base = L(0.16 * x, -0.02 - 0.02 * j, z)
-            d = Fm @ np.array((0.55 * x, -1.0, 0.25 - 0.18 * j))
-            out["Frills"].append(PT.spike(base, d, ln * s * K["spike"], 0.06 * s, 0.014 * s,
+            d = Fm @ np.array((K["frill_out"] * x, -1.0, 0.25 - 0.18 * j))
+            out["Frills"].append(PT.spike(base, d, ln * s * K["spike"] * K["frill_len"], 0.06 * s, 0.014 * s,
                                           along=Fm @ np.array((0, 0, 1.0)), curve=0.2))
         # spikes behind the brow, up and back
         for j, (y, z) in enumerate(((-0.02, 0.14), (-0.12, 0.12))):
@@ -382,7 +390,7 @@ def surface_along(clay, start, direction, max_len=1.5):
 def body_parts(clay, K, claws, spine):
     out = {"Claws": [], "Spikes": [], "Fingers": [], "Membrane": [], "Spade": [], "ThumbClaws": []}
     for tip, d, r in claws:
-        out["Claws"].append(PT.claw(tip, d, r * 1.1, r * 3.4, curl=0.55))
+        out["Claws"].append(PT.claw(tip, d, r * 1.1 * K["claw"] ** 0.5, r * 3.4 * K["claw"], curl=0.55))
     # dorsal spikes: the neck crest, big plates at the withers, then down the back and the tail
     sp = K["spike"]
     S, T = spine
@@ -578,7 +586,7 @@ def build_blender(K, out_blend):
     import bpy
     from openblendeye.clay import to_blender
     from openblendeye import clay_paint as CP
-    for _k in ("cav", "lit", "rim", "under", "top", "crease_hi", "mott", "warp"):
+    for _k in ("cav", "lit", "rim", "under", "top", "crease_hi", "mott", "warp", "relief"):
         if "p_" + _k in K: CP.P[_k] = K["p_" + _k]
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -612,6 +620,14 @@ def build_blender(K, out_blend):
         print("SEAMS moved", clay.seams(musc, depth=0.016 * K["seams"], width=0.07, pairs=pairs))
     V, F, lab = clay.mesh()
     names = np.array(clay.names)[lab]
+    if K["sculpt"] > 0:
+        # the sculpt pass: each limb muscle full in its belly, pinched at its ends, fibre grooves along it
+        from openblendeye.sculpt import muscle_pass
+        musc = [nm for nm in clay.names if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR")
+                and nm.endswith(("_bic", "_tri", "_delt", "_fore", "_flex", "_quad", "_ham", "_glute",
+                                 "_calf", "_scap", "_flight"))]
+        V = muscle_pass(V, F, names, musc, fibres=int(K["fibres"]), depth=0.006 * K["fibre_d"],
+                        bulge=0.012 * K["sculpt"])
     spine = spine_curve(K)
     attrs = paint_attrs(V, F, names, spine)
     body = to_blender("Body_Clay", V, F, coll)
@@ -625,6 +641,10 @@ def build_blender(K, out_blend):
         at = me.attributes.new(zone, "FLOAT", "POINT")
         at.data.foreach_set("value", m)
     body.data.materials.append(CP.skin(PAL, "OBE_Clay_Skin"))
+    if K["p_relief"] > 0 and K["relief_sub"] > 0:
+        sub = body.modifiers.new("relief_sub", "SUBSURF")
+        sub.subdivision_type = "SIMPLE"
+        sub.levels = sub.render_levels = int(K["relief_sub"])
     parts = head_parts(K)
     parts.update(body_parts(clay, K, claws, spine))
     mats = {"Horns": CP.horn(PAL), "Eyes": CP.eye(PAL), "Pupils": CP.flat((0.0, 0.0, 0.0), "OBE_Pupil"),

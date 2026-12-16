@@ -48,6 +48,10 @@ class NT:
         self._in(m.inputs[7], b)
         return m.outputs[2]
 
+    def mix_f(self, a, b, f):
+        """float lerp a..b by f"""
+        return self.math("ADD", a, self.math("MULTIPLY", self.math("SUBTRACT", b, a), f))
+
     def math(self, op, a, b=0.0, clamp=False):
         m = self.N.new("ShaderNodeMath")
         m.operation = op
@@ -74,7 +78,7 @@ class NT:
 
 P = {"scale": 38.0, "seam": 0.06, "cav": 1.25, "lit": 0.9, "plate": 0.19, "chev": 0.22, "bump": 0.3,
      "head_scale": 60.0, "rim": 0.55,
-     "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04}
+     "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04, "relief": 0.0}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -158,6 +162,19 @@ def skin(pal, name="OBE_Clay_Skin"):
     bump = t.node("ShaderNodeBump", Height=t.math("ADD", h1, h2), Strength=P["bump"], Distance=0.01)
     t.L.new(bump.outputs[0], b.inputs["Normal"])
     b.inputs["Specular IOR Level"].default_value = 0.3
+    if P["relief"] > 0:
+        # real relief, not only bump: each scale a dome that rises from its seam, each belly plate a
+        # shingle thick at its front edge and tucked under the next at its back (true displacement on
+        # a subdivided mesh, so the scales catch light and cast their own small shadows)
+        dome = t.ramp(edge.outputs["Distance"], 0, 0, 0.0, P["seam"] * 2.2)
+        dome = t.math("MULTIPLY", dome, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", is_head, 0.5)))
+        shingle = t.math("MULTIPLY", plate_seam, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", fr, 0.7)))
+        h = t.mix_f(dome, shingle, belly)
+        disp = t.node("ShaderNodeDisplacement", Height=h, Midlevel=0.0, Scale=P["relief"])
+        t.L.new(disp.outputs[0], t.out.inputs["Displacement"])
+        for holder in (mat, getattr(mat, "cycles", None)):
+            if holder is not None and hasattr(holder, "displacement_method"):
+                holder.displacement_method = "BOTH"
     return mat
 
 
