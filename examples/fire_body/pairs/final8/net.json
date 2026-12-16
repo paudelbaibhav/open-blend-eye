@@ -1,0 +1,90 @@
+{
+ "body_front": {
+  "sheet": {
+   "dreamsim": 0,
+   "dists": 0
+  },
+  "blur": {
+   "dreamsim": 0.1764,
+   "dists": 0.33016
+  },
+  "blank": {
+   "dreamsim": 0.81796,
+   "dists": 0.74653
+  },
+  "ours": {
+   "dreamsim": 0.16675,
+   "dists": 0.24322
+  },
+  "other": {
+   "dreamsim": 0.51444,
+   "dists": 0.39538
+  }
+ },
+ "body_34": {
+  "sheet": {
+   "dreamsim": 0,
+   "dists": 0
+  },
+  "blur": {
+   "dreamsim": 0.16129,
+   "dists": 0.32931
+  },
+  "blank": {
+   "dreamsim": 0.81838,
+   "dists": 0.76012
+  },
+  "ours": {
+   "dreamsim": 0.11586,
+   "dists": 0.21687
+  },
+  "other": {
+   "dreamsim": 0.53475,
+   "dists": 0.35946
+  }
+ },
+ "body_side": {
+  "sheet": {
+   "dreamsim": 0,
+   "dists": 0
+  },
+  "blur": {
+   "dreamsim": 0.19526,
+   "dists": 0.31617
+  },
+  "blank": {
+   "dreamsim": 0.809,
+   "dists": 0.74563
+  },
+  "ours": {
+   "dreamsim": 0.13257,
+   "dists": 0.20172
+  },
+  "other": {
+   "dreamsim": 0.58292,
+   "dists": 0.37332
+  }
+ },
+ "body_back": {
+  "sheet": {
+   "dreamsim": 0,
+   "dists": 0
+  },
+  "blur": {
+   "dreamsim": 0.17786,
+   "dists": 0.33398
+  },
+  "blank": {
+   "dreamsim": 0.77615,
+   "dists": 0.70252
+  },
+  "ours": {
+   "dreamsim": 0.14802,
+   "dists": 0.25208
+  },
+  "other": {
+   "dreamsim": 0.62008,
+   "dists": 0.42922
+  }
+ }
+}

@@ -2109,3 +2109,37 @@ back view's hips read wide (the sheet is drawn from above).
 **Images:** `/mnt/project-files/open-blend-eye/clay_dragon/` (`clay_dragon_compare_v3.png`,
 `closeups_v3.png`, `trace_overlay_v3.png`, `fire_dragon_clay_v3.blend`). Walkthrough section 10; lessons
 158 to 161.
+
+## Step 40: rounds 4 and 5 of the clay dragon, on my own (Dec 16)
+
+**What:** Baibhav handed the dragon over fully. Round 4 added a reusable painter's light
+(`openblendeye/lighting.py`: key, two rims, warm bounce, placed around each camera; `--light painter`
+on `body_views.py` and `clay_closeup.py`), the big-cat leg kit (elbows out, heavier forearms with an
+extensor wedge, knotted muscles and tendons placed on the skin with `anatomy.on_skin`, horn spurs as mesh
+blades, longer knuckled toes, a light wrist taper), a narrower head with a ragged cheek fringe instead
+of fanned frills, slimmer hips, and belly plates as real stepped shape (`sculpt.plate_pass`). Round 5
+started from a step back beside the sheet and the closeups: the chest was a smooth orange balloon and
+the hind thighs showed holes. Plates now follow the body's centre profile (`profile_arc`: a plane cut
+of the mesh), so the chest has clean bands; a Fill brush (`sculpt.fill_pass`) lifts pockets on the
+limbs; on-skin masses melt in (`melt`); knots stay out of creases and fibre strokes; crevice paint
+halved (`p_cav` 0.6), which took the last of the "holes". Tried and dropped: wings swung open (outline
+fell 6 points; the sheet's wings need lift too), heavier neck root and bigger scales (under a point).
+
+**Scores (final4, final6, final8):** colour eye 63.9, 64.5, 65.0 (step 36: 58.8); picker 69.8, 74.0, 74.0;
+lines 71.2, 74.7, 72.5; proportion 81.5, 83.4, 83.4; outline 68.9, 68.3, 68.3. Pairs in
+`examples/fire_body/pairs/final8`.
+
+**Still off:** the skin is an even fine speckle where the sheet has larger, clear scales; the neck is a
+straight column in the 3/4 next to the sheet's thick curved neck; the wings sit lower and flatter than
+the sheet's raised wings; one soft ring remains on each hind thigh. Gains per round are now about a
+point: the next real step is a different method (hand sculpting with brushes, or a hand-made scale
+texture), not more primitives.
+
+**Machines:** cloud CPU for builds, renders and four eyes (two builds at once ran out of memory: one
+at a time); Acer for the look nets. Nothing installed.
+
+**Needs refitting later (not done):** fire rig, fight animation, wing bones, legs. Storm dragon untouched.
+
+**Images:** `/mnt/project-files/open-blend-eye/clay_dragon/` (`clay_dragon_compare_v5.png`,
+`closeups_v5.png`, `trace_overlay_v5.png`, `fire_dragon_clay_v5.blend`). Walkthrough sections 11 to
+15; lessons 162 to 172.
