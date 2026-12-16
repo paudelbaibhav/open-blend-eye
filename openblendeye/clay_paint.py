@@ -72,9 +72,9 @@ class NT:
             sock.default_value = v if not isinstance(v, tuple) or len(v) == 4 else (*v, 1)
 
 
-P = {"scale": 38.0, "seam": 0.06, "cav": 1.0, "lit": 0.7, "plate": 0.19, "chev": 0.22, "bump": 0.3,
+P = {"scale": 38.0, "seam": 0.06, "cav": 1.25, "lit": 0.9, "plate": 0.19, "chev": 0.22, "bump": 0.3,
      "head_scale": 60.0, "rim": 0.55,
-     "under": 0.6, "top": 0.5, "crease_hi": 0.75}
+     "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -86,6 +86,18 @@ def skin(pal, name="OBE_Clay_Skin"):
     is_head = t.attr("is_head")
     # scales: smaller on the head
     sc = t.math("ADD", t.math("MULTIPLY", is_head, P["head_scale"] - P["scale"]), P["scale"])
+    # break the even tiling: warp the scale grid a little with low noise, so rows bend and sizes vary
+    wn = t.node("ShaderNodeTexNoise", Vector=co, Scale=1.6, Detail=2.0)
+    wv = t.node("ShaderNodeVectorMath", _operation="SUBTRACT")
+    t.L.new(wn.outputs["Color"], wv.inputs[0])
+    wv.inputs[1].default_value = (0.5, 0.5, 0.5)
+    ws = t.node("ShaderNodeVectorMath", _operation="SCALE")
+    t.L.new(wv.outputs[0], ws.inputs[0])
+    ws.inputs["Scale"].default_value = P["warp"] * 10
+    wco = t.node("ShaderNodeVectorMath", _operation="ADD")
+    t.L.new(co, wco.inputs[0])
+    t.L.new(ws.outputs[0], wco.inputs[1])
+    co_raw, co = co, wco.outputs[0]
     vor = t.node("ShaderNodeTexVoronoi", Vector=co, Scale=sc)
     edge = t.node("ShaderNodeTexVoronoi", Vector=co, Scale=sc, _feature="DISTANCE_TO_EDGE")
     seam = t.math("LESS_THAN", edge.outputs["Distance"], P["seam"])
@@ -108,6 +120,10 @@ def skin(pal, name="OBE_Clay_Skin"):
     cav = t.attr("cavity")
     convex = t.ramp(t.math("MULTIPLY", cav, -1.0), 0, 0, 0.15, 1.0)
     crease = t.ramp(cav, 0, 0, 0.05, P["crease_hi"])
+    # big painted patches (darker saddles, warmer flanks) so the hide is not one even tile sheet
+    mott = t.node("ShaderNodeTexNoise", Vector=co_raw, Scale=2.2, Detail=3.0, Roughness=0.55).outputs["Fac"]
+    base = t.mix(base, t.rgb(pal["shadow"]), t.math("MULTIPLY", t.ramp(mott, 0, 0, 0.5, 0.72), P["mott"]))
+    base = t.mix(base, t.rgb(pal["lit"]), t.math("MULTIPLY", t.ramp(mott, 0, 0, 0.42, 0.25), P["mott"] * 0.7))
     # seams between scales
     col = t.mix(base, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("SUBTRACT", 1.0, seam_soft), 0.75))
     # belly plates: chevrons along the spine; each plate is lit at its front and shaded where the next

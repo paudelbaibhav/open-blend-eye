@@ -171,6 +171,71 @@ class Clay:
         lo, hi = np.minimum(a, b) - R, np.maximum(a, b) + R
         self.apply(name, lambda P: sd_round_cone(P, a, b, r1, r2), lo, hi, k, mode)
 
+    # -- hard edges: the bony planes a smooth union can't make
+    def chisel(self, p, normal, radius, k=0.006, only=None):
+        """Slice the clay flat: remove everything beyond the plane through p (normal points out of the
+        new facet), inside a disc of radius around p (a facet with its own edge all round: use it to skim tops,
+        and prefer polytope() where planes must meet each other). A small k leaves a crisp edge where the facet
+        meets the round form, the way a sculptor planes a skull, a snout or a brow with a flat tool.
+        Skim the plane over the tops of a form and the facet's outline is the cut itself, not the ball.
+        only: label names the cut may touch (others keep their clay)."""
+        p = np.asarray(p, float)
+        n = np.asarray(normal, float)
+        n = n / np.linalg.norm(n)
+        pad = k + 3 * self.h
+        sl = self._box(p - radius - pad, p + radius + pad)
+        if any(s.stop <= s.start for s in sl):
+            return 0
+        P, shape = self._points(sl)
+        # flat in the middle, then the cut bends away from the skin toward the rim (a paraboloid),
+        # so it fades out instead of leaving a step where the ball ends
+        dn = (P - p) @ n
+        rho = _norm((P - p) - dn[:, None] * n)
+        R = np.maximum(-dn, rho - radius).reshape(shape).astype(np.float32)
+        a = self.d[sl]
+        hh = np.clip(k - np.abs(-R - a), 0, None) / max(k, 1e-9)
+        new = np.maximum(a, -R) + hh * hh * k * 0.25
+        if only is not None:
+            ids = [self.names.index(o) for o in only if o in self.names]
+            new = np.where(np.isin(self.lab[sl], ids), new, a)
+        moved = int((new > a + 1e-6).sum())
+        self.d[sl] = new
+        self.log.append(("chisel", tuple(np.round(p, 2))))
+        return moved
+
+    def polytope(self, name, planes, centre, radius, round_=0.0, k=0.01, mode="add"):
+        """A convex block bounded by planes [(point, outward normal), ...]: a wedge snout, a brow
+        ledge, a cheekbone keel. Planes meet at real edges (round_ softens them a touch), which is
+        what a skull's bony planes are; ellipsoids only ever give a blob. centre and radius bound it."""
+        pts = np.array([np.asarray(q, float) for q, _ in planes])
+        nrm = np.array([np.asarray(m, float) / np.linalg.norm(m) for _, m in planes])
+        c = np.asarray(centre, float)
+
+        def fn(P):
+            return (np.einsum("pk,nk->pn", P, nrm) - np.einsum("nk,nk->n", pts, nrm)).max(1) - round_
+        self.apply(name, fn, c - radius, c + radius, k, mode)
+
+    def groove(self, a, b, width, k=0.004, only=None):
+        """A crisp cut along a to b (a crease between bony plates, a lip line, a muscle separation):
+        a thin capsule of radius width/2 carved with a small blend, so its shoulders stay sharp."""
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        r = width * 0.5
+        sl = self._box(np.minimum(a, b) - r - k - 3 * self.h, np.maximum(a, b) + r + k + 3 * self.h)
+        if any(s_.stop <= s_.start for s_ in sl):
+            return
+        P, shape = self._points(sl)
+        ab = b - a
+        t = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1)
+        G = (_norm(P - (a + t[:, None] * ab)) - r).reshape(shape).astype(np.float32)
+        a0 = self.d[sl]
+        hh = np.clip(k - np.abs(-G - a0), 0, None) / max(k, 1e-9)
+        new = np.maximum(a0, -G) + hh * hh * k * 0.25
+        if only is not None:
+            ids = [self.names.index(o) for o in only if o in self.names]
+            new = np.where(np.isin(self.lab[sl], ids), new, a0)
+        self.d[sl] = new
+        self.log.append(("groove", tuple(np.round(a, 2))))
+
     def tube(self, name, pts, radii, k=0.05, n=None, mode="add", inner_k=0.0):
         """A tapered tube along a smooth curve through pts (radius per point, interpolated).
         The segments are joined exactly (inner_k 0) and the whole tube is blended with k."""
@@ -250,6 +315,44 @@ class Clay:
         self.d[tuple(idx.T)] = new
         self.log.append(("trim", "outline"))
         return moved
+
+    def seams(self, names, depth=0.015, width=0.03, band=0.06, pairs=None):
+        """Crease the skin where two masses meet: deltoid and triceps, quad and hamstring, neck and
+        chest. The smooth union melted them into one soft lump; a painter's anatomy shows each mass
+        as its own form with a groove between. names: labels that take part (a boundary counts when
+        both sides are in the set and differ). The groove is deepest on the boundary line and fades
+        over width; only the skin band (|d| < band) moves. Returns voxels moved."""
+        from scipy.ndimage import distance_transform_edt
+        ids = np.array([i for i, nm in enumerate(self.names) if nm in set(names)])
+        pair_ok = None
+        if pairs is not None:                   # pairs(name_a, name_b) -> bool: which meetings crease
+            m = len(self.names)
+            pair_ok = np.zeros((m, m), bool)
+            for i in range(m):
+                for j in range(m):
+                    pair_ok[i, j] = i != j and pairs(self.names[i], self.names[j])
+        part = np.isin(self.lab, ids)
+        edge = np.zeros(self.lab.shape, bool)
+        for ax in range(3):
+            a = np.swapaxes(self.lab, 0, ax)
+            pa = np.swapaxes(part, 0, ax)
+            diff = (a[1:] != a[:-1]) & pa[1:] & pa[:-1]
+            if pair_ok is not None:
+                diff &= pair_ok[a[1:], a[:-1]]
+            e = np.swapaxes(edge, 0, ax)
+            e[1:] |= diff
+            e[:-1] |= diff
+        near = np.abs(self.d) < band
+        edge &= near
+        if not edge.any():
+            return 0
+        dist = distance_transform_edt(~edge) * self.h
+        u = np.clip(1 - dist / width, 0, None)
+        f = u * u * (3 - 2 * u)                 # smoothstep: a soft valley, not a drawn line
+        f[~near] = 0
+        self.d += (depth * f).astype(np.float32)
+        self.log.append(("seams", len(ids)))
+        return int((f > 0).sum())
 
     def fill(self, name="hull"):
         self.d[:] = -BIG

@@ -58,7 +58,7 @@ def arg(name, default=None):
 
 KNOBS = {"voxel": 0.012,
          "muscle": 1.6,        # every muscle mass
-         "leg": 1.28,           # limb size (joints stay on the trace)
+         "leg": 1.18,           # limb size (joints stay on the trace)
          "bone": 1.9,          # limb bone thickness
          "head": 1.35,          # head size
          "head_pitch": -8.0,  # degrees the snout points below level
@@ -68,8 +68,18 @@ KNOBS = {"voxel": 0.012,
          "snout": 0.74,       # snout length (trace overlay: ours ran 0.25 m past the sheet's nose)
          "neck": 1.12,          # neck thickness
          "body": 1.0,          # torso depth
-         "body_w": 0.8,        # torso width
-        "belly_w": 0.55,      # width of the lower torso row (ribcage floor) against the upper
+         "body_w": 0.72,        # torso width
+         "sag": 0.12,          # how far the wing membrane sags between its bones, per metre of span
+         "scallop": 0.27,      # how deep the free edge of the wing curves in between finger tips
+         "finger_r": 1.5,      # wing finger bone thickness
+         "spike_n": 40,        # how many crest spikes from the neck to the tail tip
+         "seams": 1.0,         # depth of the creases between muscle masses (0 = off)
+         "seam_in": 0,         # 1: muscles of one limb crease against each other too; 0: only limb vs body
+         "hard": 1.0,          # depth of the chisel planes on the head (0 = smooth clay)
+         "lip": 0.8,           # width of the lip line groove (0 = none)
+         "rump_w": 0.8,        # hips against the shoulders (back view: the sheet's hips are narrower)
+         "hind_in": 1.0,       # hind legs drawn in toward the centre line (1 = on the trace)
+         "belly_w": 0.55,      # width of the lower torso row (ribcage floor) against the upper
          "chest_drop": 3,     # px the chest and belly hang lower (front view clearance)
          "belly_tuck": 1.0,    # how much the belly line rises toward the groin
          "spike": 1.3,
@@ -134,10 +144,12 @@ def head_clay(clay, K):
     # a wedge, not a muzzle: it narrows and flattens toward the nose (the round tip read as a dog)
     for c, w, h in (((0, 0.18, -0.03), 0.15, 0.125), ((0, 0.32, -0.055), 0.12, 0.1),
                     ((0, 0.46, -0.075), 0.095, 0.08), ((0, 0.58, -0.085), 0.075, 0.065)):
-        E("snout", c, (w, 0.1, h), 0.07)
+        f = 0.82 if K["hard"] > 0 else 1.0     # with the wedge on, the round masses stay inside it
+        E("snout", c, (w * f, 0.1, h * f), 0.07)
     E("snout", (0, 0.64, -0.075), (0.06, 0.06, 0.055), 0.04)
     E("throat", (0, 0.05, -0.2), (0.11, 0.2, 0.08), 0.1)
-    E("snout", (0, 0.35, 0.05), (0.04, 0.24, 0.03), 0.05)                 # nasal ridge
+    if K["hard"] <= 0:
+        E("snout", (0, 0.35, 0.05), (0.04, 0.24, 0.03), 0.05)             # nasal ridge
     for sd in (1, -1):
         x = sd
         E("snout", (0.038 * x, 0.645, -0.035), (0.022, 0.035, 0.018), 0.015)    # nostril rim
@@ -145,15 +157,76 @@ def head_clay(clay, K):
         E("snout", (0.075 * x, 0.35, -0.115), (0.06, 0.27, 0.05), 0.05, fwd=(0, 1, -0.08))  # upper lip
         clay.tube("jaw", [L(0.12 * x, -0.04, -0.12), L(0.085 * x, 0.30, -0.19), L(0.03 * x, 0.56, -0.17)],
                   np.array([0.065, 0.05, 0.04]) * s, k=0.06)
-        E("head", (0.165 * x, 0.08, -0.04), (0.065, 0.16, 0.06), 0.04)       # cheekbone
+        if K["hard"] <= 0:                     # with hard planes on, a keel replaces the round cheek
+            E("head", (0.165 * x, 0.08, -0.04), (0.065, 0.16, 0.06), 0.04)   # cheekbone
         E("head", (0.16 * x, -0.03, -0.11), (0.08, 0.12, 0.1), 0.05)      # jaw muscle
         # the angry brow: a hard ridge that overhangs the eye and runs down toward the nose
-        clay.cone("brow", L(0.17 * x, 0.04, 0.10), L(0.085 * x, 0.27, 0.05), 0.06 * s * b, 0.03 * s * b, k=0.025)
+        if K["hard"] <= 0:                     # with hard planes on, a prism ledge replaces the round cone
+            clay.cone("brow", L(0.17 * x, 0.04, 0.10), L(0.085 * x, 0.27, 0.05), 0.06 * s * b, 0.03 * s * b, k=0.025)
         clay.ball("socket", L(0.14 * x, 0.175, -0.01), 0.045 * s, 0.02, "carve")
         E("head", (0.14 * x, 0.175, -0.03), (0.03, 0.07, 0.02), 0.02)       # lower lid
         # the mouth line falls toward the hinge (a scowl); rising, it read as a smile
         E("mouth", (0.095 * x, 0.30, -0.15), (0.02, 0.32, 0.012), 0.015, "carve", fwd=(0, 1, 0.14))
     E("head", (0, 0.56, -0.18), (0.06, 0.06, 0.045), 0.05)                 # chin
+    if K["hard"] > 0:
+        hard_planes(clay, K, L, Fm, s, sn)
+
+
+HEAD_LABELS = ("head", "snout", "jaw", "brow", "throat", "mouth", "nostril")
+
+
+def hard_planes(clay, K, L, Fm, s, sn):
+    """The bony planes of the sheet's head, built as convex blocks whose faces meet at real edges:
+    a wedge snout (flat bridge, chamfers, flat sides, sloped nose), a brow ledge with a sharp front
+    edge over each eye, a cheekbone keel from the eye to the hinge, a flat jaw floor. Smooth unions of
+    ellipsoids alone gave a soft vinyl toy; flat cuts on round forms gave rings. Points and normals are
+    in the head frame (x side, y toward the nose, z up); hard scales how far the blocks stand out."""
+    hd = K["hard"]
+
+    def N(p, n):
+        n = np.asarray(n, float).copy()
+        if p[1] > 0.1:
+            n[1] /= sn                           # the snout is squashed along y: tilt normals to match
+        return Fm @ n
+
+    def B(name, planes, c, r, k=0.012):
+        clay.polytope(name, [(L(*p), N(p, n)) for p, n in planes], L(*c), r * s * 1.3, 0.004 * s, k * s)
+
+    o = 0.01 * (hd - 1.0)                       # hard > 1 pushes every face out a little
+    # the snout: a wedge that narrows to the nose
+    B("snout", [((0, 0.35, 0.05 + o), (0, 0.30, 0.95)),
+                ((0.075, 0.35, 0.035 + o), (0.75, 0.12, 0.65)), ((-0.075, 0.35, 0.035 + o), (-0.75, 0.12, 0.65)),
+                ((0.125 + o, 0.25, -0.05), (0.985, 0.15, -0.05)), ((-0.125 - o, 0.25, -0.05), (-0.985, 0.15, -0.05)),
+                ((0.10, 0.35, -0.11), (0.70, 0.10, -0.70)), ((-0.10, 0.35, -0.11), (-0.70, 0.10, -0.70)),
+                ((0, 0.35, -0.13), (0, 0.05, -1.0)),
+                ((0, 0.66, -0.05), (0, 0.85, 0.50)),
+                ((0, 0.15, 0.0), (0, -1.0, 0.0))], (0, 0.4, -0.04), 0.36)
+    for x in (1, -1):
+        # the brow ledge: a prism along the ridge from above the outer eye down toward the nose,
+        # its sharp front edge overhanging the eye (the angry look comes from this edge, not a frown)
+        M = (0.13 * x, 0.15, 0.088 + o)        # a point on the ridge edge, over the eye
+        # the top face leans toward the middle, so the ledge runs high over the outer eye and dips to
+        # the nose: the angry V of the sheet (leaning outward it read as a flat, calm shelf)
+        B("brow", [(M, (-0.35 * x, 0.30, 0.89)),                      # top face, back into the skull
+                   (M, (0.15 * x, 0.50, -0.85)),                      # front-under face, over the eye
+                   ((0.13 * x, 0.115, 0.05), (0.0, -0.55, -0.83)),    # the back of the prism, in the skull
+                   ((0.18 * x, 0.10, 0.10), (0.80 * x, 0.0, 0.60)),   # outer end, chamfered (a square corner read as an ear)
+                   ((0.17 * x, 0.03, 0.12), (0.70 * x, -0.70, 0.0)),
+                   ((0.085 * x, 0.27, 0.05), (-0.40 * x, 0.90, 0.0)),
+                   ((0.07 * x, 0.15, 0.09), (-0.95 * x, 0.0, 0.30))], M, 0.2, 0.015)   # inner end
+        # the cheekbone: a keel from under the eye back to the jaw hinge, an edge along its side
+        B("head", [((0.17 * x, 0.06, -0.06), (0.60 * x, 0.10, 0.80)),
+                   ((0.17 * x, 0.06, -0.085), (0.60 * x, 0.0, -0.80)),
+                   ((0.0, 0.19, -0.07), (0.0, 1.0, 0.0)),
+                   ((0.0, -0.08, -0.07), (0.0, -1.0, 0.0)),
+                   ((0.10 * x, 0.06, -0.07), (-1.0 * x, 0.0, 0.0))], (0.17 * x, 0.06, -0.075), 0.16, 0.015)
+    # the mouth: a hard lip line along the wedge's side, falling from the nose toward the hinge
+    for x in ((1, -1) if K["lip"] > 0 else ()):
+        clay.groove(L(0.082 * x, 0.58, -0.10), L(0.14 * x, 0.10, -0.13), 0.016 * s * K["lip"], 0.006 * s, only=HEAD_LABELS)
+    # the nose: a flat top-front facet where the nostrils sit, not a ball
+    clay.chisel(L(0, 0.63, -0.03), N((0, 0.63, -0.03), (0, 0.55, 0.83)), 0.14 * s, 0.006 * s, only=HEAD_LABELS)
+    # the jaw floor: flat, rising toward the chin
+    clay.chisel(L(0, 0.30, -0.205), N((0, 0.3, -0.205), (0, 0.12, -1.0)), 0.40 * s, 0.006 * s, only=HEAD_LABELS)
 
 
 def head_parts(K):
@@ -177,7 +250,7 @@ def head_parts(K):
         c = L(0.125 * x, 0.175, -0.008)
         V, F = PT.sphere(np.zeros(3), 1.0, 16)
         A = np.stack([Fm[:, 0], Fm[:, 1], Fm[:, 2]], 1)
-        out["Eyes"].append((c + (V * np.array((0.026, 0.034, 0.018)) * s) @ A.T, F))   # almond, not a ball
+        out["Eyes"].append((c + (V * np.array((0.028, 0.037, 0.019)) * s) @ A.T, F))   # almond, not a ball
         # a slit pupil: a thin flattened ball just in front of the eye surface
         ex = Fm @ np.array((x, 0.25, 0.0))
         ex /= np.linalg.norm(ex)
@@ -236,7 +309,8 @@ def body_clay(clay, K):
             w = ww if row == 0 else ww + 0.15 * max(0.0, min(1.0, (x - 230) / 60.0))
             cen.append(W(x, top + c0 * (bot - top)))
             hl_.append(hh * (bot - top) * SB * bw)
-            hw.append(lat * SB * K["body_w"] * w * 0.95)
+            rump = 1 - (1 - K["rump_w"]) * max(0.0, min(1.0, (x - 240) / 40.0))
+            hw.append(lat * SB * K["body_w"] * w * 0.95 * rump)
         Lh = [0.12] + [None] * (len(cen) - 1)
         Ls = [max(np.linalg.norm(cen[1] - cen[0]) * 0.9, 0.12)] + [
             max(np.linalg.norm(cen[min(i + 1, len(cen) - 1)] - cen[i - 1]) / 2 * 1.1, min(hw[i], hl_[i]))
@@ -258,7 +332,7 @@ def body_clay(clay, K):
                        frame((0.3 * sd, -1, -0.5)), 0.05)
         # the ribcage side and the flank above the belly
         clay.ellipsoid("torso", W(235, 400, 20 * sd), (0.16, 0.5, 0.33), frame((0, 1, 0.08)), 0.1)
-        clay.ellipsoid("torso", W(280, 395, 18 * sd), (0.14, 0.3, 0.28), None, 0.1)
+        clay.ellipsoid("torso", W(280, 395, 18 * sd * K["rump_w"]), (0.14, 0.3, 0.28), None, 0.1)
     # neck
     pts = [W(x, y) for x, y in NECK]
     O, Fm, s = head_frame(K)
@@ -274,7 +348,8 @@ def body_clay(clay, K):
     # legs
     claws = []
     for nm, J in LEGS.items():
-        P = [W(*j) for j in J]
+        f = K["hind_in"] if nm.startswith("H") else 1.0
+        P = [W(j[0], j[1], j[2] * f) for j in J]
         side = 1 if nm.endswith("L") else -1
         if nm.startswith("F"):
             claws += AN.foreleg(clay, nm, *P, side=side, s=K["leg"], mass=K["muscle"], bone=K["bone"])
@@ -314,7 +389,7 @@ def body_parts(clay, K, claws, spine):
     n = len(S)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]
     total = s[-1]
-    stations = np.linspace(0.06, 0.985, 30)
+    stations = np.linspace(0.06, 0.985, int(K["spike_n"]))
     for f in stations:
         i = int(np.searchsorted(s, f * total))
         i = min(max(i, 1), n - 2)
@@ -333,11 +408,11 @@ def body_parts(clay, K, claws, spine):
         elif f < 0.27:
             h = 0.5
         elif f < 0.45:
-            h = 0.32
+            h = 0.38
         else:
-            h = 0.3 * (1 - (f - 0.45) / 0.65) + 0.07
+            h = 0.65 * (0.34 * (1 - (f - 0.45) / 0.75) + 0.1)   # the tail saw: the overlay put ours above the sheet's
         d = dors * 0.8 + t * 0.6
-        out["Spikes"].append(PT.spike(base, d, h * sp, max(0.06, h * 0.55), 0.02 + 0.03 * h,
+        out["Spikes"].append(PT.spike(base, d, h * sp, max(0.05, h * 0.45), 0.02 + 0.03 * h,
                                       along=t, curve=0.3))
     # wings: fingers from the wrist, a fan of membrane panels between them, a Coons patch to the flank
     for sd in (1, -1):
@@ -350,7 +425,7 @@ def body_parts(clay, K, claws, spine):
         for i, t in enumerate(tips):
             mid = wr + (t - wr) * 0.5 + np.array((0, 0, 0.04))
             C = catmull([wr, mid, t], 30)
-            R = np.linspace(0.035 - 0.004 * i, 0.007, len(C))
+            R = np.linspace((0.035 - 0.004 * i) * K["finger_r"], 0.007 * K["finger_r"], len(C))
             out["Fingers"].append(PT.tube(C, R, 8))
         # the thumb hook on the wrist (the sheet's claw at the top of the wing)
         out["ThumbClaws"].append(PT.claw(wr + np.array((0, -0.02, 0.04)), (0.15 * sd, -0.5, 1.0), 0.03, 0.16,
@@ -359,11 +434,16 @@ def body_parts(clay, K, claws, spine):
         for a, b in zip(tips[:-1], tips[1:]):
             def fan(u, v, a=a, b=b):
                 e = a + (b - a) * u
-                e = e + (wr - e) * 0.16 * math.sin(math.pi * u)   # the scallop
+                e = e + (wr - e) * K["scallop"] * math.sin(math.pi * u)   # the scallop
                 p = wr + (e - wr) * v
                 nrm = np.cross(a - wr, b - wr)
                 nrm /= np.linalg.norm(nrm)
-                return p + nrm * 0.05 * math.sin(math.pi * u) * math.sin(math.pi * v) * sd
+                nrm = nrm if nrm[2] < 0 else -nrm           # skin sags down between its bones
+                span = np.linalg.norm(b - a)
+                bag = K["sag"] * span * math.sin(math.pi * u) * math.sin(math.pi * v) ** 1.5
+                # tension lines: a shallow ripple that runs from the wrist out between the bones
+                rip = 0.012 * math.sin(3 * math.pi * u) * v * K["sag"] / 0.12
+                return p + nrm * (bag + rip)
             out["Membrane"].append(PT.patch(fan, 18, 18))
         # the last panel: arm (root-elbow-wrist), the last finger, the scalloped edge to the flank,
         # and the flank line back to the root
@@ -373,8 +453,15 @@ def body_parts(clay, K, claws, spine):
 
         def edge(u, at=at, t=tips[-1]):
             p = at + (t - at) * u
-            return p + (wr - p) * 0.12 * math.sin(math.pi * u)
-        f = PT.coons(arm, edge, flank, fin)
+            return p + (wr - p) * K["scallop"] * 0.75 * math.sin(math.pi * u)
+        f0 = PT.coons(arm, edge, flank, fin)
+        nrm = np.cross(el - rt, tips[-1] - wr)
+        nrm /= np.linalg.norm(nrm)
+        nrm = nrm if nrm[2] < 0 else -nrm
+        span = np.linalg.norm(tips[-1] - at)
+
+        def f(u, v, f0=f0, nrm=nrm, span=span):
+            return f0(u, v) + nrm * K["sag"] * 0.7 * span * math.sin(math.pi * u) * math.sin(math.pi * v)
         out["Membrane"].append(PT.patch(f, 24, 18))
     # spade: an arrowhead plate (flat, wide) and a smaller upright fin, both on the tail tip
     x0, x1, hw = SPADE
@@ -480,10 +567,10 @@ def srgb(h):
     return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
 
 
-PAL = {"shadow": srgb("#5a0603"), "mid": srgb("#a5140a"), "lit": srgb("#e8461a"), "dark": srgb("#2a0201"),
+PAL = {"shadow": srgb("#5a0603"), "mid": srgb("#b41a0c"), "lit": srgb("#e8461a"), "dark": srgb("#2a0201"),
        "belly": srgb("#f28a3c"), "belly_dark": srgb("#b0461c"), "horn": srgb("#6e4a32"),
        "horn_tip": srgb("#cdb59a"), "claw": srgb("#2a201c"), "teeth": srgb("#eee0cc"),
-       "eye": srgb("#ffb020"), "membrane": srgb("#c2301a"), "membrane_edge": srgb("#e8622a"),
+       "eye": srgb("#ffb020"), "membrane": srgb("#d63c1c"), "membrane_edge": srgb("#f07a34"),
        "spike_tip": srgb("#3a0a05")}
 
 
@@ -491,7 +578,7 @@ def build_blender(K, out_blend):
     import bpy
     from openblendeye.clay import to_blender
     from openblendeye import clay_paint as CP
-    for _k in ("cav", "lit", "rim", "under", "top", "crease_hi"):
+    for _k in ("cav", "lit", "rim", "under", "top", "crease_hi", "mott", "warp"):
         if "p_" + _k in K: CP.P[_k] = K["p_" + _k]
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -509,6 +596,20 @@ def build_blender(K, out_blend):
             col = P[:, 1] / SB + 200 if i == 0 else 300 + P[:, 0] / SB
             return np.c_[489 - P[:, 2] / SB, col]
         print("TRIM moved", clay.outline_trim(sds, proj, k=K["trim_k"], margin=0.02, depth=K["trim"]))
+    if K["seams"] > 0:
+        # the creases between muscle masses (legs, shoulders, wing arm, neck to chest)
+        musc = [nm for nm in clay.names if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR")
+                and not nm.endswith(("toe", "wrist", "hock", "shin", "elbow"))] + ["torso", "chest", "neck", "neck_scm"]
+        # joints and lower legs stay smooth: creases there read as the segments of a toy
+        def limb(nm):
+            return nm[:2] if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR") else None
+
+        def pairs(a, b):
+            # muscles of one limb crease against each other and against the body; the body's own
+            # masses (torso, chest, neck) stay melted, or a line ran across the chest
+            la, lb = limb(a), limb(b)
+            return (K["seam_in"] > 0 and la is not None and la == lb) or (la is None) != (lb is None)
+        print("SEAMS moved", clay.seams(musc, depth=0.016 * K["seams"], width=0.07, pairs=pairs))
     V, F, lab = clay.mesh()
     names = np.array(clay.names)[lab]
     spine = spine_curve(K)
