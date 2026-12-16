@@ -1999,3 +1999,63 @@ bash models/body_nets_acer.sh BRANCH NAME                               # on the
 echo "NET ..." | python models/body_netin.py && python models/body_eye_pairs.py --score examples/fire_body/pairs/NAME
 python models/body_compare.py out.png examples/fire_body/pairs/BEFORE examples/fire_body/pairs/AFTER "before" "after"
 ```
+
+## Step 37: the clay dragon (one body from masses, anatomy kits, trace overlay eye)
+
+**Why:** Baibhav's notes on step 36: wings bolted on instead of arms turning into wings, a neck split
+in the middle, "polio/lego" legs with no muscle, a straight body where the sheet's belly curves, a
+yellow belly band that breaks the curve, straight horns, rounded spikes, a cartoon face, loose claws,
+a plain body. He handed the whole thing over to run on its own, in rounds, until it was worth showing.
+
+**What changed in the app (works for any creature, not just this dragon):**
+
+- `openblendeye/clay.py`: a voxel clay body. Every mass is a signed-distance shape blended in with a
+  smooth union, so it melts into the body with no seam; marching cubes gives one closed skin with a
+  label per vertex; floating crumbs are dropped. Also an outline trim (built, off by default).
+- `openblendeye/anatomy.py`: anatomy kits on bone frames: lion-style foreleg, digitigrade hind leg,
+  the arm a wing grows out of, an S-curved neck with side muscles, a tapering tail. Muscle grows
+  slower than the limb.
+- `openblendeye/parts.py`: horns graded root to tip, blade spikes, hooked claws, teeth, wing fingers,
+  membrane fans with a scalloped edge.
+- `openblendeye/clay_paint.py`: paint read off the shape: creases dark, tops lit, a key light from
+  above, Voronoi scales with a rim light, belly plates as chevrons along the spine.
+- `models/trace_overlay.py`: a new eye. Our outline drawn straight into the sheet's side and front
+  views with the same ruler and no fitting. It showed in one picture what the fitted eyes hid.
+- `models/clay_closeup.py`, `models/clay_compare.py`, `openblendeye/sheet_outline.py`.
+- `models/clay_dragon.py`: the fire dragon traced from the sheet and built from all of the above.
+
+**How it went:** 35 build rounds (c1 to c35, each about 20 s to build and render on the cloud CPU).
+Big turns: the pot belly was a cross-section problem (two rows of torso stations fixed it); the outline
+trim matched outlines but left slabs, so it went off; muscle times leg size made slabs; the last
+round's close look found crest spikes growing out of the chest and a black line across it (a spine
+curve that doubled back), and an orange lamp of a belly (plates measured by angle, not width).
+
+**Scores (step 36 keeper b9 to step 37 final):** see the table in the report and
+`examples/fire_body/pairs/clay_final2`. Colour eye 58.8 to about 61.6, colour picker 61.1 to about 65,
+lines 61.1 to about 64, proportion 86.4 to about 80, outline 74.6 to 70.6. The proportion and outline
+eyes fit each part into its own box, and the trace overlay (no fitting) shows the new side outline
+sitting on the sheet's, so I trust the overlay over those two numbers here.
+
+**Still off:** muscle reads soft (no deep crevices between masses); the face is heavy and a bit pug in
+the front view; crest spikes are smaller than the sheet's; wings are flat sheets; back view hips too
+wide; skin pattern too even.
+
+**Machines:** cloud CPU for builds, renders and four cloud eyes; Acer for the look nets
+(`body_nets_acer.sh`), in parallel. Nothing installed anywhere.
+
+**Needs refitting later (not done):** the fire rig, the fight animation, the wing bones and the legs
+all sit in the old step-36 body. The storm dragon is untouched.
+
+**Images:** `/mnt/project-files/open-blend-eye/clay_dragon/`. Walkthrough:
+[CLAY_WALKTHROUGH.md](CLAY_WALKTHROUGH.md). Lessons 144 to 151 in [DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Run it:**
+
+```
+python models/clay_dragon.py --out dragon.blend --knobs '{"voxel":0.011}'
+python models/trace_overlay.py dragon_mesh.npz overlay.png
+python models/body_views.py --blend dragon.blend --out v --size 900 --samples 48 --clay
+python models/clay_compare.py cmp.png "new:v/renders" "clay:v/clay"
+python models/body_eye_pairs.py v/renders examples/fire_body/pairs/NAME
+python -m openblendeye.body_eye examples/fire_body/pairs/NAME
+```

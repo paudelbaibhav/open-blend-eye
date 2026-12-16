@@ -72,8 +72,9 @@ class NT:
             sock.default_value = v if not isinstance(v, tuple) or len(v) == 4 else (*v, 1)
 
 
-P = {"scale": 38.0, "seam": 0.06, "cav": 0.9, "lit": 0.7, "plate": 0.19, "chev": 0.22, "bump": 0.3,
-     "head_scale": 60.0, "rim": 0.55}
+P = {"scale": 38.0, "seam": 0.06, "cav": 1.0, "lit": 0.7, "plate": 0.19, "chev": 0.22, "bump": 0.3,
+     "head_scale": 60.0, "rim": 0.55,
+     "under": 0.6, "top": 0.5, "crease_hi": 0.75}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -106,7 +107,7 @@ def skin(pal, name="OBE_Clay_Skin"):
     # convex tops toward the lit orange-red, creases toward the dark
     cav = t.attr("cavity")
     convex = t.ramp(t.math("MULTIPLY", cav, -1.0), 0, 0, 0.15, 1.0)
-    crease = t.ramp(cav, 0, 0, 0.05, 0.75)
+    crease = t.ramp(cav, 0, 0, 0.05, P["crease_hi"])
     # seams between scales
     col = t.mix(base, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("SUBTRACT", 1.0, seam_soft), 0.75))
     # belly plates: chevrons along the spine; each plate is lit at its front and shaded where the next
@@ -127,6 +128,13 @@ def skin(pal, name="OBE_Clay_Skin"):
     # so a thin crease between two muscles stays a shadow and not a black slit)
     col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", convex, P["lit"]))
     col = t.mix(col, t.rgb(pal["dark"]), t.math("MULTIPLY", crease, P["cav"], clamp=True))
+    # the painter's key light from above: undersides (belly sides, inner legs, under the jaw) sink
+    # toward the dark, up-facing tops (back, shoulders, thighs) catch the light
+    nz = t.attr("nz")
+    under = t.ramp(t.math("MULTIPLY", nz, -1.0), 0, 0, 0.1, 0.8)
+    top = t.ramp(nz, 0, 0, 0.35, 0.95)
+    col = t.mix(col, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("MULTIPLY", under, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", belly, 0.6))), P["under"], clamp=True))
+    col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", top, P["top"], clamp=True))
     t.L.new(col, b.inputs["Base Color"])
     # bump: scale seams (off the belly) and plate seams (on it)
     h1 = t.math("MULTIPLY", seam_soft, t.math("SUBTRACT", 1.0, belly))

@@ -543,3 +543,13 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     grows with the square root-ish of the limb (s ** 0.6).
 148. **Look up close every round.** At whole-body size the eyes saw nothing of a smiling mouth, a dog's
     round nose, ram-ringed horns, stair-stepped belly plates or floating crumbs; close-ups showed all five.
+149. **Never get "dorsal" by turning the tangent 90 degrees.** Where the spine curve doubled back (the
+    neck root sat ahead of the first torso stations), the turn flipped: crest spikes grew out of the
+    belly, then out of the chest. Dorsal is now "up and a little back" made square to the spine, and
+    the spine skips torso stations that sit under the neck.
+150. **A plate strip has a width, not an angle.** Seen from a spine point far behind, "within 37 degrees
+    of straight down" covered the whole front of the chest: a round orange lamp. On the chest and belly
+    the plates are now a strip of fixed width (0.2 m half-width), as painted on the sheet.
+151. **The painter's key light is part of the paint.** The colour picker said dark 0.09 against the
+    sheet's 0.21 and highlights at half. Darkening undersides and lighting up-facing tops (a shape
+    term, not a lamp) raised the picker from 61.9 to 65.

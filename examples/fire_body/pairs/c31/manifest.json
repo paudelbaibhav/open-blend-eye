@@ -1,0 +1,60 @@
+{
+ "layout": "fire_body.json",
+ "sheet": "fire_body_sheet.png",
+ "dragon": "fire",
+ "size": 320,
+ "panels": [
+  {
+   "name": "body_front",
+   "label": "Whole - front",
+   "kind": "object",
+   "files": {
+    "sheet": "body_front_sheet.png",
+    "blur": "body_front_blur.png",
+    "blank": "body_front_blank.png",
+    "ours": "body_front_ours.png",
+    "other": "body_front_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "body_34",
+   "label": "Whole - 3/4",
+   "kind": "object",
+   "files": {
+    "sheet": "body_34_sheet.png",
+    "blur": "body_34_blur.png",
+    "blank": "body_34_blank.png",
+    "ours": "body_34_ours.png",
+    "other": "body_34_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "body_side",
+   "label": "Whole - side",
+   "kind": "object",
+   "files": {
+    "sheet": "body_side_sheet.png",
+    "blur": "body_side_blur.png",
+    "blank": "body_side_blank.png",
+    "ours": "body_side_ours.png",
+    "other": "body_side_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "body_back",
+   "label": "Whole - back",
+   "kind": "object",
+   "files": {
+    "sheet": "body_back_sheet.png",
+    "blur": "body_back_blur.png",
+    "blank": "body_back_blank.png",
+    "ours": "body_back_ours.png",
+    "other": "body_back_other.png"
+   },
+   "flip": false
+  }
+ ]
+}

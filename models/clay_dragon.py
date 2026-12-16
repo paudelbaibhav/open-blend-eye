@@ -69,6 +69,7 @@ KNOBS = {"voxel": 0.012,
          "neck": 1.12,          # neck thickness
          "body": 1.0,          # torso depth
          "body_w": 0.8,        # torso width
+        "belly_w": 0.55,      # width of the lower torso row (ribcage floor) against the upper
          "chest_drop": 3,     # px the chest and belly hang lower (front view clearance)
          "belly_tuck": 1.0,    # how much the belly line rises toward the groin
          "spike": 1.3,
@@ -229,7 +230,7 @@ def body_clay(clay, K):
     # the cross-section is a V (an egg, point down), not a barrel: a wide upper row carries the
     # shoulders and back, a narrower lower row the ribcage floor and breastbone. One row of round
     # stations made the widest point the belly, the pot-belly look in the front view.
-    for row, (c0, hh, ww) in enumerate(((0.4, 0.42, 1.0), (0.66, 0.36, 0.7))):
+    for row, (c0, hh, ww) in enumerate(((0.4, 0.42, 1.0), (0.66, 0.36, K["belly_w"]))):
         cen, hw, hl_ = [], [], []
         for x, top, bot, lat in C:
             w = ww if row == 0 else ww + 0.15 * max(0.0, min(1.0, (x - 230) / 60.0))
@@ -319,7 +320,11 @@ def body_parts(clay, K, claws, spine):
         i = min(max(i, 1), n - 2)
         t = S[i + 1] - S[i - 1]
         t /= np.linalg.norm(t)
-        dors = np.array((0, -t[2], t[1]))      # dorsal: the opposite of the ventral side
+        # dorsal: "up and a little back" made square to the spine. A 90 degree turn of the tangent
+        # flips wherever the spine doubles back in the S neck, and grew spikes out of the chest
+        up = np.array((0.0, 0.35, 1.0))
+        dors = up - t * np.dot(up, t)
+        dors /= np.linalg.norm(dors)
         base = surface_along(clay, S[i], dors) - dors * 0.02
         # heights: big on the neck and withers, small under the wing, tapering down the tail
         # the sheet's crest is a saw: tall on the neck and withers, still clear down the back and tail
@@ -425,7 +430,10 @@ def paint_attrs(V, F, lab_names, spine):
     seg = ss[j] + np.einsum("ij,ij->i", V - S[j], t)
     for _ in range(4):
         seg = M @ seg
-    ventral = np.stack([np.zeros(n), t[:, 2], -t[:, 1]], 1)
+    # ventral: "down and a little forward" made square to the spine (a 90 degree turn of the tangent
+    # flips where the S neck doubles back)
+    dn = np.array((0.0, -0.35, -1.0))
+    ventral = dn[None, :] - t * (t @ dn)[:, None]
     ventral /= np.maximum(np.linalg.norm(ventral, axis=1, keepdims=True), 1e-9)
     side = np.cross(ventral, t)
     rel = V - S[j]
@@ -435,13 +443,29 @@ def paint_attrs(V, F, lab_names, spine):
     around = np.einsum("ij,ij->i", rel, side)
     trunk = np.isin(lab_names, ["neck", "neck_scm", "torso", "chest", "tail", "throat"])
     belly = np.clip((cosv - 0.8) / 0.1, 0, 1) * trunk
+    # on the deep chest and belly the plates are a strip of fixed width, not an angle: seen from a
+    # spine point far behind, an angle covers the whole front of the chest (the round orange lamp)
+    lat = np.abs(np.einsum("ij,ij->i", V - S[j], side))
+    deep = np.isin(lab_names, ["torso", "chest"])
+    strip = np.clip((cosv - 0.25) / 0.1, 0, 1) * np.clip((K_BELLY_W - lat) / 0.04, 0, 1)
+    belly = np.where(deep, strip, belly)
+    import os
+    if os.environ.get("OBE_DEBUG_BELLY"):
+        u, c = np.unique(np.asarray(lab_names)[belly > 0.5], return_counts=True)
+        print("BELLY", dict(zip(u, c)), "lat p50/p90", np.percentile(lat[belly > 0.5], [50, 90]),
+              "x range", np.percentile(V[belly > 0.5, 0], [2, 98]))
     return {"cavity": cav, "belly": belly, "seg": seg, "around": around, "nz": N[:, 2]}
+
+
+K_BELLY_W = 0.2   # half-width of the belly plate strip on chest and belly (m)
 
 
 def spine_curve(K):
     O, Fm, s = head_frame(K)
     pts = [O + Fm @ (np.array((0, -0.12, -0.1)) * s)] + [W(x, y) for x, y in NECK[1:]]
-    pts += [W(x, (t + b) / 2) for x, t, b, _ in TORSO[2:]]
+    # the torso stations that lie behind the neck root (the front ones sit under the neck, and taking
+    # them made the curve double back toward the head: crest spikes grew out of the chest)
+    pts += [W(x, (t + b) / 2) for x, t, b, _ in TORSO if x > NECK[-1][0] + 8]
     pts += [W(x, (t + b) / 2) for x, t, b, _ in TAILP]
     C = catmull(pts, 400)
     T = np.gradient(C, axis=0)
@@ -467,6 +491,8 @@ def build_blender(K, out_blend):
     import bpy
     from openblendeye.clay import to_blender
     from openblendeye import clay_paint as CP
+    for _k in ("cav", "lit", "rim", "under", "top", "crease_hi"):
+        if "p_" + _k in K: CP.P[_k] = K["p_" + _k]
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
