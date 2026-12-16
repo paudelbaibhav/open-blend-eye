@@ -18,7 +18,14 @@ from mathutils import Vector
 
 PRESETS = {
     # (azimuth from the camera, degrees, + = camera left; elevation; energy; colour; sun angle)
-    "painter": {"key": (40, 48, 3.4, (1.0, 0.93, 0.82), 10),
+    # the same rig with whiter lights: the warm one pushed the body's colour 25% stronger and yellower
+    # than the sheet's (colour eye 63.9 to 62.4 while the picker rose); the rim keeps a little warmth
+    "painter": {"key": (40, 48, 3.2, (1.0, 0.97, 0.93), 10),
+                "rim": (160, 32, 4.0, (1.0, 0.88, 0.76), 6),
+                "rim2": (-150, 25, 2.0, (1.0, 0.85, 0.72), 6),
+                "bounce": (10, -55, 0.8, (1.0, 0.72, 0.58), 30),
+                "fill": 0.35, "fill_col": (0.78, 0.77, 0.78)},
+    "painter_warm": {"key": (40, 48, 3.4, (1.0, 0.93, 0.82), 10),
                 "rim": (160, 32, 4.5, (1.0, 0.78, 0.55), 6),
                 "rim2": (-150, 25, 2.2, (1.0, 0.70, 0.45), 6),
                 "bounce": (10, -55, 1.1, (1.0, 0.50, 0.25), 30),

@@ -70,3 +70,19 @@ def muscle_pass(V, F, names, muscles, fibres=7, depth=0.006, bulge=0.012, seed=0
         disp[idx] += bulge * belly - depth * groove * np.sin(np.pi * s)
     disp = smooth_field(disp, F, 2)
     return V + N * disp[:, None]
+
+
+def plate_pass(V, F, mask, phase, depth=0.018, across=None, smooth=1):
+    """Belly plates as real shape, not only paint: on vertices where `mask` > 0, each plate (one unit
+    of `phase`) rises from a low front seam to a proud rear edge, then steps down to the next plate,
+    the way shingles overlap; `across` (0 at the plate's middle, 1 at its side edge) rounds each plate
+    across. Painted plates alone shade flat under a real light; the step is what catches it."""
+    N = vertex_normals(V, F)
+    fr = np.mod(phase, 1.0)
+    prof = fr ** 0.8 - 0.55                                  # low at the front seam, proud at the rear
+    prof -= 0.35 * np.exp(-(fr / 0.06) ** 2)                 # and a groove in the seam itself
+    if across is not None:
+        prof += 0.35 * (1 - np.clip(np.abs(across), 0, 1) ** 2)
+    disp = depth * np.clip(mask, 0, 1) * prof
+    disp = smooth_field(disp, F, smooth)
+    return V + N * disp[:, None]

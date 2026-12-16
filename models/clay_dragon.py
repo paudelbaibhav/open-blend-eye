@@ -51,6 +51,17 @@ def W(x, y, lat=0.0):
     return np.array((lat * SB, (x - 200.0) * SB, (489.0 - y) * SB))
 
 
+def wing_open(p, root, sd, deg):
+    """Swing a wing point about the vertical through the wing root: positive opens the wing out to
+    the side (the membrane turns to face forward), so it is broad from the front as well as the side."""
+    if not deg:
+        return p
+    a = math.radians(deg)
+    c, s_ = math.cos(a), math.sin(a)
+    d = p - root
+    return root + np.array((d[0] * c + sd * d[1] * s_, -sd * d[0] * s_ + d[1] * c, d[2]))
+
+
 def arg(name, default=None):
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     return a[a.index(name) + 1] if name in a else default
@@ -67,7 +78,7 @@ KNOBS = {"voxel": 0.012,
          "horn_back": 0.85,    # how far the horns lean back (0 = straight up)
          "horn_len": 0.42,
          "snout": 0.74,       # snout length (trace overlay: ours ran 0.25 m past the sheet's nose)
-         "neck": 1.12,          # neck thickness
+         "neck": 1.0,          # neck thickness
          "body": 1.0,          # torso depth
          "body_w": 0.72,        # torso width
          "sag": 0.12,          # how far the wing membrane sags between its bones, per metre of span
@@ -99,11 +110,13 @@ KNOBS = {"voxel": 0.012,
          "knuckles": 1,        # 1: knuckled toes (raised joints, pinched between)
          "feet_in": 0.85,       # front wrists and feet drawn in toward the centre line
          "elbow_out": 5.0,     # elbows pushed out from the body (pixels on the trace)
+         "plates": 1.0,        # belly plates as shape, a shingle step (x 12 mm); 0 = paint only
          "belly_w": 0.55,      # width of the lower torso row (ribcage floor) against the upper
          "chest_drop": 3,     # px the chest and belly hang lower (front view clearance)
          "belly_tuck": 1.0,    # how much the belly line rises toward the groin
-         "spike": 1.3,
+         "spike": 1.6,
          "wing": 1.12,
+         "wing_open": 0.0,     # degrees the wing swings out about its root (front view membrane width)
          "tail": 1.25,
          "chest": 0.75,
          "trim": 0.0,        # outline trim: deepest shave (m) where the clay leaves the sheet's outline
@@ -406,6 +419,7 @@ def body_clay(clay, K):
     wrists = {}
     for sd, nm in ((1, "WL"), (-1, "WR")):
         r, e, w = (W(*WING[k][:2], WING[k][2] * sd) for k in ("root", "elbow", "wrist"))
+        e, w = (wing_open(q, r, sd, K["wing_open"]) for q in (e, w))
         wrists[nm] = AN.wing_arm(clay, nm, r, e, w, side=sd, s=K["wing"])
     return claws, wrists
 
@@ -470,6 +484,8 @@ def body_parts(clay, K, claws, spine):
         rt = W(*WING["root"][:2], WING["root"][2] * sd)
         at = W(*WING["attach"][:2], WING["attach"][2] * sd)
         tips = [W(x, y, l * sd) for x, y, l in WING["tips"]]
+        wr, el = (wing_open(q, rt, sd, K["wing_open"]) for q in (wr, el))
+        tips = [wing_open(t, rt, sd, K["wing_open"]) for t in tips]
         tips = [wr + (t - wr) * K["wing"] for t in tips]
         for i, t in enumerate(tips):
             mid = wr + (t - wr) * 0.5 + np.array((0, 0, 0.04))
@@ -671,6 +687,12 @@ def build_blender(K, out_blend):
                         bulge=0.012 * K["sculpt"])
     spine = spine_curve(K)
     attrs = paint_attrs(V, F, names, spine)
+    if K["plates"] > 0:
+        # the belly plates as shape: the same phase the paint uses, so the shape and the paint agree
+        from openblendeye.sculpt import plate_pass
+        ph = (attrs["seg"] + np.abs(attrs["around"]) * CP.P["chev"]) / CP.P["plate"]
+        V = plate_pass(V, F, attrs["belly"], ph, depth=0.012 * K["plates"],
+                       across=attrs["around"] / 0.3)
     body = to_blender("Body_Clay", V, F, coll)
     me = body.data
     for k, a in attrs.items():

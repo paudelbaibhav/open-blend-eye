@@ -99,12 +99,55 @@ Scale relief: `P["relief"]` in `clay_paint.py` turns the scale and plate pattern
 on a subdivided body (`p_relief` 0.006 m, `relief_sub` 1): domed scales rising from their seams, belly
 plates as shingles. The hide catches light and casts small shadows instead of being only painted.
 
+## 11. The painter's light (`openblendeye/lighting.py`, round 4)
+
+The sheet is painted under one warm key from the upper left, a hot rim behind the creature and a warm
+bounce from the ground. `painter_rig(scene, camera, "painter")` builds that rig from Blender's own sun
+lights, placed relative to each camera (so every view gets the same painted light): key 40 degrees
+round and 48 up, rim 160 round, a second rim on the other side, a low warm bounce, and a warm world fill.
+`body_views.py --light painter` uses it for the painted renders and the studio light for the clay ones
+(the clay should show form, not mood). On the same model it raised the colour picker from 69.8 to 72.8
+and the lines eye from 71 to 73. Other presets can be added to `PRESETS`.
+
+## 12. The big-cat leg kit (`openblendeye/anatomy.py`, round 4)
+
+New options on `foreleg` and `hindleg`, all off by default so old builds stay the same:
+
+- `heavy`: the forearm's extensors swell high on the outside as a long wedge from the elbow, the flexors
+  sit high behind, and the elbow point sticks out; the upper bone is thinner so muscle makes the shape.
+- `taper`: how hard the lower leg narrows to the wrist and hock. The sheet's lower legs stay fairly
+  thick (0.3); a full taper read as a deer and the eyes called the legs thin.
+- `knots`: small muscles between the big ones (brachialis, the deltoid's lower head, the vastus).
+- `tendons`: cords down the back of the forearm, the Achilles cord, cords down the long hind foot.
+- `spur`: blade spurs raking back from the forearm and hock, built as spike meshes (a voxel cone lost
+  its tip and vanished).
+- `toe_len`, `knuckles`: longer toes with raised knuckles, pinched between, splayed wider.
+- `slim` (hind): thins the thigh side to side only, so the hips narrow from behind and keep their mass
+  from the side.
+
+The key tool under them is `on_skin(clay, name, a, b, t, direction, radii, show)`: it marches from the
+bone to the current skin and sinks the mass so a set part of it stands proud. Masses placed by fixed
+offsets vanished inside the thick limb (the label counts showed none of the knots on the surface);
+on the skin they always show. `skin_point` is the same march for anything else that must sit on the
+surface (tendon ends, spur roots).
+
+In `clay_dragon.py`: `elbow_out` pushes the elbows out and `feet_in` draws the front feet in under the
+chest (the sheet's stance), `frill_jag` swaps the long fanned cheek blades for a ragged fringe of short
+spikes hugging the cheek and jaw, `head_w` narrows the skull across, `hip_slim` passes `slim`.
+
+## 13. Belly plates as shape (`plate_pass` in `openblendeye/sculpt.py`)
+
+Painted plates shade flat under a real light. `plate_pass(V, F, mask, phase, depth, across)` takes the
+same plate phase the paint uses (arc length along the spine plus the chevron term), so shape and paint
+agree: each plate rises from a low front seam to a proud rear edge and steps down to the next, like
+shingles, rounded across. `plates` 1.0 = a 12 mm step.
+
 ## Run it
 
 ```
 python models/clay_dragon.py --out dragon.blend --knobs '{"voxel":0.011}'
 python models/trace_overlay.py dragon_mesh.npz overlay.png
-python models/body_views.py --blend dragon.blend --out v --size 900 --samples 48 --clay
+python models/body_views.py --blend dragon.blend --out v --size 900 --samples 48 --clay --light painter
 python models/clay_compare.py cmp.png "new:v/renders" "clay:v/clay"
 python models/body_eye_pairs.py v/renders examples/fire_body/pairs/NAME
 python -m openblendeye.body_eye examples/fire_body/pairs/NAME

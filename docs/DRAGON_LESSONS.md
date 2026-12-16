@@ -579,3 +579,20 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 161. **Long claws must follow the ground.** At 1.5x the claws hooked down through the floor in the
     overlay and the leg eyes measured claws as thin legs; kept at 1x.
 
+162. **Detail must sit on the skin, not at a fixed offset.** Knots, tendons and spurs placed at fixed
+    distances from the bone vanished inside the thick bone tubes (labels showed them absent). Marching
+    from the bone to the current skin (`anatomy.on_skin`) puts every detail where it shows.
+163. **Thin shapes are meshes, not voxels.** Spur cones thinner than two voxels melted away in the clay;
+    built as mesh blades beside the clay, they stay sharp.
+164. **A tapered wrist can read as a thin leg.** Full big-cat wrist taper made the leg eye call the legs
+    31% too thin, because it measures near the foot. A light taper (0.3) keeps the cat look and the bulk.
+165. **Warm painted light can overshoot the palette.** A warm key and orange bounce lifted the picker
+    and lines eyes but made the whole skin 25% more yellow than the sheet; a whiter key with a warm rim
+    keeps the painted look without pushing the colour off.
+166. **The sheet's frills are a ragged fringe, not a fan.** Short jagged spikes hugging the cheek and jaw
+    match the sheet's face from the front better than fanned rows (this replaces lesson 160).
+167. **Belly plates need steps, not stripes.** A stepped shingle profile from the plate pattern
+    (`sculpt.plate_pass`) gives each plate a lit edge and a shadow under it, as in the sheet.
+168. **Opening the wings alone is not the sheet's pose.** Rotating the wings forward made the front view
+    broad like the sheet, but they hung wide and low and the outline fell 6 points; the sheet's wings are
+    raised and opened together, so the wing pose needs lift, not swing alone.
