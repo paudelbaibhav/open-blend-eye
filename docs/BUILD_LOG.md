@@ -2381,3 +2381,40 @@ preview is in Cycles. Nothing new installed, no outside assets.
 **Files:** `/mnt/project-files/open-blend-eye/preview/` (dragon_fight_preview.mp4, contact_sheet.png,
 preview_eye.json, refit_report.json, dragon_fight_preview.blend). Lessons 202 to 209, walkthrough
 section 23.
+
+## Step 48: fight taste, a style guide and a taste eye (Dec 16)
+
+Step 47 belongs to the preview v2 pass running in parallel; this step touches neither the film nor that
+render.
+
+**Asked:** learn how real animators stage big fights (camera, cuts, impact frames, power shown through
+light and environment, anime clashes, fog, texture), study the two C++ projects he liked, and grow real
+taste, not just a list of effects.
+
+**Made:**
+- `docs/FIGHT_STYLE_GUIDE.md`: the taste principles (ma, build to the biggest moment, hide then reveal,
+  the world shows the power, scale needs a ruler, contrast, clarity), editing, camera, anime craft
+  (impact frames, held frames, smears, twos), scale, effects and light, lessons from cpp-motion-guide and
+  cpp-3d-styles, a 13-question shot checklist, free tools that fit (none installed), the taste checks,
+  the grade of the 20 s preview and what to apply first.
+- `openblendeye/taste_eye.py`: 15 checks on a clip or frame folder (shot length and rhythm, cut on
+  action, held beat before big moves, impact frames, camera calm and shake, values, colour, screen
+  direction, touch at big moves, shot sizes, subject read, depth staging, camera height). numpy and
+  Pillow only.
+- `tests/test_taste_eye.py`: a metronome clip must fail rhythm and have no impact frame; a crafted clip
+  with a held beat and a flash must pass. 4 of 4 pass.
+
+**Eyes:** taste eye on the step 46 preview 61.3. Worst: impact frames 0, rhythm 0 (13 flurry shots of 8
+frames in a row), held beats 33, camera 45 (locked opening, thrashing flurry camera), touch 50 (no
+contact at big moves), subject read 47. Good: colour 100, values 85, shot length 91.
+
+**My own look caught first, then the eye was taught:** the first camera check called the flurry's 15 px
+claw-bolted jerk a good shake; it now penalises anything over 3% of the frame. The touch check counted
+any overlap; it now weighs contact at the big moves. Both were my look finding what the eye missed.
+
+**Still off in the film (not changed):** the impact shot has no contact, flash or recoil; the strike's
+lightning lights nothing; a camera sits inside a rock near frame 368; storm sky rings; no rim light, fog
+layers or FX; no extreme close shots.
+
+**Files:** `/mnt/project-files/open-blend-eye/taste/` (taste_eye.json, taste_timeline.png, strip_impact.png,
+strip_flurry.png, strip_strike.png).
