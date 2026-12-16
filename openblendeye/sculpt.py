@@ -88,14 +88,15 @@ def plate_pass(V, F, mask, phase, depth=0.018, across=None, smooth=1):
     return V + N * disp[:, None]
 
 
-def fill_pass(V, F, mask, scale=25, keep=0.008, strength=1.0):
+def fill_pass(V, F, mask, scale=25, keep=0.008, strength=1.0, radius=None):
     """The Fill brush: lift small pockets on the skin up toward the surface around them.
 
     The smoothed surface (`scale` rounds of neighbour averaging) stands for the skin a sculptor sees
     past a dent; where it lies more than `keep` metres outside a vertex, the vertex rises by the excess.
     Dents shallower than `keep` (scale seams, fibre grooves) stay; holes left where three blocked
     masses meet over a thinner bone (the hind thigh at step 40) fill in. `mask` (0..1 per vertex)
-    limits the brush, e.g. to the limbs away from their creases with the body."""
+    limits the brush, e.g. to the limbs away from their creases with the body. `radius` (metres), when
+    given, sets the rounds from the mesh's edge length, so a finer mesh sees the same size of dent."""
     import scipy.sparse as sp
     n = len(V)
     r = np.r_[F[:, 0], F[:, 1], F[:, 2], F[:, 1], F[:, 2], F[:, 0]]
@@ -104,6 +105,9 @@ def fill_pass(V, F, mask, scale=25, keep=0.008, strength=1.0):
     A.data[:] = 1
     M = sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
     N = vertex_normals(V, F)
+    if radius:
+        edge = np.linalg.norm(V[F[:, 0]] - V[F[:, 1]], axis=1).mean()
+        scale = int(min(400, (radius / edge) ** 2))
     P = V.copy()
     for _ in range(scale):
         P = M @ P

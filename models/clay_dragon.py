@@ -98,6 +98,7 @@ KNOBS = {"voxel": 0.012,
          "sculpt": 2.5,        # sculpt pass strength: muscle bellies and fibre grooves (0 = off)
          "fibres": 7,
          "fibre_d": 0.5,       # fibre groove depth (x 6 mm); deep grooves paint as dark slashes
+         "p_cav": 0.6,         # crevice darkening in the paint (1.25 painted shallow dents as holes in the closeups)
          "p_relief": 0.006,      # scale and plate relief height in metres (true displacement; 0 = bump only)
          "relief_sub": 1,      # subdivision levels under the relief
          "hip_slim": 0.85,      # hind thigh thickness side to side (back view hip width)
@@ -609,7 +610,7 @@ def paint_attrs(V, F, lab_names, spine):
     # the plates follow the belly's own line, not the spine: on the deep chest every point is nearest
     # the same few neck-root samples, so a spine arc length stayed flat there and the chest was a smooth
     # orange ball. The ventral line runs down the throat, round the chest and along the belly and tail.
-    seg = np.where(belly > 0.01, ventral_arc(V, S, T, dn, M), seg) if K_VENTRAL else seg
+    seg = np.where(belly > 0.01, profile_arc(V, F), seg) if K_VENTRAL else seg
     import os
     if os.environ.get("OBE_DEBUG_BELLY"):
         u, c = np.unique(np.asarray(lab_names)[belly > 0.5], return_counts=True)
@@ -620,6 +621,61 @@ def paint_attrs(V, F, lab_names, spine):
 
 K_BELLY_W = 0.2   # half-width of the belly plate strip on chest and belly (m)
 K_VENTRAL = True  # belly plates spaced along the ventral line (False: along the spine, as before step 40)
+
+
+def profile_arc(V, F, plane_x=0.0):
+    """Arc length along the body's centre profile for every vertex. The mesh is cut by the plane
+    x = plane_x (the midline, side view); the longest loop of the cut is the profile (back, tail,
+    belly, chest, throat). Each vertex, seen from the side, takes the arc length of its nearest point
+    on that loop. On a deep chest this runs straight down the front, so plates come out as bands
+    across it. Any creature that is symmetric about x = 0 gets it."""
+    from scipy.spatial import cKDTree
+    s = V[:, 0] - plane_x
+    sf = s[F]
+    cut = (sf.min(1) < 0) & (sf.max(1) > 0)
+    segs, keys = [], []
+    for tri in F[cut]:
+        pts, ks = [], []
+        for a, b in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0])):
+            if (s[a] < 0) != (s[b] < 0):
+                t = s[a] / (s[a] - s[b])
+                pts.append(V[a] + t * (V[b] - V[a]))
+                ks.append((min(a, b), max(a, b)))
+        if len(pts) == 2:
+            segs.append(pts)
+            keys.append(ks)
+    # chain the segments into loops through their shared mesh edges
+    at = {}
+    for i, ks in enumerate(keys):
+        for k in ks:
+            at.setdefault(k, []).append(i)
+    used = np.zeros(len(segs), bool)
+    loops = []
+    for i0 in range(len(segs)):
+        if used[i0]:
+            continue
+        used[i0] = True
+        loop = [segs[i0][0], segs[i0][1]]
+        k = keys[i0][1]
+        while True:
+            nxt = [j for j in at.get(k, []) if not used[j]]
+            if not nxt:
+                break
+            j = nxt[0]
+            used[j] = True
+            if keys[j][0] == k:
+                loop.append(segs[j][1])
+                k = keys[j][1]
+            else:
+                loop.append(segs[j][0])
+                k = keys[j][0]
+        loops.append(np.array(loop))
+    L = max(loops, key=len)[:, 1:]                       # (y, z) of the longest loop
+    top = int(np.argmax(L[:, 1]))                        # start on the back, so the belly is mid-loop
+    L = np.roll(L, -top, axis=0)
+    arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
+    _, k = cKDTree(L).query(V[:, 1:])
+    return arc[k]
 
 
 def ventral_arc(V, S, T, dn, M, radius=0.05):
@@ -644,7 +700,7 @@ def ventral_arc(V, S, T, dn, M, radius=0.05):
             continue
         Q.append(s0 + v * along[ok].max())
     Q = np.array(Q)
-    for _ in range(3):                     # smooth the line (ends kept)
+    for _ in range(10):                    # smooth the line (ends kept): a raw line wobbled the plate edges
         Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
     # drop back-steps: a point closer to the previous one than to the next went the wrong way
     keep = [0]
@@ -657,7 +713,7 @@ def ventral_arc(V, S, T, dn, M, radius=0.05):
     tq /= np.maximum(np.linalg.norm(tq, axis=1, keepdims=True), 1e-9)
     _, k = cKDTree(Q).query(V)
     sv = arc[k] + np.einsum("ij,ij->i", V - Q[k], tq[k])
-    for _ in range(4):
+    for _ in range(12):
         sv = M @ sv
     return sv
 
@@ -744,8 +800,11 @@ def build_blender(K, out_blend):
         from openblendeye.sculpt import fill_pass, smooth_field
         lim = np.array([nm[:2] in ("FL", "FR", "HL", "HR") and not nm.endswith(("toe", "claw"))
                         for nm in names], float)
-        body_near = smooth_field(1 - lim, F, iters=12) > 0.02
-        V = fill_pass(V, F, lim * ~body_near, scale=40, keep=0.004, strength=K["fill"])
+        # only the torso crease is kept: the hip pockets against the tail root were holes too
+        trunk = np.isin(names, ["torso", "chest"]).astype(float)
+        body_near = smooth_field(trunk, F, iters=12) > 0.02
+        lim = np.maximum(lim, np.isin(names, ["tail"]) * (smooth_field(lim, F, iters=12) > 0.05))
+        V = fill_pass(V, F, lim * ~body_near, radius=0.1, keep=0.004, strength=K["fill"])
     spine = spine_curve(K)
     attrs = paint_attrs(V, F, names, spine)
     if K["plates"] > 0:
