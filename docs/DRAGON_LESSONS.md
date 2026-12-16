@@ -726,3 +726,26 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     tens of thousands of stretched edges on the fire dragon in calm poses, from tiny scale and plate
     edges; close renders of the same frames showed clean skin. Use the count to find where to look,
     then look.
+210. **Only a bone that lies flat can say which way is up.** A spine bone pointing straight up has no
+    belly or back side to the sky, so its "upright" turn is noise. Smoothing that noise along the
+    spine twisted the storm dragon's neck a full turn. Use only bones that lie flat (weight over 0.3) as
+    anchors and fill in the turn between them.
+211. **Put the head in the upright chain.** Righting the body without the head left the old roll on
+    the head alone: mean head roll stayed 37 degrees. With the head in the chain it fell to 2 degrees.
+212. **A wave on a long body needs a calm spot at each hit.** The travelling wave made the storm
+    dragon look alive, but it also blurred its strikes. Ease the wave to under half on the five frames
+    around each hit, so the body holds still as the blow lands.
+213. **Measure a swing signed, or it reads half as big.** The first stiffness check used the plain
+    angle between two bones. A tail swinging left to right through straight bends 8 degrees each way,
+    but the plain angle only goes 0 to 8, so the tail still read stiff after it was loosened. The swing
+    of the child bone in its parent's frame, left and right signed, measures the whole swing.
+214. **Judge a shot on every frame, not on one still.** The step 46 still of the impact shot scored 96,
+    but the storm dragon was out of that shot on every other frame; the roar lost the storm dragon for
+    part of its length. Coverage over the whole shot found both.
+215. **Check the plan too.** The launch shot scored 100 because the plan listed only the storm dragon,
+    while the fire dragon crossed the middle of the frame. A dragon in view and near the action but
+    missing from the plan is now a flag: the plan, not the camera, may be the thing that is wrong.
+216. **Frame a tight shot on the part that matters, with room for what the bones don't show.** Framing
+    the roar on the whole storm dragon made it small; framing it on the head and neck bones cut the
+    horns off, because they stand well above the head bone. Frame the front half and set the box low
+    in the frame.

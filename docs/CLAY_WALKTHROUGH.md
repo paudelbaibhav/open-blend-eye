@@ -381,6 +381,45 @@ shape, so the rigs are rebuilt and the motion is moved across.
 What stayed by hand: the region rules for the fire skin, the jaw limits, the tint strength (judged by
 eye on shots 3 and 8), and the call that the storm dragon's belly-up rolls are the old animation's own.
 
+## 24. Making the motion read alive, and an eye that watches the whole film (step 47)
+
+Step 46's preview moved, but the storm dragon rolled belly-up in the flurry, both bodies swung like
+stiff logs, and four cameras lost a dragon. The environment eye missed all of it because it judges one
+still per shot. Step 47 fixes the motion from the bones and adds an eye that reads every frame.
+
+1. **Sample the bones** (`models/preview_v2.py`, `sample`): every bone's world matrix on every frame,
+   with meshes hidden so frame changes are quick. `openblendeye/motion_polish.py` works on these
+   arrays only (numpy, no Blender), so every fix can be checked before anything is keyed.
+2. **Upright** (`MP.upright`): a bone's body up is its rest up turned by its pose. Only bones that lie
+   flat can tell up from down, so only those (weight over 0.3) are anchors; each anchor's turn about its
+   own length that brings its up to the sky is found, the turns are filled in between anchors along the
+   spine, smoothed over time and held to 30 degrees per joint (lesson 210). The head is in the chain, or
+   it keeps the old roll (lesson 211).
+3. **Body wave** (`MP.body_wave`): a sine wave running from head to tail along the spine, up-down and
+   sideways a quarter turn apart, growing toward the tail. The bones are laid again along the waved
+   path at their own lengths, so nothing stretches. The wave eases on the frames where a hit lands, so
+   the hits still read (lesson 212).
+4. **Looser fire dragon** (`MP.flex_track`, table `FIRE_FLEX`): each neck, tail and wing bone's turn
+   is made bigger (gain), delayed by a frame or more down the chain (the tip follows the root), plus a
+   small sideways sway; a turn is never pushed past 70 degrees.
+5. **Cameras** (`openblendeye/framer.py`): each camera is aimed and zoomed on every frame to fit the box
+   around the planned dragons' bones (pushed out 0.6 m for the skin), then smoothed over time. A shot
+   can keep its camera spot, stand back along its old view, follow a path (the fall), or frame only part
+   of a dragon (the roar frames the storm dragon's head, neck and chest, with room above for horns).
+6. **Plan fixes**: the launch shot lists both dragons; the fall shot's check frame is the end of its
+   pull back. The storm dragon waits off screen until shot 3, as the storyboard shows it first there.
+7. **Pose eye** (`openblendeye/pose_eye.py`): reads the saved film's bones and cameras on every frame.
+   Upright (share of frames where more than 30 % of the flat bones are belly-up), flex (how far each
+   joint's signed swing moves over the film, lesson 213), wave (the tail follows the head a frame or
+   more later), coverage on every frame of a shot by shot kind (wide 85 %, medium 70 %, low 45 %, close
+   35 % of the bones), and a plan check that flags a dragon in view but missing from the plan.
+8. **Loop**: run the pose eye, fix what it names, run it again. The first run on the fixed film found
+   two shots nobody had listed (impact and roar) and a tail that was still stiff; the second pass fixed
+   those.
+
+What stayed by hand: the wave size and speed, the fire flex table, the stiffness thresholds (set from
+the step 46 preview that read stiff on screen), and the framing numbers for each camera.
+
 ## Run it
 
 ```
@@ -398,6 +437,8 @@ python models/dump_fight_motion.py --blend dragon_fight_polished.blend --out old
 python models/refit_preview.py --env dragon_fight_environment.blend --old old_motion.npz --out dragon_fight_preview.blend
 # render the animation (Cycles, 640x360, 8 samples), frames to DIR/f_0001.png ...
 python models/preview_eyes.py --blend dragon_fight_preview.blend --frames DIR --out preview
+python models/preview_v2.py --base dragon_fight_preview.blend --out dragon_fight_preview_v2.blend --plan plans/env_dragon_peak.json
+python openblendeye/pose_eye.py --blend dragon_fight_preview_v2.blend --plan plans/env_dragon_peak.json --out pose_eye.json
 ```
 
 Any creature from a plan (step 44):

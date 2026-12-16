@@ -1735,10 +1735,11 @@
    "camera": "Cam_Shot4",
    "kind": "medium",
    "dragons": [
+    "fire",
     "storm"
    ],
    "mood": "dusk",
-   "note": "whip-pan: the fire dragon has already left this camera"
+   "note": "both dragons fly at each other (storyboard: 'both dragons'); the camera stands back so both stay in"
   },
   {
    "name": "s05_impact",
@@ -1804,7 +1805,7 @@
   {
    "name": "s10_fall",
    "beat": 3,
-   "frame": 440,
+   "frame": 470,
    "camera": "Cam_Shot10_fall",
    "kind": "wide",
    "dragons": [
@@ -1814,8 +1815,7 @@
    "mood": "storm",
    "fire_pitch": -55,
    "exposure": 0.5,
-   "frame_fixed": true,
-   "note": "frame 440: fire falling and storm above both in view, before the pull back; the eye scores the wide rule lower here"
+   "note": "frame 470: end of the slow pull back to wide (storyboard: 'slow pull back to wide'), fire falling and storm above both in view"
   }
  ],
  "eye": {
