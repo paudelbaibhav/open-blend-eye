@@ -639,3 +639,14 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 183. **Measure a part in its whole.** The head was scored alone at step 35; on the whole dragon it needs
     its own camera around the eye, on the finished model, so a better head is not hidden inside a
     whole-body score where it is a few percent of the pixels.
+184. **Check that a part you built is actually visible.** The step 36 to 42 crest had neck spikes all
+    along, but every one was buried in the shoulders: the march from the spine "up and back" ran
+    through the withers before it found skin. Listing each spike's position against the outline found
+    it in a minute; no eye had flagged it because the sheet's neck outline was matched by the hump.
+185. **Place spikes from the shape they sit on.** On the neck, the trace's own oval stations give the
+    skin directly (centre plus the oval's radius in the spike's direction); a march from a spine that
+    passes other masses can come out anywhere.
+186. **Side rows that point sideways change the front view.** A mane only reads wide from the front if
+    its side plates splay out past the neck's outline; swept straight back, they hide behind the neck.
+187. **Mind what else lives at that spot.** The first side rows down the back sat at the wing roots'
+    width and vanished into the wing attach; closer to the spine they show between the wings.

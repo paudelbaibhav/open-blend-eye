@@ -249,6 +249,22 @@ To judge a head on the whole dragon, `models/head_on_body_views.py` shoots the c
 3/4 and front views around the eye with the painter's light, and `models/colour_eye_pairs.py --heads
 head_front,head_side,head_34` scores them (there is no open-jaw pose on the whole dragon).
 
+## 20. The neck mane and the back's side rows (`neck_mane` in `models/clay_dragon.py`)
+
+The crest from step 36 marched from the spine "up and a little back" to find the skin. On the neck the
+spine runs down into the chest, so that direction pointed at the withers: every neck spike went in at
+the shoulders and stayed buried, and the neck read bare. Baibhav's correction (no dragon in the sheet
+has a bare neck) is now `neck_mane`: plates placed on the neck's own trace stations, at the oval's
+radius in the plate's direction, snapped to the skin. Each station has a broad dorsal plate swept back
+and a little up, plus one either side at 70 degrees from the dorsal line that splays outward
+(`mane_splay`), so the neck reads wide and fierce from the front. Plates grow toward the withers. The
+old crest skips the neck (`mane_gap` past the neck's end) and carries on down the back and tail. Down
+the back, a smaller spike stands either side of the crest (`back_rows`, 18 degrees out, to
+`back_rows_end` of the spine), kept close to the spine because at the wing roots' width they vanished
+into the wing attach.
+Knobs: `neck_mane` (count), `mane_u0`, `mane_u1`, `mane_h`, `mane_side`, `mane_side_ang`, `mane_splay`,
+`mane_gap`, `back_rows`, `back_rows_ang`, `back_rows_out`, `back_rows_end`.
+
 ## Run it
 
 ```

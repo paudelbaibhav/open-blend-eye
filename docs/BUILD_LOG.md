@@ -2216,3 +2216,34 @@ beauty pass. Nothing new installed on the Acer; OpenCV added in the cloud worksp
 **Images:** `/mnt/project-files/open-blend-eye/head_pass/` (head_compare.png, hero_before_after.png,
 beauty_*.png, trace_overlay.png, fire_dragon_head_pass.blend). Lessons 179 to 183. Pairs in
 `examples/fire_head/pairs/s41_on_body`, `head_g3_on_body`, `examples/fire_body/pairs/head_g3`.
+
+## Step 43: neck mane and more spikes on the back (Dec 16)
+
+Baibhav's correction: no dragon body goes without spikes; spikes on the neck to make it read wide, and
+a few more on the body. The old crest did have neck spikes, but they marched from the spine through
+the withers and sat buried inside the shoulder clay. Now `models/clay_dragon.py` has `neck_mane()`:
+plates set on the neck's own curve stations (8 rows from just behind the head to the withers), each
+row a dorsal plate plus two side plates at 70 degrees splaying outward, growing toward the withers,
+with alternating side size so the edge reads ragged. The body crest starts after the neck
+(`mane_gap`) so the two don't overlap. Down the back, each crest station in the front 65% of the spine
+now also gets a pair of side plates 18 degrees off the top line, pushed 0.03 out of the skin, at 0.75
+of the crest height (walkthrough section 20). Head, scales, wings, legs and lighting are as step 42.
+
+**Scores (step 42 head_g3 -> step 43 mane_m2):** whole-dragon colour eye 65.8 -> 66.5 (front 61.3 ->
+62.5). Head colour eye on the body 50.3 -> 51.6 (front 55.4). Picker 77.2 -> 77.4, lines 72.3 ->
+73.2, outline 69.5 -> 70.1, proportion 80.9 -> 80.9 (4 problems, all legs and stance: front
+clearance, leg thickness in side and back, back stance).
+
+**What changed by eye:** the front view now has the neck flanked by spikes, so it reads wider; the
+back view shows rows of spikes between the wings instead of a smooth tube; the hero shows a mane
+running down from the crown.
+
+**Still off:** the side mane plates mostly hide behind the neck in the pure side view; the back rows
+stop at the hips; horns plain, eyes small, thin hind legs, thigh rings and orange wings as step 42.
+
+**Machines:** cloud CPU for builds, renders and the four body eyes; Acer for the look nets
+(`models/nets_acer.sh`) while the cloud rendered. Nothing installed.
+
+**Images:** `/mnt/project-files/open-blend-eye/neck_spikes/` (before_after.png, beauty_*.png,
+fire_dragon_neck_spikes.blend). Lessons 184 to 187. Pairs in `examples/fire_body/pairs/mane_m2`,
+`examples/fire_head/pairs/mane_m2_on_body`.
