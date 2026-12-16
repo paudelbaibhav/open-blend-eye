@@ -61,6 +61,7 @@ KNOBS = {"voxel": 0.012,
          "leg": 1.18,           # limb size (joints stay on the trace)
          "bone": 1.9,          # limb bone thickness
          "head": 1.35,          # head size
+         "head_w": 0.92,        # head width across (front view), the length stays
          "head_pitch": -8.0,  # degrees the snout points below level
          "brow": 1.0,          # brow ridge size (anger)
          "horn_back": 0.85,    # how far the horns lean back (0 = straight up)
@@ -77,6 +78,7 @@ KNOBS = {"voxel": 0.012,
          "seam_in": 0,         # 1: muscles of one limb crease against each other too; 0: only limb vs body
          "frill_out": 1.1,    # how far the cheek frills fan out sideways (front view face width)
          "frill_len": 1.2,
+         "frill_jag": 1.0,     # >0: cheek frills as a ragged fringe of short spikes (length scale)
          "claw": 1.0,          # foot claw length (1.5 ran through the floor in the overlay; keep 1)
          "hard": 1.0,          # depth of the chisel planes on the head (0 = smooth clay)
          "lip": 0.8,           # width of the lip line groove (0 = none)
@@ -86,7 +88,17 @@ KNOBS = {"voxel": 0.012,
          "fibre_d": 0.5,       # fibre groove depth (x 6 mm); deep grooves paint as dark slashes
          "p_relief": 0.006,      # scale and plate relief height in metres (true displacement; 0 = bump only)
          "relief_sub": 1,      # subdivision levels under the relief
+         "hip_slim": 0.85,      # hind thigh thickness side to side (back view hip width)
          "hind_in": 1.0,       # hind legs drawn in toward the centre line (1 = on the trace)
+         "leg_heavy": 1.0,     # big-cat forearm and thigh: extensor wedge, elbow point, slim wrist
+         "leg_taper": 0.3,     # lower legs narrowing to the wrist and hock (the sheet's stay thick: 0.3)
+         "leg_knots": 1.0,     # small knotted muscles between the big ones (brachialis, vastus...)
+         "tendons": 1.0,       # cords on the back of the lower legs
+         "spur": 1.8,          # horn spurs at elbows and hocks (length scale)
+         "toe_len": 1.25,       # toe length
+         "knuckles": 1,        # 1: knuckled toes (raised joints, pinched between)
+         "feet_in": 0.85,       # front wrists and feet drawn in toward the centre line
+         "elbow_out": 5.0,     # elbows pushed out from the body (pixels on the trace)
          "belly_w": 0.55,      # width of the lower torso row (ribcage floor) against the upper
          "chest_drop": 3,     # px the chest and belly hang lower (front view clearance)
          "belly_tuck": 1.0,    # how much the belly line rises toward the groin
@@ -135,15 +147,18 @@ def head_clay(clay, K):
 
     sn = K["snout"]
 
+    hw = K["head_w"]
+
     def L(x, y, z):
         y = y if y < 0.1 else 0.1 + (y - 0.1) * sn
-        return O + Fm @ (np.array((x, y, z)) * s)
+        return O + Fm @ (np.array((x * hw, y, z)) * s)
 
     def E(name, c, r, k=0.05, mode="add", fwd=(0, 1, 0), up=(0, 0, 1)):
         ax = Fm @ frame(np.asarray(fwd, float), np.asarray(up, float))
         r = np.asarray(r, float).copy()
         if c[1] > 0.1:
             r[1] *= sn
+        r[0] *= hw
         clay.ellipsoid(name, L(*c), r * s, ax, k, mode)
 
     b = K["brow"]
@@ -195,6 +210,7 @@ def hard_planes(clay, K, L, Fm, s, sn):
         n = np.asarray(n, float).copy()
         if p[1] > 0.1:
             n[1] /= sn                           # the snout is squashed along y: tilt normals to match
+        n[0] /= K["head_w"]                      # and squeezed across by head_w
         return Fm @ n
 
     def B(name, planes, c, r, k=0.012):
@@ -243,9 +259,11 @@ def head_parts(K):
 
     sn = K["snout"]
 
+    hw = K["head_w"]
+
     def L(x, y, z):
         y = y if y < 0.1 else 0.1 + (y - 0.1) * sn
-        return O + Fm @ (np.array((x, y, z)) * s)
+        return O + Fm @ (np.array((x * hw, y, z)) * s)
     out = {"Horns": [], "Eyes": [], "Pupils": [], "Teeth": [], "HeadSpikes": [], "Frills": []}
     hb, hl = K["horn_back"], K["horn_len"]
     for x in (1, -1):
@@ -277,7 +295,19 @@ def head_parts(K):
             base = L(0.07 * x, y, -0.19)
             out["Teeth"].append(PT.claw(base, Fm @ np.array((0, 0.1, 1.0)), 0.01 * s, 0.035 * s, curl=-0.1))
         # cheek frills: blades fanning back and out from the jaw hinge and cheek
-        for j, (z, ln) in enumerate(((0.02, 0.24), (-0.06, 0.30), (-0.14, 0.27), (-0.22, 0.2))):
+        rows = ((0.02, 0.24), (-0.06, 0.30), (-0.14, 0.27), (-0.22, 0.2))
+        if K["frill_jag"] > 0:
+            # the sheet's look: a ragged fringe of short spikes hugging the cheek and the jaw line,
+            # pointing out and down (long radial blades read as a lion's mane / a sunburst)
+            for j, (y, z, ln) in enumerate(((0.12, -0.08, 0.09), (0.05, -0.05, 0.13), (-0.01, -0.02, 0.15),
+                                            (-0.05, -0.09, 0.16), (-0.06, -0.16, 0.14), (0.02, -0.19, 0.12),
+                                            (0.1, -0.2, 0.1), (0.18, -0.2, 0.08))):
+                base = L(0.165 * x, y, z)
+                d = Fm @ np.array((1.0 * x, -0.45, -0.35 - 0.25 * (z < -0.12)))
+                out["Frills"].append(PT.spike(base, d, ln * s * K["frill_jag"], 0.045 * s, 0.012 * s,
+                                              along=Fm @ np.array((0, 0, 1.0)), curve=0.15))
+            rows = ()
+        for j, (z, ln) in enumerate(rows):
             base = L(0.16 * x, -0.02 - 0.02 * j, z)
             d = Fm @ np.array((K["frill_out"] * x, -1.0, 0.25 - 0.18 * j))
             out["Frills"].append(PT.spike(base, d, ln * s * K["spike"] * K["frill_len"], 0.06 * s, 0.014 * s,
@@ -355,14 +385,23 @@ def body_clay(clay, K):
     AN.tail(clay, "tail", [W(300, 395)] + tp, [0.4] + trw, [0.3] + trh, k=0.08)
     # legs
     claws = []
+    AN.SPURS.clear()
     for nm, J in LEGS.items():
         f = K["hind_in"] if nm.startswith("H") else 1.0
-        P = [W(j[0], j[1], j[2] * f) for j in J]
         side = 1 if nm.endswith("L") else -1
+        J = [list(j) for j in J]
+        J[1][2] += side * K["elbow_out"]          # the elbow or knee out from the body
+        if nm.startswith("F"):                    # front feet in under the chest (elbows out, feet in)
+            for i in (2, 3, 4):
+                J[i][2] *= K["feet_in"]
+        P = [W(j[0], j[1], j[2] * f) for j in J]
+        kit = dict(heavy=K["leg_heavy"], knots=K["leg_knots"], tendons=K["tendons"], spur=K["spur"],
+                   toe_len=K["toe_len"], knuckles=bool(K["knuckles"]), taper=K["leg_taper"])
         if nm.startswith("F"):
-            claws += AN.foreleg(clay, nm, *P, side=side, s=K["leg"], mass=K["muscle"], bone=K["bone"])
+            claws += AN.foreleg(clay, nm, *P, side=side, s=K["leg"], mass=K["muscle"], bone=K["bone"], **kit)
         else:
-            claws += AN.hindleg(clay, nm, *P, side=side, s=1.05 * K["leg"], mass=K["muscle"], bone=K["bone"])
+            claws += AN.hindleg(clay, nm, *P, side=side, s=1.05 * K["leg"], mass=K["muscle"], bone=K["bone"],
+                                slim=K["hip_slim"], **kit)
     # wing arms
     wrists = {}
     for sd, nm in ((1, "WL"), (-1, "WR")):
@@ -389,6 +428,8 @@ def surface_along(clay, start, direction, max_len=1.5):
 
 def body_parts(clay, K, claws, spine):
     out = {"Claws": [], "Spikes": [], "Fingers": [], "Membrane": [], "Spade": [], "ThumbClaws": []}
+    for base, d, ln, r in AN.SPURS:          # leg spurs: blades with the crest's dark tips
+        out["Spikes"].append(PT.spike(base, d, ln, r * 1.6, r * 0.6, along=(0, 1.0, 0), curve=0.3))
     for tip, d, r in claws:
         out["Claws"].append(PT.claw(tip, d, r * 1.1 * K["claw"] ** 0.5, r * 3.4 * K["claw"], curl=0.55))
     # dorsal spikes: the neck crest, big plates at the withers, then down the back and the tail
@@ -607,7 +648,7 @@ def build_blender(K, out_blend):
     if K["seams"] > 0:
         # the creases between muscle masses (legs, shoulders, wing arm, neck to chest)
         musc = [nm for nm in clay.names if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR")
-                and not nm.endswith(("toe", "wrist", "hock", "shin", "elbow"))] + ["torso", "chest", "neck", "neck_scm"]
+                and not nm.endswith(("toe", "wrist", "hock", "shin", "elbow", "spur", "tend"))] + ["torso", "chest", "neck", "neck_scm"]
         # joints and lower legs stay smooth: creases there read as the segments of a toy
         def limb(nm):
             return nm[:2] if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR") else None
@@ -625,7 +666,7 @@ def build_blender(K, out_blend):
         from openblendeye.sculpt import muscle_pass
         musc = [nm for nm in clay.names if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR")
                 and nm.endswith(("_bic", "_tri", "_delt", "_fore", "_flex", "_quad", "_ham", "_glute",
-                                 "_calf", "_scap", "_flight"))]
+                                 "_calf", "_scap", "_flight", "_ext", "_knot", "_knot2", "_knot3", "_knot4", "_quad2"))]
         V = muscle_pass(V, F, names, musc, fibres=int(K["fibres"]), depth=0.006 * K["fibre_d"],
                         bulge=0.012 * K["sculpt"])
     spine = spine_curve(K)

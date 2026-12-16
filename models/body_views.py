@@ -1,7 +1,7 @@
 """Whole-dragon pictures for the eyes, from the turnaround sheet's own view angles (build log step 36).
 
     python models/body_views.py --blend dragon.blend --out DIR [--show Body_,Wing_] [--size 720]
-           [--samples 16] [--only body_front,body_side] [--rest Fire_Rig] [--clay]
+           [--samples 16] [--only body_front,body_side] [--rest Fire_Rig] [--clay] [--light painter]
 
 The four views are the 8-view sheet's front (turn_00), 3/4 (turn_01), side (turn_02) and back (turn_04),
 at the azimuth and elevation the 360 eye fitted to each drawing (examples/dragon_fire/cameras.json).
@@ -98,9 +98,22 @@ def main():
                 az, el = map(float, spec.split("=")[1].split(","))
         cams[v] = pv.aim_camera(sc, P, az, el, lens=400, margin=1.06, center=c,
                                 name="Cam_" + v)
+    light = arg("--light")          # "painter": the sheet's light, placed around each camera
+    if light:
+        sys.path.insert(0, ROOT)
+        from openblendeye.lighting import painter_rig
     for v in only:
         sc.camera = cams[v]
+        if light:
+            painter_rig(sc, cams[v], light, float(arg("--light_scale") or 1.0))
         pv.render(sc, os.path.join(out, "renders", f"fire_{v}.png"))
+    if light:   # the clay views keep the plain studio, so the shape eyes see what they always saw
+        for o in bpy.data.objects:
+            if o.name.startswith("OBE_Painter_"):
+                o.hide_render = True
+        pv.studio(sc)
+        for nm in ("OBE_Key", "OBE_Rim"):
+            bpy.data.objects[nm].hide_render = False
     if "--clay" in sys.argv:
         os.makedirs(os.path.join(out, "clay"), exist_ok=True)
         mat = bpy.data.materials.new("OBE_Body_Clay")
