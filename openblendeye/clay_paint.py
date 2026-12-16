@@ -79,7 +79,7 @@ class NT:
 P = {"scale": 38.0, "seam": 0.06, "cav": 1.25, "lit": 0.9, "plate": 0.19, "chev": 0.22, "bump": 0.3,
      "head_scale": 60.0, "rim": 0.55,
      "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04, "relief": 0.0,
-     "sc_tone": 0.55, "sc_seam_dark": 0.55}
+     "sc_tone": 0.55, "sc_seam_dark": 0.55, "sc_dark": 0.0}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -138,6 +138,9 @@ def skin(pal, name="OBE_Clay_Skin"):
     # seams between scales
     seam_k = t.mix_f(0.75, P["sc_seam_dark"], scm)     # big-scale seams are a darker red, not black
     col = t.mix(base, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("SUBTRACT", 1.0, seam_soft), seam_k))
+    # the big scales' domes catch more of the form light than the flat Voronoi tiles did (the side view
+    # came out 14% brighter than the sheet), so the scaled hide starts a step darker
+    col = t.mix(col, t.rgb(pal["shadow"]), t.math("MULTIPLY", scm, P["sc_dark"]))
     # belly plates: chevrons along the spine; each plate is lit at its front and shaded where the next
     # one overlaps it, with a thin dark seam (flat orange read as plastic, not plates)
     seg = t.attr("seg")

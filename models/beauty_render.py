@@ -6,7 +6,7 @@
 The eye views (body_views.py) stay as they are, so the scores stay comparable from round to round.
 These are the pictures for a person: a framed 3/4 hero shot with a mild perspective lens (the sheet's
 3/4 drawing is seen from about 50 degrees, a little above eye level), side and front; AgX tone mapping
-so the hot rim rolls off instead of clipping; a shadow-catcher floor so the feet stand on something;
+(Punchy look, exposure -0.8: the deep crimson of the sheet instead of flat orange); a shadow-catcher floor so the feet stand on something;
 and the sheet's light grey behind. Writes DIR/beauty_<shot>.png.
 """
 
@@ -46,9 +46,10 @@ def points(obs):
         me = ev.to_mesh()
         V = np.empty(len(me.vertices) * 3)
         me.vertices.foreach_get("co", V)
+        n = len(me.vertices)
         ev.to_mesh_clear()
         M = np.array(ob.matrix_world)
-        V = V.reshape(-1, 3)[::max(1, len(me.vertices) // 6000)]
+        V = V.reshape(-1, 3)[::max(1, n // 6000)]
         out.append(V @ M[:3, :3].T + M[:3, 3])
     return np.vstack(out)
 
@@ -82,15 +83,22 @@ def main():
         pv.cycles(sc, res=(size, int(size * h / w)), samples=samples)
         sc.render.film_transparent = True
         sc.render.image_settings.color_mode = "RGBA"
-        sc.view_settings.view_transform = "AgX"
-        sc.view_settings.look = "AgX - Medium High Contrast"
+        sc.view_settings.view_transform = arg("--view", "AgX")
+        sc.view_settings.look = arg("--look", "AgX - Punchy")
+        sc.view_settings.exposure = float(arg("--exposure", -0.8))
         sc.cycles.max_bounces = 8
         cam = pv.aim_camera(sc, P, az, el, lens=lens, margin=mg, center=c, name="Cam_beauty_" + s)
         sc.camera = cam
-        painter_rig(sc, cam, arg("--light", "beauty"))
+        painter_rig(sc, cam, arg("--light", "beauty"), float(arg("--light_scale", 1.0)))
         raw = os.path.join(out, f"raw_{s}.png")
         pv.render(sc, raw)
         im = Image.open(raw).convert("RGBA")
+        # the floor's shadow at 45%: the sheet draws only a soft shadow under the feet. (Light linking the
+        # suns to the dragon alone dimmed the dragon itself by a third in Cycles 5.3 CPU, so it is not used.)
+        a = np.asarray(im).astype(np.float32)
+        shadow = (a[..., :3].max(-1) < 14) & (a[..., 3] < 250)
+        a[..., 3] = np.where(shadow, a[..., 3] * 0.45, a[..., 3])
+        im = Image.fromarray(a.round().astype(np.uint8), "RGBA")
         bg = Image.new("RGBA", im.size, (*BG, 255))
         Image.alpha_composite(bg, im).convert("RGB").save(os.path.join(out, f"beauty_{s}.png"))
         os.remove(raw)
