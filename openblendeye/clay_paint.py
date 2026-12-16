@@ -79,7 +79,8 @@ class NT:
 P = {"scale": 38.0, "seam": 0.06, "cav": 1.25, "lit": 0.9, "plate": 0.19, "chev": 0.22, "bump": 0.3,
      "head_scale": 60.0, "rim": 0.55,
      "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04, "relief": 0.0,
-     "sc_tone": 0.55, "sc_seam_dark": 0.55, "sc_dark": 0.0}
+     "sc_tone": 0.55, "sc_seam_dark": 0.55, "sc_dark": 0.0,
+     "hp": 1.0, "hp_light": 0.5}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -155,9 +156,15 @@ def skin(pal, name="OBE_Clay_Skin"):
     bcol = t.mix(bcol, t.rgb(pal["belly_dark"]), t.math("MULTIPLY", edge_band, 0.6))
     belly = t.attr("belly")
     col = t.mix(col, bcol, belly)
+    # a grafted head (head_graft.py, step 42) brings its own paint: hp_r/g/b, weight hp_w (0 elsewhere)
+    hpw = t.math("MULTIPLY", t.attr("hp_w"), P["hp"], clamp=True)
+    hcc = t.node("ShaderNodeCombineColor", Red=t.attr("hp_r"), Green=t.attr("hp_g"), Blue=t.attr("hp_b"))
+    col = t.mix(col, hcc.outputs[0], hpw)
+    # its paint already holds its scale rims and seams: the form light below is turned down there
+    keep = t.math("SUBTRACT", 1.0, t.math("MULTIPLY", hpw, 1.0 - P["hp_light"]))
     # form light last, on scales and plates alike: convex tops lit, creases dark (soft, capped,
     # so a thin crease between two muscles stays a shadow and not a black slit)
-    col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", convex, P["lit"]))
+    col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", t.math("MULTIPLY", convex, P["lit"]), keep))
     col = t.mix(col, t.rgb(pal["dark"]), t.math("MULTIPLY", crease, P["cav"], clamp=True))
     # the painter's key light from above: undersides (belly sides, inner legs, under the jaw) sink
     # toward the dark, up-facing tops (back, shoulders, thighs) catch the light
@@ -165,10 +172,10 @@ def skin(pal, name="OBE_Clay_Skin"):
     under = t.ramp(t.math("MULTIPLY", nz, -1.0), 0, 0, 0.1, 0.8)
     top = t.ramp(nz, 0, 0, 0.35, 0.95)
     col = t.mix(col, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("MULTIPLY", under, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", belly, 0.6))), P["under"], clamp=True))
-    col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", top, P["top"], clamp=True))
+    col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", t.math("MULTIPLY", top, P["top"], clamp=True), keep))
     t.L.new(col, b.inputs["Base Color"])
     # bump: scale seams (off the belly) and plate seams (on it)
-    h1 = t.math("MULTIPLY", seam_soft, t.math("SUBTRACT", 1.0, belly))
+    h1 = t.math("MULTIPLY", t.math("MULTIPLY", seam_soft, t.math("SUBTRACT", 1.0, belly)), t.math("SUBTRACT", 1.0, hpw))
     h2 = t.math("MULTIPLY", plate_seam, belly)
     bump = t.node("ShaderNodeBump", Height=t.math("ADD", h1, h2), Strength=P["bump"], Distance=0.01)
     t.L.new(bump.outputs[0], b.inputs["Normal"])
@@ -180,6 +187,7 @@ def skin(pal, name="OBE_Clay_Skin"):
         dome = t.ramp(edge.outputs["Distance"], 0, 0, 0.0, P["seam"] * 2.2)
         dome = t.math("MULTIPLY", dome, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", is_head, 0.5)))
         dome = t.math("MULTIPLY", dome, t.math("SUBTRACT", 1.0, scm))     # the big scales are real shape already
+        dome = t.math("MULTIPLY", dome, t.math("SUBTRACT", 1.0, hpw))     # a grafted head brings its own relief
         shingle = t.math("MULTIPLY", plate_seam, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", fr, 0.7)))
         h = t.mix_f(dome, shingle, belly)
         disp = t.node("ShaderNodeDisplacement", Height=h, Midlevel=0.0, Scale=P["relief"])
@@ -187,6 +195,20 @@ def skin(pal, name="OBE_Clay_Skin"):
         for holder in (mat, getattr(mat, "cycles", None)):
             if holder is not None and hasattr(holder, "displacement_method"):
                 holder.displacement_method = "BOTH"
+    return mat
+
+
+def vcol(name, rough=0.5, emit=0.0, attr="paint"):
+    """Base colour from a per-vertex colour attribute (a grafted head's painted parts)."""
+    mat = bpy.data.materials.new(name)
+    t = NT(mat)
+    c = t.N.new("ShaderNodeAttribute")
+    c.attribute_name = attr
+    t.L.new(c.outputs["Color"], t.bsdf.inputs["Base Color"])
+    t.bsdf.inputs["Roughness"].default_value = rough
+    if emit > 0:
+        t.L.new(c.outputs["Color"], t.bsdf.inputs["Emission Color"])
+        t.bsdf.inputs["Emission Strength"].default_value = emit
     return mat
 
 

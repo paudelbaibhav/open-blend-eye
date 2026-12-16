@@ -1,0 +1,47 @@
+{
+ "layout": "fire_closeup.json",
+ "sheet": "fire_closeup_sheet.png",
+ "dragon": "fire",
+ "size": 320,
+ "panels": [
+  {
+   "name": "head_front",
+   "label": "Head - front",
+   "kind": "object",
+   "files": {
+    "sheet": "head_front_sheet.png",
+    "blur": "head_front_blur.png",
+    "blank": "head_front_blank.png",
+    "ours": "head_front_ours.png",
+    "other": "head_front_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "head_side",
+   "label": "Head - side",
+   "kind": "object",
+   "files": {
+    "sheet": "head_side_sheet.png",
+    "blur": "head_side_blur.png",
+    "blank": "head_side_blank.png",
+    "ours": "head_side_ours.png",
+    "other": "head_side_other.png"
+   },
+   "flip": false
+  },
+  {
+   "name": "head_34",
+   "label": "Head - 3/4",
+   "kind": "object",
+   "files": {
+    "sheet": "head_34_sheet.png",
+    "blur": "head_34_blur.png",
+    "blank": "head_34_blank.png",
+    "ours": "head_34_ours.png",
+    "other": "head_34_other.png"
+   },
+   "flip": false
+  }
+ ]
+}

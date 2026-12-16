@@ -45,6 +45,22 @@ from openblendeye.clay import Clay, catmull, frame  # noqa: E402
 
 SHEET = "/mnt/project-files/open-blend-eye/whole_dragon/sheet/fire_body_sheet.png"
 SB = 0.016
+# the step 35 head, painted and dumped by models/head_dump.py
+HEAD_NPZ = os.environ.get("OBE_HEAD_NPZ", "/mnt/project-files/open-blend-eye/head_pass/s35_head_painted.npz")
+S35 = (0.0066, 20.0, 238.0, -1.82, 32.55)   # sheet_head.py's frame: S, NX, NY, Y0, Z0
+
+
+def W35(x, y, lat=0.0):
+    S, NX, NY, Y0, Z0 = S35
+    return np.array((lat * S, Y0 + (x - NX) * S, Z0 - (y - NY) * S))
+
+
+def graft(K):
+    """The step 35 head, placed on the body sheet's head: its eye on the trace's eye, scaled and
+    pitched to the body sheet's head outline (fitted, build log step 42); cut behind the jaw."""
+    from openblendeye.head_graft import Graft
+    return Graft(HEAD_NPZ, K["hg_k"], K["hg_pitch"], W35(117, 187), W(K["hg_x"], K["hg_y"]),
+                 W35(175, 300), (0.0, 1.0, -1.0))
 
 
 def W(x, y, lat=0.0):
@@ -136,7 +152,13 @@ KNOBS = {"voxel": 0.012,
          "p_sc_dark": 0.35,   # the scaled hide a step darker (domes catch more light than flat tiles)
          "sc_sub": 1,         # midpoint subdivisions before the scales
          "trim": 0.0,        # outline trim: deepest shave (m) where the clay leaves the sheet's outline
-         "trim_k": 0.14}
+         "trim_k": 0.14,
+         # step 42: the head grafted from the step 35 sheet head (openblendeye/head_graft.py); 0 = the clay head
+         "head_src": 1,
+         "hg_k": 0.60,        # its scale against its own frame (fitted to the body sheet's head outline)
+         "hg_pitch": 2.0,     # degrees nose down
+         "hg_x": 134.0,       # where its eye goes on the side trace (px)
+         "hg_y": 307.0, "hg_frill": 0.65, "hg_relief": 1.0, "hg_relief_snout": 0.35, "hg_eye_emit": 0.35, "hg_spike_g": 0.16}
 
 # ------------------------------------------------------------------ the trace (side view px, lat from front)
 # torso stations: x, top y, bottom y, half width
@@ -795,7 +817,13 @@ def build_blender(K, out_blend):
     sc = bpy.context.scene
     coll = sc.collection
     clay = Clay(lo=(-1.9, -1.9, -0.05), hi=(1.9, 4.95, 3.3), voxel=K["voxel"])
-    head_clay(clay, K)
+    G = None
+    if K["head_src"]:
+        G = graft(K)
+        print("GRAFT skull voxels", G.add_to_clay(clay, "Head_Skull", "head", k=0.012))
+        print("GRAFT jaw voxels", G.add_to_clay(clay, "Head_Jaw", "jaw", k=0.008))
+    else:
+        head_clay(clay, K)
     claws, wrists = body_clay(clay, K)
     if K["trim"] > 0:
         from openblendeye import sheet_outline as SO
@@ -850,8 +878,23 @@ def build_blender(K, out_blend):
         for _ in range(int(K["sc_sub"])):
             V, F, names = SC.subdivide(V, F, names)
             SUB_F *= 4
+    hp = None
+    if G is not None:
+        near = np.isin(names, list(HEAD_LABELS) + ["neck", "neck_scm"])
+        eye_w, nose_w = W(K["hg_x"], K["hg_y"]), W(K["hg_x"] - 24, K["hg_y"] + 11)
+        ax = nose_w - eye_w
+        def relief(P):
+            # the sheet's snout is smooth plates, not the source head's fine shingles: less pull toward the nose
+            s_ = np.clip((P - eye_w) @ ax / (ax @ ax) / 0.7, 0, 1)
+            s_ = s_ * s_ * (3 - 2 * s_)
+            return K["hg_relief"] * (1 - (1 - K["hg_relief_snout"]) * s_)
+        V, hcol, hw = G.relief_and_paint(V, near, relief=relief)
+        hp = {"hp_r": hcol[:, 0], "hp_g": hcol[:, 1], "hp_b": hcol[:, 2], "hp_w": hw}
+        print("GRAFT relief on", int((hw > 0.5).sum()), "verts")
     spine = spine_curve(K)
     attrs = paint_attrs(V, F, names, spine)
+    if hp is not None:
+        attrs.update(hp)
     if K["plates"] > 0:
         # the belly plates as shape: the same phase the paint uses, so the shape and the paint agree
         from openblendeye.sculpt import plate_pass
@@ -887,7 +930,25 @@ def build_blender(K, out_blend):
         sub = body.modifiers.new("relief_sub", "SUBSURF")
         sub.subdivision_type = "SIMPLE"
         sub.levels = sub.render_levels = int(K["relief_sub"])
-    parts = head_parts(K)
+    if G is not None:
+        for nm, (Vp, Fp, pc, base) in G.parts(drop_beyond=0.0, frill_scale=K["hg_frill"]).items():
+            if pc is not None and nm.startswith("Head_Spikes") and K["hg_spike_g"] > 0:
+                # the sheet's crown plates and frills are deep red: cap the yellow-orange of the old paint
+                pc = pc.copy()
+                pc[:, 0] = np.minimum(pc[:, 0], 0.8)
+                pc[:, 1] = np.minimum(pc[:, 1], K["hg_spike_g"] * pc[:, 0] + 0.01)
+                pc[:, 2] = np.minimum(pc[:, 2], 0.02)
+            ob = to_blender("Head_" + nm if not nm.startswith("Head_") else nm, Vp, Fp, coll)
+            if pc is not None:
+                a = ob.data.color_attributes.new("paint", "FLOAT_COLOR", "POINT")
+                a.data.foreach_set("color", np.hstack([pc, np.ones((len(pc), 1))]).ravel())
+                ob.data.materials.append(CP.vcol("OBE_" + nm, 0.15 if nm.startswith("Eye") else 0.45,
+                                                 emit=K["hg_eye_emit"] if nm.startswith("Eye") else 0.0))
+            else:
+                ob.data.materials.append(CP.flat(base, "OBE_" + nm, 0.4))
+        parts = {}
+    else:
+        parts = head_parts(K)
     parts.update(body_parts(clay, K, claws, spine))
     mats = {"Horns": CP.horn(PAL), "Eyes": CP.eye(PAL), "Pupils": CP.flat((0.0, 0.0, 0.0), "OBE_Pupil"),
             "Teeth": CP.flat(PAL["teeth"], "OBE_Teeth", 0.35), "HeadSpikes": CP.spike(PAL),

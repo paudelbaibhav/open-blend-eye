@@ -26,6 +26,9 @@ SHEET = "/mnt/project-files/open-blend-eye/dragon_fire/closeup/fire_closeup_shee
 LAYOUT = os.path.join(ROOT, "openblendeye", "sheet_layouts", "fire_closeup.json")
 OTHER = os.path.join(ROOT, "examples", "fire_head", "pairs", "final")
 HEADS = ("head_front", "head_side", "head_34", "mouth_open")
+if "--heads" in sys.argv:   # e.g. --heads head_front,head_side,head_34 (a head on the whole dragon has no open jaw)
+    HEADS = tuple(sys.argv[sys.argv.index("--heads") + 1].split(","))
+    del sys.argv[sys.argv.index("--heads"):sys.argv.index("--heads") + 2]
 
 
 def prepare(renders, out):
@@ -51,7 +54,7 @@ def score(out):
         res[p["name"]] = {"likeness": o.get("likeness"), "look": o["look"], "detail": o["detail"],
                           "colour": o["colour"], "note": o.get("note")}
         print(f"{p['name']:11s} likeness {o.get('likeness'):5.1f}  look {o['look']} detail {o['detail']} colour {o['colour']}")
-    res["COLOUR"] = round(sum(v["likeness"] for v in res.values()) / 4, 1)
+    res["COLOUR"] = round(sum(v["likeness"] for v in res.values()) / len(res), 1)
     print("COLOUR EYE", res["COLOUR"])
     json.dump(res, open(os.path.join(out, "colour_eye.json"), "w"), indent=1)
     return res
