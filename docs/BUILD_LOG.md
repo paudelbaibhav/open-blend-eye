@@ -1891,3 +1891,15 @@ python models/sheet_head.py --out head.blend --knobs "$(jq -c .knobs state_s35.j
 python models/colour_match.py --blend head.blend --state state_s35.json --out cm --rounds 4
 python models/sheet_eye_views.py --blend head.blend --out v --paint cm/paint.json --jaw 80 --lift 25
 ```
+
+## Research note (Dec 16): four outside tools checked
+
+Read only, nothing installed. Full notes in [TOOL_RESEARCH.md](TOOL_RESEARCH.md).
+
+- **Poly Haven:** use it at the lighting stage. Assets CC0 and free; the official add-on is paid for
+  now, so we write our own free fetch tool on their public API (HDRIs first, 1K or 2K for the Acer).
+- **UniRig** (and its successor TokenRig): first-pass skeleton and skin weights; MIT; needs a CUDA GPU
+  with 8 GB (14 GB for TokenRig), so cloud GPU only. Try at the rig refit only if our coded rig is slow.
+- **Hunyuan3D:** newest is Hy3D 3.6 (Nov 27, 2026), hosted only; open 2.1 needs 10 to 29 GB. Image to
+  3D, so not our path; at most a throwaway reference.
+- **MapAnything:** Meta and CMU's photo-to-real-scene reconstruction. No use for the dragon.
