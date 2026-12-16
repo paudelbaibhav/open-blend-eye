@@ -46,6 +46,10 @@ CHAINS = {
 }
 # share of a dragon's bones that must be in frame, by shot kind: a close or low shot crops the body
 IN_VIEW = {"wide": 0.85, "medium": 0.7, "close": 0.35, "low": 0.45}
+# where each dragon's eyes should be: the head bone's +Y is the muzzle; it should point at the foe
+GAZE = {"storm": ("Head", "fire", "Chest"), "fire": ("Head", "storm", "S04")}
+GAZE_OK_DEG = 60.0     # muzzle within this of the foe reads as "looking at him"
+GAZE_UP_DEG = 50.0     # muzzle pitched up past this reads as "staring at the sky"
 LIVELY_DEG = {"storm": 10.0, "fire": 8.0}   # joint swing spread that reads as a loose, living body (set from the step 46 preview, which read stiff on screen)
 
 
@@ -123,6 +127,35 @@ def wave_score(rig, chain, max_lag=6):
             "score": round(min(100.0, 100.0 * share / 0.6), 1)}
 
 
+def gaze_score(rigs, d, frames):
+    """Does the dragon look at its foe? Share of fight frames where the muzzle points within
+    GAZE_OK_DEG of the other dragon and is not pitched up at the sky. 80% of frames = 100."""
+    head, foe, foe_bone = GAZE[d]
+    r, o = rigs[d], rigs[foe]
+    h = r.i[head]
+    Y = r.W[frames, h, :3, 1]
+    t = o.W[frames, o.i[foe_bone], :3, 3] - r.W[frames, h, :3, 3]
+    t = t / np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-6)
+    ang = np.degrees(np.arccos(np.clip((Y * t).sum(1), -1, 1)))
+    pitch = np.degrees(np.arcsin(np.clip(Y[:, 2], -1, 1)))
+    ok = (ang < GAZE_OK_DEG) & (pitch < GAZE_UP_DEG)
+    return {"looks_at_foe_share": round(float(ok.mean()), 3),
+            "median_off_deg": round(float(np.median(ang)), 1),
+            "sky_share": round(float((pitch >= GAZE_UP_DEG).mean()), 3),
+            "score": round(min(100.0, 100.0 * float(ok.mean()) / 0.8), 1)}
+
+
+def fight_frames(rigs, markers, max_m=60.0):
+    """Frames where both dragons are on stage (within max_m) and before the fall shot."""
+    a, b = rigs["storm"], rigs["fire"]
+    dist = np.linalg.norm(a.W[:, a.i["S04"], :3, 3] - b.W[:, b.i["Chest"], :3, 3], axis=1)
+    end = len(dist)
+    for f, cam in markers:
+        if "fall" in cam.lower():
+            end = min(end, f - 1)
+    return np.array([k for k in range(end) if dist[k] < max_m])
+
+
 def bone_points(rig, k):
     W = rig.W[k]
     L = np.array([rig.lengths[n] for n in rig.names])
@@ -195,6 +228,9 @@ def judge(rigs, cams, lens, active, markers, plan, last, bvh=None):
             b["flex_tail"] = flex_score(rig, spec["flex2"], LIVELY_DEG[d])
         if spec.get("wave"):
             b["wave"] = wave_score(rig, spec["flex"])
+        fr = fight_frames(rigs, markers)
+        if len(fr) and d in GAZE:
+            b["gaze"] = gaze_score(rigs, d, fr)
         b["score"] = round(float(np.mean([v["score"] for v in b.values()])), 1)
         out["bodies"][d] = b
     ranges = shot_ranges(markers, plan, last)
@@ -214,6 +250,10 @@ def notes(rep):
         for k in ("flex", "flex_tail"):
             if k in b and b[k]["score"] < 75:
                 n.append(f"{d} dragon {'tail' if k == 'flex_tail' else 'body/neck'} stiff: joints bend only {b[k]['bend_spread_deg']} deg over the film")
+        if "gaze" in b and b["gaze"]["score"] < 75:
+            g = b["gaze"]
+            n.append(f"{d} dragon looks at its foe on only {int(100 * g['looks_at_foe_share'])}% of fight frames "
+                     f"(muzzle {g['median_off_deg']} deg off, sky-staring {int(100 * g['sky_share'])}%)")
         if "wave" in b and b["wave"]["score"] < 75:
             n.append(f"{d} dragon has no travelling wave: tail follows on {int(100 * b['wave']['joints_tail_follows'])}% of joints")
     for s, r in rep["shots"].items():

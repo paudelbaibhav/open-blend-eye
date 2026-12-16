@@ -754,3 +754,5 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     each bone point against the set's rock catches it; let the camera try a few spots and keep the
     clearest before rendering anything.
 
+
+218. A dragon that never looks at its foe reads as not fighting, however good the body moves. The pose eye now checks gaze: the head bone's +Y (the muzzle) against the direction to the foe, on fight frames only. The storm dragon in step 47 looked at the fire dragon on 0% of fight frames (muzzle about 120 degrees off, often pitched at the sky), because the head rides on a neck bone that stands vertical at rest. Measured, not guessed: the muzzle axis was confirmed from the head mesh (snout runs along +Y).
