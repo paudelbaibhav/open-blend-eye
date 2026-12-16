@@ -177,7 +177,7 @@ def readability(path, scr, front):
     ys = ((1 - s[:, 1]) * H).astype(int)
     m = np.zeros((H, W), bool)
     m[np.clip(ys, 0, H - 1), np.clip(xs, 0, W - 1)] = True
-    from scipy import ndimage
+    ndimage = _ndimage()
     core = ndimage.binary_closing(ndimage.binary_dilation(m, iterations=2), iterations=3)
     core = ndimage.binary_erosion(core, iterations=1)
     ring = ndimage.binary_dilation(core, iterations=max(4, W // 60)) & ~ndimage.binary_dilation(core, iterations=3)
@@ -186,6 +186,39 @@ def readability(path, scr, front):
     dl = abs(float(luma[core].mean() - luma[ring].mean()))
     dc = float(np.linalg.norm(im[core].mean(0) - im[ring].mean(0)))
     return {"d_luma": round(dl, 3), "d_colour": round(dc, 3), "value": round(dl + 0.5 * dc, 3)}
+
+
+class _NumpyMorph:
+    """The three scipy.ndimage calls this eye uses, in numpy (cross-shaped step, outside counts as
+    empty), for machines without scipy (step 47's cloud machine had none, and nothing new is
+    installed)."""
+
+    @staticmethod
+    def _step(m, grow):
+        p = np.pad(m, 1, constant_values=False)
+        c, u, d, l, r = p[1:-1, 1:-1], p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+        return (c | u | d | l | r) if grow else (c & u & d & l & r)
+
+    def binary_dilation(self, m, iterations=1):
+        for _ in range(iterations):
+            m = self._step(m, True)
+        return m
+
+    def binary_erosion(self, m, iterations=1):
+        for _ in range(iterations):
+            m = self._step(m, False)
+        return m
+
+    def binary_closing(self, m, iterations=1):
+        return self.binary_erosion(self.binary_dilation(m, iterations), iterations)
+
+
+def _ndimage():
+    try:
+        from scipy import ndimage
+        return ndimage
+    except ImportError:
+        return _NumpyMorph()
 
 
 def judge_shot(scene, depsgraph, cam, image, dragons, rocks, shot, eye):

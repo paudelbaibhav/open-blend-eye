@@ -2381,3 +2381,55 @@ preview is in Cycles. Nothing new installed, no outside assets.
 **Files:** `/mnt/project-files/open-blend-eye/preview/` (dragon_fight_preview.mp4, contact_sheet.png,
 preview_eye.json, refit_report.json, dragon_fight_preview.blend). Lessons 202 to 209, walkthrough
 section 23.
+
+## Step 47: storm dragon upright, bodies loosened, cameras framed, and a pose eye (Dec 16)
+
+Baibhav said "Proceed" to the step 46 rating (6 out of 10 as a preview) and added that the storm
+dragon is upside down and both dragons are too stiff. Later, on the same task, he set the rule that
+the eyes are for me: I look and score with them before he sees anything, so he only gets real calls.
+The models' shapes were not changed.
+
+- **Storm dragon upright** (`openblendeye/motion_polish.py`, `upright`): only spine bones that lie flat
+  can say which way is up, so they are the anchors; the turn that puts each one's back to the sky is
+  filled in between them, smoothed over time and held to 30 degrees a joint. The head is in the chain.
+  Belly-up frames 41 to 0; mean head roll 37 to 2 degrees.
+- **Body wave** (`body_wave`): a wave runs from head to tail along the storm dragon's spine, up-down and
+  sideways, bigger toward the tail, bone lengths kept. It eases on the frames where a hit lands.
+- **Looser fire dragon** (`flex_track`, table `FIRE_FLEX` in `models/preview_v2.py`): bigger neck, tail
+  and wing turns, each a frame or more behind the one before it, plus a small sway.
+- **Cameras** (`openblendeye/framer.py`): the wide, launch, impact, apart, roar and fall cameras are aimed
+  and zoomed on every frame to hold the planned dragons. The storm dragon waits off screen until shot 3,
+  as in the storyboard. Motion blur is on (half a frame), for the fast moves that jumped.
+- **Plan**: the launch shot lists both dragons; the fall shot's check frame is the end of its pull back.
+- **Pose eye** (`openblendeye/pose_eye.py`), new: reads every frame's bones and cameras. Upright, flex
+  (signed joint swing), wave, coverage on every frame of a shot by shot kind, rock blocking the view
+  (a ray from the camera to the bones), and dragons in a shot but missing from its plan.
+- **The loop, run by me before showing anything**: the pose eye on the first v2 found the storm dragon
+  out of the impact shot on every frame and out of the roar for part of it, and the fire tail still
+  stiff; fixed. The first full render showed a ghost of the storm dragon on the first frame of shot 3
+  (motion blur across its jump on stage) and the apart shot as two specks; the over-the-shoulder camera
+  that replaced it stood behind a rock pillar for part of the shot, which taught the pose eye the rock
+  check; it then picked a clear spot. Only frames 96, 97 and 297 to 336 were rendered again.
+
+**Eyes:** pose eye 76.2 on step 46 (against its own plan) to 100.0. Step 46 failures it names: storm
+belly-up on 41 frames, storm and fire neck stiff, fire tail stiff, launch missing the fire dragon,
+impact without the storm dragon, apart and roar losing the storm dragon, the fall losing the fire
+dragon. Set eye on the finished film 94.2 (step 46: 90.5; 90.4 scored again on this machine from its
+video). Per shot: wide 83.8, fire lands 88.9, storm hovers 98.7, launch 99.4, impact 99.8, flurry
+100.0, apart 97.5 (82.7), roar 92.1, strike 96.6, fall 85.0 (65.9).
+
+**Still off:** the fire dragon is small and dark against the peak in the wide shot; the storm dragon
+reads pale under the dusk sun in shots 3 and 7 and under the lightning in shot 9; at the end of the fall
+both dragons are small (the storyboard's pull back to wide); the flurry's spin is a blur of blue; the
+fire dragon's feet slide a little at take-off; some rain streaks near the camera are thick and bright;
+no fire, smoke or shockwave yet. The stiffness thresholds (storm 10, fire 8 degrees of swing) are my
+judgement from the step 46 film that read stiff.
+
+**Machines:** cloud CPU only; the Acer was offline (Baibhav will fix it). Nothing installed: the set
+eye's three scipy calls got a numpy stand-in, since this machine has no scipy. Cycles 640x360, 8 samples,
+denoised, about 20 s a frame with motion blur.
+
+**Files:** `/mnt/project-files/open-blend-eye/preview_v2/` (dragon_fight_preview_v2.mp4,
+contact_sheet.png, preview_eye.json, pose_eye.json, build_report.json, dragon_fight_preview_v2.blend).
+Lessons 210 to 217, walkthrough section 24.
+

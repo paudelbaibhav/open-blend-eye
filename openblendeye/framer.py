@@ -143,3 +143,42 @@ def coverage(Mcam, lens, P, margin=0.0):
     S = project(Mcam, lens, P)
     ok = (S[:, 2] > 0) & (S[:, 0] >= -margin) & (S[:, 0] <= 1 + margin) & (S[:, 1] >= -margin) & (S[:, 1] <= 1 + margin)
     return float(ok.mean())
+
+
+# ------------------------------------------------------------------ line of sight (step 47)
+def rock_bvh(objects):
+    """One BVH tree over the set's solid rock (world space), for line-of-sight checks. The set does
+    not move, so it is built once. Needs Blender's mathutils."""
+    from mathutils.bvhtree import BVHTree
+    V, P = [], []
+    for ob in objects:
+        M = np.array(ob.matrix_world)
+        v = np.array([x.co for x in ob.data.vertices])
+        v = v @ M[:3, :3].T + M[:3, 3]
+        base = sum(len(x) for x in V)
+        V.append(v)
+        P.extend([[base + i for i in p.vertices] for p in ob.data.polygons])
+    return BVHTree.FromPolygons(np.vstack(V).tolist(), P)
+
+
+def rock_objects(scene):
+    """The set's solid rock: the peak, the sister spire and the far peaks (not clouds, rain or sky)."""
+    return [o for o in scene.objects if o.type == "MESH" and o.name.startswith("Env_")
+            and not any(k in o.name for k in ("Cloud", "Rain", "Spiral"))]
+
+
+def blocked(bvh, Mcam, lens, P):
+    """Share of the in-frame points P that rock hides from the camera."""
+    S = project(Mcam, lens, P)
+    ok = (S[:, 2] > 0) & (S[:, 0] >= 0) & (S[:, 0] <= 1) & (S[:, 1] >= 0) & (S[:, 1] <= 1)
+    if not ok.any():
+        return 0.0
+    from mathutils import Vector
+    C = Vector(Mcam[:3, 3].tolist())
+    hid = 0
+    for p in np.asarray(P)[ok]:
+        d = Vector(p.tolist()) - C
+        L = d.length
+        hit = bvh.ray_cast(C, d.normalized(), L - 0.3)
+        hid += hit[0] is not None
+    return hid / int(ok.sum())

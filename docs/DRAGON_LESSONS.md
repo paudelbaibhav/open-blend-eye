@@ -749,3 +749,8 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     the roar on the whole storm dragon made it small; framing it on the head and neck bones cut the
     horns off, because they stand well above the head bone. Frame the front half and set the box low
     in the frame.
+217. **Bones can't see the set.** The over-the-shoulder camera held both dragons on every frame by the
+    bone check, yet for a third of the apart shot it sat behind a rock pillar. A ray from the camera to
+    each bone point against the set's rock catches it; let the camera try a few spots and keep the
+    clearest before rendering anything.
+

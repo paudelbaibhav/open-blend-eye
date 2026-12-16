@@ -186,8 +186,11 @@ CAM_SHOTS = {
     "Cam_Shot8_roar": dict(frames=(337, 384), dragons=["storm"], fill=(0.6, 0.62), centre=(0.5, 0.6),
                            lens=(18, 50), sigma=5,
                            focus={"storm": ["Head", "Jaw"] + [f"S{i:02d}" for i in range(13)]}),
-    "Cam_Shot7_apart": dict(frames=(297, 336), dragons=["fire", "storm"], fill=(0.62, 0.6), centre=(0.5, 0.48),
-                            lens=(18, 40), sigma=6),
+    # the dragons are far apart here, so a camera that holds both from the side shows two specks
+    # (first full render). It now stands behind and above the fire dragon's shoulder, looking past
+    # it at the storm dragon: fire big in front, storm across the gap.
+    "Cam_Shot7_apart": dict(frames=(297, 336), dragons=["fire", "storm"], fill=(0.75, 0.75), centre=(0.5, 0.6),
+                            lens=(18, 40), sigma=6, behind=("fire", "storm", 7.0, 3.0, 2.5)),
     # the fall: a slow pull back to wide from the side of the fall, so the camera never ends up
     # looking straight down (a pull back along a downward view climbs over the action)
     "Cam_Shot10_fall": dict(frames=(409, 480), dragons=["fire", "storm"], fill=(0.6, 0.58), centre=(0.5, 0.5),
@@ -214,8 +217,34 @@ def key_camera(cam, mats, lenses, frames):
         cam.data.keyframe_insert("lens", frame=f)
 
 
+def behind_path(rigs_np, a, b, near, far, back, side, up):
+    """A camera spot per frame behind and above `near`, looking past it at `far`, smoothed."""
+    Cs = []
+    for f in range(a, b + 1):
+        pn = bone_points(rigs_np[near], f - F0).mean(0)
+        pf = bone_points(rigs_np[far], f - F0).mean(0)
+        h = pf - pn
+        h[2] = 0
+        h /= np.linalg.norm(h)
+        sd = np.cross(h, (0, 0, 1))
+        Cs.append(pn - h * back + sd * side + np.array((0, 0, up)))
+    Cs = np.array(Cs)
+    k = np.exp(-0.5 * (np.arange(-18, 19) / 6.0) ** 2)
+    k /= k.sum()
+    Cp = np.pad(Cs, ((18, 18), (0, 0)), mode="edge")
+    return np.stack([np.convolve(Cp[:, j], k, mode="valid") for j in range(3)], 1)
+
+
+def rock_hides(bvh, mats, lenses, rigs_np, dragons, a):
+    """Mean share of the dragons' in-frame bone points that rock hides, over the shot (every 2nd frame)."""
+    v = [FR.blocked(bvh, mats[k], lenses[k], bone_points(rigs_np[d], a + k - F0, every=3))
+         for k in range(0, len(mats), 2) for d in dragons]
+    return float(np.mean(v)), float(np.max(v))
+
+
 def cameras(sc, rigs_np):
     rep = {}
+    bvh = FR.rock_bvh(FR.rock_objects(sc))
     for cname, spec in CAM_SHOTS.items():
         cam = sc.objects[cname]
         a, b = spec["frames"]
@@ -232,6 +261,10 @@ def cameras(sc, rigs_np):
             # the old camera sat in the flight path: stand back along its view from the action
             tgt = np.mean([p.mean(0) for p in pts], 0)
             C0 = tgt - fwd0 / np.linalg.norm(fwd0) * spec["place"]
+        if spec.get("behind"):
+            near, far = spec["behind"][:2]
+            C0 = behind_path(rigs_np, a, b, *spec["behind"])
+            fwd0 = pts[0].mean(0) - C0[0]
         if spec.get("path"):
             a_, b_ = (np.array(p) for p in spec["path"])
             u = np.linspace(0, 1, F)
@@ -241,6 +274,23 @@ def cameras(sc, rigs_np):
         pull = np.linspace(*spec["pull"], F) if spec.get("pull") else None
         mats, lenses = FR.frame_shot(C0, fwd0, pts, fill=fill, centre=spec["centre"], lens_lo=spec["lens"][0],
                                      lens_hi=spec["lens"][1], sigma=spec["sigma"], pull=pull)
+        hide = rock_hides(bvh, mats, lenses, rigs_np, spec["dragons"], a)
+        if spec.get("behind") and hide[1] > 0.1:
+            # rock in the way: try other spots around the near dragon, keep the clearest
+            best = (hide, spec["behind"], mats, lenses)
+            near, far, back0, side0, up0 = spec["behind"]
+            for back in (back0, back0 + 3):
+                for side in (side0, -side0, 2 * side0, -2 * side0):
+                    for up in (up0, up0 + 3, up0 + 6):
+                        Cc = behind_path(rigs_np, a, b, near, far, back, side, up)
+                        m_, l_ = FR.frame_shot(Cc, pts[0].mean(0) - Cc[0], pts, fill=fill, centre=spec["centre"],
+                                               lens_lo=spec["lens"][0], lens_hi=spec["lens"][1],
+                                               sigma=spec["sigma"])
+                        h_ = rock_hides(bvh, m_, l_, rigs_np, spec["dragons"], a)
+                        if h_[1] + 0.5 * h_[0] < best[0][1] + 0.5 * best[0][0] - 1e-6:
+                            best = (h_, (near, far, back, side, up), m_, l_)
+            hide, chosen, mats, lenses = best
+            log("camera", cname, "clear spot", chosen, "rock hides", hide)
         cov = {d: [] for d in spec["dragons"]}
         for k in range(F):
             for d in spec["dragons"]:
@@ -250,6 +300,7 @@ def cameras(sc, rigs_np):
                       "moved_m": round(float(np.linalg.norm(mats[0][:3, 3] - np.array(M0[:3, 3]))), 2),
                       "travel_m": round(float(np.linalg.norm(mats[-1][:3, 3] - mats[0][:3, 3])), 2),
                       "min_cover": {d: round(float(min(v)), 2) for d, v in cov.items()},
+                      "rock_hides_mean_max": [round(hide[0], 3), round(hide[1], 3)],
                       "mean_cover": {d: round(float(np.mean(v)), 2) for d, v in cov.items()}}
         log("camera", cname, rep[cname])
     return rep
@@ -270,6 +321,16 @@ def offstage_storm(sc, srig, storm_new, cams=("Cam_Shot1", "Cam_Shot2"), until=9
     for k, f in enumerate(range(F0, until + 1)):
         W[k, :, :3, 3] += off
         RR.key_pose(srig, {n: W[k, storm_new.i[n]] for n in storm_new.names}, f)
+    # the jump back on stage happens at frame 96.5, not across 96 to 97, so the motion blur of the
+    # first frame of shot 3 (which looks back to 96.75) shows no ghost of the storm dragon sliding in
+    # (first full render had one)
+    RR.key_pose(srig, {n: storm_new.W[until + 1 - F0, storm_new.i[n]] for n in storm_new.names}, until + 0.5)
+    ad = srig.animation_data
+    from bpy_extras import anim_utils
+    for fc in anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot).fcurves:
+        for kp in fc.keyframe_points:
+            if abs(kp.co.x - until) < 1e-3:
+                kp.interpolation = "CONSTANT"
     moved = MP.Rig(storm_new.names, W, storm_new.rest, storm_new.parent, storm_new.lengths)
     cover = {}
     for cname in cams:

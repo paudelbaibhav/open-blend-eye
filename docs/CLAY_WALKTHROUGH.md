@@ -412,7 +412,8 @@ still per shot. Step 47 fixes the motion from the bones and adds an eye that rea
    Upright (share of frames where more than 30 % of the flat bones are belly-up), flex (how far each
    joint's signed swing moves over the film, lesson 213), wave (the tail follows the head a frame or
    more later), coverage on every frame of a shot by shot kind (wide 85 %, medium 70 %, low 45 %, close
-   35 % of the bones), and a plan check that flags a dragon in view but missing from the plan.
+   35 % of the bones), rock blocking the view (rays from the camera to the bones, lesson 217), and a
+   plan check that flags a dragon in view but missing from the plan.
 8. **Loop**: run the pose eye, fix what it names, run it again. The first run on the fixed film found
    two shots nobody had listed (impact and roar) and a tail that was still stiff; the second pass fixed
    those.

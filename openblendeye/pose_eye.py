@@ -15,6 +15,10 @@ step 46 review saw in the moving preview. This eye reads every frame's bones and
 - coverage: for every frame of every shot (not just one still), the share of each planned dragon's
   bones inside the frame. A shot passes when each planned dragon is in view on 90 % of its frames;
   "in view" is 85 % of the bones for a wide shot, 70 % medium, 45 % low and 35 % close.
+- line of sight: the share of a planned dragon's in-frame bones that the set's rock hides from the
+  camera (a ray from the camera to each bone point). A shot fails where rock hides more than a third
+  of a dragon on more than a tenth of its frames (the first full step 47 render had a camera behind
+  a rock pillar for part of the apart shot, which the bone coverage could not see).
 - plan check: a dragon that is not in a shot's plan but passes close to the camera, or crosses the
   middle of the frame while in view, during that shot is flagged, because the plan (not the camera) may be wrong.
 
@@ -137,13 +141,13 @@ def shot_ranges(markers, plan, last):
     return out
 
 
-def coverage_and_plan(rigs, cams, lens, active, plan, ranges, near_m=10.0):
+def coverage_and_plan(rigs, cams, lens, active, plan, ranges, near_m=10.0, bvh=None):
     shots = {}
     for sh in plan["shots"]:
         a, b = ranges[sh["name"]]
         rep = {"frames": [a, b], "dragons": {}, "unplanned": []}
         for d, rig in rigs.items():
-            cov, near, centre, seen = [], 0, 0, 0
+            cov, near, centre, seen, hidden = [], 0, 0, 0, []
             for f in range(a, b + 1):
                 cm = cams[active[f - 1]][f - 1]
                 L = lens[active[f - 1]][f - 1]
@@ -153,14 +157,23 @@ def coverage_and_plan(rigs, cams, lens, active, plan, ranges, near_m=10.0):
                 dist = np.linalg.norm(P - cm[:3, 3], axis=1).min()
                 near += (dist < near_m) and cov[-1] > 0.2
                 seen += cov[-1] > 0.3
+                if bvh is not None and d in sh["dragons"]:
+                    hidden.append(FR.blocked(bvh, cm, L, P[::3]))
                 inner = (S[:, 2] > 0) & (np.abs(S[:, 0] - 0.5) < 0.25) & (np.abs(S[:, 1] - 0.5) < 0.25)
                 centre += inner.mean() > 0.2
             cov = np.array(cov)
             n = len(cov)
             if d in sh["dragons"]:
                 good = float((cov >= IN_VIEW.get(sh.get("kind"), 0.7)).mean())
-                rep["dragons"][d] = {"in_view_share": round(good, 2), "min_cover": round(float(cov.min()), 2),
-                                     "score": round(min(100.0, 100.0 * good / 0.9), 1)}
+                sc_ = min(100.0, 100.0 * good / 0.9)
+                v = {"in_view_share": round(good, 2), "min_cover": round(float(cov.min()), 2)}
+                if hidden:
+                    hs = float((np.array(hidden) > 0.33).mean())
+                    v["rock_hides_share"] = round(hs, 2)
+                    if hs > 0.1:
+                        sc_ = min(sc_, 100.0 * (1 - hs))
+                v["score"] = round(sc_, 1)
+                rep["dragons"][d] = v
             elif seen / n > 0.3 and (near / n > 0.15 or centre / n > 0.3):
                 rep["unplanned"].append({"dragon": d, "in_view_share": round(seen / n, 2),
                                          "near_camera_share": round(near / n, 2),
@@ -172,7 +185,7 @@ def coverage_and_plan(rigs, cams, lens, active, plan, ranges, near_m=10.0):
     return shots
 
 
-def judge(rigs, cams, lens, active, markers, plan, last):
+def judge(rigs, cams, lens, active, markers, plan, last, bvh=None):
     out = {"bodies": {}}
     for d, spec in CHAINS.items():
         rig = rigs[d]
@@ -185,7 +198,7 @@ def judge(rigs, cams, lens, active, markers, plan, last):
         b["score"] = round(float(np.mean([v["score"] for v in b.values()])), 1)
         out["bodies"][d] = b
     ranges = shot_ranges(markers, plan, last)
-    out["shots"] = coverage_and_plan(rigs, cams, lens, active, plan, ranges)
+    out["shots"] = coverage_and_plan(rigs, cams, lens, active, plan, ranges, bvh=bvh)
     out["score_bodies"] = round(float(np.mean([v["score"] for v in out["bodies"].values()])), 1)
     out["score_shots"] = round(float(np.mean([v["score"] for v in out["shots"].values()])), 1)
     out["score"] = round((out["score_bodies"] + out["score_shots"]) / 2, 1)
@@ -205,7 +218,9 @@ def notes(rep):
             n.append(f"{d} dragon has no travelling wave: tail follows on {int(100 * b['wave']['joints_tail_follows'])}% of joints")
     for s, r in rep["shots"].items():
         for d, v in r["dragons"].items():
-            if v["score"] < 75:
+            if v.get("rock_hides_share", 0) > 0.1:
+                n.append(f"{s}: rock hides the {d} dragon on {int(100 * v['rock_hides_share'])}% of frames")
+            if v["in_view_share"] < 0.68:
                 n.append(f"{s}: {d} dragon in view on only {int(100 * v['in_view_share'])}% of frames")
         for u in r["unplanned"]:
             n.append(f"{s}: {u['note']} (near camera {u['near_camera_share']}, mid-frame {u['mid_frame_share']})")
@@ -241,7 +256,7 @@ def sample_blend(path):
                         [r.data.bones[n].parent.name if r.data.bones[n].parent else "" for n in names],
                         {n: r.data.bones[n].length for n in names})
     markers = [(m.frame, m.camera.name if m.camera else "") for m in sc.timeline_markers]
-    return out, cams, lens, active, markers, sc.frame_end
+    return out, cams, lens, active, markers, sc.frame_end, FR.rock_bvh(FR.rock_objects(sc))
 
 
 def main():
@@ -250,9 +265,9 @@ def main():
     def arg(k, d=None):
         return a[a.index(k) + 1] if k in a else d
 
-    rigs, cams, lens, active, markers, last = sample_blend(arg("--blend"))
+    rigs, cams, lens, active, markers, last, bvh = sample_blend(arg("--blend"))
     plan = json.load(open(arg("--plan")))
-    rep = judge(rigs, cams, lens, active, markers, plan, last)
+    rep = judge(rigs, cams, lens, active, markers, plan, last, bvh=bvh)
     json.dump(rep, open(arg("--out"), "w"), indent=1)
     print("POSE EYE", rep["score"], "bodies", rep["score_bodies"], "shots", rep["score_shots"])
     for t in rep["notes"]:
