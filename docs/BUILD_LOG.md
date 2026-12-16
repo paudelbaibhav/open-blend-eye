@@ -2031,8 +2031,8 @@ round's close look found crest spikes growing out of the chest and a black line 
 curve that doubled back), and an orange lamp of a belly (plates measured by angle, not width).
 
 **Scores (step 36 keeper b9 to step 37 final):** see the table in the report and
-`examples/fire_body/pairs/clay_final2`. Colour eye 58.8 to about 61.6, colour picker 61.1 to about 65,
-lines 61.1 to about 64, proportion 86.4 to about 80, outline 74.6 to 70.6. The proportion and outline
+`examples/fire_body/pairs/clay_final2`. Colour eye 58.8 to 62.1, colour picker 61.1 to 66.2,
+lines 61.1 to 62.8, proportion 86.4 to 81.2, outline 74.6 to 70.5. The proportion and outline
 eyes fit each part into its own box, and the trace overlay (no fitting) shows the new side outline
 sitting on the sheet's, so I trust the overlay over those two numbers here.
 
