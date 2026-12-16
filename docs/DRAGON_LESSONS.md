@@ -569,4 +569,13 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 157. **Know where the method stops.** After round 2 every eye moves by about a point per round. The
     sheet's look comes from sculpted detail (striated muscle, layered scale relief) and painted light;
     primitives plus a procedural shader approach it but don't reach it.
+158. **A muscle reads by its belly, not its fibres.** Fibre grooves 18 mm deep painted as dark slashes
+    (scars); a full belly pinched at the ends, with fibres a third as deep, read as muscle and lifted the
+    lines eye from 65 to 71.
+159. **Relief beats bump at a distance.** True displacement of the scale pattern on a subdivided mesh
+    gives the hide small shadows and highlights that the painted scales never had.
+160. **The face's width in the front view is the frills.** Fanning the cheek frills out sideways (not
+    back) gave the sheet's spiky, wide dragon face from the front without widening the skull.
+161. **Long claws must follow the ground.** At 1.5x the claws hooked down through the floor in the
+    overlay and the leg eyes measured claws as thin legs; kept at 1x.
 

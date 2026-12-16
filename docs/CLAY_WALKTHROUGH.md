@@ -87,6 +87,18 @@ chamfered outer corner, a cheekbone keel and a lip line (`hard_planes` in `model
 Two knobs keep the scale sheet from looking tiled: `warp` bends the scale grid with low noise, so rows
 curve and sizes vary, and `mott` paints large darker and warmer patches over it.
 
+## 10. The sculpt pass (`openblendeye/sculpt.py`, round 3)
+
+A sculptor goes over the blocked body with a muscle brush. `muscle_pass(V, F, names, muscles)` does that
+on the finished mesh from the labels alone, so it works on any creature: each muscle gets its long axis
+from its own vertices, a bulge brush (full belly, pinched at both ends) and shallow fibre grooves along
+that axis. Deep fibres (18 mm) painted as dark slashes, like scars; bulge-led with light fibres reads as
+muscle (`sculpt` 2.5, `fibre_d` 0.5).
+
+Scale relief: `P["relief"]` in `clay_paint.py` turns the scale and plate pattern into real displacement
+on a subdivided body (`p_relief` 0.006 m, `relief_sub` 1): domed scales rising from their seams, belly
+plates as shingles. The hide catches light and casts small shadows instead of being only painted.
+
 ## Run it
 
 ```

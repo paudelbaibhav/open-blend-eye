@@ -2085,3 +2085,27 @@ Each round now moves the eyes by about a point (lesson 157).
 **Images:** `/mnt/project-files/open-blend-eye/clay_dragon/` (`clay_dragon_compare_v2.png`,
 `head_closeups_v2.png`, `trace_overlay_v2.png`, `fire_dragon_clay_v2.blend`). Walkthrough sections 8
 and 9 in [CLAY_WALKTHROUGH.md](CLAY_WALKTHROUGH.md); lessons 152 to 157.
+
+## Step 39: the sculpt pass, round 3 of the clay dragon (Dec 16)
+
+**What:** a sculpt pass on the finished mesh (`openblendeye/sculpt.py`): each limb muscle gets a full
+belly pinched at its ends and light fibre grooves along its own axis, from the labels alone, so it works
+on any creature. True scale relief: the scale and belly-plate pattern becomes real displacement on a
+subdivided body. Cheek frills fan out sideways, which gives the sheet's wide, spiky face from the front.
+Longer claws were tried and dropped (they ran through the floor in the overlay).
+
+**Scores (step 37 final2, step 38 final3, step 39 final4):** colour eye 62.1, 62.9, 63.9; colour picker
+66.2, 68.0, 69.8; lines 62.8, 65.2, 71.2; proportion 81.2, 81.1, 81.5; outline 70.5, 68.7, 68.9 (side
+74.6, 75.5, 76.0). Pairs in `examples/fire_body/pairs/clay_final4`.
+
+**Still off:** the legs are still smooth columns with patchy creases next to the sheet's knotted muscle;
+the light is a shader's, flatter than the sheet's painted light; the head is long from the front; the
+back view's hips read wide (the sheet is drawn from above).
+
+**Machines:** cloud CPU for builds, renders and four eyes; Acer for the look nets. Nothing installed.
+
+**Needs refitting later (not done):** fire rig, fight animation, wing bones, legs. Storm dragon untouched.
+
+**Images:** `/mnt/project-files/open-blend-eye/clay_dragon/` (`clay_dragon_compare_v3.png`,
+`closeups_v3.png`, `trace_overlay_v3.png`, `fire_dragon_clay_v3.blend`). Walkthrough section 10; lessons
+158 to 161.
