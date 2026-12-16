@@ -345,6 +345,42 @@ What stayed by hand: the block list (where the summit, spires and ledge go), the
 and judging the pictures. The eye missed two things my look caught: white ghost copies of the old
 dragons (lesson 196) and a spiral sky that read as plain haze (lesson 199).
 
+## 23. Rigging a locked model again and moving a fight onto it (`openblendeye/rig_refit.py`)
+
+Step 46 puts both locked dragons back into motion without touching their shape. The old fight
+(Dec 13) was animated on rigs built for the old models; the new models are a different size and
+shape, so the rigs are rebuilt and the motion is moved across.
+
+1. **Save the old motion** (`models/dump_fight_motion.py`): every old bone's world matrix on every
+   frame, with the old IK already solved, plus rest matrices, parents and lengths, in one `.npz`.
+2. **New skeletons from the build data** (`fire_skeleton`, `storm_skeleton`). The fire dragon's bones
+   come from the same numbers that built it (`models/clay_dragon.py`: spine curve, neck line, leg
+   joints, wing root, elbow, wrist and finger tips), so they sit inside the clay. The storm dragon's come
+   from its plan file (`plans/storm.json`: spine trace, leg joints, head points). A side, top and front
+   picture of the bones over the mesh points checks the fit.
+3. **Skin weights.** The storm dragon uses Blender's bone heat on a voxel copy of its body. The fire
+   dragon's clay body is an open shell, so heat fails there (lesson 202); `fire_envelope` weights it by
+   distance to the bones each region may follow (the body's `is_leg`, `is_wing` and `is_head` marks),
+   smooths the weights on an even sample of the skin, and splits the head on the mouth line into Head
+   and Jaw. Parts (claws, spikes, fur) copy the body's weights from the nearest face; head parts follow
+   one bone; the wing membrane sits between its finger bones and blends into the flank near the body.
+4. **Move the motion** (`pose_fire`, `pose_storm`): each new bone takes the old bone's change of
+   world rotation from its rest (lesson 204), so lengths and rolls do not matter. The fire dragon's
+   root and hips follow the old ones; its feet are centred where the old feet stood, and where it
+   stands on the ledge the lowest toe is put where the old lowest toe was. The storm dragon's spine is
+   laid along the old spine's path by arc length (lesson 205). Jaws open only part way (fire 0.5,
+   storm 0.6), because the fused clay mouths stretch.
+5. **Hold planted feet** (`pin_feet` in `models/refit_preview.py`): IK holds an ankle where its toe is
+   on the ledge and still (lesson 206).
+6. **Set fixes**: one scale for the whole film (each dragon at its model size), each shot's exposure
+   keyed on the timeline (lesson 207), and a storm colour tint for the dusk light (lesson 208).
+7. **Check and render**: pose sheets (side and top of each dragon on key frames), the skin check, the
+   motion eye (pops and foot slides against the old fight), then the preview frames and
+   `models/preview_eyes.py` (environment eye on each shot's frame, contact sheet, video).
+
+What stayed by hand: the region rules for the fire skin, the jaw limits, the tint strength (judged by
+eye on shots 3 and 8), and the call that the storm dragon's belly-up rolls are the old animation's own.
+
 ## Run it
 
 ```
@@ -358,6 +394,10 @@ python -m openblendeye.body_eye examples/fire_body/pairs/NAME
 python models/head_on_body_views.py --blend dragon.blend --out h
 python models/colour_eye_pairs.py --heads head_front,head_side,head_34 h/renders examples/fire_head/pairs/NAME
 python models/beauty_render.py --blend dragon.blend --out beauty --size 1500 --samples 96 --shots hero,side,front,back34
+python models/dump_fight_motion.py --blend dragon_fight_polished.blend --out old_motion.npz
+python models/refit_preview.py --env dragon_fight_environment.blend --old old_motion.npz --out dragon_fight_preview.blend
+# render the animation (Cycles, 640x360, 8 samples), frames to DIR/f_0001.png ...
+python models/preview_eyes.py --blend dragon_fight_preview.blend --frames DIR --out preview
 ```
 
 Any creature from a plan (step 44):

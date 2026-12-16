@@ -692,3 +692,37 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     dragon leaves the frame. The storyboard wants both in view before the pull back, so the plan fixes
     that frame and accepts a lower eye score there.
 
+
+## Rigging the locked dragons again and moving the fight onto them (step 46)
+
+202. **Bone heat needs a closed skin, and it fails quietly.** The fire dragon's clay body is an open
+    shell with loose pieces; its voxel proxy fell apart into 947 bits, Blender's heat solver found no
+    solution and every weight stayed zero, with only a one-line warning. After any automatic skinning,
+    count the points with no weight before posing anything.
+203. **Weights from region marks need smoothing across the seams.** Letting a leg point follow only
+    its own leg and a body point only the spine is right inside each region and tears where they meet.
+    Work out the weights on an even sample of the skin, smooth them over neighbouring samples, then
+    hand every point the weights of its nearest samples. Cut the mouth after smoothing, or the upper lip
+    takes some of the jaw.
+204. **Move motion by world rotation change, not by copying local rotations.** The new bones have
+    other lengths, rolls and parents. For each bone: new pose = old pose times old rest inverse times
+    new rest. It needs no matching roll and keeps the dragon's up the same as the old one's.
+205. **A shorter body on a longer path goes by arc length.** The new storm dragon is 6.8 m, the old
+    rig's path 9.5 m. Lay the new spine joints along the old spine's path from the head, each bone its
+    own length, and take each bone's twist from the old bone at the same distance along the path.
+206. **Copied rotations lose the feet the old rig held with IK.** On longer legs the planted hind foot
+    slid up to 2.7 cm a frame during the landing. Find the frames where a toe is on the ledge and nearly
+    still, hold the ankle there with an IK target for those frames only, fading in and out over two
+    frames. The motion eye's slides went from 70 to 16, the rest at lift-off.
+207. **A set file keeps only the last exposure it rendered with.** The stills set exposure per shot
+    at render time; the saved file had 0.5 everywhere, so a straight animation render lit every dusk
+    shot half a stop too bright. Key each shot's exposure on the timeline before rendering a sequence.
+208. **Tune a colour in the light it will be seen in.** The storm dragon's pale mane and belly read
+    cream under the orange dusk sun although they read pale blue in look dev. A blue tint that grows
+    with how pale a colour is, plus a small saturation lift, turned the hide blue and the mane pale
+    blue without touching the shape. The first, gentle tint changed the frame by only one level in 255,
+    because the warm light swamps a weak tint; judge the tint on a render of the shot itself.
+209. **Edge-stretch counts overstate tears on a finely detailed clay body.** The skin check counted
+    tens of thousands of stretched edges on the fire dragon in calm poses, from tiny scale and plate
+    edges; close renders of the same frames showed clean skin. Use the count to find where to look,
+    then look.
