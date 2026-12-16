@@ -79,6 +79,7 @@ KNOBS = {"voxel": 0.012,
          "horn_len": 0.42,
          "snout": 0.74,       # snout length (trace overlay: ours ran 0.25 m past the sheet's nose)
          "neck": 1.0,          # neck thickness
+         "neck_base": 1.0,     # extra thickness at the neck root, fading to none at the head (3/4 view)
          "body": 1.0,          # torso depth
          "body_w": 0.72,        # torso width
          "sag": 0.12,          # how far the wing membrane sags between its bones, per metre of span
@@ -103,6 +104,8 @@ KNOBS = {"voxel": 0.012,
          "hind_in": 1.0,       # hind legs drawn in toward the centre line (1 = on the trace)
          "leg_heavy": 1.0,     # big-cat forearm and thigh: extensor wedge, elbow point, slim wrist
          "leg_taper": 0.3,     # lower legs narrowing to the wrist and hock (the sheet's stay thick: 0.3)
+         "melt": 0.5,
+         "fill": 1.0,          # Fill brush on the limbs: lift pockets deeper than 6 mm (0 = off)          # how far the on-skin muscle masses melt into the skin (x their smallest radius)
          "leg_knots": 1.0,     # small knotted muscles between the big ones (brachialis, vastus...)
          "tendons": 1.0,       # cords on the back of the lower legs
          "spur": 1.8,          # horn spurs at elbows and hocks (length scale)
@@ -389,7 +392,8 @@ def body_clay(clay, K):
     O, Fm, s = head_frame(K)
     pts[0] = O + Fm @ (np.array((0, -0.12, -0.1)) * s)
     nk = K["neck"]
-    AN.neck(clay, "neck", pts, np.array(NECK_RW) * SB * nk, np.array(NECK_RH) * SB * nk, k=0.12)
+    nb = 1 + (K["neck_base"] - 1) * np.linspace(0, 1, len(pts)) ** 1.5   # root heavy, head end as traced
+    AN.neck(clay, "neck", pts, np.array(NECK_RW) * SB * nk * nb, np.array(NECK_RH) * SB * nk * nb, k=0.12)
     # tail
     tp = [W(x, (t + b) / 2) for x, t, b, _ in TAILP]
     trw = [l * SB * K["tail"] for *_, l in TAILP]
@@ -399,6 +403,7 @@ def body_clay(clay, K):
     # legs
     claws = []
     AN.SPURS.clear()
+    AN.MELT = K["melt"]
     for nm, J in LEGS.items():
         f = K["hind_in"] if nm.startswith("H") else 1.0
         side = 1 if nm.endswith("L") else -1
@@ -601,6 +606,10 @@ def paint_attrs(V, F, lab_names, spine):
     deep = np.isin(lab_names, ["torso", "chest"])
     strip = np.clip((cosv - 0.25) / 0.1, 0, 1) * np.clip((K_BELLY_W - lat) / 0.04, 0, 1)
     belly = np.where(deep, strip, belly)
+    # the plates follow the belly's own line, not the spine: on the deep chest every point is nearest
+    # the same few neck-root samples, so a spine arc length stayed flat there and the chest was a smooth
+    # orange ball. The ventral line runs down the throat, round the chest and along the belly and tail.
+    seg = np.where(belly > 0.01, ventral_arc(V, S, T, dn, M), seg) if K_VENTRAL else seg
     import os
     if os.environ.get("OBE_DEBUG_BELLY"):
         u, c = np.unique(np.asarray(lab_names)[belly > 0.5], return_counts=True)
@@ -610,6 +619,47 @@ def paint_attrs(V, F, lab_names, spine):
 
 
 K_BELLY_W = 0.2   # half-width of the belly plate strip on chest and belly (m)
+K_VENTRAL = True  # belly plates spaced along the ventral line (False: along the spine, as before step 40)
+
+
+def ventral_arc(V, S, T, dn, M, radius=0.05):
+    """Arc length along the ventral line for every vertex. For each spine sample a ray goes out
+    "down and a little forward" (square to the spine); the farthest skin point near that ray is
+    where the belly line crosses it. Those points, smoothed, make the line; each vertex takes the
+    arc length of its nearest point on it, plus its offset along the line. Works for any creature
+    with a spine curve."""
+    from scipy.spatial import cKDTree
+    Q = []
+    for s0, t0 in zip(S, T):
+        v = dn - t0 * (t0 @ dn)
+        nv = np.linalg.norm(v)
+        if nv < 1e-6:
+            continue
+        v /= nv
+        r = V - s0
+        along = r @ v
+        perp = np.linalg.norm(r - np.outer(along, v), axis=1)
+        ok = (perp < radius) & (along > 0)
+        if ok.sum() == 0:
+            continue
+        Q.append(s0 + v * along[ok].max())
+    Q = np.array(Q)
+    for _ in range(3):                     # smooth the line (ends kept)
+        Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
+    # drop back-steps: a point closer to the previous one than to the next went the wrong way
+    keep = [0]
+    for i in range(1, len(Q)):
+        if np.linalg.norm(Q[i] - Q[keep[-1]]) > 0.01:
+            keep.append(i)
+    Q = Q[keep]
+    arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
+    tq = np.gradient(Q, axis=0)
+    tq /= np.maximum(np.linalg.norm(tq, axis=1, keepdims=True), 1e-9)
+    _, k = cKDTree(Q).query(V)
+    sv = arc[k] + np.einsum("ij,ij->i", V - Q[k], tq[k])
+    for _ in range(4):
+        sv = M @ sv
+    return sv
 
 
 def spine_curve(K):
@@ -643,7 +693,7 @@ def build_blender(K, out_blend):
     import bpy
     from openblendeye.clay import to_blender
     from openblendeye import clay_paint as CP
-    for _k in ("cav", "lit", "rim", "under", "top", "crease_hi", "mott", "warp", "relief"):
+    for _k in list(CP.P):          # any shader setting as a p_ knob (p_scale, p_mott, ...)
         if "p_" + _k in K: CP.P[_k] = K["p_" + _k]
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -664,7 +714,9 @@ def build_blender(K, out_blend):
     if K["seams"] > 0:
         # the creases between muscle masses (legs, shoulders, wing arm, neck to chest)
         musc = [nm for nm in clay.names if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR")
-                and not nm.endswith(("toe", "wrist", "hock", "shin", "elbow", "spur", "tend"))] + ["torso", "chest", "neck", "neck_scm"]
+                and not nm.endswith(("toe", "wrist", "hock", "shin", "elbow", "spur", "tend"))
+                and "_knot" not in nm] + ["torso", "chest", "neck", "neck_scm"]
+        # knots stay out of the creases: a crease ring around a small knot read as a hole in the thigh
         # joints and lower legs stay smooth: creases there read as the segments of a toy
         def limb(nm):
             return nm[:2] if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR") else None
@@ -682,9 +734,18 @@ def build_blender(K, out_blend):
         from openblendeye.sculpt import muscle_pass
         musc = [nm for nm in clay.names if nm[:2] in ("FL", "FR", "HL", "HR", "WL", "WR")
                 and nm.endswith(("_bic", "_tri", "_delt", "_fore", "_flex", "_quad", "_ham", "_glute",
-                                 "_calf", "_scap", "_flight", "_ext", "_knot", "_knot2", "_knot3", "_knot4", "_quad2"))]
+                                 "_calf", "_scap", "_flight", "_ext", "_quad2"))]
+        # knots stay out: their fibre grooves met at the ends of so small a mass and dug pits
         V = muscle_pass(V, F, names, musc, fibres=int(K["fibres"]), depth=0.006 * K["fibre_d"],
                         bulge=0.012 * K["sculpt"])
+    if K["fill"] > 0:
+        # the Fill brush on the limbs, kept off their creases with the body: pockets where blocked
+        # masses meet over a thinner bone (holes in the hind thigh) rise to the skin around them
+        from openblendeye.sculpt import fill_pass, smooth_field
+        lim = np.array([nm[:2] in ("FL", "FR", "HL", "HR") and not nm.endswith(("toe", "claw"))
+                        for nm in names], float)
+        body_near = smooth_field(1 - lim, F, iters=12) > 0.02
+        V = fill_pass(V, F, lim * ~body_near, scale=40, keep=0.004, strength=K["fill"])
     spine = spine_curve(K)
     attrs = paint_attrs(V, F, names, spine)
     if K["plates"] > 0:
@@ -693,6 +754,9 @@ def build_blender(K, out_blend):
         ph = (attrs["seg"] + np.abs(attrs["around"]) * CP.P["chev"]) / CP.P["plate"]
         V = plate_pass(V, F, attrs["belly"], ph, depth=0.012 * K["plates"],
                        across=attrs["around"] / 0.3)
+    import os
+    if os.environ.get("OBE_DUMP"):        # debug: the mesh, its labels and paint attributes
+        np.savez(os.environ["OBE_DUMP"], V=V, F=F, names=names, **attrs)
     body = to_blender("Body_Clay", V, F, coll)
     me = body.data
     for k, a in attrs.items():

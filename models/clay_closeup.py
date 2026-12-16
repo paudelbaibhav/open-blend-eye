@@ -30,5 +30,9 @@ pv.cycles(sc, res=(size, size), samples=int(arg("--samples", 24)))
 sc.view_settings.view_transform = "Standard"
 box = c + r * np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float) * 0.75
 for name, az, el in (("34", 35, 6), ("side", 101, 2), ("front", 0, 4)):
-    pv.aim_camera(sc, box, az, el, lens=60, margin=1.0, center=c)
+    cam = pv.aim_camera(sc, box, az, el, lens=60, margin=1.0, center=c)
+    if arg("--light") == "painter":        # the sheet's painted light, re-aimed for each camera
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+        from openblendeye import lighting
+        lighting.painter_rig(sc, cam or sc.camera)
     pv.render(sc, os.path.join(out, "close_%s.png" % name))

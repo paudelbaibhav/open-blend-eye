@@ -115,8 +115,14 @@ def on_skin(clay, name, a, b, t, direction, radii, show=0.5, side=1, k=0.02):
     depth = radii[0]
     c = sp - d * depth * (1 - show) * 2
     _, al, fr = bone_frame(a, b, side)
+    # melt it in by half its own thickness: with a small blend the masses stood on the skin like stuck
+    # on pebbles, and where two or three met over a thinner bone the gap between them read as a hole
+    k = max(k, MELT * min(radii))
     clay.ellipsoid(name, c, radii, frame(al, d), k)
     return c
+
+
+MELT = 0.5    # on_skin blend radius as a fraction of the mass's smallest radius (0 = the given k only)
 
 
 SPURS = []   # spurs a kit asked for as separate blade meshes: (base, direction, length, radius)

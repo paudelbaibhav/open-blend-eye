@@ -596,3 +596,15 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 168. **Opening the wings alone is not the sheet's pose.** Rotating the wings forward made the front view
     broad like the sheet, but they hung wide and low and the outline fell 6 points; the sheet's wings are
     raised and opened together, so the wing pose needs lift, not swing alone.
+169. **Look at the closeups, not only the scores.** At step 40 the eyes rose and the whole views looked
+    fine, but the closeups showed a smooth orange balloon of a chest and three holes in each hind thigh.
+    No eye measured either; both are the kind of flaw that spoils a first look.
+170. **Pattern coordinates must follow the surface they pattern.** Belly plates spaced along the spine
+    went flat wherever the skin was far from the spine (the chest). Spacing them along the belly's own
+    line put plates on the chest.
+171. **Find a defect's cause before fixing it.** The thigh holes were not the creases (creases off,
+    still there), not the scale relief (relief off, still there), and not the knots alone: they were
+    pockets where three masses met over the thinner bone. A Fill brush that lifts only pockets fixed
+    them without flattening the creases.
+172. **Small things get small brushes.** Fibre grooves made for big muscles met at the ends of a small
+    knot and dug a pit; knots stay out of the fibre and crease strokes.

@@ -86,3 +86,29 @@ def plate_pass(V, F, mask, phase, depth=0.018, across=None, smooth=1):
     disp = depth * np.clip(mask, 0, 1) * prof
     disp = smooth_field(disp, F, smooth)
     return V + N * disp[:, None]
+
+
+def fill_pass(V, F, mask, scale=25, keep=0.008, strength=1.0):
+    """The Fill brush: lift small pockets on the skin up toward the surface around them.
+
+    The smoothed surface (`scale` rounds of neighbour averaging) stands for the skin a sculptor sees
+    past a dent; where it lies more than `keep` metres outside a vertex, the vertex rises by the excess.
+    Dents shallower than `keep` (scale seams, fibre grooves) stay; holes left where three blocked
+    masses meet over a thinner bone (the hind thigh at step 40) fill in. `mask` (0..1 per vertex)
+    limits the brush, e.g. to the limbs away from their creases with the body."""
+    import scipy.sparse as sp
+    n = len(V)
+    r = np.r_[F[:, 0], F[:, 1], F[:, 2], F[:, 1], F[:, 2], F[:, 0]]
+    c = np.r_[F[:, 1], F[:, 2], F[:, 0], F[:, 0], F[:, 1], F[:, 2]]
+    A = sp.csr_matrix((np.ones(len(r)), (r, c)), shape=(n, n))
+    A.data[:] = 1
+    M = sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+    N = vertex_normals(V, F)
+    P = V.copy()
+    for _ in range(scale):
+        P = M @ P
+    d = np.einsum("ij,ij->i", P - V, N)
+    lift = np.clip(d - keep, 0, None) * mask * strength
+    for _ in range(2):                    # soft edges on the stroke
+        lift = M @ lift
+    return V + N * lift[:, None]

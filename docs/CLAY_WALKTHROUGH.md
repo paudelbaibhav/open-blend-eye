@@ -142,6 +142,26 @@ same plate phase the paint uses (arc length along the spine plus the chevron ter
 agree: each plate rises from a low front seam to a proud rear edge and steps down to the next, like
 shingles, rounded across. `plates` 1.0 = a 12 mm step.
 
+## 14. Plates along the belly line (`ventral_arc` in `models/clay_dragon.py`)
+
+Plates were spaced by arc length along the spine. On a deep chest every skin point is nearest the same
+few neck-root samples, so that arc length hardly changes over the whole chest, and the chest came out
+as a smooth orange ball with no plates. Now the plates follow the belly's own line: for each spine
+sample a ray goes "down and a little forward", square to the spine, and the farthest skin point near
+the ray is where the belly line crosses it. Smoothed, those points run down the throat, round the
+chest and along the belly and tail; every belly vertex takes the arc length of its nearest point on
+that line. Paint and the plate shape use the same number, so they agree. Any creature with a spine
+curve gets it.
+
+## 15. Melt and the Fill brush (`on_skin` melt, `fill_pass` in `openblendeye/sculpt.py`)
+
+Small masses laid on the skin (knots, the outer quad) now melt in by half their own thickness
+(`AN.MELT`, knob `melt`). Where three masses met over a thinner leg bone, the closeups still showed
+small holes in the hind thigh. The Fill brush lifts any pocket deeper than 4 mm up toward the surface
+around it (40 rounds of neighbour averaging stand for "the skin past the dent"). It runs on the limbs
+only, kept away from their creases with the body, so muscle separations and scale seams stay. Knots
+are also kept out of the creases and the fibre grooves, which met at the ends of so small a mass.
+
 ## Run it
 
 ```
