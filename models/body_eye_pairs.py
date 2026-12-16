@@ -2,6 +2,8 @@
 
     python models/body_eye_pairs.py RENDERS_DIR OUT_DIR    # cut and align the four whole-body panels
     python models/body_eye_pairs.py --score OUT_DIR         # after net.json is in (Acer): print scores
+    python models/body_eye_pairs.py RENDERS_DIR OUT_DIR --plan plans/storm.json   # any creature (step 44):
+                                    # its sheet and layout from the plan, the yardstick the other sheet
 
 The look-alike eye of step 28 (DreamSim look + DISTS detail + Lab colour; likeness measured from "a
 different dragon in the same style" toward the sheet), on the turnaround's four whole-body views: front,
@@ -28,10 +30,16 @@ OTHER_LAYOUT = os.path.join(ROOT, "openblendeye", "sheet_layouts", "storm_body.j
 VIEWS = ("body_front", "body_34", "body_side", "body_back")
 
 
-def prepare(renders, out):
-    other = os.path.join(out, "_storm")
-    LA.prepare(OTHER_LAYOUT, OTHER_SHEET, "/nonexistent", other)
-    LA.prepare(LAYOUT, SHEET, renders, out)
+def prepare(renders, out, plan=None):
+    sheet, layout, osheet, olayout = SHEET, LAYOUT, OTHER_SHEET, OTHER_LAYOUT
+    if plan:
+        sys.path.insert(0, ROOT)
+        from openblendeye.creature import load
+        p = load(plan)
+        sheet, layout, osheet, olayout = p["sheet"], p["layout"], p["other_sheet"], p["other_layout"]
+    other = os.path.join(out, "_other")
+    LA.prepare(olayout, osheet, "/nonexistent", other)
+    LA.prepare(layout, sheet, renders, out)
     LA.add_other(out, other)
 
 
@@ -55,4 +63,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "--score":
         score(sys.argv[2])
     else:
-        prepare(sys.argv[1], sys.argv[2])
+        prepare(sys.argv[1], sys.argv[2], sys.argv[sys.argv.index("--plan") + 1] if "--plan" in sys.argv else None)

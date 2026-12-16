@@ -155,3 +155,28 @@ def sphere(c, r, n=24):
             a, b = i * n + k, i * n + (k + 1) % n
             F += [(a, b, b + n), (a, b + n, a + n)]
     return np.array(V), np.array(F)
+
+
+def antler(base, beam, r0, tines=(), steps=36, n=12):
+    """A branching antler (step 44): a main beam through `beam` points from `base`, tapering, and
+    tines: (t along the beam 0..1, [ctrl points relative to the branch point], radius share).
+    Returns a list of (V, F, uv) like horn(), the uv's v running root (0) to tip (1) on every branch."""
+    from .clay import catmull
+    C = catmull([np.asarray(base, float)] + [np.asarray(p, float) for p in beam], steps)
+    t = np.linspace(0, 1, len(C))
+    R = r0 * (1 - 0.72 * t) + 0.003
+    out = []
+    V, F = tube(C, R, n)
+    uv = np.c_[np.tile(np.arange(n) / n, len(C)), np.repeat(t * 0.85, n)]
+    out.append((V, F, np.vstack([uv, (0.5, 0.0), (0.5, 1.0)])))
+    for tb, ctrl, rs in tines:
+        j = int(tb * (len(C) - 1))
+        p0 = C[j]
+        pts = [p0] + [p0 + np.asarray(q, float) for q in ctrl]
+        Ct = catmull(pts, 16)
+        tt = np.linspace(0, 1, len(Ct))
+        Rt = R[j] * rs * (1 - 0.8 * tt) + 0.003
+        V, F = tube(Ct, Rt, n)
+        uv = np.c_[np.tile(np.arange(n) / n, len(Ct)), np.repeat(tb * 0.85 + tt * (1 - tb * 0.85), n)]
+        out.append((V, F, np.vstack([uv, (0.5, 0.0), (0.5, 1.0)])))
+    return out

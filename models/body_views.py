@@ -2,12 +2,15 @@
 
     python models/body_views.py --blend dragon.blend --out DIR [--show Body_,Wing_] [--size 720]
            [--samples 16] [--only body_front,body_side] [--rest Fire_Rig] [--clay] [--light painter]
+           [--prefix storm_] [--cam "body_34=50,1;body_side=90,1"] [--rot 180]
 
 The four views are the 8-view sheet's front (turn_00), 3/4 (turn_01), side (turn_02) and back (turn_04),
 at the azimuth and elevation the 360 eye fitted to each drawing (examples/dragon_fire/cameras.json).
 A long lens (400 mm, as fitted) keeps the picture near the sheet's flat drawing. Writes
 DIR/renders/fire_body_*.png (painted, see-through background: the look-alike colour eye and the
 colour picker read these) and, with --clay, DIR/clay/fire_body_*.png (grey clay: the outline and line eyes).
+Any creature (step 44): --prefix names the files (storm_body_*.png), --cam sets each view's azimuth and
+elevation, --rot turns the whole model about Z first (a model built facing another way).
 """
 
 import json
@@ -71,6 +74,15 @@ def main():
         o.hide_render = hidden
         if not hidden and o.type == "MESH":
             keep.append(o)
+    rot = arg("--rot")
+    if rot:
+        bpy.context.view_layer.update()
+        R = np.array(__import__("mathutils").Matrix.Rotation(math.radians(float(rot)), 4, "Z"))
+        for o in bpy.data.objects:
+            if o.parent is None and o.type in ("MESH", "CURVES", "ARMATURE", "EMPTY"):
+                o.matrix_world = __import__("mathutils").Matrix(R.tolist()) @ o.matrix_world
+        bpy.context.view_layer.update()
+    prefix = arg("--prefix", "fire_")
     pv.studio(sc)
     pv.cycles(sc, res=(size, size), samples=samples)
     sc.render.film_transparent = True
@@ -106,7 +118,7 @@ def main():
         sc.camera = cams[v]
         if light:
             painter_rig(sc, cams[v], light, float(arg("--light_scale") or 1.0))
-        pv.render(sc, os.path.join(out, "renders", f"fire_{v}.png"))
+        pv.render(sc, os.path.join(out, "renders", f"{prefix}{v}.png"))
     if light:   # the clay views keep the plain studio, so the shape eyes see what they always saw
         for o in bpy.data.objects:
             if o.name.startswith("OBE_Painter_"):
@@ -128,7 +140,7 @@ def main():
                 o.hide_render = True
         for v in only:
             sc.camera = cams[v]
-            pv.render(sc, os.path.join(out, "clay", f"fire_{v}.png"))
+            pv.render(sc, os.path.join(out, "clay", f"{prefix}{v}.png"))
     print("body views done", out)
 
 

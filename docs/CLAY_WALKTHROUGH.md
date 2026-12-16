@@ -265,6 +265,45 @@ into the wing attach.
 Knobs: `neck_mane` (count), `mane_u0`, `mane_u1`, `mane_h`, `mane_side`, `mane_side_ang`, `mane_splay`,
 `mane_gap`, `back_rows`, `back_rows_ang`, `back_rows_out`, `back_rows_end`.
 
+## 21. Any creature from a plan file (`openblendeye/creature.py`, `plans/storm.json`)
+
+Steps 36 to 43 built the fire dragon with one script full of fire-dragon numbers. Step 44 pulls the
+steps apart so a second creature runs through the same order, with everything that belongs to one
+creature in a plan file (JSON) and everything that is a method in a kit:
+
+1. **Measure the sheet** (`openblendeye/sheet_trace.py`). The plan gives the sheet, the side panel's
+   ruler (metres per pixel, where y=0 and z=0 sit), colour rules for backdrop, body and dark ink, and a
+   hand-placed centre line from snout to tail tip. Rays go out square to that line on both sides: the
+   back ray stops where the body colour ends (it steps over a pale gap up to 4 px, so a painted
+   lightning streak does not end the body) and keeps walking to measure fur past the skin; the belly
+   ray crosses the pale belly plates. Per spine point the plan can say which way is "back" (a neck
+   that hangs from the head has its back facing the tail) and how far a ray may go (so a belly ray
+   does not run down a leg). The overlay picture shows every station; check it before anything else.
+2. **Block** (`creature.block`): one oval station per measured point (depth from the trace, width as
+   a share of depth along the body), labelled neck / torso / tail by spine segment, smooth-joined
+   into one clay volume, with depth clamped per part.
+3. **Legs** from the anatomy kits (step 39) at joints placed in sheet pixels, with per-kind overrides
+   (`legs.by_kind`), so front and hind legs can differ.
+4. **Head** (`openblendeye/head_kit.py`): a head frame from two points (back of skull, nose tip) and
+   a shape dictionary in head lengths: cranium, cheeks, snout, nose pad, nostrils, jaw, mouth slit,
+   brows, eye sockets; parts for eyes, slit pupils, fangs, ears, whiskers; antlers from
+   `parts.antler` (a curved beam with tines).
+5. **Skin**: the same muscle, fill, subdivide, belly-plate and scale passes as the fire dragon, then
+   the same paint with the plan's palette. `paint.belly_w` and `paint.belly_deep` set how wide the
+   belly strip is and on which parts.
+6. **Fur** (`openblendeye/fur.py`): flame-shaped locks (a flat tube that tapers and sweeps), laid as
+   a mane along the back (height = the larger of the measured fur and a floor curve, capped), a ring
+   round the head, cheek tufts, a beard, a chest tuft and a tail fan. All lengths are in the plan.
+7. **Marks**: lightning streaks drawn as branching zigzags in the body's own length-and-around
+   coordinates so they wrap the body; painted through the `streak` attribute.
+8. **Eyes**: `body_views.py --prefix storm_ --cam ...`, `body_eye_pairs.py --plan`, `body_eye --zones
+   storm` (zones per creature: the storm sheet has three blues, pale and beige instead of orange).
+
+What stayed by hand: the centre line, leg joints, head points, antler points, and the fur and paint
+numbers were read off the sheet by eye. The outline trim (step 37) is in the runner but off for the
+storm: its sheet panels do not line up closely enough, so trimming to the side outline shaved the
+legs. Turning it on needs each panel registered to the model first.
+
 ## Run it
 
 ```
@@ -278,4 +317,15 @@ python -m openblendeye.body_eye examples/fire_body/pairs/NAME
 python models/head_on_body_views.py --blend dragon.blend --out h
 python models/colour_eye_pairs.py --heads head_front,head_side,head_34 h/renders examples/fire_head/pairs/NAME
 python models/beauty_render.py --blend dragon.blend --out beauty --size 1500 --samples 96 --shots hero,side,front,back34
+```
+
+Any creature from a plan (step 44):
+
+```
+python -m openblendeye.creature plans/storm.json --out storm.blend --overlay trace.png [--set fur.mane.len_k=1.3]
+python models/body_views.py --blend storm.blend --out v --prefix storm_ --cam "body_34=38,1;body_side=90,1" --size 720 --samples 24 --light painter
+python models/body_eye_pairs.py v/renders examples/storm_body/pairs/NAME --plan plans/storm.json
+python -m openblendeye.body_eye examples/storm_body/pairs/NAME --zones storm
+PAIRS_ROOT=examples/storm_body/pairs bash models/body_nets_acer.sh BRANCH NAME     # on the Acer
+python tests/test_creature_kits.py
 ```

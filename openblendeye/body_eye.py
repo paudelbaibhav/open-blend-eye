@@ -138,14 +138,27 @@ def lab(rgb):
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
 
 
+ZONES = "fire"    # which creature's colour zones the picker reads (--zones storm; step 44)
+
+
 def body_zones(im, m):
     """The colour picker's zones on the whole body: dark ink, the orange bands (belly, membrane
-    middles), and the red skin split by lightness on the head picker's cut points."""
+    middles), and the red skin split by lightness on the head picker's cut points.
+    For the storm dragon (ZONES "storm"): dark ink, the pale parts (mane, beard, belly plates), the
+    beige antlers, and the blue hide split by lightness."""
     L3 = lab(im.astype(float))
     L, a, b = L3[..., 0], L3[..., 1], L3[..., 2]
     C = np.hypot(a, b)
     h = np.degrees(np.arctan2(b, a)) % 360
     dark = m & (L < 22)
+    if ZONES == "storm":
+        blue = m & ~dark & (h > 215) & (h < 310) & (C >= 12)
+        beige = m & ~dark & ~blue & (h > 40) & (h < 110) & (C >= 8) & (L >= 45)
+        pale = m & ~dark & ~blue & ~beige & (L >= 52)
+        z = {"dark": dark, "pale": pale, "beige": beige}
+        for nm, lo, hi in (("blue_shadow", 0, 36), ("blue_mid", 36, 48), ("blue_light", 48, 101)):
+            z[nm] = blue & (L >= lo) & (L < hi)
+        return z, L3
     orange = m & ~dark & (h > 42) & (h < 85) & (C >= 40) & (L >= 38)
     red = m & ~dark & ~orange & (C >= 25) & ((h <= 50) | (h > 340))
     z = {"dark": dark, "orange": orange}
@@ -206,6 +219,8 @@ def run(d, self_test=False):
         ms, mo = measures(s, v), measures(o, v)
         for k in ms:
             ref, got = ms[k], mo[k]
+            if not self_test and abs(ref) < 1e-6:
+                continue      # the sheet hides it (the storm's back view: the tail tuft covers the legs)
             gap = (got - ref) / max(abs(ref), 0.02)
             ok = abs(gap) <= TOL
             res["checks"].append({"view": v, "check": k, "sheet": round(ref, 4), "ours": round(got, 4),
@@ -225,7 +240,10 @@ def run(d, self_test=False):
 
 
 def main():
+    global ZONES
     d = sys.argv[1]
+    if "--zones" in sys.argv:
+        ZONES = sys.argv[sys.argv.index("--zones") + 1]
     r = run(d, "--self" in sys.argv)
     for c in r["checks"]:
         print(f'{c["view"]:11s} {c["check"]:12s} sheet {c["sheet"]:.3f} ours {c["ours"]:.3f} gap {c["gap"]:+.2f} {"ok" if c["ok"] else "PROBLEM: " + c["problem"]}')

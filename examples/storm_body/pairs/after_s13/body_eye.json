@@ -1,0 +1,286 @@
+{
+ "checks": [
+  {
+   "view": "body_front",
+   "check": "leg_thick",
+   "sheet": 0.138,
+   "ours": 0.1233,
+   "gap": -0.107,
+   "ok": true,
+   "problem": null
+  },
+  {
+   "view": "body_front",
+   "check": "stance",
+   "sheet": 0.1919,
+   "ours": 0.1824,
+   "gap": -0.049,
+   "ok": true,
+   "problem": null
+  },
+  {
+   "view": "body_front",
+   "check": "torso_wide",
+   "sheet": 0.284,
+   "ours": 0.2905,
+   "gap": 0.023,
+   "ok": true,
+   "problem": null
+  },
+  {
+   "view": "body_front",
+   "check": "clearance",
+   "sheet": 0.064,
+   "ours": 0.0321,
+   "gap": -0.498,
+   "ok": false,
+   "problem": "chest hangs too low"
+  },
+  {
+   "view": "body_side",
+   "check": "leg_thick",
+   "sheet": 0.0671,
+   "ours": 0.0627,
+   "gap": -0.065,
+   "ok": true,
+   "problem": null
+  },
+  {
+   "view": "body_side",
+   "check": "clear_chest",
+   "sheet": 0.0292,
+   "ours": 0.0402,
+   "gap": 0.376,
+   "ok": false,
+   "problem": "chest too high off the ground (leggy)"
+  },
+  {
+   "view": "body_side",
+   "check": "clear_belly",
+   "sheet": 0.2573,
+   "ours": 0.2471,
+   "gap": -0.04,
+   "ok": true,
+   "problem": null
+  },
+  {
+   "view": "body_back",
+   "check": "torso_wide",
+   "sheet": 0.2705,
+   "ours": 0.2768,
+   "gap": 0.023,
+   "ok": true,
+   "problem": null
+  }
+ ],
+ "iou": {
+  "body_front": 78.2,
+  "body_34": 66.0,
+  "body_side": 71.9,
+  "body_back": 77.1
+ },
+ "picker": {
+  "body_front": [
+   75.1,
+   {
+    "dark": {
+     "sheet_share": 0.015,
+     "ours_share": 0.025,
+     "colour": 0.77
+    },
+    "pale": {
+     "sheet_share": 0.527,
+     "ours_share": 0.348,
+     "colour": 0.68
+    },
+    "beige": {
+     "sheet_share": 0.026,
+     "ours_share": 0.034,
+     "colour": 0.8
+    },
+    "blue_shadow": {
+     "sheet_share": 0.093,
+     "ours_share": 0.115,
+     "colour": 0.81
+    },
+    "blue_mid": {
+     "sheet_share": 0.121,
+     "ours_share": 0.135,
+     "colour": 0.89
+    },
+    "blue_light": {
+     "sheet_share": 0.173,
+     "ours_share": 0.129,
+     "colour": 0.64
+    }
+   }
+  ],
+  "body_34": [
+   69.6,
+   {
+    "dark": {
+     "sheet_share": 0.006,
+     "ours_share": 0.013,
+     "colour": 0.8
+    },
+    "pale": {
+     "sheet_share": 0.439,
+     "ours_share": 0.359,
+     "colour": 0.6
+    },
+    "beige": {
+     "sheet_share": 0.011,
+     "ours_share": 0.021,
+     "colour": 0.9
+    },
+    "blue_shadow": {
+     "sheet_share": 0.105,
+     "ours_share": 0.212,
+     "colour": 0.82
+    },
+    "blue_mid": {
+     "sheet_share": 0.166,
+     "ours_share": 0.164,
+     "colour": 0.87
+    },
+    "blue_light": {
+     "sheet_share": 0.236,
+     "ours_share": 0.107,
+     "colour": 0.65
+    }
+   }
+  ],
+  "body_side": [
+   79.2,
+   {
+    "dark": {
+     "sheet_share": 0.006,
+     "ours_share": 0.003,
+     "colour": 0.8
+    },
+    "pale": {
+     "sheet_share": 0.409,
+     "ours_share": 0.358,
+     "colour": 0.92
+    },
+    "beige": {
+     "sheet_share": 0.007,
+     "ours_share": 0.012,
+     "colour": 0.88
+    },
+    "blue_shadow": {
+     "sheet_share": 0.125,
+     "ours_share": 0.108,
+     "colour": 0.74
+    },
+    "blue_mid": {
+     "sheet_share": 0.2,
+     "ours_share": 0.148,
+     "colour": 0.87
+    },
+    "blue_light": {
+     "sheet_share": 0.227,
+     "ours_share": 0.325,
+     "colour": 0.51
+    }
+   }
+  ],
+  "body_back": [
+   67.5,
+   {
+    "dark": {
+     "sheet_share": 0.017,
+     "ours_share": 0.004,
+     "colour": 0.47
+    },
+    "pale": {
+     "sheet_share": 0.469,
+     "ours_share": 0.579,
+     "colour": 0.84
+    },
+    "beige": {
+     "sheet_share": 0.007,
+     "ours_share": 0.027,
+     "colour": 0.9
+    },
+    "blue_shadow": {
+     "sheet_share": 0.087,
+     "ours_share": 0.045,
+     "colour": 0.83
+    },
+    "blue_mid": {
+     "sheet_share": 0.108,
+     "ours_share": 0.112,
+     "colour": 0.76
+    },
+    "blue_light": {
+     "sheet_share": 0.294,
+     "ours_share": 0.138,
+     "colour": 0.69
+    }
+   }
+  ]
+ },
+ "lines": {
+  "body_front": [
+   72.4,
+   {
+    "density": [
+     4.63,
+     2.8
+    ],
+    "corner": [
+     0.7,
+     0.81
+    ]
+   }
+  ],
+  "body_34": [
+   66.7,
+   {
+    "density": [
+     5.45,
+     2.65
+    ],
+    "corner": [
+     0.71,
+     0.82
+    ]
+   }
+  ],
+  "body_side": [
+   68.1,
+   {
+    "density": [
+     4.68,
+     2.51
+    ],
+    "corner": [
+     0.65,
+     0.77
+    ]
+   }
+  ],
+  "body_back": [
+   90.3,
+   {
+    "density": [
+     4.11,
+     3.76
+    ],
+    "corner": [
+     0.69,
+     0.76
+    ]
+   }
+  ]
+ },
+ "picker_score": 72.8,
+ "line_score": 74.4,
+ "proportion": 85.2,
+ "outline": 73.3,
+ "problems": [
+  "body_front: chest hangs too low (0.0321 vs 0.064)",
+  "body_side: chest too high off the ground (leggy) (0.0402 vs 0.0292)"
+ ]
+}

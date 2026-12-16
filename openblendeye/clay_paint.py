@@ -80,7 +80,7 @@ P = {"scale": 38.0, "seam": 0.06, "cav": 1.25, "lit": 0.9, "plate": 0.19, "chev"
      "head_scale": 60.0, "rim": 0.55,
      "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04, "relief": 0.0,
      "sc_tone": 0.55, "sc_seam_dark": 0.55, "sc_dark": 0.0,
-     "hp": 1.0, "hp_light": 0.5}
+     "hp": 1.0, "hp_light": 0.5, "streak": 0.0}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -173,6 +173,10 @@ def skin(pal, name="OBE_Clay_Skin"):
     top = t.ramp(nz, 0, 0, 0.35, 0.95)
     col = t.mix(col, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("MULTIPLY", under, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", belly, 0.6))), P["under"], clamp=True))
     col = t.mix(col, t.rgb(pal["lit"]), t.math("MULTIPLY", t.math("MULTIPLY", top, P["top"], clamp=True), keep))
+    # painted marks laid on the hide (step 44: the storm dragon's lightning streaks, attribute "streak";
+    # no attribute reads 0, and P["streak"] is 0 unless a creature's plan turns it on)
+    col = t.mix(col, t.rgb(pal.get("streak", (1.0, 1.0, 1.0))),
+                t.math("MULTIPLY", t.attr("streak"), P["streak"], clamp=True))
     t.L.new(col, b.inputs["Base Color"])
     # bump: scale seams (off the belly) and plate seams (on it)
     h1 = t.math("MULTIPLY", t.math("MULTIPLY", seam_soft, t.math("SUBTRACT", 1.0, belly)), t.math("SUBTRACT", 1.0, hpw))

@@ -715,7 +715,7 @@ def paint_attrs(V, F, lab_names, spine):
     # on the deep chest and belly the plates are a strip of fixed width, not an angle: seen from a
     # spine point far behind, an angle covers the whole front of the chest (the round orange lamp)
     lat = np.abs(np.einsum("ij,ij->i", V - S[j], side))
-    deep = np.isin(lab_names, ["torso", "chest"])
+    deep = np.isin(lab_names, K_DEEP)
     strip = np.clip((cosv - 0.25) / 0.1, 0, 1) * np.clip((K_BELLY_W - lat) / 0.04, 0, 1)
     belly = np.where(deep, strip, belly)
     # the plates follow the belly's own line, not the spine: on the deep chest every point is nearest
@@ -732,6 +732,7 @@ def paint_attrs(V, F, lab_names, spine):
 
 SUB_F = 1     # 4 ** subdivisions: neighbour-average rounds scale with the mesh density (same radius in metres)
 K_BELLY_W = 0.2   # half-width of the belly plate strip on chest and belly (m)
+K_DEEP = ["torso", "chest"]   # trunk parts whose plates are a strip of fixed width, not an angle
 K_VENTRAL = True  # belly plates spaced along the ventral line (False: along the spine, as before step 40)
 
 

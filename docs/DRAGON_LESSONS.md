@@ -650,3 +650,24 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     its side plates splay out past the neck's outline; swept straight back, they hide behind the neck.
 187. **Mind what else lives at that spot.** The first side rows down the back sat at the wing roots'
     width and vanished into the wing attach; closer to the spine they show between the wings.
+188. **Split the recipe from the creature.** The fire dragon's steps were sound but lived in one
+    script with fire numbers inside every function. Putting the order in a runner and the numbers in
+    a plan file let the storm dragon go through the same steps in a day; what still had to be written
+    was the parts the fire dragon never had (fur, antlers, whiskers, streaks), each as a kit.
+189. **Painted marks fool a colour trace.** The storm sheet's white lightning streaks sit on the blue
+    hide, so a ray that stopped at the first non-blue pixel measured the neck half as thick as drawn.
+    Letting the ray step over short pale gaps fixed it; check the trace overlay before blocking.
+190. **Tell each part of the trace which way is up.** On an S-neck the back faces the tail, not the
+    sky; one "up" for the whole body measured the neck sideways. A hint per spine point fixed it.
+191. **Trimming to the outline needs the panels to line up.** The step 37 outline trim shaved the
+    storm's legs because its side and front panels are drawn at slightly different scales. Off, the
+    outline eye went up, not down.
+192. **More fur is not closer to the sheet.** Doubling mane, ruff and beard raised the outline score
+    a little but buried the face and turned the back into a white blob; the sheet's fur is a ridge, a
+    ruff and a small goatee. Look at the picture, not only the number.
+193. **Know what a check measures before chasing it.** The "chest too high" check counts the gap under
+    the chest in fixed columns. On the storm sheet a long chest tuft fills that gap; lowering the body
+    to close it made stumpy legs. A check built for one creature can mislead on another.
+194. **Heavy cat muscles do not suit every leg.** The lion-style forearm swell that gave the fire
+    dragon power made the storm's short legs bunch into stubs; a slimmer leg with bigger toes read
+    closer to its sheet, and the proportion eye agreed (78.9 to 83.7).
