@@ -120,17 +120,20 @@ KNOBS = {"voxel": 0.012,
          "belly_tuck": 1.0,    # how much the belly line rises toward the groin
          "spike": 1.6,
          "wing": 1.12,
-         "wing_open": 0.0,
-         "wing_in": 0.0,      # 0..1: wrist and finger tips drawn in toward the sheet's front view (WING_IN)
-         "neck_s": 0.0,       # 0..1: the neck centre line toward the sheet's S (NECK_S)     # degrees the wing swings out about its root (front view membrane width)
+         "wing_open": 0.0,    # degrees the wing swings out about its root (front view membrane width)
+         "wing_in": 0.5,      # 0..1: wrist and finger tips drawn in toward the sheet's front view (WING_IN); 1 = edge-on blades
+         "neck_s": 1.0,       # 0..1: the neck centre line toward the sheet's S (NECK_S); 0 = step 40's straight column
          "tail": 1.25,
          "chest": 0.75,
-         "scales": 0.0,       # big overlapping scales that follow the body (step 41): relief depth x 4 mm; 0 = old Voronoi skin
-         "sc_size": 0.055,    # scale row length on the back and flanks (m)
-         "sc_neck": 0.05,     # on the neck
-         "sc_tail": 0.03,     # at the tail tip
-         "sc_limb": 0.036,    # on the legs
-         "sc_wing": 0.03,     # on the wing arms
+         "scales": 1.5,       # big overlapping scales that follow the body (step 41): relief depth x 4 mm; 0 = old Voronoi skin
+         "sc_size": 0.09,     # scale row length on the back and flanks (m)
+         "sc_neck": 0.075,    # on the neck
+         "sc_tail": 0.04,     # at the tail tip
+         "sc_limb": 0.055,    # on the legs
+         "sc_wing": 0.045,    # on the wing arms
+         "p_sc_seam_dark": 0.8,   # big-scale seams toward the dark red
+         "p_sc_tone": 1.0,    # one tone per scale at full strength
+         "p_sc_dark": 0.35,   # the scaled hide a step darker (domes catch more light than flat tiles)
          "sc_sub": 1,         # midpoint subdivisions before the scales
          "trim": 0.0,        # outline trim: deepest shave (m) where the clay leaves the sheet's outline
          "trim_k": 0.14}

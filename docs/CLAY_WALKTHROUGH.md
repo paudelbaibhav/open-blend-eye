@@ -165,6 +165,58 @@ are also kept out of the creases and the fibre grooves, which met at the ends of
 The last of the "holes" were paint: crevice darkening at 1.25 painted every shallow dent black under
 the raking painter light. At 0.6 (knob `p_cav`) the muscle separations still read and the dents don't.
 
+## 16. Big scales that follow the body (`openblendeye/scales.py`)
+
+The Voronoi tiles of rounds 1 to 5 were a fine even speckle; the sheet paints big overlapping scales
+that run with the body. The scale tool lays them as real shape, in four steps:
+
+1. **More surface.** The clay mesh is split once (each triangle into four, `sc_sub`), so a scale of
+   5 cm gets about a dozen vertices across.
+2. **Flow coordinates.** Every vertex gets a "along" and an "around" number. On the trunk (neck, chest,
+   torso, tail, throat) "along" is the arc length of its nearest point on the spine, and "around" is the
+   angle around the spine times the local radius, with the seam under the belly where the plates hide
+   it. Each leg and wing arm does the same along its own bone chain (the chain's ends are extended by a
+   metre, or the round shoulder ball fans into thin stripes). Where a limb meets the trunk the two
+   families blend over a band.
+3. **A shingle lattice.** Rows run along the body; each row is offset by half a scale, and each scale's
+   rounded free edge lies over the root of the next row (overlap 0.42), like a roof. The scale size
+   follows the body: smaller on the head end of the neck (`sc_neck`), biggest on the flanks (`sc_size`),
+   small on the tail tip (`sc_tail`), limbs and wing arms smaller (`sc_limb`, `sc_wing`).
+4. **Shape and paint from one source.** The lattice gives a height (dome from root to free edge), a seam,
+   a free-edge rim and one tone per scale. The height moves the vertices along their normals (knob
+   `scales` times 4 mm); seam, rim and tone go to the shader as attributes (`sc_seam`, `sc_rim`,
+   `sc_tone`, under `sc_mask`), so the painted seam sits exactly in the carved one. The head and the
+   belly plates are masked out: they keep their own patterns.
+
+The domes catch more of the form light than the flat tiles did; the side view came out 14% brighter
+than the sheet, so the scaled hide starts a step darker (`p_sc_dark`), and the per-scale tone is used
+at full strength (`p_sc_tone` 1.0). The bigger mesh (1.26 million vertices) cannot take the old relief
+subdivision on top (it ran out of memory), so that is switched off when scales are on.
+
+## 17. The neck's S and the wing lift, in the trace (`NECK_S`, `WING_IN` in `models/clay_dragon.py`)
+
+The plan said to bend the neck and lift the wings with the live brush on the Acer. They went into the
+trace instead: a brush stroke on a finished mesh is lost at the next rebuild, while a trace change is
+kept by every build after it. The neck's centre line now follows the sheet's side drawing, rising up and
+back from the chest and then forward into the head (knob `neck_s`, 0 = the old straight column, 1 = the
+sheet's line). The wings' wrists and finger tips come in toward the sheet's front drawing (`wing_in`):
+at 1.0 the front wings turned into edge-on blades, at 0.5 they keep their broad membrane and still fit
+the front outline better. The side outline did not move: the 3/4 neck that looked straight was mostly
+the eye camera's 35 degree view, which hides the S.
+
+## 18. The beauty light and camera (`models/beauty_render.py`, preset `beauty`)
+
+The eye views keep the painter's light and the sheet's flat 400 mm cameras, so scores stay comparable
+round to round. The pictures for a person get their own pass: a framed 3/4 hero shot from 50 degrees, a
+little above eye level, with a 110 mm lens (mild perspective, as the sheet's 3/4 drawing), plus side,
+front and a back 3/4. The light preset `beauty` has a broad soft key (wide sun angle), a hot warm rim
+from behind that draws the glowing edge on spikes and wing bones, a cool sky fill so the shadow side
+goes crimson instead of flat orange, and a faint warm floor bounce. AgX with the Punchy look at
+exposure -0.8 gives the sheet's deep crimson; with Standard or at exposure 0 the body read as flat
+orange plastic. A shadow-catcher floor gives the feet a shadow; the long key shadow is kept at 45% so
+the picture reads like the sheet's soft floor shadow. (Linking the suns to the dragon alone, so the
+floor got only the sky's shadow, dimmed the dragon itself by a third in Cycles 5.3 on the CPU; not used.)
+
 ## Run it
 
 ```
@@ -174,4 +226,5 @@ python models/body_views.py --blend dragon.blend --out v --size 900 --samples 48
 python models/clay_compare.py cmp.png "new:v/renders" "clay:v/clay"
 python models/body_eye_pairs.py v/renders examples/fire_body/pairs/NAME
 python -m openblendeye.body_eye examples/fire_body/pairs/NAME
+python models/beauty_render.py --blend dragon.blend --out beauty --size 1500 --samples 96 --shots hero,side,front,back34
 ```

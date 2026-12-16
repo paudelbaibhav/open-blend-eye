@@ -608,3 +608,19 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     brush softened the pockets; halving the crevice darkening took the rest.
 172. **Small things get small brushes.** Fibre grooves made for big muscles met at the ends of a small
     knot and dug a pit; knots stay out of the fibre and crease strokes.
+173. **A pattern that follows the body needs the body's own coordinates.** Scales laid in world space
+    or on Voronoi cells swirl; scales laid along the spine and along each bone chain run the way the
+    sheet paints them. Where two families meet (shoulder, hip), blend over a band.
+174. **Extend a chain past its ends before projecting onto it.** Clamping the nearest point to the
+    chain's end made every vertex of the round shoulder ball share one "along" value, and the scales
+    fanned into thin stripes. A chain extended by a metre each way gave the ball proper rows.
+175. **Make shape and paint from one number.** The scale lattice gives height, seam, rim and tone at
+    once; the carved seam and the painted seam can never drift apart.
+176. **New relief changes the colour.** Real domes catch more of the light than flat paint, and the
+    side view came out 14% brighter than the sheet, so the colour eye fell even though the picture
+    looked better. Measure the brightness against the sheet after any shape change, then repaint.
+177. **Put a pose change where the rebuild keeps it.** A brush stroke on a finished mesh is gone at the
+    next build; a change in the trace stays. Use the live hand for what the build cannot describe.
+178. **Keep the eye cameras fixed; give people their own camera.** The eye views are a ruler, so they
+    stay. A beauty pass with its own framing, lens, light and tone mapping is for showing the work, and
+    must not be scored against old numbers.

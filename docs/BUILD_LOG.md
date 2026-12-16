@@ -2143,3 +2143,41 @@ at a time); Acer for the look nets. Nothing installed.
 **Images:** `/mnt/project-files/open-blend-eye/clay_dragon/` (`clay_dragon_compare_v5.png`,
 `closeups_v5.png`, `trace_overlay_v5.png`, `fire_dragon_clay_v5.blend`). Walkthrough sections 11 to
 15; lessons 162 to 172.
+
+## Step 41: big scales, the neck's S, the wing lift and the beauty light (Dec 16)
+
+**What:** three new methods, after rounds 4 and 5 had flattened out at about a point each, on
+Baibhav's "Do all three". (1) A scale tool (`openblendeye/scales.py`): the clay mesh is split once,
+every vertex gets flow coordinates (along and around the spine for the trunk, along and around the bone
+chain for each leg and wing arm), and a shingle lattice lays big overlapping scales on them, as real
+relief along the normals plus seam, rim and tone attributes that the shader paints into the same
+places. Head and belly plates are masked out. (2) The neck's S and the wing lift went into the trace
+(`NECK_S`, `WING_IN` in `models/clay_dragon.py`) rather than as brush strokes on the Acer, so every
+rebuild keeps them. (3) A beauty pass (`models/beauty_render.py`, light preset `beauty`): framed hero
+3/4 with a 110 mm lens, side, front and back 3/4; soft key, hot warm rim, cool sky fill, AgX Punchy at
+exposure -0.8, shadow-catcher floor. The eye views keep their old cameras and light so scores compare.
+
+**Scores (step 40 final8, then max_s4, then max_s6 = this step):** colour eye 65.0, 63.3, 66.4;
+picker 74.0, 73.2, 76.5; lines 72.5, 68.8, 71.6; proportion 83.4, 80.1, 80.1; outline 68.3, 69.9, 69.9.
+max_s4 was the scales alone at their first paint: 14% brighter than the sheet on the side view, colour
+eye down. The darker scaled hide (`p_sc_dark` 0.35, full per-scale tone) took it to the best colour,
+picker and look-net scores so far. Proportion fell 3.3 points: the back view now reads the hind legs
+thinner (0.088 vs the sheet's 0.117) and the feet farther apart; the front had the same three problems
+before. Lines fell a point: the scale seams are drawn lines the sheet's painting does not have.
+
+**Tried and dropped:** wing_in 1.0 (the front wings went edge-on, thin blades); light-linking the suns
+to the dragon alone (it dimmed the dragon by a third in Cycles 5.3 CPU); relief subdivision on top of
+the scales (ran out of memory at 2.5 million triangles).
+
+**Still off:** the soft ring on each hind thigh, the hind legs thin from behind, the snout's fine
+sandpaper skin, the wing membranes more orange than the sheet's red, the head smaller and plainer than
+the sheet's (no lip frill, eyes small), the 3/4 eye camera still sees a straight neck (the S shows from
+the side and in the hero shot).
+
+**Machines:** cloud CPU for builds, renders, four eyes and the beauty renders (one heavy process at a
+time); Acer for the look nets, twice, while the cloud rendered. Nothing installed.
+
+**Needs refitting later (not done):** fire rig, fight animation, wing bones, legs. Storm dragon untouched.
+
+**Images:** `/mnt/project-files/open-blend-eye/max_dragon/`. Walkthrough sections 16 to 18; lessons
+173 to 178. Pairs in `examples/fire_body/pairs/max_s4` and `max_s6`.
