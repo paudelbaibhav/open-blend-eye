@@ -158,7 +158,8 @@ KNOBS = {"voxel": 0.012,
          "hg_k": 0.60,        # its scale against its own frame (fitted to the body sheet's head outline)
          "hg_pitch": 2.0,     # degrees nose down
          "hg_x": 134.0,       # where its eye goes on the side trace (px)
-         "hg_y": 307.0, "hg_frill": 0.65, "hg_relief": 1.0, "hg_relief_snout": 0.35, "hg_eye_emit": 0.8, "hg_spike_g": 0.16}
+         "hg_y": 307.0, "hg_frill": 0.65, "hg_relief": 1.0, "hg_relief_snout": 0.35, "hg_eye_emit": 0.8, "neck_mane": 8, "mane_u0": 0.1, "mane_u1": 0.82, "mane_h": 0.38,
+         "mane_side": 0.7, "mane_side_ang": 70.0, "mane_splay": 1.8, "mane_gap": 0.15, "back_rows": 0.75, "back_rows_out": 0.03, "back_rows_ang": 18.0, "back_rows_end": 0.65, "hg_spike_g": 0.16}
 
 # ------------------------------------------------------------------ the trace (side view px, lat from front)
 # torso stations: x, top y, bottom y, half width
@@ -475,6 +476,51 @@ def body_clay(clay, K):
     return claws, wrists
 
 
+def neck_mane(clay, K):
+    """The sheet's neck mane: a row of broad dark-tipped plates down the back of the neck, with a smaller
+    row either side that stands out past the neck's outline (it is what makes the neck read wide and
+    fierce from the front). Placed on the neck's own oval stations (the trace), not by marching from
+    the spine, which ran through the withers."""
+    pts = [W(x, y) for x, y in neck_line(K)]
+    O, Fm, s_ = head_frame(K)
+    pts[0] = O + Fm @ (np.array((0, -0.12, -0.1)) * s_)
+    C = catmull(pts, 60)
+    nk = K["neck"]
+    nb = 1 + (K["neck_base"] - 1) * np.linspace(0, 1, len(pts)) ** 1.5
+    tp = np.linspace(0, 1, len(pts))
+    tc = np.linspace(0, 1, len(C))
+    RW = np.interp(tc, tp, np.array(NECK_RW) * SB * nk * nb)
+    RH = np.interp(tc, tp, np.array(NECK_RH) * SB * nk * nb)
+    out = []
+    nm = int(K["neck_mane"])
+    for j, u in enumerate(np.linspace(K["mane_u0"], K["mane_u1"], nm)):
+        i = min(max(int(round(u * (len(C) - 1))), 1), len(C) - 2)
+        t = C[i + 1] - C[i - 1]
+        t /= np.linalg.norm(t)
+        nrm = np.array((0.0, t[2], -t[1]))
+        if nrm @ np.array((0.0, 1.0, 0.6)) < 0:
+            nrm = -nrm
+        g = j / max(nm - 1, 1)
+        h = K["mane_h"] * (0.8 + 0.35 * g)               # growing toward the withers
+        sweep = _u3(nrm + np.array((0.0, 0.55, 0.25)))     # back and a little up, as the sheet draws them
+        for side, ang, hs in ((0, 0.0, 1.0), (1, K["mane_side_ang"], K["mane_side"]), (-1, K["mane_side_ang"], K["mane_side"])):
+            if side and hs <= 0:
+                continue
+            a = math.radians(ang)
+            dirn = nrm * math.cos(a) + np.array((side, 0.0, 0.0)) * math.sin(a)
+            r = 1.0 / math.sqrt((math.cos(a) / RH[i]) ** 2 + (math.sin(a) / RW[i]) ** 2)
+            base = surface_along(clay, C[i] + dirn * r * 0.5, dirn, max_len=r * 1.5) - dirn * 0.025
+            d = _u3(sweep * math.cos(a) + np.array((side, 0.0, 0.0)) * math.sin(a) * K["mane_splay"])
+            hh = h * hs * (1.0 - 0.15 * (j % 2) * (side != 0))   # side plates alternate a little
+            out.append(PT.spike(base, d, hh, max(0.05, hh * 0.55), 0.018 + 0.035 * hh, along=t, curve=0.35))
+    return out
+
+
+def _u3(v):
+    v = np.asarray(v, float)
+    return v / np.linalg.norm(v)
+
+
 def surface_along(clay, start, direction, max_len=1.5):
     """March from a point inside the clay along a direction until the skin; returns the skin point."""
     d = np.asarray(direction, float)
@@ -504,9 +550,15 @@ def body_parts(clay, K, claws, spine):
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]
     total = s[-1]
     stations = np.linspace(0.06, 0.985, int(K["spike_n"]))
+    # where the neck meets the withers on the spine: the step 41 crest marched from the neck's centre
+    # "up and back" through the withers and buried its neck spikes in the shoulders; the neck mane below
+    # puts the neck's spikes on the neck itself, so the crest starts behind it
+    s_neck = s[int(np.argmin(np.linalg.norm(S - W(*neck_line(K)[-1]), axis=1)))] if K["neck_mane"] > 0 else 0.0
     for f in stations:
         i = int(np.searchsorted(s, f * total))
         i = min(max(i, 1), n - 2)
+        if s[i] < s_neck + K["mane_gap"]:
+            continue
         t = S[i + 1] - S[i - 1]
         t /= np.linalg.norm(t)
         # dorsal: "up and a little back" made square to the spine. A 90 degree turn of the tangent
@@ -528,6 +580,19 @@ def body_parts(clay, K, claws, spine):
         d = dors * 0.8 + t * 0.6
         out["Spikes"].append(PT.spike(base, d, h * sp, max(0.05, h * 0.45), 0.02 + 0.03 * h,
                                       along=t, curve=0.3))
+        # a smaller spike either side of the crest down the back (the sheet's ridge reads broad, not a
+        # single saw), from the withers to the tail's root
+        if K["back_rows"] > 0 and f < K["back_rows_end"]:
+            for sd in (1, -1):
+                ds = dors * math.cos(math.radians(K["back_rows_ang"])) + np.array((sd, 0.0, 0.0)) * math.sin(math.radians(K["back_rows_ang"]))
+                ds -= t * np.dot(ds, t)
+                ds /= np.linalg.norm(ds)
+                bs = surface_along(clay, S[i], ds) + ds * K["back_rows_out"]
+                hs = h * K["back_rows"]
+                out["Spikes"].append(PT.spike(bs, ds * 0.8 + t * 0.6, hs * sp, max(0.04, hs * 0.5),
+                                              0.016 + 0.03 * hs, along=t, curve=0.3))
+    if K["neck_mane"] > 0:
+        out["Spikes"] += neck_mane(clay, K)
     # wings: fingers from the wrist, a fan of membrane panels between them, a Coons patch to the flank
     for sd in (1, -1):
         rt_, el_, wr_, tips_, at_ = wing_pts(K)
