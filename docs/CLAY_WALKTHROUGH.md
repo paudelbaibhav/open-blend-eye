@@ -304,6 +304,47 @@ numbers were read off the sheet by eye. The outline trim (step 37) is in the run
 storm: its sheet panels do not line up closely enough, so trimming to the side outline shaved the
 legs. Turning it on needs each panel registered to the model first.
 
+## 22. A set from a plan file (`openblendeye/environment.py`, `plans/env_dragon_peak.json`)
+
+Step 45 builds the place the fight happens in, the same way step 44 builds a creature: the order in a
+runner, every number in a plan. It opens the fight file (cameras, timeline markers, rigs), takes out
+what the plan's `remove` list names, and builds:
+
+1. **Rock** (`block`, `fuse`, `carve`, `rock`). Each rock is a list of blocks: prisms (sides, top and
+   bottom radius, twist, tilt, squash, a few stacked levels) and boxes. A voxel remesh fuses them into
+   one mass; `carve` then pushes each point by Voronoi facets (tall cliff faces), cracks, rock layers
+   (strata) and fractal noise. A ledge box in the plan is flattened back after carving, so the fire
+   dragon's landing spot stays flat. Carving writes `crack`, `ledge` and `band` attributes that the
+   paint reads.
+2. **Paint** (`rock_material`): layer bands from a palette, grit, dark cracks, dust on up-facing
+   faces, a wet look as the storm comes in, and haze that grows with distance from the camera.
+3. **Clouds**: two displaced sheets with a noise-cut, back-lit cloud shader (the cheap part for a 2 GB
+   card), and one real volume box only where the cameras fly close.
+4. **Sky**: Blender's sky texture under a hand-set dusk colour ramp (horizon, low, mid, zenith, a
+   glow on the sun side), mixed into a dark storm sky by the scene value `obe_mood`.
+5. **Storm**: a spiral cloud deck overhead (noise read through a swirl map, so the clouds are wound
+   into arms instead of drawn as stripes; a small clear eye sized in metres), rain streaks, a forked
+   lightning bolt (midpoint displacement) and flash lights, all driven by `obe_mood`, `obe_bolt` and
+   `obe_rain` keyed on the timeline (`timeline` in the plan).
+6. **Dragons**: both locked models are appended as they are and placed at the fight rigs' positions
+   per shot (`env_shots.place_dragons`). They are not rigged yet, so the stills show them static.
+
+`openblendeye/env_shots.py` renders one still per storyboard shot. It picks the frame inside the
+shot's cut where the dragons the shot is about sit best in frame (or takes `frame` when
+`frame_fixed` is set), and runs the environment eye (`openblendeye/env_eye.py`) on each still:
+
+- **framing**: share of each dragon on screen, its height on screen against a range for the kind of
+  shot (wide, medium, close, low), and which edges cut it;
+- **scale and skyline** (wide shots): how many dragons tall the peak stands, and how jagged its
+  outline is (top-edge variation and the number of tips);
+- **readability**: how much each dragon differs from the ring of background around it;
+- **palette**: brightness, saturation, warm share and cool top against the dusk, turning or storm
+  targets in the plan.
+
+What stayed by hand: the block list (where the summit, spires and ledge go), the dusk ramp colours,
+and judging the pictures. The eye missed two things my look caught: white ghost copies of the old
+dragons (lesson 196) and a spiral sky that read as plain haze (lesson 199).
+
 ## Run it
 
 ```
@@ -328,4 +369,11 @@ python models/body_eye_pairs.py v/renders examples/storm_body/pairs/NAME --plan 
 python -m openblendeye.body_eye examples/storm_body/pairs/NAME --zones storm
 PAIRS_ROOT=examples/storm_body/pairs bash models/body_nets_acer.sh BRANCH NAME     # on the Acer
 python tests/test_creature_kits.py
+```
+
+A set from a plan (step 45):
+
+```
+python -m openblendeye.environment -- --plan plans/env_dragon_peak.json --base dragon_fight_polished.blend --fire fire_dragon_neck_spikes.blend --storm storm_dragon.blend --out env.blend
+python -m openblendeye.env_shots -- --plan plans/env_dragon_peak.json --blend env.blend --out shots --size 1280 --samples 64 [--shots s08_roar,s09_strike] [--save env_final.blend]
 ```

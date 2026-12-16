@@ -2287,3 +2287,54 @@ nets on both pairs folders. Nothing installed anywhere.
 storm_side.png, storm_four_views.png, storm_trace_overlay.png, storm_dragon.blend, storm_plan.json).
 Lessons 188 to 194, walkthrough section 21. Pairs in `examples/storm_body/pairs/before_lookdev`,
 `after_s13`.
+
+## Step 45: the dragon fight environment from a plan file (Dec 16)
+
+Baibhav said yes to the environment plan: the storyboard's peak above a sea of clouds at dusk, the gap
+the dragons fight across, and a storm finish. `openblendeye/environment.py` builds the whole set from
+`plans/env_dragon_peak.json` on top of the fight file (cameras and shot markers stay as they were):
+
+- **Rock**: the main peak, a sister spire across the gap and eleven far peaks, each a list of prism
+  and box blocks fused by a voxel remesh, then carved (Voronoi cliff facets, cracks, rock layers,
+  noise). The fire dragon's landing ledge is flattened back after carving. Only what the ten cameras
+  see is built.
+- **Paint**: grey-brown layer bands, dark cracks, dust on top faces, a wet look in the storm, and
+  distance haze in the dusk or storm colour.
+- **Clouds**: two cloud sheets with a back-lit cut-out shader for the far sea and one real volume box
+  only near the cameras (the 2 GB GPU budget).
+- **Sky**: sky texture under a dusk ramp (orange horizon to deep blue top, glow on the sun side),
+  turning into a dark storm sky through the scene value `obe_mood` (0 dusk, 1 storm) keyed on the
+  timeline from frame 330 to 380.
+- **Storm**: spiral cloud deck overhead, rain from frame 400, a forked bolt at frames 389 to 394,
+  lightning flashes in the clouds behind the storm dragon in shot 3, and a cool key light.
+- **Dragons**: both locked models appended unchanged and placed at the fight rigs' positions.
+
+`openblendeye/env_shots.py` renders one still per storyboard shot and runs a new **environment eye**
+(`openblendeye/env_eye.py`): framing of each dragon, peak scale and skyline jaggedness in wide shots,
+how well each dragon stands out from its background, and brightness and colour against dusk or storm
+targets. It ran after every change.
+
+**Eye (set score, mean of ten shots):** first build 82.6, second 84.0, third 86.4, final (1280 px,
+64 samples) 85.6. Per shot final: wide 83.7, fire lands 81.6, storm hovers 98.5, launch 73.1, impact
+95.0, flurry 91.0, apart 95.2, roar 83.2, strike 96.7, fall 58.4. The fall shot is held at frame 440
+on purpose (both dragons in view before the pull back); the eye's wide-shot rule wants them smaller.
+
+**Fixed along the way:** white unpainted copies of the dragons in the old fight poses (the old rig
+meshes, drawn by Cycles despite render visibility off; now removed from the set file); a peak that
+read as stacked plates (taller tapering summit, wider spires); hard stripes in the spiral sky (swirl
+map) and a spiral with a huge clear hole over the roar shot (eye size in metres); a bolt that read as
+a white pole (forked, thin); a storm too dark to read (lighter storm sky, cool key light).
+
+**Still off:** the dragons are static models (no rig refit yet), so poses do not act the shots (no
+landing wings, roar, launch or fall); no fire, smoke, shockwave or white-flash frames yet; in the
+strike shot the spiral deck is seen edge-on as pale streaks and the flash bleaches the storm dragon;
+the wide shot's flat ledge plus summit still reads a little like a tower; far peaks are flat pink
+cut-outs; the launch camera never sees the fire dragon, so that still shows the storm dragon only.
+
+**Machines:** cloud CPU only. The Acer was listed online but Desktop Commander calls stayed pending,
+so nothing ran there. Blender 5.3.1 as a Python module in the cloud workspace (as earlier steps did);
+nothing new installed, no outside assets.
+
+**Files:** `/mnt/project-files/open-blend-eye/environment/` (s01 to s10 stills, contact_sheet.png,
+env_eye.json, env_plan.json, dragon_fight_environment.blend). Lessons 195 to 201, walkthrough
+section 22.

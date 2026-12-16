@@ -671,3 +671,24 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 194. **Heavy cat muscles do not suit every leg.** The lion-style forearm swell that gave the fire
     dragon power made the storm's short legs bunch into stubs; a slimmer leg with bigger toes read
     closer to its sheet, and the proportion eye agreed (78.9 to 83.7).
+195. **Build only what the cameras see.** The set is one peak, a sister spire across the gap and far
+    peaks as flat cut-outs in the haze; ten cameras never see the back of the peak, so it has none.
+196. **A hidden object can still show.** The old rigged dragon meshes had render visibility off but
+    Cycles still drew them as white, unpainted copies in the old fight poses. Deleting them from the
+    set file fixed it; the fight file keeps them for the rig refit. Check a still for shapes you did
+    not place before trusting any score.
+197. **Stacked prisms read as a tower.** Blocks of the same height with flat tops made the peak look
+    like a stack of plates with poles on top. A summit that tapers over a long height, wider spires
+    and a broad base read as one mountain; keep the flat top only where something lands.
+198. **Light the storm, do not just darken it.** Turning everything dark made the storm dragon vanish
+    into its sky. A cool key light from above plus a lighter storm sky kept the mood and the outline.
+199. **Size sky features in metres.** Making the spiral deck bigger also made its clear eye bigger,
+    so the roar shot looked straight up through the hole at plain haze. The eye and the cloud detail
+    now take metres from the plan.
+200. **A lightning bolt is a fork, not a tube.** A thick, gently bent tube read as a white pole; split
+    the line by midpoint displacement, thin it toward the end and add a few side forks.
+201. **Let the frame picker serve the story, and know when to overrule it.** Picking the frame where
+    both dragons sit best fixed most shots, but on the last shot it chose the moment the falling fire
+    dragon leaves the frame. The storyboard wants both in view before the pull back, so the plan fixes
+    that frame and accepts a lower eye score there.
+
