@@ -120,9 +120,18 @@ KNOBS = {"voxel": 0.012,
          "belly_tuck": 1.0,    # how much the belly line rises toward the groin
          "spike": 1.6,
          "wing": 1.12,
-         "wing_open": 0.0,     # degrees the wing swings out about its root (front view membrane width)
+         "wing_open": 0.0,
+         "wing_in": 0.0,      # 0..1: wrist and finger tips drawn in toward the sheet's front view (WING_IN)
+         "neck_s": 0.0,       # 0..1: the neck centre line toward the sheet's S (NECK_S)     # degrees the wing swings out about its root (front view membrane width)
          "tail": 1.25,
          "chest": 0.75,
+         "scales": 0.0,       # big overlapping scales that follow the body (step 41): relief depth x 4 mm; 0 = old Voronoi skin
+         "sc_size": 0.055,    # scale row length on the back and flanks (m)
+         "sc_neck": 0.05,     # on the neck
+         "sc_tail": 0.03,     # at the tail tip
+         "sc_limb": 0.036,    # on the legs
+         "sc_wing": 0.03,     # on the wing arms
+         "sc_sub": 1,         # midpoint subdivisions before the scales
          "trim": 0.0,        # outline trim: deepest shave (m) where the clay leaves the sheet's outline
          "trim_k": 0.14}
 
@@ -134,6 +143,9 @@ TORSO = [(150, 388, 412, 18), (160, 381, 422, 24), (172, 376, 429, 29), (186, 37
 TAILP = [(318, 394, 418, 19), (335, 401, 421, 14), (355, 408, 425, 11.5), (380, 416, 430, 9),
          (405, 424, 435, 7.5), (430, 432, 440, 6), (450, 439, 445, 4.6), (468, 444, 449, 3.2), (482, 446, 451, 2.2)]
 NECK = [(158, 313), (160, 336), (164, 357), (172, 373), (188, 382)]
+# the sheet's neck from the side: it rises up and BACK from the chest, then the head comes forward (an S).
+# The step 37 trace ran straight up-forward from the root to the head, the "straight column" in the 3/4.
+NECK_S = [(158, 313), (167, 333), (171, 350), (170, 365), (184, 380)]
 NECK_RW = [13, 15, 17, 19, 22]
 NECK_RH = [15, 19, 21, 22, 22]
 LEGS = {  # shoulder/hip, elbow/knee, wrist/hock, ankle, toe tip: (x, y, lat)
@@ -142,6 +154,9 @@ LEGS = {  # shoulder/hip, elbow/knee, wrist/hock, ankle, toe tip: (x, y, lat)
     "HL": [(300, 400, 24), (300, 436, 25), (332, 460, 22), (328, 479, 21), (314, 487, 21)],
     "HR": [(288, 400, -24), (280, 437, -25), (293, 462, -22), (290, 479, -21), (275, 487, -21)],
 }
+# the sheet's front view: the wrist sits ~60 px out (not 84) and the outer tips at ~95 px, so the wing
+# stands up beside the body instead of spreading flat (the "low, flat wings" in the 3/4 and front)
+WING_IN = {"wrist": 62, "tips": [84, 92, 86, 50]}
 WING = {"root": (215, 372, 18), "elbow": (272, 338, 46), "wrist": (250, 282, 84),
         "tips": [(353, 293, 96), (440, 378, 104), (372, 382, 92), (308, 386, 52)],
         "attach": (300, 384, 24)}
@@ -345,6 +360,9 @@ def head_parts(K):
 
 
 # ------------------------------------------------------------------ the body
+CHAINS = {}   # limb label prefix -> (bone chain points, reference direction), filled by body_clay
+
+
 def body_clay(clay, K):
     bw, bt = K["body"], K["belly_tuck"]
     C = []
@@ -389,7 +407,7 @@ def body_clay(clay, K):
         clay.ellipsoid("torso", W(235, 400, 20 * sd), (0.16, 0.5, 0.33), frame((0, 1, 0.08)), 0.1)
         clay.ellipsoid("torso", W(280, 395, 18 * sd * K["rump_w"]), (0.14, 0.3, 0.28), None, 0.1)
     # neck
-    pts = [W(x, y) for x, y in NECK]
+    pts = [W(x, y) for x, y in neck_line(K)]
     O, Fm, s = head_frame(K)
     pts[0] = O + Fm @ (np.array((0, -0.12, -0.1)) * s)
     nk = K["neck"]
@@ -414,6 +432,7 @@ def body_clay(clay, K):
             for i in (2, 3, 4):
                 J[i][2] *= K["feet_in"]
         P = [W(j[0], j[1], j[2] * f) for j in J]
+        CHAINS[nm] = (P, (side, 0.0, 0.0))        # bone chain for the scale flow (seam on the inner side)
         kit = dict(heavy=K["leg_heavy"], knots=K["leg_knots"], tendons=K["tendons"], spur=K["spur"],
                    toe_len=K["toe_len"], knuckles=bool(K["knuckles"]), taper=K["leg_taper"])
         if nm.startswith("F"):
@@ -424,9 +443,10 @@ def body_clay(clay, K):
     # wing arms
     wrists = {}
     for sd, nm in ((1, "WL"), (-1, "WR")):
-        r, e, w = (W(*WING[k][:2], WING[k][2] * sd) for k in ("root", "elbow", "wrist"))
+        r, e, w = (W(*q[:2], q[2] * sd) for q in wing_pts(K)[:3])
         e, w = (wing_open(q, r, sd, K["wing_open"]) for q in (e, w))
         wrists[nm] = AN.wing_arm(clay, nm, r, e, w, side=sd, s=K["wing"])
+        CHAINS[nm] = ([r, e, w], (0.0, 0.0, 1.0))
     return claws, wrists
 
 
@@ -485,11 +505,12 @@ def body_parts(clay, K, claws, spine):
                                       along=t, curve=0.3))
     # wings: fingers from the wrist, a fan of membrane panels between them, a Coons patch to the flank
     for sd in (1, -1):
-        wr = W(*WING["wrist"][:2], WING["wrist"][2] * sd)
-        el = W(*WING["elbow"][:2], WING["elbow"][2] * sd)
-        rt = W(*WING["root"][:2], WING["root"][2] * sd)
-        at = W(*WING["attach"][:2], WING["attach"][2] * sd)
-        tips = [W(x, y, l * sd) for x, y, l in WING["tips"]]
+        rt_, el_, wr_, tips_, at_ = wing_pts(K)
+        wr = W(*wr_[:2], wr_[2] * sd)
+        el = W(*el_[:2], el_[2] * sd)
+        rt = W(*rt_[:2], rt_[2] * sd)
+        at = W(*at_[:2], at_[2] * sd)
+        tips = [W(x, y, l * sd) for x, y, l in tips_]
         wr, el = (wing_open(q, rt, sd, K["wing_open"]) for q in (wr, el))
         tips = [wing_open(t, rt, sd, K["wing_open"]) for t in tips]
         tips = [wr + (t - wr) * K["wing"] for t in tips]
@@ -572,7 +593,7 @@ def paint_attrs(V, F, lab_names, spine):
     Dinv = sp.diags(1 / np.maximum(deg, 1))
     M = Dinv @ A
     P = V.copy()
-    for _ in range(12):
+    for _ in range(12 * SUB_F):
         P = M @ P
     cav = np.einsum("ij,ij->i", P - V, N)          # + : the neighbourhood sits outside: a crease
     cav = cav / (np.percentile(np.abs(cav), 95) + 1e-9)
@@ -586,7 +607,7 @@ def paint_attrs(V, F, lab_names, spine):
     # continuous arc length: the nearest sample plus the offset along the tangent, then a little
     # smoothing over the skin (a sample index alone left 2.5 cm stairs on the plate edges)
     seg = ss[j] + np.einsum("ij,ij->i", V - S[j], t)
-    for _ in range(4):
+    for _ in range(4 * SUB_F):
         seg = M @ seg
     # ventral: "down and a little forward" made square to the spine (a 90 degree turn of the tangent
     # flips where the S neck doubles back)
@@ -619,6 +640,7 @@ def paint_attrs(V, F, lab_names, spine):
     return {"cavity": cav, "belly": belly, "seg": seg, "around": around, "nz": N[:, 2]}
 
 
+SUB_F = 1     # 4 ** subdivisions: neighbour-average rounds scale with the mesh density (same radius in metres)
 K_BELLY_W = 0.2   # half-width of the belly plate strip on chest and belly (m)
 K_VENTRAL = True  # belly plates spaced along the ventral line (False: along the spine, as before step 40)
 
@@ -718,9 +740,23 @@ def ventral_arc(V, S, T, dn, M, radius=0.05):
     return sv
 
 
+def neck_line(K):
+    a = K["neck_s"]
+    return [((1 - a) * x0 + a * x1, (1 - a) * y0 + a * y1) for (x0, y0), (x1, y1) in zip(NECK, NECK_S)]
+
+
+def wing_pts(K):
+    """The wing's trace with wing_in applied: (root, elbow, wrist, tips, attach) as (x, y, lat)."""
+    a = K["wing_in"]
+    wr = WING["wrist"]
+    wr = (wr[0], wr[1], (1 - a) * wr[2] + a * WING_IN["wrist"])
+    tips = [(x, y, (1 - a) * l + a * li) for (x, y, l), li in zip(WING["tips"], WING_IN["tips"])]
+    return WING["root"], WING["elbow"], wr, tips, WING["attach"]
+
+
 def spine_curve(K):
     O, Fm, s = head_frame(K)
-    pts = [O + Fm @ (np.array((0, -0.12, -0.1)) * s)] + [W(x, y) for x, y in NECK[1:]]
+    pts = [O + Fm @ (np.array((0, -0.12, -0.1)) * s)] + [W(x, y) for x, y in neck_line(K)[1:]]
     # the torso stations that lie behind the neck root (the front ones sit under the neck, and taking
     # them made the curve double back toward the head: crest spikes grew out of the chest)
     pts += [W(x, (t + b) / 2) for x, t, b, _ in TORSO if x > NECK[-1][0] + 8]
@@ -805,6 +841,12 @@ def build_blender(K, out_blend):
         body_near = smooth_field(trunk, F, iters=12) > 0.02
         lim = np.maximum(lim, np.isin(names, ["tail"]) * (smooth_field(lim, F, iters=12) > 0.05))
         V = fill_pass(V, F, lim * ~body_near, radius=0.1, keep=0.004, strength=K["fill"])
+    if K["scales"] > 0:
+        from openblendeye import scales as SC
+        global SUB_F
+        for _ in range(int(K["sc_sub"])):
+            V, F, names = SC.subdivide(V, F, names)
+            SUB_F *= 4
     spine = spine_curve(K)
     attrs = paint_attrs(V, F, names, spine)
     if K["plates"] > 0:
@@ -813,6 +855,17 @@ def build_blender(K, out_blend):
         ph = (attrs["seg"] + np.abs(attrs["around"]) * CP.P["chev"]) / CP.P["plate"]
         V = plate_pass(V, F, attrs["belly"], ph, depth=0.012 * K["plates"],
                        across=attrs["around"] / 0.3)
+    if K["scales"] > 0:
+        S_, T_ = spine
+        ss_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S_, axis=0), axis=1))]
+        tot = ss_[-1]
+        neck_end = ss_[int(np.argmin(np.linalg.norm(S_ - W(*NECK[-1]), axis=1)))]
+        sizes = [(0.0, K["sc_neck"] * 0.8), (neck_end * 0.6, K["sc_neck"]), (neck_end + 0.3, K["sc_size"]),
+                 (neck_end + 2.0, K["sc_size"]), (tot, K["sc_tail"])]
+        V, sattrs = SC.scale_pass(V, F, names, spine, CHAINS, ["torso", "chest", "neck", "neck_scm", "tail", "throat"],
+                                  HEAD_LABELS + ("socket",), belly=attrs["belly"], trunk_sizes=sizes,
+                                  limb_size=K["sc_limb"], wing_size=K["sc_wing"], depth=0.004 * K["scales"])
+        attrs.update(sattrs)
     import os
     if os.environ.get("OBE_DUMP"):        # debug: the mesh, its labels and paint attributes
         np.savez(os.environ["OBE_DUMP"], V=V, F=F, names=names, **attrs)
@@ -827,7 +880,7 @@ def build_blender(K, out_blend):
         at = me.attributes.new(zone, "FLOAT", "POINT")
         at.data.foreach_set("value", m)
     body.data.materials.append(CP.skin(PAL, "OBE_Clay_Skin"))
-    if K["p_relief"] > 0 and K["relief_sub"] > 0:
+    if K["p_relief"] > 0 and K["relief_sub"] > 0 and K["scales"] <= 0:   # the big scales are dense real shape already
         sub = body.modifiers.new("relief_sub", "SUBSURF")
         sub.subdivision_type = "SIMPLE"
         sub.levels = sub.render_levels = int(K["relief_sub"])

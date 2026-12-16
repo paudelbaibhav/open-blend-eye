@@ -30,6 +30,14 @@ PRESETS = {
                 "rim2": (-150, 25, 2.2, (1.0, 0.70, 0.45), 6),
                 "bounce": (10, -55, 1.1, (1.0, 0.50, 0.25), 30),
                 "fill": 0.35, "fill_col": (0.80, 0.74, 0.72)},
+    # the beauty light (build log step 41): a broad soft key (wide sun angle, soft shadow edges), a hot
+    # warm rim from behind that draws the sheet's glowing edge on the spikes and wing bones, a cool sky
+    # fill so the shadow sides go crimson-purple instead of flat orange, and a faint warm floor bounce
+    "beauty": {"key": (45, 40, 3.4, (1.0, 0.95, 0.88), 22),
+               "rim": (155, 28, 5.5, (1.0, 0.80, 0.60), 4),
+               "rim2": (-150, 22, 2.6, (1.0, 0.82, 0.66), 4),
+               "bounce": (10, -50, 0.6, (1.0, 0.62, 0.42), 35),
+               "fill": 0.32, "fill_col": (0.74, 0.78, 0.88)},
 }
 
 

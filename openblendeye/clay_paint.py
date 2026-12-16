@@ -78,7 +78,8 @@ class NT:
 
 P = {"scale": 38.0, "seam": 0.06, "cav": 1.25, "lit": 0.9, "plate": 0.19, "chev": 0.22, "bump": 0.3,
      "head_scale": 60.0, "rim": 0.55,
-     "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04, "relief": 0.0}
+     "under": 0.45, "top": 0.75, "crease_hi": 0.75, "mott": 0.35, "warp": 0.04, "relief": 0.0,
+     "sc_tone": 0.55, "sc_seam_dark": 0.55}
 
 
 def skin(pal, name="OBE_Clay_Skin"):
@@ -108,6 +109,11 @@ def skin(pal, name="OBE_Clay_Skin"):
     seam_soft = t.ramp(edge.outputs["Distance"], 0, 0, 0.0, P["seam"] * 1.6)
     cell = vor.outputs["Color"]
     cell_v = t.node("ShaderNodeSeparateColor", Color=cell).outputs[0]
+    # big scales that follow the body (scales.py, step 41): where sc_mask is on, the scale tone, seam
+    # and free-edge rim come from the mesh, and the Voronoi cells fade out (no attribute: mask reads 0)
+    scm = t.attr("sc_mask")
+    cell_v = t.mix_f(cell_v, t.math("MULTIPLY", t.attr("sc_tone"), P["sc_tone"]), scm)
+    seam_soft = t.mix_f(seam_soft, t.attr("sc_seam"), scm)
     # base: each cell between shadow and mid
     base = t.mix(t.rgb(pal["mid"]), t.rgb(pal["shadow"]), t.math("MULTIPLY", cell_v, 0.7))
     # each scale is a domed plate: lighter toward its upper edge (the sheet's painted rim light)
@@ -119,6 +125,7 @@ def skin(pal, name="OBE_Clay_Skin"):
     up_in_cell = t.node("ShaderNodeSeparateXYZ")
     t.L.new(rel.outputs[0], up_in_cell.inputs[0])
     rimf = t.ramp(t.math("MULTIPLY", up_in_cell.outputs["Z"], sc), 0, 0, 0.05, 0.45)
+    rimf = t.mix_f(rimf, t.attr("sc_rim"), scm)
     base = t.mix(base, t.rgb(pal["lit"]), t.math("MULTIPLY", rimf, P["rim"]))
     # convex tops toward the lit orange-red, creases toward the dark
     cav = t.attr("cavity")
@@ -129,7 +136,8 @@ def skin(pal, name="OBE_Clay_Skin"):
     base = t.mix(base, t.rgb(pal["shadow"]), t.math("MULTIPLY", t.ramp(mott, 0, 0, 0.5, 0.72), P["mott"]))
     base = t.mix(base, t.rgb(pal["lit"]), t.math("MULTIPLY", t.ramp(mott, 0, 0, 0.42, 0.25), P["mott"] * 0.7))
     # seams between scales
-    col = t.mix(base, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("SUBTRACT", 1.0, seam_soft), 0.75))
+    seam_k = t.mix_f(0.75, P["sc_seam_dark"], scm)     # big-scale seams are a darker red, not black
+    col = t.mix(base, t.rgb(pal["dark"]), t.math("MULTIPLY", t.math("SUBTRACT", 1.0, seam_soft), seam_k))
     # belly plates: chevrons along the spine; each plate is lit at its front and shaded where the next
     # one overlaps it, with a thin dark seam (flat orange read as plastic, not plates)
     seg = t.attr("seg")
@@ -168,6 +176,7 @@ def skin(pal, name="OBE_Clay_Skin"):
         # a subdivided mesh, so the scales catch light and cast their own small shadows)
         dome = t.ramp(edge.outputs["Distance"], 0, 0, 0.0, P["seam"] * 2.2)
         dome = t.math("MULTIPLY", dome, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", is_head, 0.5)))
+        dome = t.math("MULTIPLY", dome, t.math("SUBTRACT", 1.0, scm))     # the big scales are real shape already
         shingle = t.math("MULTIPLY", plate_seam, t.math("SUBTRACT", 1.0, t.math("MULTIPLY", fr, 0.7)))
         h = t.mix_f(dome, shingle, belly)
         disp = t.node("ShaderNodeDisplacement", Height=h, Midlevel=0.0, Scale=P["relief"])
