@@ -152,11 +152,25 @@ same part on the sheet:
    (`models/colour_match.py`) match each zone's rendered colour to the sheet's.
 5. **All eyes on every change**, then your own look; write down what you see that no eye flags.
 
+## 14. The whole body (step 36)
+
+1. **Trace the turnaround's side view** the same way as the head (a px to metre frame), plus the half
+   widths from the front and back views. Place the finished head by two points (snout, eye).
+2. **Block the masses**: torso rings, a neck root out of the head's neck, legs as tubes through the
+   joints in the sheet's stance, muscle and chest masses; remesh and smooth into one skin. Wings,
+   spikes, spade and claws stay separate pieces.
+3. **Measure what makes it read adult** on the sheet and on ours with the same code
+   (`openblendeye/body_eye.py`): belly clearance, leg thickness, stance, torso width, outline.
+4. **Refit the cameras** to the new body before trusting any score.
+5. **All eyes, every build**: look nets on the Acer, proportion, outline, picker and lines in the cloud;
+   then your own look, and write down what no eye flags.
+
 ## Order in one line
 
 trace frame → stations → big masses → blueprint check → remesh and smooth → carve → plates →
 separate pieces → jaw hinge → clay compare → colour → named checks → knobs → find-fix-check loop →
-picked palette and pencil lines → shape kinds → pose → paint loop.
+picked palette and pencil lines → shape kinds → pose → paint loop → body trace → masses → proportion
+eye → camera refit.
 
 ## Run it
 

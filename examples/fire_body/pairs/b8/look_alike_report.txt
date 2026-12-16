@@ -1,0 +1,17 @@
+Look-alike check: fire against fire_body_sheet.png
+100 = the sheet itself, 0 = no more like it than a blank backdrop of its average colour.
+total = 0.55 x look + 0.25 x detail + 0.20 x colour; outline shown, not counted.
+
+
+overall: sheet 100.0, blur 68.8, ours 70.9, other 30.8
+likeness: 58%  (0% = no closer than a different character in the same style, 100% = the sheet; a negative part is less like the sheet than the other character is)
+likeness from overall scores: sheet 100%, blur 55%, ours 58%
+
+Whole - front: 70 = likeness 54%  (look 76.3, detail 70.7, colour 51.6, outline 76.3)  other character 34  blurred sheet 70
+    most different: colour: lighter (40 vs 34 lightness); surface: flatter than the sheet, most at bottom; fine detail 75% of the sheet's; shape: misses 16% of the sheet's shape (most at right)
+Whole - 3/4: 69 = likeness 53%  (look 79.9, detail 71.4, colour 36.8, outline 69.0)  other character 34  blurred sheet 71
+    most different: colour: different colour mix; surface: flatter than the sheet, most at bottom right; fine detail 66% of the sheet's; shape: misses 23% of the sheet's shape (most at bottom)
+Whole - side: 74 = likeness 62%  (look 82.3, detail 74.9, colour 48.9, outline 71.8)  other character 30  blurred sheet 67
+    most different: colour: different colour mix; surface: flatter than the sheet, most at left; fine detail 68% of the sheet's; shape: misses 18% of the sheet's shape (most at right)
+Whole - back: 71 = likeness 62%  (look 75.8, detail 71.4, colour 56.7, outline 79.1)  other character 24  blurred sheet 68
+    most different: colour: different colour mix; surface: flatter than the sheet, most at bottom; shape: misses 8% of the sheet's shape, adds 16%

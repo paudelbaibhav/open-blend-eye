@@ -516,3 +516,17 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
     cut on the posed mesh (the jaw's lip band was cut on the opened jaw for two steps).
 137. **A measure that jumps is a fragile measure.** Crown height jumped between 0.5 and 4 on near-equal
     renders; check a flag by eye before turning a knob on it.
+138. **A baby reads from the legs, not only the head.** The first whole build had an adult head on a
+    long neck and still read young from the front: the chest sat twice as high off the ground as the
+    sheet's. Measure the belly clearance in the front view.
+139. **One knob can't satisfy two drawings that disagree.** The sheet's front view hangs the chest
+    lower than its side view does. Split the difference and say so; don't chase one view.
+140. **Refit the camera after a rebuild.** A view angle fitted to the old model's landmarks was 18
+    degrees off for the new body; an outline sweep found it in seconds (overlap 57 to 71).
+141. **The look nets plateau before the build is right.** After the second build the colour eye moved
+    under 2 points while the proportion eye went 66 to 86 and the palette 54 to 61. Keep every eye.
+142. **Sample the colour zones on the whole body, not only the head.** The picker found the wings 23%
+    orange against the sheet's 1% from behind; my own look had called them "a bit light".
+143. **Lofts and blobs build mass, not muscle.** Bigger muscle balls read as a gorilla, then as two
+    round pecs; the sheet's power is in crevices and round shoulders, which needs sculpted forms or a
+    shading eye, not bigger spheres.

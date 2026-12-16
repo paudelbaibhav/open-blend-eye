@@ -1891,3 +1891,111 @@ python models/sheet_head.py --out head.blend --knobs "$(jq -c .knobs state_s35.j
 python models/colour_match.py --blend head.blend --state state_s35.json --out cm --rounds 4
 python models/sheet_eye_views.py --blend head.blend --out v --paint cm/paint.json --jaw 80 --lift 25
 ```
+
+## Step 36: the whole fire dragon from the sheet (head and body)
+
+**Asked (Baibhav, Dec 16, by voice):** our dragon looks like "a child of the main dragon", small and
+cute. Build the whole dragon the same way as the head, hoping for about 53% in one run (I said that was
+a fair goal, not a promise). The brief: fix the proportions so it reads as a big, powerful adult; all
+the eyes on every change; add a check where my own look sees a mistake the eyes miss; use the Acer and
+the cloud in parallel; look for a free add-on first; no cloth, storm dragon untouched, no rig or fight
+animation refit.
+
+**Result:** colour eye on the whole dragon **41.4 to 58.8** (four views, same cameras), proportion eye
+76.3 to 86.4. It now reads as a big adult (small head on a long neck, heavy chest and legs, long
+tail), not a baby. It is still stiff and blocky (see "still off").
+
+**The build** (`models/sheet_body.py`, every proportion a knob, the state in
+`examples/fire_body/state_s36.json`):
+
+* the step 35 head, placed by the sheet's snout and eye points on the turnaround's side view (it comes
+  out 0.59 of the head build's size: the sheet's head is about 14% of the body's length);
+* the body traced off the turnaround side view (trace frame 0.016 m per px): 19 torso stations (top,
+  belly, half width from the front and back views), lofted as rounded rings; the neck root from
+  inside the head's neck down into the chest; four legs in the sheet's walking stance (Catmull-Rom
+  tubes through hip, knee, ankle, foot), toes and claws; shoulder, thigh and chest muscle masses;
+  voxel remesh and smooth into one skin;
+* separate pieces: back and tail spikes as leaning plates, the tail spade, wing membranes as a fan from
+  the wrist with scalloped free edges, wing bones and claws;
+* paint: the step 35 picked palette as a shader (scale cells between red shadow and red mid, lit
+  tops, ink seams, a bump, crevice darkening by ambient occlusion), the orange chevron belly band down
+  neck, chest, belly and tail, red membranes with a dark free edge.
+
+**New eyes for the whole body:**
+
+* **Whole-body colour eye** (`models/body_eye_pairs.py`, layouts `openblendeye/sheet_layouts/
+  fire_body.json` and `storm_body.json`): the turnaround's front, 3/4, side and back, each against
+  ours, with the storm dragon's turnaround as the "different dragon" baseline. The nets run on the Acer
+  (`models/body_nets_acer.sh`, short NET lines back, `models/body_netin.py` writes them in).
+* **Proportion eye** (`openblendeye/body_eye.py`): the same named measures on the sheet's mask and on
+  ours. Front and back: belly clearance under the chest (long legs read as a foal), torso width, leg
+  thickness, stance width. Side: clearance under the chest and the belly, leg thickness. Plus outline
+  overlap per view. Sheet against itself: 100, no problems.
+* **Colour picker and line eye on the body** (same file): the head picker's zones (dark ink, orange,
+  red shadow, mid, lit) as share of the body and median colour, and the pencil sketch's inside line
+  density and corner share.
+
+**The loop, ten builds** (colour eye / proportion eye / picker):
+
+| build | what changed | colour | proportion | picker |
+|---|---|---|---|---|
+| old dragon | the lookdev model | 42.0 (41.4 at the new 3/4 camera) | 76.3 | 44.1 |
+| b1 | first build from the trace | 56.8 | 61.1 | 52.0 |
+| b2, b3 | thicker legs and muscles, deeper chest, rounder torso, bigger spikes, less glow | 59.0, 59.6 | 69.1, 66.0 | 56.6, 54.3 |
+| b4, b5 | proportion eye: chest keel lower, thicker shins, hind feet closer | 58.9, 58.6 | 85.7, 86.4 | 54.8, 55.0 |
+| b6 | 3/4 camera refit (below), crevice shading | 57.8 | 86.4 | 50.9 |
+| b7 | chest pushed forward, bigger spade: pecs looked like two balls, dropped | - | 85.2 | - |
+| **b9** | picker eye: red membranes (they were orange), more ink and lit tops | **58.8** | **86.4** | **61.1** |
+| b10 | membranes a little more orange | 57.9 | 86.4 | 59.0 |
+
+b9 is the keeper: b3 is 0.8 higher on the colour eye, but its legs read long and its proportion score
+is 20 points lower. The colour eye moved little after b2 (57.8 to 59.6) while the proportions and the
+palette got much closer: it judges the overall look and texture more than build.
+
+**The 3/4 camera.** The 360 eye fitted the 3/4 drawing at 53.6 degrees on the old model's landmarks.
+A sweep of the outline eye over azimuth and height fits the rebuilt body best at 35 degrees, eye level
+(outline overlap 57 to 71). The old model fits better there too (62 to 69), so both are compared at 35.
+
+**What the eyes caught that I missed:** the front view's long legs under the chest (belly clearance
+twice the sheet's in b1, a foal), feet too thin at the ground, hind feet too far apart from behind, the
+membranes far too orange (sheet: red, 1% orange from behind; ours 23%), a third of the sheet's dark ink.
+
+**What I see and the eyes do not (no check yet):** the first shoulder spike reads as a dark stick; the
+neck is a straight column in the 3/4 view (the sheet's S curve holds the head high and forward); front
+and back read as a box (the sheet shows round shoulders and dark crevices between the muscles); the
+tail spade shows as a T from behind; the skin's cell noise is busy where the sheet's shading follows
+the muscles.
+
+**Still off, the eyes flag it:** the chest hangs a little low (front 0.098 against 0.128, side 0.041
+against 0.059: the sheet's front and side views disagree a little, the knob can't satisfy both),
+hind feet and hips still wide from behind, dark ink 9 to 18% against the sheet's 15 to 22%, fewer inside
+lines than the sheet.
+
+**Add-ons searched:** AutoCreatures, Meat Machine (muscle block-ins in geometry nodes), Blob Fusion and
+Bsphere Tool are paid (Superhive), so none went into the bundle. The free path is the one we use:
+lofted tubes and ellipsoids, Blender's voxel remesh and corrective smooth.
+
+**Machines:** cloud CPU for builds (about 3 s), renders (about 50 s for four colour and four clay
+views) and the four cloud eyes; the Acer ran the nets for all ten builds and the old dragon in
+parallel. Blender on the Acer was not needed this round.
+
+**Needs refitting later (not done):** the fire rig (bones sit in the old body), the fight animation,
+and the wing bones and legs for the new proportions.
+
+**Images:** `/mnt/project-files/open-blend-eye/whole_dragon/`: `whole_dragon_compare.png` (sheet,
+before, after, four views, scores), `renders_vs_sheet.png`, `fire_dragon_whole_s36.blend`,
+`state_s36.json`, `sheet/` (the turnaround's four views cut for the eyes). Lessons 138 to 143 in
+[DRAGON_LESSONS.md](DRAGON_LESSONS.md).
+
+**Run it:**
+
+```
+python models/sheet_body.py --head fire_head_s35.blend --paint paint_s35.json --out dragon.blend \
+    --knobs "$(jq -c .knobs examples/fire_body/state_s36.json)" --bodypaint "$(jq -c .bodypaint examples/fire_body/state_s36.json)"
+python models/body_views.py --blend dragon.blend --out v --clay        # front, 3/4, side, back
+python models/body_eye_pairs.py v/renders examples/fire_body/pairs/NAME
+python -m openblendeye.body_eye examples/fire_body/pairs/NAME           # proportion, outline, picker, lines
+bash models/body_nets_acer.sh BRANCH NAME                               # on the Acer: the look nets
+echo "NET ..." | python models/body_netin.py && python models/body_eye_pairs.py --score examples/fire_body/pairs/NAME
+python models/body_compare.py out.png examples/fire_body/pairs/BEFORE examples/fire_body/pairs/AFTER "before" "after"
+```

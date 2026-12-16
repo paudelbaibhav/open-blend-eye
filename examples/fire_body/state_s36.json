@@ -1,0 +1,5 @@
+{"knobs": {"chest_depth": 1.1, "chest_drop": 17, "leg_thick": 1.15, "shin_thick": 1.5, "hind_lat": 0.5, "muscle": 1.15, "torso_round": 2.1, "spike_size": 1.4, "spike_base": 1.5},
+ "bodypaint": {"glow": 0.12, "hot_cut": 0.97, "seam": 0.13, "ink": 1.0, "lit": 0.95, "membrane_hot": 0.15, "membrane_red": 1.0, "bone": "red_shadow", "spike_hot": 0.4, "ao": 0.8, "ao_dist": 0.3, "cell_mix": 0.9},
+ "head": "big_upgrade/fire_head_s35.blend with big_upgrade/paint_s35.json",
+ "scores": {"colour_eye": 58.8, "proportion": 86.4, "outline": 74.6, "picker": 61.1, "lines": 61.1},
+ "before": {"colour_eye": 41.4, "proportion": 76.3, "outline": 74.5, "picker": 44.5, "lines": 54.2}}
