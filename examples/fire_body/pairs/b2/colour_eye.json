@@ -1,0 +1,31 @@
+{
+ "body_front": {
+  "likeness": 56.6,
+  "look": 78.9,
+  "detail": 71.6,
+  "colour": 51.0,
+  "outline": 73.5
+ },
+ "body_34": {
+  "likeness": 53.9,
+  "look": 81.8,
+  "detail": 66.8,
+  "colour": 40.4,
+  "outline": 57.5
+ },
+ "body_side": {
+  "likeness": 61.9,
+  "look": 82.2,
+  "detail": 75.1,
+  "colour": 47.3,
+  "outline": 72.3
+ },
+ "body_back": {
+  "likeness": 63.8,
+  "look": 78.0,
+  "detail": 70.8,
+  "colour": 59.6,
+  "outline": 69.2
+ },
+ "COLOUR": 59.0
+}

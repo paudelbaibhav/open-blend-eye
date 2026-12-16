@@ -68,6 +68,9 @@ KNOBS = {"head_scale": 1.0,    # the head's size against the sheet fit (below 1:
          "torso_round": 2.3,   # torso cross-section power (2 = round, higher = boxier)
          "leg_splay": 0.0,     # px the knees and feet step out sideways (adult stance, front view)
          "muscle": 1.0,        # shoulder, thigh and chest muscle masses
+         "shin_thick": 1.0,    # the lower legs and feet (the sheet's feet are big and chunky)
+         "hind_lat": 1.0,      # how far out the hind knees, feet and thighs sit (back view stance)
+         "chest_drop": 0.0,    # px the chest keel hangs lower (the front view's chest between the arms)
          "voxel": 0.02}        # remesh size, metres
 
 # ------------------------------------------------------------------ the trace (turnaround side view)
@@ -251,6 +254,10 @@ def stations(K):
     hip = 295.0
     front = x < hip
     half = np.where(front, half * K["chest_depth"], half)
+    # the chest keel: the underside between the front legs hangs lower (front view)
+    drop = K["chest_drop"] * np.clip(1 - np.abs(x - 180) / 45, 0, 1)
+    mid = mid + drop / 2
+    half = half + drop / 2
     w = w * K["body_wide"]
     # the tail stretches behind the hips
     x = np.where(x > hip, hip + (x - hip) * K["tail_len"], x)
@@ -281,8 +288,11 @@ def build_body(K, coll, neck):
     feet = {}
     for nm, J in LEGS.items():
         sg = 1 if nm.endswith("L") else -1
-        P = np.array([leg_pt(a, b, c + sg * K["leg_splay"] * f) for (a, b, c, r), f in zip(J, (0.0, 0.6, 1.0, 1.0))])
-        R = np.array([r for *_, r in J]) * SB * LT
+        hl = K["hind_lat"] if nm[0] == "H" else 1.0
+        fs = K["leg_splay"] if nm[0] == "F" else 0.0
+        P = np.array([leg_pt(a, b, (c * (hl if i else 1.0)) + sg * fs * f)
+                      for i, ((a, b, c, r), f) in enumerate(zip(J, (0.0, 0.6, 1.0, 1.0)))])
+        R = np.array([r * (K["shin_thick"] if i >= 2 else 1.0) for i, (*_, r) in enumerate(J)]) * SB * LT
         S = catmull(P, 28)
         t = np.linspace(0, 1, len(S))
         tk = np.linspace(0, 1, len(R))
@@ -302,11 +312,13 @@ def build_body(K, coll, neck):
                  np.linspace(rad, rad * 0.6, 8) * SB * LT, side_ref=(0, 0, 1.0), n=12)
         for (c, r) in MUSCLES[nm]:
             sg = 1 if nm.endswith("L") else -1
-            cc = leg_pt(c[0], c[1], c[2] + sg * K["leg_splay"] * (0.3 if c[1] < 420 else 0.8))
+            hl = K["hind_lat"] if nm[0] == "H" else 1.0
+            fs = K["leg_splay"] if nm[0] == "F" else 0.0
+            cc = leg_pt(c[0], c[1], c[2] * hl + sg * fs * (0.3 if c[1] < 420 else 0.8))
             cc[2] = max(cc[2], 0.05)
             ellipsoid(bm, cc, np.array((r[2], r[0], r[1])) * SB * LT * K["muscle"])
     for c, r in CHEST:
-        ellipsoid(bm, Wb(*c), np.array((r[2], r[0], r[1])) * SB * K["chest_depth"] * K["muscle"])
+        ellipsoid(bm, Wb(c[0], c[1] + K["chest_drop"] * 0.8, c[2]), np.array((r[2], r[0], r[1])) * SB * K["chest_depth"] * K["muscle"])
     ob = obj_from_bm(bm, "Body_Skin", coll)
     mod = ob.modifiers.new("Remesh", "REMESH")
     mod.mode = "VOXEL"
