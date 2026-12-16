@@ -2181,3 +2181,38 @@ time); Acer for the look nets, twice, while the cloud rendered. Nothing installe
 
 **Images:** `/mnt/project-files/open-blend-eye/max_dragon/`. Walkthrough sections 16 to 18; lessons
 173 to 178. Pairs in `examples/fire_body/pairs/max_s4` and `max_s6`.
+
+## Step 42: the sheet-traced head grafted onto the clay dragon (Dec 16)
+
+**What:** one head pass on the step 41 dragon, then call it max (Baibhav's "Ok proceed"). The clay
+body's own head was a long, shallow wedge (a horse's head). The step 35 head, traced from the close-up
+sheet and our best head so far, is now grafted onto the body (`openblendeye/head_graft.py`, walkthrough
+section 19): skull and jaw go into the clay as distance fields so the neck melts in, the clay skin near
+the head is pulled onto the traced skin and takes its picked paint, and horns, crown plates, frills,
+eyes, lids, teeth and mouth come over as painted parts. Placed by the eye landmark, scale 0.60, pitch
+2 degrees (89% side outline overlap on the head). Then three fixes from looking at the close-ups: the
+cheek frills shrunk to 0.65 toward their roots (they read as a lion's mane on the big body), the
+yellow capped in the crown and frill paint (the sheet's are deep red), and the snout smoothed (the body
+shader's Voronoi scale displacement was still running under the head; now masked by the graft weight,
+and the graft's own fine relief is pulled only 35% at the nose). Eyes glow a little (emission 0.8).
+Body, scales, neck, wings and lighting are as step 41.
+
+**Scores (step 41 max_s6 -> step 42 head_g3):** head colour eye on the whole dragon (new: close-up
+sheet's side, 3/4 and front, `models/head_on_body_views.py`) 38.8 -> 50.3 (side 26.9 -> 47.7, front
+45.6 -> 54.2, 3/4 43.9 -> 49.1). Whole-dragon colour eye 66.4 -> 65.8 (front 62.5 -> 61.3, others
+within a point: the head is a few percent of those pictures). Picker 76.5 -> 77.2, lines 71.6 -> 72.3,
+proportion 80.1 -> 80.9 (5 -> 4 problems, none on the head), outline 69.9 -> 69.5 (side 77.3 -> 74.9:
+the new crown and horns stand higher than the turnaround draws them).
+
+**Still off:** horns plain brown tubes (the sheet's are ridged and darker at the base), crown plates
+stand taller than the turnaround's, the neck right behind the head is thicker than the close-up sheet
+draws it, eyes small, no open-jaw pose on the whole dragon, the front frill fan is even where the
+sheet's is ragged. The body's own gaps from step 41 (thin hind legs, thigh rings, orange wings) remain.
+
+**Machines:** cloud CPU for the graft fit, builds, renders and the four body eyes (one heavy process at
+a time); Acer for the look nets on three pairs folders (`models/nets_acer.sh`), while the cloud ran the
+beauty pass. Nothing new installed on the Acer; OpenCV added in the cloud workspace for the line eye.
+
+**Images:** `/mnt/project-files/open-blend-eye/head_pass/` (head_compare.png, hero_before_after.png,
+beauty_*.png, trace_overlay.png, fire_dragon_head_pass.blend). Lessons 179 to 183. Pairs in
+`examples/fire_head/pairs/s41_on_body`, `head_g3_on_body`, `examples/fire_body/pairs/head_g3`.

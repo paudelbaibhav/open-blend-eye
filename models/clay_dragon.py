@@ -158,7 +158,7 @@ KNOBS = {"voxel": 0.012,
          "hg_k": 0.60,        # its scale against its own frame (fitted to the body sheet's head outline)
          "hg_pitch": 2.0,     # degrees nose down
          "hg_x": 134.0,       # where its eye goes on the side trace (px)
-         "hg_y": 307.0, "hg_frill": 0.65, "hg_relief": 1.0, "hg_relief_snout": 0.35, "hg_eye_emit": 0.35, "hg_spike_g": 0.16}
+         "hg_y": 307.0, "hg_frill": 0.65, "hg_relief": 1.0, "hg_relief_snout": 0.35, "hg_eye_emit": 0.8, "hg_spike_g": 0.16}
 
 # ------------------------------------------------------------------ the trace (side view px, lat from front)
 # torso stations: x, top y, bottom y, half width

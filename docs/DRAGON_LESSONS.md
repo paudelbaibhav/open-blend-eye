@@ -624,3 +624,18 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 178. **Keep the eye cameras fixed; give people their own camera.** The eye views are a ruler, so they
     stay. A beauty pass with its own framing, lens, light and tone mapping is for showing the work, and
     must not be scored against old numbers.
+179. **Reuse the best part instead of rebuilding it.** The clay body's head was a weak copy of a head we
+    had already traced well at step 35. Grafting that head in (as a distance field in the same clay, so
+    the join melts) beat any amount of nudging the old wedge.
+180. **Place a graft by landmarks, then check the outline.** Two eyes and a nose gave the scale (0.62);
+    a silhouette fit on the head alone gave 0.58 to 0.60. A first fit that let the source's neck mane
+    vote fitted the mane, not the head, and hit its limits: score only the region that should match.
+181. **A part that suits one size can look wrong at another.** The step 35 frills were right on a head
+    seen alone and read as a lion's mane on the bigger whole dragon. Shrinking them toward their roots
+    kept the sheet's fan without the mane.
+182. **Find which layer makes a texture before changing it.** The rough snout was not the grafted
+    relief (weakening it changed little); it was the body shader's Voronoi scale displacement still
+    running under the head paint. Masking it out by the graft weight gave the sheet's smooth snout.
+183. **Measure a part in its whole.** The head was scored alone at step 35; on the whole dragon it needs
+    its own camera around the eye, on the finished model, so a better head is not hidden inside a
+    whole-body score where it is a few percent of the pixels.

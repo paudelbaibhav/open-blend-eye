@@ -217,14 +217,49 @@ orange plastic. A shadow-catcher floor gives the feet a shadow; the long key sha
 the picture reads like the sheet's soft floor shadow. (Linking the suns to the dragon alone, so the
 floor got only the sky's shadow, dimmed the dragon itself by a third in Cycles 5.3 on the CPU; not used.)
 
+## 19. A head grafted onto the clay body (`openblendeye/head_graft.py`)
+
+The clay body's own head was a long ellipsoid wedge: right length, but half the sheet's depth, a horse's
+head on a dragon. The best head we had was the one traced from the close-up sheet at step 35, built
+alone with its own neck. Rather than re-sculpt that head a second time in clay, the graft moves it onto
+the body and lets the clay melt it in:
+
+1. `models/head_dump.py` opens the head file, applies its picked palette and saves every mesh (skull,
+   jaw, horns, crown plates, frills, eyes, lids, teeth, gums, mouth) with its painted colour to one npz.
+2. The head is placed by two landmarks: the eye in the close-up sheet and the eye in the turnaround's
+   side view, a scale (0.60) and a nose-down pitch (2 degrees), fitted so the head's side outline
+   covers the turnaround's (89% overlap, head region only). A cut plane through the head's own neck
+   (close-up pixel 175,300) marks where the head stops and the body's neck takes over.
+3. The skull and jaw go into the clay as signed distance fields (`add_to_clay`): one more mass in the
+   same smooth union as the neck, so the join is one surface, not a collar.
+4. After meshing, every clay vertex near the head is pulled onto the source head's skin and takes its
+   paint (`relief_and_paint`). The pull fades across the cut and with distance, so the neck blends.
+   The pull can be weaker in places (`relief`): toward the nose it is 35%, so the snout keeps the
+   clay's smooth plates and not the source's fine shingles (the sheet paints the snout smooth).
+5. Everything else comes over as parts with their own paint. Pieces past the cut (the source head's
+   own neck spikes) are dropped; the body's crest takes over there. Cheek frills can be shrunk toward
+   their roots (`frill_scale`, 0.65: the source's fan read as a lion's mane on the bigger body).
+
+The skin shader leaves the grafted area alone where it would fight the graft: no Voronoi scale bump or
+displacement under the head paint, and less of the body's form light. Knobs in `models/clay_dragon.py`:
+`head_src` (0 = the old clay head), `hg_k`, `hg_pitch`, `hg_x`, `hg_y`, `hg_frill`, `hg_relief`,
+`hg_relief_snout`, `hg_spike_g` (caps the yellow in the crown and frill paint), `hg_eye_emit`.
+
+To judge a head on the whole dragon, `models/head_on_body_views.py` shoots the close-up sheet's side,
+3/4 and front views around the eye with the painter's light, and `models/colour_eye_pairs.py --heads
+head_front,head_side,head_34` scores them (there is no open-jaw pose on the whole dragon).
+
 ## Run it
 
 ```
+python models/head_dump.py --head fire_head_s35.blend --paint paint_s35.json --out s35_head_painted.npz   # once; OBE_HEAD_NPZ points at it
 python models/clay_dragon.py --out dragon.blend --knobs '{"voxel":0.011}'
 python models/trace_overlay.py dragon_mesh.npz overlay.png
 python models/body_views.py --blend dragon.blend --out v --size 900 --samples 48 --clay --light painter
 python models/clay_compare.py cmp.png "new:v/renders" "clay:v/clay"
 python models/body_eye_pairs.py v/renders examples/fire_body/pairs/NAME
 python -m openblendeye.body_eye examples/fire_body/pairs/NAME
+python models/head_on_body_views.py --blend dragon.blend --out h
+python models/colour_eye_pairs.py --heads head_front,head_side,head_34 h/renders examples/fire_head/pairs/NAME
 python models/beauty_render.py --blend dragon.blend --out beauty --size 1500 --samples 96 --shots hero,side,front,back34
 ```
