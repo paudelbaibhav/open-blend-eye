@@ -70,6 +70,8 @@ KNOBS = {"head_scale": 1.0,    # the head's size against the sheet fit (below 1:
          "muscle": 1.0,        # shoulder, thigh and chest muscle masses
          "shin_thick": 1.0,    # the lower legs and feet (the sheet's feet are big and chunky)
          "hind_lat": 1.0,      # how far out the hind knees, feet and thighs sit (back view stance)
+         "chest_fwd": 0.0,     # px the chest mass bulges forward under the neck (the sheet's 3/4 view)
+         "spade_size": 1.0,    # the tail spade
          "chest_drop": 0.0,    # px the chest keel hangs lower (the front view's chest between the arms)
          "voxel": 0.02}        # remesh size, metres
 
@@ -318,7 +320,7 @@ def build_body(K, coll, neck):
             cc[2] = max(cc[2], 0.05)
             ellipsoid(bm, cc, np.array((r[2], r[0], r[1])) * SB * LT * K["muscle"])
     for c, r in CHEST:
-        ellipsoid(bm, Wb(c[0], c[1] + K["chest_drop"] * 0.8, c[2]), np.array((r[2], r[0], r[1])) * SB * K["chest_depth"] * K["muscle"])
+        ellipsoid(bm, Wb(c[0] - K["chest_fwd"], c[1] + K["chest_drop"] * 0.8, c[2]), np.array((r[2], r[0], r[1])) * SB * K["chest_depth"] * K["muscle"])
     ob = obj_from_bm(bm, "Body_Skin", coll)
     mod = ob.modifiers.new("Remesh", "REMESH")
     mod.mode = "VOXEL"
@@ -389,6 +391,10 @@ def spikes(K, coll):
         tl += list(np.repeat(np.linspace(0, 1, 9), 4))[:n_new]
     # tail spade: a vertical and a flat arrowhead at the tail's end
     x0, x1, yt, yb, hw = SPADE
+    ss = K["spade_size"]
+    yc0 = (yt + yb) / 2
+    yt, yb, hw = yc0 + (yt - yc0) * ss, yc0 + (yb - yc0) * ss, hw * ss
+    x1 = x0 + (x1 - x0) * ss
     x0 = 295 + (x0 - 295) * K["tail_len"]
     x1 = 295 + (x1 - 295) * K["tail_len"]
     yc = (yt + yb) / 2 + 1
@@ -525,7 +531,10 @@ BODYPAINT = {"scale": 24.0,     # scale cells per metre (the sheet's body scales
              "ink": 1.0,        # how dark the seams go (1 = the dark zone's colour)
              "lit": 0.55,       # lit tops toward the light red
              "glow": 0.5,       # the hot orange seams
-             "hot_cut": 0.9,    # cells above this value get hot orange seams (0.97 = only a few)
+             "hot_cut": 0.9,
+             "ao": 0.0,         # crevice darkening between muscles (0 = off)
+             "ao_dist": 0.25,   # metres the crevice darkening reaches
+             "cell_mix": 1.0,   # how far each scale cell swings from red shadow to red mid    # cells above this value get hot orange seams (0.97 = only a few)
              "belly": 1.0,      # belly band width (1 = the sheet's)
              "bump": 0.45,      # scale relief
              "membrane_hot": 0.6,
@@ -597,7 +606,8 @@ def node_skin(CV, name, attr_base=True):
     sep = N.new("ShaderNodeSeparateColor")
     L.new(vor.outputs["Color"], sep.inputs[0])
     cell = sep.outputs[0]
-    shade = mix(rgb(CV.p35("red_shadow")), rgb(CV.p35("red_mid")), cell)
+    cellm = math_("ADD", math_("MULTIPLY", cell, v=P["cell_mix"]), v=(1 - P["cell_mix"]) * 0.6)
+    shade = mix(rgb(CV.p35("red_shadow")), rgb(CV.p35("red_mid")), cellm)
     geo = N.new("ShaderNodeNewGeometry")
     sepn = N.new("ShaderNodeSeparateXYZ")
     L.new(geo.outputs["Normal"], sepn.inputs[0])
@@ -628,6 +638,14 @@ def node_skin(CV, name, attr_base=True):
     # crevices darker (pointiness), as the head's paint
     cav = ramp(geo.outputs["Pointiness"], 0.45, 0.53, (0.4, 0.4, 0.4), (1, 1, 1))
     skin = mix(skin, cav, 1.0, "MULTIPLY")
+    # muscle definition: darken where the body folds (ambient occlusion over a hand's width), the
+    # sheet's dark crevices between shoulder, arm, chest and thigh
+    if P["ao"] > 0:
+        ao = N.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.inputs["Distance"].default_value = P["ao_dist"]
+        aor = ramp(ao.outputs["AO"], 0.25, 1.0, tuple([1 - P["ao"]] * 3), (1, 1, 1))
+        skin = mix(skin, aor, 1.0, "MULTIPLY")
     L.new(skin, bsdf.inputs["Base Color"])
     # hot seams glow a little
     em = math_("MULTIPLY", math_("MULTIPLY", hotv, s3.outputs[0]), v=P["glow"])

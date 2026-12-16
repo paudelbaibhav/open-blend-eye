@@ -86,7 +86,17 @@ def main():
         # the sheet's front and back drawings are symmetric (both wings spread alike): straight on, not the
         # 12 and 185 degrees the 360 eye fitted to the old model's landmarks
         az = {"body_front": 0.0, "body_back": 180.0}.get(v, cv["azimuth"])
-        cams[v] = pv.aim_camera(sc, P, az, cv["elevation"], lens=400, margin=1.06, center=c,
+        el = cv["elevation"]
+        if v == "body_34":
+            # the 360 eye's 53.6 degrees was fitted to the old model's landmarks; on the rebuilt body the
+            # outline eye's camera sweep fits the sheet's 3/4 drawing best at 35 degrees, eye level
+            # (outline overlap 57 at 53.6, 71 at 35)
+            az, el = 35.0, 1.0
+        # --cam body_34=40,5 : a view's azimuth and elevation set by hand (the camera fit for the 3/4)
+        for spec in (arg("--cam") or "").split(";"):
+            if spec.startswith(v + "="):
+                az, el = map(float, spec.split("=")[1].split(","))
+        cams[v] = pv.aim_camera(sc, P, az, el, lens=400, margin=1.06, center=c,
                                 name="Cam_" + v)
     for v in only:
         sc.camera = cams[v]
