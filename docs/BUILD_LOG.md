@@ -2247,3 +2247,43 @@ stop at the hips; horns plain, eyes small, thin hind legs, thigh rings and orang
 **Images:** `/mnt/project-files/open-blend-eye/neck_spikes/` (before_after.png, beauty_*.png,
 fire_dragon_neck_spikes.blend). Lessons 184 to 187. Pairs in `examples/fire_body/pairs/mane_m2`,
 `examples/fire_head/pairs/mane_m2_on_body`.
+
+## Step 44: the storm dragon through the fire dragon's steps (Dec 16)
+
+Baibhav locked the fire dragon and asked that OpenBlendEye be able to do this itself, then do the same
+for the second dragon. The fire dragon's steps (sheet trace, block, clay, leg kits, scales, head, spikes,
+light, eyes) lived in one script with fire numbers in every function. Now `openblendeye/creature.py`
+runs the same order for any creature from a plan file (`plans/storm.json`): the sheet, its ruler and
+colour rules, a centre line, leg joints, head and antler points, fur, paint, scales and cameras. New
+kits for what the fire dragon never had: `sheet_trace.py` (measures depth and fur along a centre line,
+steps over painted lightning), `fur.py` (flame-shaped locks: mane, ruff, cheeks, beard, chest and
+tail tufts), `head_kit.py` (a head from two points and a shape table: snout, jaw, brows, slit-pupil
+eyes, fangs, whiskers) and `parts.antler`. Lightning streaks are painted in the body's own
+length-and-around coordinates. The eyes take a plan (`body_eye_pairs.py --plan`) and storm colour
+zones (`body_eye --zones storm`: three blues, pale, beige). The fire builder is unchanged.
+
+**Scores (old look-dev storm -> new storm, same eyes, 720 px, 24 samples, painter light):**
+proportion 63.5 -> 85.2 (5 problems -> 2), outline IoU 64.5 -> 73.3 (3/4 40.0 -> 66.0, side 61.0 ->
+71.9), colour picker 59.5 -> 72.8, lines 66.5 -> 74.4. Thirteen builds, all eyes after each.
+
+**What ran alone and what needed a hand:** the runner did the trace, blocking, legs, head, skin,
+scales, belly plates, fur, streaks, paint, renders and all eyes from the plan. By hand, read off the
+sheet: the centre line, the leg joints, the head's two points, the antler points, and every fur,
+paint and leg number in the plan (tuned over the 13 runs by looking at the eyes' numbers and the
+pictures). The outline trim is off for the storm (its panels do not line up; it shaved the legs).
+
+**Still off:** front legs short and column-like (no clear elbow in the side view); round discs on
+the hind thighs; head small with a plain snout; antlers thinner and straighter than the sheet's; tail
+tuft spiky instead of soft; back view shows the tail tuft end-on as a white lump; hide reads slightly
+washed out (light blue share 0.11 vs 0.24 in the 3/4 view); belly plates make a V pattern down the
+chest where the sheet has flat bands. Two proportion checks still flag (front clearance, side chest
+height); both are fire-shaped checks that count the gap under the chest, which the storm's chest tuft
+fills (lesson 193).
+
+**Machines:** cloud CPU for builds, renders and eyes (one heavy Blender at a time); Acer for the look
+nets on both pairs folders. Nothing installed anywhere.
+
+**Images:** `/mnt/project-files/open-blend-eye/storm_dragon/` (storm_compare.png, storm_hero.png,
+storm_side.png, storm_four_views.png, storm_trace_overlay.png, storm_dragon.blend, storm_plan.json).
+Lessons 188 to 194, walkthrough section 21. Pairs in `examples/storm_body/pairs/before_lookdev`,
+`after_s13`.
