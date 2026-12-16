@@ -2338,3 +2338,46 @@ nothing new installed, no outside assets.
 **Files:** `/mnt/project-files/open-blend-eye/environment/` (s01 to s10 stills, contact_sheet.png,
 env_eye.json, env_plan.json, dragon_fight_environment.blend). Lessons 195 to 201, walkthrough
 section 22.
+
+## Step 46: both dragon rigs refit and the fight moved into the set (Dec 16)
+
+Baibhav said "Proceed" to the plan: refit both rigs to the locked models, move the Dec 13 fight onto
+them inside the step 45 set, fix the storm dragon's washed colour and use one dragon scale, then render
+a rough 20-second preview. The models' shapes were not changed.
+
+- **Rigs** (`openblendeye/rig_refit.py`): the fire dragon's skeleton (spine, neck, jaw, four legs, two
+  wings with three fingers each, tail) comes from the numbers that built it; the storm dragon's long
+  spine, legs and head come from `plans/storm.json`. Bone heat works on the storm dragon's voxel copy
+  but gives zero weights on the fire dragon's open clay shell, so the fire dragon is weighted by distance
+  to the bones each body region may follow, smoothed on an even sample of the skin, with the jaw split
+  on the mouth line. Parts copy the body's weights; the wing membrane follows its fingers and blends into
+  the flank.
+- **Motion** (`models/dump_fight_motion.py`, `models/refit_preview.py`): the old bones' world motion is
+  saved, then each new bone takes the old bone's change of rotation from rest; the storm spine is laid
+  along the old spine path by arc length. Planted feet are held by IK where a toe is on the ledge and
+  still.
+- **Set**: both dragons at model size (one scale for the film), each shot's exposure keyed from the
+  environment plan (the set file had kept 0.5 for every shot), and a blue tint on the storm dragon's
+  hide and mane that grows with how pale a colour is, tuned on shots 3 and 8.
+- **Preview** (`models/preview_eyes.py`): 480 frames at 640x360 in Cycles (8 samples, denoised), the
+  environment eye on each shot's frame, a contact sheet and an H.264 video.
+
+**Eyes:** set eye on the moving preview 90.5 (stills in step 45: 85.6). Per shot: wide 82.2, fire lands
+88.3, storm hovers 98.7, launch 100.0, impact 96.3, flurry 99.9, apart 82.7, roar 93.4, strike 96.8,
+fall 66.2. Motion eye against the old fight: foot slides on the fire dragon 16 (70 before the IK hold;
+the rest at lift-off), pops over 5 cm about the same as the old fight's fast animation. Pose sheets and
+close renders at key frames: wings spread and fold, no visible tears.
+
+**Still off:** the storm dragon rolls belly-up in the flurry (the old animation's own roll); in the
+apart shot the storm dragon is out of frame; in the launch shot the camera never sees the fire dragon
+(the eye scores it 100 because the plan lists the storm dragon only); the fall shot still reads too
+wide (66.2); the fire dragon's feet slide a little as it lifts off; the storm dragon's belly is a little
+brown under the dusk sun; fast moves pop as in the old fight; no fire, smoke, shockwave or flash yet.
+
+**Machines:** cloud CPU only. The Acer showed offline in Desktop Commander both times it was checked.
+Workbench and Eevee can't render here without a graphics library, which was not installed, so the
+preview is in Cycles. Nothing new installed, no outside assets.
+
+**Files:** `/mnt/project-files/open-blend-eye/preview/` (dragon_fight_preview.mp4, contact_sheet.png,
+preview_eye.json, refit_report.json, dragon_fight_preview.blend). Lessons 202 to 209, walkthrough
+section 23.
