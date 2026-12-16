@@ -1,0 +1,66 @@
+{
+ "name": "fire",
+ "about": "fire dragon whole body: 4 views (front, 3/4, side, back) cut from the 8-view turnaround (build log step 36)",
+ "size": [
+  2400,
+  724
+ ],
+ "backdrop": [
+  206,
+  205,
+  205
+ ],
+ "render_prefix": "fire_",
+ "sheet_thresh": 22,
+ "render_thresh": 14,
+ "panels": [
+  {
+   "name": "body_front",
+   "label": "Whole - front",
+   "kind": "object",
+   "box": [
+    0,
+    0,
+    600,
+    724
+   ],
+   "render": "body_front"
+  },
+  {
+   "name": "body_34",
+   "label": "Whole - 3/4",
+   "kind": "object",
+   "box": [
+    600,
+    0,
+    1200,
+    724
+   ],
+   "render": "body_34"
+  },
+  {
+   "name": "body_side",
+   "label": "Whole - side",
+   "kind": "object",
+   "box": [
+    1200,
+    0,
+    1800,
+    724
+   ],
+   "render": "body_side"
+  },
+  {
+   "name": "body_back",
+   "label": "Whole - back",
+   "kind": "object",
+   "box": [
+    1800,
+    0,
+    2400,
+    724
+   ],
+   "render": "body_back"
+  }
+ ]
+}
