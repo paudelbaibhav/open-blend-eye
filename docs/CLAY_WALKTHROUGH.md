@@ -64,6 +64,29 @@ lighter toward the free edge, veins.
 outline (smooth, with a depth limit). It matched outlines but left flat slabs on round shoulders,
 so it is off (`"trim": 0`); fix the masses using the overlay instead.
 
+## 8. Hard edges (`openblendeye/clay.py`, round 2)
+
+Smooth unions of round masses always read as a soft vinyl toy. Four tools cut real edges into the clay:
+
+- `Clay.polytope(name, planes, centre, radius)`: a convex block from a list of (point, normal) planes,
+  added or carved. Its faces meet at real edges. Every block needs planes on all sides, or it runs off
+  as a slab (an open brow block made a helmet on the skull).
+- `Clay.chisel(point, normal, radius)`: one flat cut, bounded to a disc. Good for a small facet (the
+  nose top, the jaw floor). A wide chisel on a round mass leaves a ring at its rim, so build big planes
+  as polytopes instead.
+- `Clay.groove(a, b, width)`: a capsule carve, for a hard line such as the lip.
+- `Clay.seams(names, depth, width, pairs=...)`: a soft valley wherever two labelled masses meet, so a
+  limb reads as its own form against the body. `pairs` picks which meetings crease. Inside one limb
+  the seams drew rings on the thigh, so the dragon creases only limb against body (`seam_in` 0).
+
+The fire head uses them for a wedge snout that tapers to the nose, a brow ledge with an angry V and a
+chamfered outer corner, a cheekbone keel and a lip line (`hard_planes` in `models/clay_dragon.py`).
+
+## 9. Skin break-up (`openblendeye/clay_paint.py`)
+
+Two knobs keep the scale sheet from looking tiled: `warp` bends the scale grid with low noise, so rows
+curve and sizes vary, and `mott` paints large darker and warmer patches over it.
+
 ## Run it
 
 ```

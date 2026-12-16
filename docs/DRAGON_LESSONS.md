@@ -553,3 +553,20 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 151. **The painter's key light is part of the paint.** The colour picker said dark 0.09 against the
     sheet's 0.21 and highlights at half. Darkening undersides and lighting up-facing tops (a shape
     term, not a lamp) raised the picker from 61.9 to 65.
+152. **Big flat planes are polytopes, not chisels.** A bounded chisel on a round form leaves a ring at
+    its rim (a "bear ear"); a soft falloff makes more rings. A convex block of planes gives the edge
+    and no rim.
+153. **A polytope must be closed on every side.** One missing end plane and the block runs off across
+    the skull as a slab: the first brow ledge made a helmet.
+154. **Seams belong where masses meet the body.** Seams between muscles of one limb drew oval rings on
+    the thigh at the size the whole dragon is seen; limb against body only keeps the legs as forms
+    without making them read as armour panels.
+155. **Wing membranes sag down, and the free edge curves in between fingers.** Flat panels read as
+    paper; a downward bag, a deeper scallop (0.27) and thicker finger bones read as a dragon's wing at
+    any size.
+156. **The overlay corrects the eye's spike sizes.** The crest count came from the sheet, but the
+    overlay showed the tail saw standing above the sheet's outline; 35% lower put it on the line.
+157. **Know where the method stops.** After round 2 every eye moves by about a point per round. The
+    sheet's look comes from sculpted detail (striated muscle, layered scale relief) and painted light;
+    primitives plus a procedural shader approach it but don't reach it.
+

@@ -2059,3 +2059,29 @@ python models/clay_compare.py cmp.png "new:v/renders" "clay:v/clay"
 python models/body_eye_pairs.py v/renders examples/fire_body/pairs/NAME
 python -m openblendeye.body_eye examples/fire_body/pairs/NAME
 ```
+
+## Step 38: hard edges, round 2 of the clay dragon (Dec 16)
+
+**What:** four hard-edge tools in `openblendeye/clay.py` (polytope, chisel, groove, seams), used to
+rebuild the fire head as bony planes (wedge snout tapering to the nose, brow ledge with an angry V,
+cheekbone keel, flat jaw floor, lip line) and to crease the limbs against the body. Crest of 40 spikes
+along neck, back and tail, the tail saw lowered to the overlay. Wing membranes sag between the bones,
+with deeper scallops on the free edge and thicker finger bones. Skin: bent scale rows and large painted
+patches. From the eyes: slimmer legs, narrower hips, brighter wings and mid red, stronger key light.
+
+**Scores (step 37 final2 to step 38 final3):** colour eye 62.1 to 62.9; colour picker 66.2 to 68.0;
+lines 62.8 to 65.2; proportion 81.2 to 81.1; outline 70.5 to 68.7 (side 74.6 to 75.5, the overlay puts
+the side outline and the tail saw on the sheet's line). Pairs in `examples/fire_body/pairs/clay_final3`.
+
+**Still off:** next to the sheet it still reads as a clay toy. Legs are smooth tubes with no striated
+muscle; scales are paint, not relief; the light is a shader's, not a painter's; the head is angular but
+long and blocky in the front view; the back view hips read wide because the sheet is drawn from above.
+Each round now moves the eyes by about a point (lesson 157).
+
+**Machines:** cloud CPU for builds, renders and four eyes; Acer for the look nets. Nothing installed.
+
+**Needs refitting later (not done):** fire rig, fight animation, wing bones, legs. Storm dragon untouched.
+
+**Images:** `/mnt/project-files/open-blend-eye/clay_dragon/` (`clay_dragon_compare_v2.png`,
+`head_closeups_v2.png`, `trace_overlay_v2.png`, `fire_dragon_clay_v2.blend`). Walkthrough sections 8
+and 9 in [CLAY_WALKTHROUGH.md](CLAY_WALKTHROUGH.md); lessons 152 to 157.
