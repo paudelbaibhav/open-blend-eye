@@ -33,6 +33,7 @@ def args():
     ap.add_argument("--nograss", action="store_true")
     ap.add_argument("--load", default=None, help="open a saved photo.blend instead of building")
     ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--tile", type=int, default=0, help="Cycles tile size; small tiles and no persistent data keep RAM low (Acer at 1080p)")
     return ap.parse_args(argv)
 
 
@@ -63,6 +64,10 @@ def main():
     photoreal.render(a.size, a.samples, a.threshold, "CPU" if a.device == "CPU" else "GPU")
     sc = bpy.context.scene
     sc.render.image_settings.color_depth = a.depth
+    if a.tile:
+        sc.cycles.use_auto_tile = True
+        sc.cycles.tile_size = a.tile
+        sc.render.use_persistent_data = False
     if a.threads:
         sc.render.threads_mode = "FIXED"
         sc.render.threads = a.threads
