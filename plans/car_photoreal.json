@@ -631,7 +631,7 @@
    "r0": 0.35,
    "grow": 1.4,
    "voxel": 0.17,
-   "blur": 2,
+   "blur": 3,
    "density": 1.4,
    "colour": "#efebe4",
    "anisotropy": 0.45,

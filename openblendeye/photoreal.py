@@ -754,11 +754,18 @@ def needle_material(p):
     dark.inputs[0].default_value = 0.85
     t.link(col, dark.inputs[6])
     t.link(t.step(ao.outputs["AO"], 0.15, 0.9), dark.inputs[7])
-    col, hz = haze(t, dark.outputs[2], p)
+    col = t.mixc(t.math("MULTIPLY", t.math("SUBTRACT", 1.0, gaps), 0.6), dark.outputs[2], srgb("#0c100a"))
+    col, hz = haze(t, col, p)
     b = t.bsdf(Base_Color=col, Roughness=0.72, Specular_IOR_Level=0.35)
     tr = t.new("ShaderNodeBsdfTranslucent")
     t.link(col, tr.inputs["Color"])
-    h = t.math("ADD", t.math("MULTIPLY", tuft.outputs["Distance"], -1.0), t.math("MULTIPLY", needles.outputs["Fac"], 0.6))
+    sub = t.new("ShaderNodeTexVoronoi")
+    sub.feature = "DISTANCE_TO_EDGE"
+    sub.inputs["Scale"].default_value = 3.2
+    t.link(co, sub.inputs["Vector"])
+    gaps = t.step(sub.outputs["Distance"], 0.0, 0.08)
+    h = t.math("ADD", t.math("ADD", t.math("MULTIPLY", tuft.outputs["Distance"], -1.0), t.math("MULTIPLY", needles.outputs["Fac"], 0.6)),
+               t.math("MULTIPLY", gaps, 1.4))
     bump = t.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.9
     bump.inputs["Distance"].default_value = 0.08
@@ -851,8 +858,8 @@ def smoke():
             nd.inputs["Color"].default_value = (0.93, 0.92, 0.90, 1.0)
             nd.inputs["Anisotropy"].default_value = 0.55       # bright toward the sun, as real smoke
         if nd.bl_idname == "ShaderNodeMapRange":
-            nd.inputs["From Min"].default_value = 0.36
-            nd.inputs["From Max"].default_value = 0.66
+            nd.inputs["From Min"].default_value = 0.40      # more of each puff's edge eaten away: wisps, not balls
+            nd.inputs["From Max"].default_value = 0.70
         if nd.bl_idname == "ShaderNodeTexNoise":
             nd.inputs["Detail"].default_value = 5.0       # each octave costs Cycles time building its volume octree every frame
             nd.inputs["Roughness"].default_value = 0.66
@@ -878,13 +885,22 @@ def cameras(cams):
 EV = {"drone_chase": 0.55, "chase": 0.3, "turn_in": 0.45, "inside_track": 1.25, "high_wide": 0.5, "exit_chase": 0.5}
 
 
+WB = {"inside_track": 7400.0}
+
+
 def exposure(cams):
     sc = bpy.context.scene
     vs = sc.view_settings
+    wb = hasattr(vs, "white_balance_temperature")
+    if wb:
+        vs.use_white_balance = True
     for ob, f0, f1 in cams:
         name = next((k for k in EV if k in ob.name), None)
         vs.exposure = EV.get(name, 0.4)
         vs.keyframe_insert("exposure", frame=f0)
+        if wb:
+            vs.white_balance_temperature = WB.get(name, 6500.0)
+            vs.keyframe_insert("white_balance_temperature", frame=f0)
     act = sc.animation_data.action if sc.animation_data else None
     if act:
         curves = list(getattr(act, "fcurves", []) or [])
