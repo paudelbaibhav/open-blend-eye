@@ -765,3 +765,8 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 224. A fall is vertical, so a camera level with the dragons sees mostly the peak. From above, looking down at the fire dragon dropping into the cloud sea, the peak shrinks to a corner and the rising camera is the storyboard's pull back.
 225. A close-up against a dark rock wall loses both dragons (brown on brown). For close and extreme shots, try heights below the dragons too: from below, the sky is behind them.
 226. Impact frames can be painted from the render: the dragons from the taste eye's colour keys, the rest cut to three tones at the frame's own percentiles. Fixed tone cuts turn a dark storm frame into speckle. Dusk takes ink dragons on paper; the storm takes the negative, white dragons and bolt on ink.
+227. A cut detector sees a painted impact frame as two cuts. Look for the picture coming back: if 1 to 4 frames after a "cut" the frame matches the one before it again, and the frames between look painted (most pixels in three tones, strong contrast) or flash, it is an insert over one running shot, not a cut.
+228. Asking only "does it come back" is not enough: a short flurry shot that returns to a camera like the one before also comes back. The painted test is what tells them apart.
+229. A flat dark frame also packs its pixels into a few values. Painted needs contrast too (ink and paper), or every moody storm frame reads as an impact frame.
+230. A value break must arrive suddenly. A shot whose dragons fly out and leave open sky gets brighter step by step over four frames; that is not a flash.
+231. Right after a flash the light itself fades (a bolt going out). Bring both frames to the same light before comparing: if the layout is the same, it is not a cut.

@@ -2481,3 +2481,20 @@ denoised, motion blur, about 13 s a frame, 480 frames.
 **Files:** `/mnt/project-files/open-blend-eye/preview_v3/` (dragon_fight_preview_v3.mp4,
 contact_sheet.png, shot_eye_sheet.png, taste_eye.json, taste_timeline.png, pose_eye.json, set_eye.json,
 build_report.json, dragon_fight_preview_v3.blend). Lessons 219 to 226, walkthrough section 25.
+
+## Step 50: the taste eye sees impact frames (Dec 17)
+
+Baibhav said yes to fixing the checker before effects. The taste eye read preview v3's held beats as 0 and counted a slow sky fill as a flash, because it took each painted impact frame for two cuts.
+
+What changed in `openblendeye/taste_eye.py`:
+- `find_inserts`: a "cut" whose picture returns within 4 frames, with painted or flash frames between, is an impact frame over one shot. The shot is not split, and the motion across it is measured from the frame before to the frame after.
+- `looks_painted`: three fullest light bins hold over 60% of the frame and the frame has contrast, or the frame is very high contrast.
+- `same_layout`: a cut within 6 frames after a flash is dropped when the layout stays the same once the light is matched (the bolt going out at 394 was read as a cut).
+- T4 counts a value break only if it arrives suddenly or is painted.
+- Tests: two new clips (an impact frame over a running shot with a hold before it; a short shot that cuts back to the first camera). 9 of 9 pass.
+
+Preview v3, old eye then new eye: score 74.7 then 75.7. Cuts 21 then 20 (the bolt fade is no longer a cut). Impact frames found: 175, 281 and 389, all three real; the false ones at 202 (flurry shots) and 250 (open sky) are gone. T3 held beats 0 then 25 (the hold before the first hit at 175 now counts). T4 60 then 50, now honest: 3 painted frames for 6 big moves. Preview v2 is unchanged at 65.5 with no impact frames, as it should be.
+
+What the eye now says is still off in the film, and my own look agrees: no held beat before the flurry's end move (248), the turn at 373 or the strike (388), and three big moves with no flash or hit-stop.
+
+Files: openblendeye/taste_eye.py, tests/test_taste_eye.py. Outputs: preview_v3/taste_eye_fixed.json and taste_timeline_fixed.png.
