@@ -737,6 +737,11 @@ def needle_material(p):
     tuft.inputs["Scale"].default_value = 14.0
     tuft.inputs["Randomness"].default_value = 1.0
     t.link(co, tuft.inputs["Vector"])
+    sub = t.new("ShaderNodeTexVoronoi")
+    sub.feature = "DISTANCE_TO_EDGE"
+    sub.inputs["Scale"].default_value = 3.2
+    t.link(co, sub.inputs["Vector"])
+    gaps = t.step(sub.outputs["Distance"], 0.0, 0.08)
     needles = t.new("ShaderNodeTexNoise")
     needles.inputs["Scale"].default_value = 90.0
     needles.inputs["Detail"].default_value = 2.0
@@ -759,11 +764,6 @@ def needle_material(p):
     b = t.bsdf(Base_Color=col, Roughness=0.72, Specular_IOR_Level=0.35)
     tr = t.new("ShaderNodeBsdfTranslucent")
     t.link(col, tr.inputs["Color"])
-    sub = t.new("ShaderNodeTexVoronoi")
-    sub.feature = "DISTANCE_TO_EDGE"
-    sub.inputs["Scale"].default_value = 3.2
-    t.link(co, sub.inputs["Vector"])
-    gaps = t.step(sub.outputs["Distance"], 0.0, 0.08)
     h = t.math("ADD", t.math("ADD", t.math("MULTIPLY", tuft.outputs["Distance"], -1.0), t.math("MULTIPLY", needles.outputs["Fac"], 0.6)),
                t.math("MULTIPLY", gaps, 1.4))
     bump = t.new("ShaderNodeBump")
