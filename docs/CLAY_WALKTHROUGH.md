@@ -459,3 +459,33 @@ A set from a plan (step 45):
 python -m openblendeye.environment -- --plan plans/env_dragon_peak.json --base dragon_fight_polished.blend --fire fire_dragon_neck_spikes.blend --storm storm_dragon.blend --out env.blend
 python -m openblendeye.env_shots -- --plan plans/env_dragon_peak.json --blend env.blend --out shots --size 1280 --samples 64 [--shots s08_roar,s09_strike] [--save env_final.blend]
 ```
+
+## 25. Remaking a whole scene with everything learned (`models/preview_v3.py`, `models/assemble_v3.py`, step 49)
+
+Step 47 fixed the motion and the cameras one shot at a time. The check after it found twelve problems
+across the film: the storm dragon never looked at its foe, the impact never landed, the flurry cut like
+a metronome, there was no held beat before any hit, the strike was flat and the fall was two specks.
+Step 49 rebuilds the scene in one script, on top of step 47's file, in this order:
+
+1. **Gaze** (`storm_gaze`): the muzzle (the head bone's +Y) is turned toward the fire dragon's chest on
+   every frame, shared down the neck (S02 a fifth, S01 a third, S00 almost half, the head the rest),
+   with the pitch held between 18 degrees up (30 in the roar) and 55 down, and the head's top kept up.
+2. **Contact** (`contact_offsets`): at each planned hit, the closest pair of bones is found and the whole
+   storm dragon is moved to meet the fire dragon, then knocked back. Then gaze again (lesson 219).
+3. **Fire feet** (`pin_fire_feet`): the foot targets hold still for the take-off frames.
+4. **Held beats** (`ma_warp`, `apply_warp`): one local time warp before each of the three biggest hits,
+   applied to every animated curve in the scene (lesson 220).
+5. **Cameras on the final motion** (`cameras`): every two-dragon shot keeps the storm dragon on the left
+   and the fire dragon on the right. A camera spot is scored on that side rule, rock blocking a dragon,
+   rock filling the frame (against the evaluated rock, lesson 222), and staying above the clouds and
+   near its subject (lesson 221). The flurry is recut to eleven shots of mixed length and size, the
+   close ones framed on the meeting point of the bodies and allowed to look up at them against the sky
+   (lesson 225). New shots: an eye close-up before the strike, and a fall seen from above (lesson 224).
+6. **Look**: a rim light that touches only the dragons, aimed from each frame's live camera; a deeper
+   storm blue; softer rain and sky rings; a new branching bolt with its own light that pulses; the set
+   flash lowered after testing each light alone (lesson 223); shorter shutter in the flurry; small
+   camera jolts on the hits.
+7. **The eyes and my own look at every step**: the pose eye after each build, and six rounds of quick
+   snapshots without motion blur on the shots I changed. Each round found something the numbers missed.
+8. **Finish** (`assemble_v3.py`): impact frames painted from the render on the three big hits and a glow
+   on the bolt (lesson 226), then the mp4.

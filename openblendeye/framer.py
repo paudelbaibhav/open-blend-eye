@@ -149,15 +149,22 @@ def coverage(Mcam, lens, P, margin=0.0):
 def rock_bvh(objects):
     """One BVH tree over the set's solid rock (world space), for line-of-sight checks. The set does
     not move, so it is built once. Needs Blender's mathutils."""
+    import bpy
     from mathutils.bvhtree import BVHTree
+    # the evaluated mesh, not ob.data: the peak's displace and sculpt modifiers make it far bigger than
+    # its base mesh, so a base-mesh tree missed rock that filled half the frame (preview v3, the fall)
+    dg = bpy.context.evaluated_depsgraph_get()
     V, P = [], []
     for ob in objects:
-        M = np.array(ob.matrix_world)
-        v = np.array([x.co for x in ob.data.vertices])
+        ev = ob.evaluated_get(dg)
+        me = ev.to_mesh()
+        M = np.array(ev.matrix_world)
+        v = np.array([x.co for x in me.vertices])
         v = v @ M[:3, :3].T + M[:3, 3]
         base = sum(len(x) for x in V)
         V.append(v)
-        P.extend([[base + i for i in p.vertices] for p in ob.data.polygons])
+        P.extend([[base + i for i in p.vertices] for p in me.polygons])
+        ev.to_mesh_clear()
     return BVHTree.FromPolygons(np.vstack(V).tolist(), P)
 
 
