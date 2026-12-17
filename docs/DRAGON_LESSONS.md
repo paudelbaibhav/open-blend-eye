@@ -770,3 +770,11 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 229. A flat dark frame also packs its pixels into a few values. Painted needs contrast too (ink and paper), or every moody storm frame reads as an impact frame.
 230. A value break must arrive suddenly. A shot whose dragons fly out and leave open sky gets brighter step by step over four frames; that is not a flash.
 231. Right after a flash the light itself fades (a bolt going out). Bring both frames to the same light before comparing: if the layout is the same, it is not a cut.
+232. A flame is not a cone. One wide jagged cone reads as a paper cut-out. Several soft tubes from the mouth, each a new shape every frame, with alpha that falls off toward the edges (facing) and toward the tip, read as a plume.
+233. The view transform (AgX) bleaches strong emission toward white and pink. Orange flame, sparks and embers stay orange only at low strength (about 2 to 3) with a deep, saturated colour; at 6 to 10 they read as white dashes and paper chips.
+234. A shock ring is hard to sell in 3D: a solid hoop reads as a white line edge-on, and a soft shell reads as a soap bubble. A burst of hot sparks plus the painted impact frames sells the hit better.
+235. A background effect must be placed through the lens. A bolt placed "in the distance" was outside every camera; project into the live camera's frame first (55 to 75% toward an edge), then push it out to its distance.
+236. Reusing a set object's material can hide it: the set's bolt material is see-through unless its strike value is on. A new effect gets its own simple emission material.
+237. Distant lightning reads as near and drawn when it is thick and its branches run beside the main bolt. Thin it, move it further out, and fork branches sideways and down.
+238. A flash light lights everything it reaches, including thin sky bands overhead, which turn into white stripes. Keep flash lights off the sky shapes with light linking (exclude).
+239. To paint an iris on a squashed eye, find where the eye looks from the head, not from the mesh. The mean normal of a closed eye points nowhere, and the thin axis of a rig-squashed eye is not where it looks; the line from the head's middle through the eye is.

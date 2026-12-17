@@ -2498,3 +2498,26 @@ Preview v3, old eye then new eye: score 74.7 then 75.7. Cuts 21 then 20 (the bol
 What the eye now says is still off in the film, and my own look agrees: no held beat before the flurry's end move (248), the turn at 373 or the strike (388), and three big moves with no flash or hit-stop.
 
 Files: openblendeye/taste_eye.py, tests/test_taste_eye.py. Outputs: preview_v3/taste_eye_fixed.json and taste_timeline_fixed.png.
+
+## Step 51: the dragon fight, final film (Dec 17)
+
+Baibhav handed the rest of the fight over ("Continue the rendering of Blender and the dragon fight. That's all your job now."). Cloud CPU only (the Legion is his; the Acer came back mid-render but there was no private way to move a 230 MB scene onto it).
+
+What `models/finish_v4.py` adds on top of preview v3 (one script, about 37 s to build):
+- Shots: the impact (shot 5) is now close on both heads; shot 7 splits into an over-the-shoulder apart shot and a storm-dragon medium (7b); the strike (9) moves in; the fall (10) gets a high sink shot following the fire dragon down into the cloud sea (10b). Shakes on the two biggest hits.
+- Light: a key light kept on the dragons only (light linking), re-aimed from each camera's upper left, warm at dusk and cold in the storm; rim light re-aimed for the new cameras.
+- Effects, all plain keyed geometry: fire breath (170-185, soft tubes with edge and tip fade, an orange light inside), an impact spark burst (175), sparks on every flurry hit, distant sky bolts inside the lens during the roar (341-380), a blue-white spark burst on the strike (390), embers trailing the falling fire dragon (392-480).
+- The storm dragon's eye: a gold iris with a dark slit, painted onto the locked model from where the eye looks out of the head.
+- Strike shot: the flash lights kept off the storm spiral, and the spiral hidden from that shot's low camera (its glowing band edges read as white stripes).
+
+Finishing (`models/assemble_v4.py`, `models/matte_frames.py`): the impact frames are now painted from a sharp render plus an exact dragon matte, because on the final render the colour keys lost the dragons in the motion blur and fire. Soft bloom on the breath, strong bloom on the strike.
+
+Render: Cycles CPU, 960x540, 16 samples, denoised, motion blur, about 30 to 50 s a frame, 480 frames (about 4.5 hours), then the 24 strike frames again.
+
+Eyes, checked at every step on quick snapshots (8 snapshot rounds caught: a paper-flat breath, a solid white ring, invisible and then too thick sky bolts, white embers and sparks, a flat white eye, sky stripes, mush impact frames).
+- Taste eye: 71.9 (preview v3 on the same eye: 75.7). Up: contact 50 to 86 (hits now land on a cut, flash or hit-stop), subject read 71 to 76. Down: shot sizes 84 to 51 and touch 52 to 24 (the closer framings crop the bodies, and the eye reads no wides), held beats 25 to 0 (with the camera moving into the impact, the eye no longer sees the hold before it). Impact frames 3 found for 7 big moves.
+- Pose eye: 91.2 (bodies 100, shots 82.3). The shot drop is the eye's plan wanting both whole dragons in shots that now frame one dragon on purpose (7b, 10b) or the heads close (5); the plan needs updating, not the film.
+
+Still off: the breath reads as a soft orange plume more than detailed fire; the storm dragon's dark antlers cross its face in the eye close-up; the fall ends small in the frame; no held beat before the flurry end, the turn or the strike; the opening stays wide and dark.
+
+Files: `/mnt/project-files/open-blend-eye/final/` (dragon_fight_final.mp4, contact_sheet_final.png, taste_eye.json, taste_timeline.png, pose_eye.json, build_report.json, dragon_fight_final.blend). Lessons 232 to 239.

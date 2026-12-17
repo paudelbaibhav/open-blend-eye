@@ -740,6 +740,20 @@ def calm_spiral_flash():
         for item in col.collection_objects:
             item.light_linking.link_state = "EXCLUDE"
         done.append(name)
+    # the final render showed the stripes were the spiral's own glowing band edges too, seen only from
+    # the strike shot's low camera (385 to 408). Hide the spiral from the camera in that shot alone;
+    # the storm sky behind it is the world's own grey
+    sp.visible_camera = True
+    sp.keyframe_insert("visible_camera", frame=384)
+    sp.visible_camera = False
+    sp.keyframe_insert("visible_camera", frame=385)
+    sp.visible_camera = True
+    sp.keyframe_insert("visible_camera", frame=409)
+    for fc in PV3.fcurves_of(sp):
+        if fc.data_path == "visible_camera":
+            for k in fc.keyframe_points:
+                k.interpolation = "CONSTANT"
+    done.append("spiral hidden from camera 385-408")
     return done
 
 
