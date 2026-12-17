@@ -2433,3 +2433,51 @@ denoised, about 20 s a frame with motion blur.
 contact_sheet.png, preview_eye.json, pose_eye.json, build_report.json, dragon_fight_preview_v2.blend).
 Lessons 210 to 217, walkthrough section 24.
 
+
+## Step 49: the whole fight scene remade with everything learned (Dec 17)
+
+Baibhav's words (Dec 17, after the check of step 47 found twelve problems): "remake the whole scene
+with all the upgraded you have ever learned now." One script, `models/preview_v3.py`, builds the new
+scene on top of step 47's file; `models/assemble_v3.py` paints the impact frames and makes the mp4.
+
+- **Gaze**: the storm dragon's muzzle now points at the fire dragon on every fight frame (step 47: 0%
+  of fight frames, about 120 degrees off). Shared down the neck, pitch held, head top kept up.
+- **Contact**: the bodies meet at each planned hit (0.03 to 0.15 m at frames 175, 203, 219, 231, 245,
+  266, 281 and 284; step 47 missed the impact by 3 m) with a sharp knock back.
+- **Held beats**: a local time warp before the three biggest hits (175, 281, 389) on every animated
+  curve in the scene, 726 curves.
+- **Flurry recut**: eleven shots of mixed length and size (step 47: twelve equal shots), close shots on
+  the meeting point of the bodies, some from below with the sky behind.
+- **Cameras**: every two-dragon shot keeps storm left and fire right (screen sides swap 0 times in 19
+  cuts; step 47 swapped 9 times). Spots are scored on that rule, rock in the way, rock filling the frame,
+  and staying above the clouds. New: an eye close-up before the strike; the fall seen from above.
+- **Look**: rim light on the dragons only, deeper storm blue, softer rain and sky rings, a new branching
+  bolt with its own pulsing light, the set flash lowered, shorter shutter in the flurry, camera jolts on
+  the hits.
+- **Finish**: impact frames on the three big hits (ink on paper at dusk, the negative in the storm) and a
+  glow on the bolt.
+- **The loop, run by me before showing anything**: the pose eye after each build and six rounds of quick
+  snapshots. They caught: the impact still 1 m apart (gaze ran after the contact), a flurry camera that
+  sank into the cloud, an eye close-up of only the nose, the strike washed white (found by switching each
+  light off on one frame: the set flash, not the bolt), the fall as two specks beside the peak, a close
+  shot with only the fire dragon's flank, and a rock check that missed the peak (it read the base mesh,
+  not the modified one; fixed in `openblendeye/framer.py`).
+
+**Eyes on the finished film:** taste eye 65.5 (step 47) to 74.7. Screen direction 100, cut on action
+100, camera 100, shot lengths 92.6, rhythm 88, values 85.4, shot sizes 85, impact frames 60 (3 of 5 big
+moves), touch 41.1, held beats 0. The held beats read 0 because the eye counts each impact frame as a cut
+and the frame after it as the peak of a move, so it never sees the hold before; the frames show the hold
+(163 to 168 still, then the rush in). Teaching the eye to see an impact frame as one picture, not a cut,
+is the next eye fix. Pose eye 98.5 (bodies 100, shots 97). Set eye 94.8 (step 47: 94.2).
+
+**Still off:** the opening wide keeps the fire dragon small and dark against the peak; the storm dragon is
+small and far in the apart shot; the eye close-up shows flat glowing eyes (the locked model); the fall
+ends with both dragons small (the storyboard's wide); the impact shot is a medium, not a close; no fire
+breath, debris or fog yet (the effects stage).
+
+**Machines:** cloud CPU only; the Acer was offline. Nothing installed. Cycles 640x360, 8 samples,
+denoised, motion blur, about 13 s a frame, 480 frames.
+
+**Files:** `/mnt/project-files/open-blend-eye/preview_v3/` (dragon_fight_preview_v3.mp4,
+contact_sheet.png, shot_eye_sheet.png, taste_eye.json, taste_timeline.png, pose_eye.json, set_eye.json,
+build_report.json, dragon_fight_preview_v3.blend). Lessons 219 to 226, walkthrough section 25.
