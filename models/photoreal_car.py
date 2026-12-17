@@ -28,6 +28,7 @@ def args():
     ap.add_argument("--size", type=int, default=960)
     ap.add_argument("--samples", type=int, default=32)
     ap.add_argument("--threshold", type=float, default=0.03)
+    ap.add_argument("--depth", default="16", choices=["8", "16"], help="PNG bit depth (8 for frames sent back from the Acer)")
     ap.add_argument("--device", default="CPU", help="CPU, GPU (CUDA) or HYBRID (CUDA + CPU)")
     ap.add_argument("--nograss", action="store_true")
     ap.add_argument("--load", default=None, help="open a saved photo.blend instead of building")
@@ -61,6 +62,7 @@ def main():
         print("photoreal", rep, "built in", round(time.time() - t0, 1), flush=True)
     photoreal.render(a.size, a.samples, a.threshold, "CPU" if a.device == "CPU" else "GPU")
     sc = bpy.context.scene
+    sc.render.image_settings.color_depth = a.depth
     if a.threads:
         sc.render.threads_mode = "FIXED"
         sc.render.threads = a.threads
@@ -71,7 +73,8 @@ def main():
     os.makedirs(a.dir, exist_ok=True)
     frames = list(a.frames)
     if a.range:
-        frames += list(range(a.range[0], a.range[1] + 1, a.range[2]))
+        r0, r1, st = a.range
+        frames += list(range(r0, r1 + (1 if st > 0 else -1), st))
     for f in frames:
         path = os.path.join(a.dir, f"f{f:04d}.png")
         if os.path.exists(path):

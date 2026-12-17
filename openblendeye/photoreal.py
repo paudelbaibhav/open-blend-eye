@@ -882,10 +882,10 @@ def cameras(cams):
         d.sensor_width = 36.0
 
 
-EV = {"drone_chase": 0.55, "chase": 0.3, "turn_in": 0.45, "inside_track": 1.25, "high_wide": 0.5, "exit_chase": 0.5}
+EV = {"drone_chase": 0.55, "chase": 0.3, "turn_in": 0.45, "inside_track": 1.35, "high_wide": 0.5, "exit_chase": 0.5}
 
 
-WB = {"inside_track": 7400.0}
+WB = {"inside_track": 8000.0}
 
 
 def exposure(cams):
