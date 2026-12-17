@@ -204,11 +204,11 @@ def terrain_material(p):
     warp.inputs[1].default_value = (2.5, 2.5, 2.5)
     t.link(tc.outputs["Object"], warp.inputs[2])
     t.link(warp.outputs[0], crack.inputs["Vector"])
-    cracks = t.math("SUBTRACT", 1.0, t.step(crack.outputs["Distance"], 0.0, 0.025))
+    cracks = t.math("SUBTRACT", 1.0, t.step(crack.outputs["Distance"], 0.0, 0.012))
     cracks = t.math("MULTIPLY", cracks, t.step(n2.outputs["Fac"], 0.45, 0.6))
     rock = t.mixc(t.math("MULTIPLY", strata.outputs["Fac"], 0.5), srgb(p["rock_a"]), srgb(p["rock_b"]))
     rock = t.mixc(t.math("MULTIPLY", n2.outputs["Fac"], 0.6), rock, srgb(p["rock_dark"]))
-    rock = t.mixc(t.math("MULTIPLY", cracks, 0.7), rock, srgb(p["rock_dark"]))
+    rock = t.mixc(t.math("MULTIPLY", cracks, 0.35), rock, srgb(p["rock_dark"]))
     col = t.mixc(rockiness, grass, rock)
     col, hz = haze(t, col, p)
     bump = t.new("ShaderNodeBump")
@@ -442,6 +442,8 @@ def scatter(road, p, terrain_ob, protos, count, half, centre, min_road, seed, na
         tries += 1
         x = centre[0] + rnd.uniform(-half, half)
         y = centre[1] + rnd.uniform(-half, half)
+        if any(b[0] < x < b[2] and b[1] < y < b[3] for b in p.get("clear_boxes", [])):
+            continue
         i, d, off = road.nearest(x, y)
         # valley side of the road (right of travel on the legs, outside of the hairpin) is cleared
         # wider: a real mountain road keeps its view, and a low sun needs a way in
