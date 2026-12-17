@@ -2521,3 +2521,26 @@ Eyes, checked at every step on quick snapshots (8 snapshot rounds caught: a pape
 Still off: the breath reads as a soft orange plume more than detailed fire; the storm dragon's dark antlers cross its face in the eye close-up; the fall ends small in the frame; no held beat before the flurry end, the turn or the strike; the opening stays wide and dark.
 
 Files: `/mnt/project-files/open-blend-eye/final/` (dragon_fight_final.mp4, contact_sheet_final.png, taste_eye.json, taste_timeline.png, pose_eye.json, build_report.json, dragon_fight_final.blend). Lessons 232 to 239.
+
+## Step 52: a real-world car drifting a mountain hairpin (Dec 17)
+
+Baibhav moved on from the dragons ("proceed anything you like but perfect it what we learn and real world cars"). I picked a car of our own design, drawn from real sports-car numbers with no badge or copied model, drifting a mountain switchback at golden hour, 16 s. Everything is built from one plan file, `plans/car_drift.json`, with the dragon lessons: block to outline before detail, my look on quick snapshots at every step, one full render at the end.
+
+What was built:
+- `openblendeye/car.py`: the car from plan numbers (wheelbase, track, overhangs, tyre sizes). One lofted shell; glass, lights, seams and trim drawn by distance fields into one Principled BSDF (under the 64-closure limit). Wheels with steer and spin empties, keyed brake and day-light glow.
+- `openblendeye/car_eye.py`: car eyes C1 proportion against real-car bands, C2 outline, C3 reflection lines (zebra), C4 materials (paint, glass, chrome). Car eye 91.9 (C1 99.9, C2 100, C3 87.5, C4 80.3).
+- `openblendeye/road_set.py`: the road from arc length (approach, 15 m hairpin, exit), terrain cut and filled into it, cut rock bank, guardrails, spruce forest by instancing, boulders, far ridges opened toward a 10 degree sun, haze, physical sky.
+- `openblendeye/drift.py`: physics-shaped drift (speed keys integrated to distance, slide angle and line keyed by place in the bend, roll and dive from a spring on the measured acceleration, counter-steer from the slide angle, rear wheelspin, brake lights), tyre marks revealed in time, smoke in four age bands of volume, six shots switched by markers (drone chase, chase, turn-in, inside track, high wide, exit chase) with ground-clamped cameras.
+- `openblendeye/drift_eye.py`: C5 tyre contact, C6 physics, C7 camera per shot, and new C8 seen (is the car readable in the rendered frames).
+
+Snapshot rounds caught: sun hidden by the far range; rock cracks like cobblestones; orbit camera inside the island hill (black frames); camera swallowed by smoke; smoke as a dark tube; island trees hiding the car in the wide; the eye not reading the wide-shot band (shot names).
+
+Render: Cycles CPU on the cloud, 854x480, 12 samples, motion blur, about 14 s a frame without smoke and 30 to 37 s with it, 384 frames. The Acer came back mid-render; the render stayed on the cloud. My look at the final frames caught the turn-in shot ending in 9 frames of grey smoke wall; I moved the cut to the inside-track shot 9 frames earlier and re-rendered those frames.
+
+Eyes on the final film:
+- Drift eye 98.1: contact 98.9 (worst gap 3 cm), physics 99.6 (slide 42 degrees for 5.4 s, counter-steer 100%, roll outward 100%, top 79 km/h, slide 36 km/h, no frames off the road), camera 99.4, seen 94.6. Physics partly checks my own model, so it guards keying mistakes, not taste.
+- Taste eye 58.2 (it is built for fights): camera 94, camera height 89, rhythm 100, values 82, cuts on action 83; impact frames and contact 0, which a drift film does not need.
+
+Still off: the car reads as a modern muscle coupe with slab sides and a boxy tail; foreground terrain is smooth like clay; far mountains low-poly; the rock bank pale and bare; smoke a soft fog bank more than billows; the car small in the high wide; the exit shot drives through smoke for about half a second (kept on purpose); 854x480 only.
+
+Files: `/mnt/project-files/open-blend-eye/car_drift/` (car_drift_final.mp4, contact_sheet_final.png, drift_eye.json, taste_eye.json, taste_timeline.png, car_drift_final.blend, car_look_v1.png). Lessons 240 to 248.

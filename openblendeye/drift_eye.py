@@ -48,9 +48,13 @@ def road_z(x, y):
     return loc.z if hit else None
 
 
+LOST_CONTRAST = 40.0  # 5-95% luminance spread inside the car box, 0-255
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     blend, plan_path, out = argv[0], argv[1], argv[2]
+    frames_dir = argv[3] if len(argv) > 3 else None
     os.makedirs(out, exist_ok=True)
     plan = json.load(open(plan_path))
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend))
@@ -75,7 +79,7 @@ def main():
         name = plan["shots"][k]["name"] if k < len(plan.get("shots", [])) else m.name
         shots.append((name, m.camera, m.frame, end))
     rec = {"gap": [], "pos": [], "yaw": [], "roll": [], "pitch": [], "steer": [], "corners_off": [], "f": []}
-    cam_rec = {s[0]: {"in": [], "size": [], "under": [], "pos": [], "roll": []} for s in shots}
+    cam_rec = {s[0]: {"in": [], "size": [], "under": [], "pos": [], "roll": [], "box": []} for s in shots}
     half = plan["road"]["width"] / 2 + plan["road"]["shoulder"]
     # car corners in the root's frame (body outline at bumper height)
     Lc, Wc = c["L"], 1.86
@@ -115,6 +119,7 @@ def main():
             ys = [p.y for p in pts]
             inside = sum(1 for p in pts if 0 <= p.x <= 1 and 0 <= p.y <= 1 and p.z > 0) / len(pts)
             cr["in"].append(inside)
+            cr["box"].append((f, max(0, min(xs)), min(1, max(xs)), max(0, min(ys)), min(1, max(ys))))
             cr["size"].append(max(0.0, (min(1, max(xs)) - max(0, min(xs)))) * max(0.0, (min(1, max(ys)) - max(0, min(ys)))))
             cp = cam.matrix_world.translation
             gz = ground_z(cp.x, cp.y)
@@ -209,6 +214,32 @@ def main():
         c7[name] = s
     c7["score"] = round(float(np.mean([v["score"] for v in c7.values()])), 1)
     res["C7_camera"] = c7
+    # C8 seen: in the rendered frames, is the car still readable or lost in smoke?
+    # Geometry checks cannot see volumes, so this one reads the pixels inside the car's box.
+    c8 = None
+    if frames_dir:
+        from PIL import Image
+        c8 = {}
+        for name, cam, f0, f1 in shots:
+            lost = []
+            con = []
+            for f, x0, x1, y0, y1 in cam_rec[name]["box"]:
+                fp = os.path.join(frames_dir, f"f{f:04d}.png")
+                if not os.path.exists(fp) or x1 - x0 < 0.01 or y1 - y0 < 0.01:
+                    continue
+                im = Image.open(fp).convert("L")
+                W, H = im.size
+                box = (int(x0 * W), int((1 - y1) * H), max(int(x0 * W) + 2, int(x1 * W)), max(int((1 - y1) * H) + 2, int((1 - y0) * H)))
+                a = np.asarray(im.crop(box), dtype=float)
+                c = float(np.percentile(a, 95) - np.percentile(a, 5))
+                con.append(c)
+                if c < LOST_CONTRAST:
+                    lost.append(f)
+            if con:
+                c8[name] = {"min_contrast": round(min(con), 1), "lost_frames": lost,
+                            "score": round(100 * (1 - len(lost) / len(con)), 1)}
+        c8["score"] = round(float(np.mean([v["score"] for v in c8.values()])), 1)
+        res["C8_seen"] = c8
     words = []
     if c5["max_gap_cm"] > 3:
         words.append(f"a tyre floats or sinks up to {c5['max_gap_cm']:.0f} cm")
@@ -225,8 +256,13 @@ def main():
             words.append(f"{n}: camera inside or touching the ground")
         if s["max_roll_deg"] > 3:
             words.append(f"{n}: horizon tilts {s['max_roll_deg']:.0f} degrees")
+    if c8:
+        for n, v in c8.items():
+            if n != "score" and v["lost_frames"]:
+                words.append(f"{n}: car hidden or lost in smoke in {len(v['lost_frames'])} checked frames")
     res["words"] = words
-    res["total"] = round((c5["score"] + c6["score"] + c7["score"]) / 3, 1)
+    parts = [c5["score"], c6["score"], c7["score"]] + ([c8["score"]] if c8 else [])
+    res["total"] = round(float(np.mean(parts)), 1)
     json.dump(res, open(os.path.join(out, "drift_eye.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 

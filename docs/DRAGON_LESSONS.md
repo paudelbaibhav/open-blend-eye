@@ -778,3 +778,15 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 237. Distant lightning reads as near and drawn when it is thick and its branches run beside the main bolt. Thin it, move it further out, and fork branches sideways and down.
 238. A flash light lights everything it reaches, including thin sky bands overhead, which turn into white stripes. Keep flash lights off the sky shapes with light linking (exclude).
 239. To paint an iris on a squashed eye, find where the eye looks from the head, not from the mesh. The mean normal of a closed eye points nowhere, and the thin axis of a rig-squashed eye is not where it looks; the line from the head's middle through the eye is.
+
+## Car drift film (step 52)
+
+240. Start a real-world object from real numbers, not from a picture: a table of real cars' length, width, height, wheelbase and tyre size gave proportion bands that the eye could hold the model to, and no one car got copied.
+241. A body that is one lofted shell with its graphics drawn by distance fields (glass, lights, seams, black trim) stays smooth under subdivision and can be judged by a reflection-line (zebra) test; separate glued-on panels would not.
+242. Cycles allows 64 shader closures: drive one Principled BSDF with masks instead of mixing a BSDF per region.
+243. Low sun means a long way to the horizon: at 6 to 10 degrees a ridge kilometres away can hide the sun completely. Shape the far range so it opens toward the sun.
+244. A camera that follows the car must be clamped above the ground under it; the first look at the side-tracking shot was two black frames from inside the hill.
+245. Smoke from Points to Volume gives every puff the same density; splitting the puffs into age bands, each its own volume object with its own density, lets smoke thin as it spreads, and a slow 4D noise breaks up the sphere shapes.
+246. Physics-shaped motion (speed keys integrated to distance, slide angle and line keyed by place in the bend, body roll and dive from a spring on the measured acceleration, counter-steer from the slide angle) needs no hand keys and passes its own checks; the checks then guard against keying mistakes, not against taste.
+247. The wide shot is where props hide the hero: trees on the hairpin island covered the car; clear the island rather than fight the camera.
+248. Geometry checks cannot see volumes: the camera eye passed the turn-in shot at 99.5 while the last 9 frames were a grey wall of smoke. My own look at the final frames caught it; the drift eye now reads the pixels inside the car's box in the rendered frames (C8 seen) so it catches the same thing next time.
