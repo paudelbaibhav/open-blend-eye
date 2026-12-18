@@ -23,11 +23,14 @@ These never get skipped. Each one came from a source in `docs/REALISM_GUIDE.md` 
 11. No perfect edges, surfaces or colours: bevel every edge, vary roughness, add light wear.
 12. Base colour well under pure white (about 0.8 max); Principled BSDF used as designed.
 13. Film motion: 24 fps, 180-degree shutter (motion blur on, shutter 0.5).
-14. Depth-of-field blur matched to the scene's real size, or it becomes a miniature.
+14. Depth-of-field blur matched to the shot's real distance: shallow focus on a close subject is the cinematic look; strong blur on a big wide shot makes a miniature.
 15. Grade in AgX or Filmic, never Standard; add grain and lens effects lightly; never ship the raw render.
 16. Ordinary content reads as real; strange content costs realism.
 17. Keep shape, material and motion at the same level of realism.
 18. Motion obeys physics: no lost momentum after a hit, anticipation before fast moves, no twins.
+19. Full focus on the main object, everything else secondary (his words: "blurred out background and full focus on the main object"). Each shot is about the subject or about speed, not both ("if it's about car, it should be more about car").
+20. Clean isn't real (his words: "cleanness is always not the key"): distance haze in every outdoor wide, and weather, smoke, wet ground and dirt when they fit the place and time, carried through sky, light, ground, subject and lens.
+21. Real physics, not just keyframes: wheels turn at ground speed, bodies dip, squat and roll with weight, rain falls as streaks, reflections follow Fresnel.
 
 ## Skills to load for each job
 - Modelling: `modelling-for-realism`
@@ -36,5 +39,8 @@ These never get skipped. Each one came from a source in `docs/REALISM_GUIDE.md` 
 - Camera and lens: `camera-and-lens`
 - Animation: `animation-timing` (and `animation-styles` to pick a look)
 - Effects: `effects`
+- Fog, haze, god rays, rain: `weather-and-atmosphere`
+- Wet ground, water, reflections, caustics, sun glare: `water-and-wet-light`
+- Cars and vehicles: `car-realism`
 - Compositing and grade: `compositing-and-grade`
 - Editing: `film-editing`

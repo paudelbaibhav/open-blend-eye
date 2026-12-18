@@ -23,6 +23,8 @@ Blender's own Mantaflow (smoke, fire, liquid) and geometry-node particle setups 
 - Volume density 3.0 glowed like a solid white blob against a low sun; 1.1 reads as smoke. Backlit smoke is meant to glow, but you should still see the road through it.
 - Test the bake at a low resolution first (64 baked in 42 s on the RTX 3060 laptop, 110 in 59 s, 160 in 103 s), look at a frame in the middle and one at the end of the slide, then bake the final once on one machine. The cache (0.4 to 1 GB) stays on that machine, so the smoke frames render there.
 
+Fog, haze, god rays and rain live in `weather-and-atmosphere`; wet ground, water and glare in `water-and-wet-light`.
+
 ## Check with the eyes
 The eyes are your tools, not workers. After each change take a quick low-resolution snapshot, look at it yourself, run the matching OpenBlendEye checks, and fix obvious mistakes before he sees anything. One full render only at the end of a stage.
 

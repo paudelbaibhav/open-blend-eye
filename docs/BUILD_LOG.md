@@ -2606,3 +2606,15 @@ Eyes (photo eye, the same six frames 30, 90, 150, 210, 290, 350, all read from t
 Still weak, seen with my own eyes: bare grey cut slopes on the hillsides, a pale washed sky in the chase shots, the smoke trail in the high wide shot is fainter than in the last film, and some car softness in fast moves.
 
 Files: `/mnt/project-files/open-blend-eye/car_realism_v2/` (car_drift_v2.mp4 with sound, old_vs_new.mp4 side by side with the last film, old_vs_new_stills.jpg, photo_eye_new.txt). Lessons 259 to 265.
+
+## Step 57: cinematic realism study, focus, weather, wet light and car detail (Dec 18)
+
+Baibhav liked the car drift remake and gave feedback for the next films: real cinematic focus ("blurred out background and full focus on the main object. Like iPhone does"), close detail shots, reflections and refraction, a car with doors and real detail, real physics, and "cleanness is always not the key": fog, smoke, rain, wet reflections, sun glare. He asked for a study only, no renders.
+
+Research and writing only: nothing rendered, installed or changed in any film. Added the section "Cinematic realism study (Dec 18)" to `docs/REALISM_GUIDE.md` (partner notes, focus, subject or speed, fog and haze, rain and wet ground, Fresnel, caustics and glare, car modelling, paint and physics, a free-tool table, 12 new eye checks, what couldn't be reached). New skills `weather-and-atmosphere`, `water-and-wet-light` and `car-realism`; `camera-and-lens`, `realism-core-rules` (rules 14, 19 to 21) and `effects` extended.
+
+Main findings:
+- Shallow focus on a close subject is real; the miniature effect comes from strong blur on big wide shots. Whole car sharp with a soft world comes from a long lens from further away (135 mm f/2.8 at 15 m keeps 2.1 m sharp).
+- No free rain or caustics generator exists (all paid); rain is ours to build from geometry nodes, particles and Dynamic Paint; caustics from Cycles' built-in shadow caustics.
+- Rigacar (free, GPL-3.0) was last updated for Blender 3.1; it needs a test on 5.3.1 before use. RBC's free tier covers Blender 4.0 to 5.2.
+
