@@ -1,0 +1,825 @@
+{
+ "name": "car_realism_v2",
+ "about": "Our own front-engine rear-drive sports coupe drifting a mountain hairpin at golden hour. Numbers in metres. No brand, no copy of one model: the car is laid out from the ranges of real coupes in 'reference'. Step 53 photoreal pass: same film, shot 3 ends at 169 and shot 4 starts at 170 (the cut the final film used). Step 56 (v2): the same film again with the realism study and free add-ons: Sun Position, Camera Shakify, MTree trees, Mantaflow smoke, compositor grade, sound.",
+ "reference": {
+  "note": "Bands for glass, body side, roof, arch gap and inset are my estimates from looking at real coupes, not published numbers. Published outside dimensions of real front/mid-engine sports coupes (maker spec sheets, as I know them; rounded). Used only as ranges for the proportion eye, not copied.",
+  "cars": {
+   "coupe_a_fr_2plus2": {
+    "L": 4.265,
+    "W": 1.775,
+    "H": 1.31,
+    "WB": 2.575,
+    "tyre_d": 0.64
+   },
+   "coupe_b_fr": {
+    "L": 4.379,
+    "W": 1.854,
+    "H": 1.292,
+    "WB": 2.47,
+    "tyre_d": 0.67
+   },
+   "coupe_c_fr": {
+    "L": 4.379,
+    "W": 1.844,
+    "H": 1.316,
+    "WB": 2.55,
+    "tyre_d": 0.67
+   },
+   "coupe_d_rear": {
+    "L": 4.519,
+    "W": 1.852,
+    "H": 1.3,
+    "WB": 2.45,
+    "tyre_d": 0.69
+   },
+   "coupe_e_mid": {
+    "L": 4.63,
+    "W": 1.933,
+    "H": 1.234,
+    "WB": 2.723,
+    "tyre_d": 0.7
+   },
+   "roadster_f_fr": {
+    "L": 3.915,
+    "W": 1.735,
+    "H": 1.235,
+    "WB": 2.31,
+    "tyre_d": 0.62
+   }
+  },
+  "bands": {
+   "H_over_L": [
+    0.27,
+    0.32
+   ],
+   "WB_over_L": [
+    0.55,
+    0.6
+   ],
+   "W_over_L": [
+    0.4,
+    0.45
+   ],
+   "tyre_d_over_H": [
+    0.48,
+    0.56
+   ],
+   "front_oh_over_WB": [
+    0.3,
+    0.4
+   ],
+   "rear_oh_over_WB": [
+    0.33,
+    0.42
+   ],
+   "track_over_W": [
+    0.83,
+    0.88
+   ],
+   "clearance": [
+    0.1,
+    0.14
+   ],
+   "arch_gap": [
+    0.015,
+    0.06
+   ],
+   "tyre_inset": [
+    0.0,
+    0.035
+   ],
+   "glass_over_H": [
+    0.24,
+    0.31
+   ],
+   "body_side_over_H": [
+    0.48,
+    0.56
+   ],
+   "roof_over_W": [
+    0.56,
+    0.68
+   ]
+  }
+ },
+ "car": {
+  "L": 4.4,
+  "WB": 2.56,
+  "front_overhang": 0.88,
+  "track_f": 1.57,
+  "track_r": 1.565,
+  "tyre_d": 0.668,
+  "rim_d": 0.483,
+  "tyre_w_f": 0.245,
+  "tyre_w_r": 0.275,
+  "spokes": 5,
+  "spoke_style": "split",
+  "paint": "#0c2c66",
+  "paint_flake": "#5f86d6",
+  "rim": "#a4a8ae",
+  "caliper": "#c8a018",
+  "profile_top": [
+   [
+    2.16,
+    0.5
+   ],
+   [
+    2.12,
+    0.6
+   ],
+   [
+    2.0,
+    0.67
+   ],
+   [
+    1.7,
+    0.73
+   ],
+   [
+    1.3,
+    0.79
+   ],
+   [
+    0.86,
+    0.855
+   ],
+   [
+    0.55,
+    1.06
+   ],
+   [
+    0.28,
+    1.245
+   ],
+   [
+    0.05,
+    1.295
+   ],
+   [
+    -0.25,
+    1.3
+   ],
+   [
+    -0.55,
+    1.27
+   ],
+   [
+    -0.9,
+    1.18
+   ],
+   [
+    -1.3,
+    1.055
+   ],
+   [
+    -1.7,
+    0.975
+   ],
+   [
+    -2.02,
+    0.975
+   ],
+   [
+    -2.14,
+    0.985
+   ],
+   [
+    -2.24,
+    0.9
+   ]
+  ],
+  "shoulder": [
+   [
+    2.16,
+    0.47
+   ],
+   [
+    2.1,
+    0.58
+   ],
+   [
+    1.95,
+    0.7
+   ],
+   [
+    1.55,
+    0.79
+   ],
+   [
+    1.28,
+    0.805
+   ],
+   [
+    0.95,
+    0.79
+   ],
+   [
+    0.5,
+    0.775
+   ],
+   [
+    0.0,
+    0.785
+   ],
+   [
+    -0.6,
+    0.825
+   ],
+   [
+    -1.05,
+    0.88
+   ],
+   [
+    -1.28,
+    0.895
+   ],
+   [
+    -1.6,
+    0.905
+   ],
+   [
+    -1.95,
+    0.915
+   ],
+   [
+    -2.14,
+    0.92
+   ],
+   [
+    -2.24,
+    0.86
+   ]
+  ],
+  "bottom": [
+   [
+    2.16,
+    0.24
+   ],
+   [
+    2.1,
+    0.17
+   ],
+   [
+    1.85,
+    0.13
+   ],
+   [
+    1.5,
+    0.12
+   ],
+   [
+    -1.55,
+    0.12
+   ],
+   [
+    -1.85,
+    0.18
+   ],
+   [
+    -2.1,
+    0.28
+   ],
+   [
+    -2.24,
+    0.36
+   ]
+  ],
+  "half_width": [
+   [
+    2.16,
+    0.62
+   ],
+   [
+    2.1,
+    0.75
+   ],
+   [
+    1.95,
+    0.85
+   ],
+   [
+    1.6,
+    0.915
+   ],
+   [
+    1.28,
+    0.93
+   ],
+   [
+    0.95,
+    0.895
+   ],
+   [
+    0.4,
+    0.865
+   ],
+   [
+    -0.3,
+    0.87
+   ],
+   [
+    -0.85,
+    0.915
+   ],
+   [
+    -1.28,
+    0.935
+   ],
+   [
+    -1.65,
+    0.925
+   ],
+   [
+    -1.95,
+    0.895
+   ],
+   [
+    -2.14,
+    0.83
+   ],
+   [
+    -2.24,
+    0.74
+   ]
+  ],
+  "roof_half_width": [
+   [
+    0.86,
+    0.7
+   ],
+   [
+    0.3,
+    0.585
+   ],
+   [
+    -0.25,
+    0.58
+   ],
+   [
+    -0.9,
+    0.6
+   ],
+   [
+    -1.6,
+    0.67
+   ]
+  ],
+  "belt_inset": 0.86,
+  "cabin": {
+   "front_start": 0.97,
+   "front_full": 0.82,
+   "rear_full": -1.0,
+   "rear_end": -1.88
+  },
+  "windows": {
+   "a_base": 0.8,
+   "a_top": 0.25,
+   "c_top": -0.62,
+   "c_base": -0.98,
+   "belt_margin": 0.02,
+   "roof_margin": 0.025
+  },
+  "windscreen": {
+   "base": 0.84,
+   "top": 0.3,
+   "side_margin": 0.06
+  },
+  "backlight": {
+   "top": -0.58,
+   "base": -1.62,
+   "side_margin": 0.12
+  },
+  "doors": {
+   "front": 0.72,
+   "rear": -0.52,
+   "bottom_margin": 0.06
+  },
+  "hood_seam": 0.88,
+  "trunk_seam": -1.66,
+  "headlight": {
+   "x0": 1.72,
+   "y_in": 0.46,
+   "z_lo": 0.1,
+   "z_hi": 0.035
+  },
+  "taillight": {
+   "x0": -2.05,
+   "z_lo": 0.13,
+   "z_hi": 0.035
+  }
+ },
+ "road": {
+  "note": "Set for the drift: an alpine switchback (approach leg along +X at y=0, left hairpin of radius R about (0,R), exit leg back along -X above), climbing at a steady grade. Golden hour: sun low behind the camera's usual side.",
+  "R": 15.0,
+  "leg_a": 110.0,
+  "leg_b": 90.0,
+  "exit_bend_deg": 12.0,
+  "grade": 0.075,
+  "base_z": 0.0,
+  "width": 7.0,
+  "shoulder": 0.9,
+  "camber": 0.02,
+  "terrain": {
+   "slope_y": 0.3,
+   "ridge_amp": 9.0,
+   "ridge_scale": 160.0,
+   "mid_amp": 3.0,
+   "small_amp": 0.35,
+   "drop_x": 26.0,
+   "drop_slope": 0.45,
+   "blend": 7.0,
+   "face_y": 45.0,
+   "face_slope": 0.55
+  },
+  "near_half": 95.0,
+  "near_step": 1.0,
+  "trees_near": 650,
+  "trees_far": 3500,
+  "boulders": 160,
+  "far_amp": 900.0,
+  "haze_dist": 900.0,
+  "haze_max": 0.85,
+  "haze_colour": "#c9b79e",
+  "grass_a": "#5d6a2e",
+  "grass_b": "#7a7a3a",
+  "grass_dry": "#a08a55",
+  "rock_a": "#8c8176",
+  "rock_b": "#6d6359",
+  "rock_dark": "#4a423b",
+  "asphalt_light": "#4a4a4b",
+  "asphalt_dark": "#2a2a2c",
+  "asphalt_patch": "#38383a",
+  "line_colour": "#e8e6df",
+  "gravel_a": "#8a8070",
+  "gravel_b": "#5e564b",
+  "needle_a": "#253a20",
+  "needle_b": "#34492a",
+  "needle_c": "#3e4a22",
+  "guardrail": [
+   [
+    0,
+    112,
+    -1
+   ],
+   [
+    112,
+    158,
+    -1
+   ],
+   [
+    158,
+    250,
+    1
+   ]
+  ],
+  "sun_elevation": 10.0,
+  "sun_azimuth": 330.0,
+  "sun_strength": 3.2,
+  "sun_colour": "#ffc48a",
+  "sky_strength": 0.55,
+  "altitude_m": 1800.0,
+  "air": 1.3,
+  "aerosol": 2.5,
+  "clear_boxes": [
+   [
+    -22,
+    5,
+    20,
+    25
+   ]
+  ],
+  "clear_boxes_note": "hairpin island kept clear of trees so the wide shot sees the car through the whole bend"
+ },
+ "drift": {
+  "note": "Times in seconds, distances in metres. slip_keys and line_keys are keyed by distance through the hairpin as a fraction of its arc (0 = start of the bend, 1 = end). Slip: + = nose into the bend, tail out. Line: + = left of the road centre.",
+  "fps": 24,
+  "seconds": 16.0,
+  "speed_keys": [
+   [
+    0,
+    22
+   ],
+   [
+    2.3,
+    22
+   ],
+   [
+    4.6,
+    11
+   ],
+   [
+    5.2,
+    10.5
+   ],
+   [
+    10.0,
+    10
+   ],
+   [
+    11.2,
+    12
+   ],
+   [
+    16,
+    21
+   ]
+  ],
+  "turn_in_time": 5.0,
+  "turn_in_offset": -8.0,
+  "slip_keys": [
+   [
+    -1,
+    0
+   ],
+   [
+    -0.42,
+    0
+   ],
+   [
+    -0.3,
+    -9
+   ],
+   [
+    -0.16,
+    0
+   ],
+   [
+    0.05,
+    30
+   ],
+   [
+    0.2,
+    40
+   ],
+   [
+    0.5,
+    38
+   ],
+   [
+    0.8,
+    36
+   ],
+   [
+    1.0,
+    26
+   ],
+   [
+    1.2,
+    8
+   ],
+   [
+    1.45,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "slip_wobble": 3.0,
+  "line_keys": [
+   [
+    -1,
+    -1.6
+   ],
+   [
+    -0.3,
+    -2.2
+   ],
+   [
+    0.0,
+    -1.4
+   ],
+   [
+    0.5,
+    1.2
+   ],
+   [
+    0.85,
+    0.2
+   ],
+   [
+    1.1,
+    -1.8
+   ],
+   [
+    1.4,
+    -1.6
+   ],
+   [
+    2,
+    -1.6
+   ]
+  ],
+  "pitch_per_g": 2.2,
+  "roll_per_g": 3.2,
+  "countersteer": 0.92,
+  "steer_limit": 38,
+  "wheelspin": 1.2,
+  "brake_glow": 5.0,
+  "smoke": {
+   "per_frame": 3,
+   "carry": 0.25,
+   "throw": 5.0,
+   "drag_tau": 0.6,
+   "wind": [
+    0.25,
+    0.55,
+    0.0
+   ],
+   "rise": 0.6,
+   "r0": 0.35,
+   "grow": 1.4,
+   "voxel": 0.17,
+   "blur": 3,
+   "density": 1.4,
+   "colour": "#efebe4",
+   "anisotropy": 0.45,
+   "noise_scale": 0.5,
+   "bands": [
+    [
+     0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     2.5,
+     0.55
+    ],
+    [
+     2.5,
+     4.5,
+     0.3
+    ],
+    [
+     4.5,
+     9.0,
+     0.15
+    ]
+   ]
+  }
+ },
+ "shots": [
+  {
+   "name": "drone_chase",
+   "seconds": 2.2,
+   "kind": "follow",
+   "back": 20.0,
+   "back_end": 16.0,
+   "side": -7.0,
+   "up": 9.0,
+   "lead": 28.0,
+   "lens": 32,
+   "lag": 0.6,
+   "pos_lag": 0.3,
+   "aim_lag": 0.3,
+   "shake": 0.0,
+   "own_shake": 0.012
+  },
+  {
+   "name": "chase",
+   "seconds": 2.8,
+   "kind": "follow",
+   "back": 7.0,
+   "side": 0.6,
+   "up": 1.0,
+   "lead": 6.0,
+   "lens": 30,
+   "lag": 0.3,
+   "shake": 0.0,
+   "own_shake": 0.025
+  },
+  {
+   "name": "turn_in",
+   "seconds": 2.04,
+   "kind": "fixed",
+   "pos": [
+    17.0,
+    -5.0,
+    0.9
+   ],
+   "lens": 40,
+   "aim_offset": [
+    0,
+    0,
+    0.5
+   ],
+   "aim_lag": 0.12,
+   "shake": 0.0,
+   "own_shake": 0.012
+  },
+  {
+   "name": "inside_track",
+   "seconds": 3.375,
+   "kind": "orbit",
+   "radius": 7.5,
+   "up": 1.2,
+   "angle_lag": -14,
+   "lens": 35,
+   "aim_lag": 0.1,
+   "shake": 0.0,
+   "own_shake": 0.02
+  },
+  {
+   "name": "high_wide",
+   "seconds": 2.8,
+   "kind": "crane",
+   "pos": [
+    44,
+    4,
+    17
+   ],
+   "pos_end": [
+    37,
+    10,
+    13
+   ],
+   "lens": 35,
+   "aim_offset": [
+    0,
+    0,
+    0.5
+   ],
+   "aim_lag": 0.4,
+   "shake": 0.0,
+   "own_shake": 0.008
+  },
+  {
+   "name": "exit_chase",
+   "seconds": 2.8,
+   "kind": "follow",
+   "back": 6.0,
+   "back_end": 14.0,
+   "side": -0.8,
+   "up": 1.3,
+   "lead": 8.0,
+   "lens": 32,
+   "lag": 0.4,
+   "shake": 0.0,
+   "own_shake": 0.025
+  }
+ ],
+ "v2": {
+  "sun_place": {
+   "name": "Stelvio Pass, Italy",
+   "lat": 46.528,
+   "lon": 10.453,
+   "utc": 1.0,
+   "date": [
+    2026,
+    9,
+    20
+   ],
+   "time": 18.0
+  },
+  "sun_angle_deg": 1.6,
+  "v2_sky_light": 1.25,
+  "shutter": {
+   "turn_in": 0.25
+  },
+  "shakify": {
+   "drone_chase": [
+    "INVESTIGATION",
+    0.35,
+    1.0
+   ],
+   "chase": [
+    "INVESTIGATION",
+    0.8,
+    1.0
+   ],
+   "turn_in": [
+    "INVESTIGATION",
+    0.5,
+    1.0
+   ],
+   "inside_track": [
+    "INVESTIGATION",
+    0.7,
+    1.0
+   ],
+   "high_wide": [
+    "INVESTIGATION",
+    0.3,
+    1.0
+   ],
+   "exit_chase": [
+    "INVESTIGATION",
+    0.8,
+    1.0
+   ]
+  },
+  "grade": {
+   "car_saturation": 1.08,
+   "car_value": 1.03,
+   "bloom_threshold": 1.2,
+   "bloom_strength": 0.25,
+   "bloom_size": 0.55,
+   "ca": 0.06,
+   "vignette": 0.35,
+   "grain": 0.35
+  },
+  "note": "turn_in moved from [10,-2,0.7] 24 mm to [17,-5,0.9] 40 mm with a 90 degree shutter (comparison change 1). Own noise shake replaced by Camera Shakify; own_shake keeps the old numbers."
+ }
+}
