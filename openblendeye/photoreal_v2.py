@@ -349,7 +349,7 @@ def compositor(sc, v2, exr_dir=None):
     if exr_dir:
         fo = N.new("CompositorNodeOutputFile")
         fo.directory = exr_dir
-        fo.file_name = "m"
+        fo.file_name = "m_####"
         fo.format.file_format = "OPEN_EXR_MULTILAYER"
         fo.format.color_depth = "16"
         fo.format.exr_codec = "DWAA"

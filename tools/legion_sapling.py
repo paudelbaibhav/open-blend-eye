@@ -113,6 +113,25 @@ for o in made:
 bpy.ops.wm.obj_export(filepath=os.path.join(out, "sapling_conifers.obj"), export_selected_objects=True,
                       forward_axis="Y", up_axis="Z", export_materials=True, apply_modifiers=True)
 json.dump(rep, open(os.path.join(out, "sapling_report.json"), "w"), indent=1)
+# compact copy for machines without the add-on: vertices, face corners and needle/bark flag, compressed
+import numpy as np
+arrs = {}
+for k, t in enumerate(made):
+    me = t.data
+    v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v)
+    v = v.reshape(-1, 3) - np.array([t.location.x, t.location.y, 0.0], np.float32)
+    ix = np.empty(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", ix)
+    n = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("loop_total", n)
+    mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("material_index", mi)
+    leaf = np.array([1 if me.materials[i] == needles else 0 for i in range(len(me.materials))], np.uint8)[mi]
+    arrs[f"t{k}_v"] = v.astype(np.float32)
+    arrs[f"t{k}_i"] = ix
+    arrs[f"t{k}_n"] = n.astype(np.uint8)
+    arrs[f"t{k}_leaf"] = leaf
+arrs["names"] = np.array([t.name for t in made])
+np.savez_compressed(os.path.join(out, "sapling_conifers.npz"), **arrs)
+log(f"npz {os.path.getsize(os.path.join(out, 'sapling_conifers.npz'))} bytes")
+
 
 # quick look in low sun against a warm sky, one row
 sc = bpy.context.scene

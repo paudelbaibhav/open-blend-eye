@@ -819,7 +819,7 @@
    "bloom_size": 0.55,
    "ca": 0.06,
    "vignette": 0.35,
-   "grain": 0.35
+   "grain": 0.15
   },
   "note": "turn_in moved from [10,-2,0.7] 24 mm to [17,-5,0.9] 40 mm with a 90 degree shutter (comparison change 1). Own noise shake replaced by Camera Shakify; own_shake keeps the old numbers.",
   "smoke": {

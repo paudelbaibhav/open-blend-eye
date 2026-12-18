@@ -115,12 +115,45 @@ def generate(out_obj, seeds=(11, 23, 37, 52), preset="PINE", radial=8, smooth=2,
     return rep
 
 
+def load_npz(path):
+    """Rebuild the trees saved by tools/legion_sapling.py (vertices, face corners, needle flag)."""
+    import numpy as np
+    d = np.load(path)
+    names = [str(x) for x in d["names"]]
+    nd = bpy.data.materials.get("OBE_Sapling_Needles") or bpy.data.materials.new("OBE_Sapling_Needles")
+    bk = bpy.data.materials.get("OBE_Sapling_Bark") or bpy.data.materials.new("OBE_Sapling_Bark")
+    obs = []
+    for k, nm in enumerate(names):
+        v, ix, n, leaf = d[f"t{k}_v"], d[f"t{k}_i"], d[f"t{k}_n"].astype(np.int32), d[f"t{k}_leaf"]
+        me = bpy.data.meshes.new(nm)
+        me.vertices.add(len(v))
+        me.vertices.foreach_set("co", v.ravel())
+        me.loops.add(len(ix))
+        me.loops.foreach_set("vertex_index", ix)
+        me.polygons.add(len(n))
+        st = np.zeros(len(n), np.int32)
+        st[1:] = np.cumsum(n)[:-1]
+        me.polygons.foreach_set("loop_start", st)
+        me.materials.append(bk)
+        me.materials.append(nd)
+        me.polygons.foreach_set("material_index", leaf.astype(np.int32))
+        me.update(calc_edges=True)
+        me.validate()
+        ob = bpy.data.objects.new(nm, me)
+        bpy.context.scene.collection.objects.link(ob)
+        obs.append(ob)
+    return obs
+
+
 def apply(plan, obj_path):
     """Swap the set's tree prototypes for the MTree meshes saved in obj_path."""
     if not obj_path or not os.path.exists(obj_path):
         return {"trees": "MTree file missing, kept the set's own trees"}
     before = set(bpy.data.objects)
-    bpy.ops.wm.obj_import(filepath=obj_path, forward_axis="Y", up_axis="Z")
+    if obj_path.endswith(".npz"):
+        load_npz(obj_path)
+    else:
+        bpy.ops.wm.obj_import(filepath=obj_path, forward_axis="Y", up_axis="Z")
     new = sorted((o for o in bpy.data.objects if o not in before and o.type == "MESH"), key=lambda o: o.name)
     protos = sorted((o for o in bpy.data.objects if o.name.startswith("Set_TreeProto_") and o.type == "MESH"),
                     key=lambda o: o.name)
