@@ -2,6 +2,8 @@
 
 Giving Claude eyes in Blender: tools that let Claude build, see and correct Blender scenes through bpy.
 
+**New here? Read [START_HERE.md](START_HERE.md) first.** It says which branch holds the latest work, the working rules and where everything lives.
+
 See [DESIGN.md](DESIGN.md) for the design plan.
 
 ## The empty canvas eye (first piece)

@@ -2675,3 +2675,12 @@ Main findings:
 - No free rain or caustics generator exists (all paid); rain is ours to build from geometry nodes, particles and Dynamic Paint; caustics from Cycles' built-in shadow caustics.
 - Rigacar (free, GPL-3.0) was last updated for Blender 3.1; it needs a test on 5.3.1 before use. RBC's free tier covers Blender 4.0 to 5.2.
 
+
+## Step 58: all the work gathered on one branch, with a start-here page (Dec 18)
+
+Baibhav asked whether the repo was ready for another agent that knows nothing about it. It wasn't: nothing had been merged to `main` (by his rule), and the newest work sat across 36 side branches. He said yes to one branch that gathers everything, with a guide on top, leaving `main` untouched.
+
+What was done, with no renders, Blender runs or installs:
+- `claude/project-thread-e5fsbd` now starts from the newest branch (step 57) and merges the only three branches whose work was not already inside it: the tool research note (`docs/TOOL_RESEARCH.md`), step 48 (`docs/FIGHT_STYLE_GUIDE.md`) and step 55 (`docs/ANIMATOR_PIPELINE_COMPARE.md`). Their BUILD_LOG sections were put back in step order. The step 48 taste eye and its test were kept at the newer step 50 version, which already held them.
+- Checked after the merge: every commit of every side branch is in this branch, and every file that exists on any branch exists here.
+- `START_HERE.md` at the root (linked from the README): what OpenBlendEye is, the rule that the eyes are Claude's own self-check tools, what to read before Blender work, the owner's working rules, a repo map, how to run things and a branch map. `main` and the old branches are unchanged.
