@@ -2578,3 +2578,11 @@ What was made:
 - `skills/`: 10 reusable skills, one `SKILL.md` each: realism-core-rules (18 must-do rules, including his add-on-first rule), modelling-for-realism, pbr-materials, photoreal-lighting, camera-and-lens, animation-timing, animation-styles, effects, compositing-and-grade, film-editing. Each starts with "free generator add-on first, no asset packs" and ends with checks for the eyes. Same files at `/mnt/project-files/open-blend-eye/skills/`.
 
 Not reached: YouTube (blocked from the cloud, so no transcripts), the Blender Manual (docs.blender.org refuses automated reading), Wikibooks Blender 3D Noob to Pro, some paper PDFs (abstracts only). The add-on count for the car film lives in its own task, not here.
+
+## Step 55: our car film against a real animator's process (Dec 18)
+
+Baibhav asked what a professional animator would have done at each step in place of what we made for the step 53 car film, and how many free add-ons we would have used instead of our own code. Research only: no installs, no renders, no film changes.
+
+What was made: `docs/ANIMATOR_PIPELINE_COMPARE.md` (same text as the Claude Doc "Animator pipeline vs our car film"): the 16 stages a studio runs from planning to delivery, our verdict on each (1 done fully, 12 thin, 3 skipped: real-world light capture, compositing from render passes, sound), why each weak spot of the film happened, an inventory of 19 free add-ons against the 18 things we built by code (7 should have used a free tool or built-in, 2 split, 2 already built-in, 7 own code right: car body, paint, road, fog, tyre marks, eyes, engine sound), honest limits, and the top 5 changes for the next film, cheapest first (camera, sky and foliage shaders, sound, render passes plus compositor grade, environment from free generators).
+
+Not verified: no add-on was tested on Blender 5.3.1; Flamenco needs shared storage between the Acer and the cloud; several free add-ons state no licence.
