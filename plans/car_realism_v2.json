@@ -824,9 +824,9 @@
   "note": "turn_in moved from [10,-2,0.7] 24 mm to [17,-5,0.9] 40 mm with a 90 degree shutter (comparison change 1). Own noise shake replaced by Camera Shakify; own_shake keeps the old numbers.",
   "smoke": {
    "resolution": 160,
-   "emit_r": 0.3,
-   "surface_distance": 0.6,
-   "density": 1.0,
+   "emit_r": 0.25,
+   "surface_distance": 0.35,
+   "density": 0.7,
    "temperature": 0.6,
    "throw_k": 0.5,
    "margin": 7.0,
@@ -834,7 +834,7 @@
    "alpha": 0.25,
    "beta": 0.6,
    "vorticity": 0.25,
-   "dissolve": 90,
+   "dissolve": 36,
    "noise": true,
    "noise_scale": 2,
    "noise_strength": 1.2,
@@ -842,7 +842,8 @@
     0.25,
     0.55
    ],
-   "shade_density": 3.0
+   "shade_density": 1.1,
+   "note": "smk1 (res 64): dissolve 90 + shade 3.0 filled the hairpin with a white fog bank by frame 290; tyre smoke now clears in about 1.5 s and is thinner"
   },
   "ev": {
    "drone_chase": -0.1,
