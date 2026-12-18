@@ -18,6 +18,11 @@ Free tools worth checking first: Sun Position (free extension, places the sun by
 - For subjects use key, fill and rim on purpose, and leave some areas underlit so the frame has contrast.
 - Set exposure so highlights roll off in AgX; never clip the sky by accident.
 
+## Learned on the car remake (Dec 18)
+- Find the sun with a sweep before a full render: 3 frames at 480 px and 10 samples for each (azimuth, height, strength) pair. A sun behind the camera at 10 degrees looked flat and overcast; a low side-back sun at 285 degrees and 15 degrees gave long shadows and warm rim light.
+- Get the sun height from a real place and time (Sun Position add-on, then check it by hand with the NOAA formula: the add-on's time box can read oddly). Stelvio Pass, Sep 20, 15 degrees is about 5:48 PM local time.
+- Re-meter every shot after moving the sun: one exposure per camera, keyed constant (chase -0.6, turn-in -0.4, inside track +0.6), matched by the longest shot-name key so "exit_chase" never takes "chase".
+
 ## Check with the eyes
 The eyes are your tools, not workers. After each change take a quick low-resolution snapshot, look at it yourself, run the matching OpenBlendEye checks, and fix obvious mistakes before he sees anything. One full render only at the end of a stage.
 

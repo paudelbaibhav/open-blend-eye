@@ -17,6 +17,12 @@ Blender's own Mantaflow (smoke, fire, liquid) and geometry-node particle setups 
 - Give effects their own timing to pull the eye; fade them, never pop them on or off.
 - Enough samples or denoise so smoke edges are soft, not speckled.
 
+## Learned on the car remake (Dec 18)
+- Tyre smoke with Mantaflow: emitters ride the rear tyres and pour only while the drift's slip number is above 0.15; domain box only over the slide.
+- Dissolve is the setting that makes or breaks it. 90 frames (log) filled the whole hairpin with a white fog bank by the end of the slide; 36 frames (about 1.5 s) gives a plume that thins out behind the car like real drift smoke.
+- Volume density 3.0 glowed like a solid white blob against a low sun; 1.1 reads as smoke. Backlit smoke is meant to glow, but you should still see the road through it.
+- Test the bake at a low resolution first (64 baked in 42 s on the RTX 3060 laptop, 110 in 59 s, 160 in 103 s), look at a frame in the middle and one at the end of the slide, then bake the final once on one machine. The cache (0.4 to 1 GB) stays on that machine, so the smoke frames render there.
+
 ## Check with the eyes
 The eyes are your tools, not workers. After each change take a quick low-resolution snapshot, look at it yourself, run the matching OpenBlendEye checks, and fix obvious mistakes before he sees anything. One full render only at the end of a stage.
 
