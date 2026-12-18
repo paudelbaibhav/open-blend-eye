@@ -2544,3 +2544,27 @@ Eyes on the final film:
 Still off: the car reads as a modern muscle coupe with slab sides and a boxy tail; foreground terrain is smooth like clay; far mountains low-poly; the rock bank pale and bare; smoke a soft fog bank more than billows; the car small in the high wide; the exit shot drives through smoke for about half a second (kept on purpose); 854x480 only.
 
 Files: `/mnt/project-files/open-blend-eye/car_drift/` (car_drift_final.mp4, contact_sheet_final.png, drift_eye.json, taste_eye.json, taste_timeline.png, car_drift_final.blend, car_look_v1.png). Lessons 240 to 248.
+
+## Step 53: the car drift film at real-life quality (Dec 17 to 18)
+
+Baibhav asked to make the step 52 film look real ("ray tracing level of graphic", "use all of the 3 power you have", "visit internet and see what actual high graphic look like"). Same car of our own design, same 16 s and six shots, rebuilt for a photoreal look at 1080p in Cycles, rendered across the cloud CPU and the Acer GPU.
+
+What was built:
+- `REFERENCE.md` (in the outputs folder): a 10-point target written from real car photos and high-end car renders: real sky light with a matched sun, clear coat over metal flakes, tyre and brake detail, worn road, haze, motion blur, depth of field, film grade, no clean CG surfaces.
+- `openblendeye/photoreal.py` + `plans/car_photoreal.json`: the look layer over the step 52 scene. Bundled 1K CC0 HDRI (sunrise) for light and reflections, physical sky and a cloud deck for camera rays, per-shot exposure and white balance, clear-coat flake paint, tyre sidewall and brake detail, worn asphalt, far ridges smoothed and displaced with gullies, snow and forest, rock with fissures, banks with rills and stones, spruce rebuilt as dense drooping whorls, softer smoke volumes.
+- `openblendeye/photo_eye.py`: photo eye with measured checks (exposure, clipping, tonal range, texture, flat areas, grain, warm and cool split, vignette) plus a flicker check per shot.
+- `openblendeye/film_grade.py`: bloom, vignette, lateral chromatic aberration and per-frame grain, applied to the rendered frames.
+- `models/photoreal_car.py`: render driver, one frame per run, used the same way on both machines.
+
+Snapshot rounds caught (stills in `eye_checks/`): faceted low-poly peaks and rock cracked like mud tiles (round 1); the inside-track shot too dark and cold (rounds 1 to 5, fixed with exposure and a warmer white balance); trees as flat tiered plates, then a cone core that looked worse, then dense whorls (rounds 3 and 4); smoke with hard speckled edges (rounds 5 and 6).
+
+Render: 1080p Cycles, 16 samples with adaptive threshold 0.05 and the denoiser, motion blur. The Acer MX130 rendered 198 frames (54 to 250 and 317, about 170 s a frame, peak memory 2.8 GB, one Blender per frame with 512 tiles), the cloud CPU 186 frames (about 185 s a frame). The cloud machine restarted twice mid-chain; the chain was rebuilt to one run per frame that skips frames on disk. Acer frames came back as lossless WebP tiles under the 7.2 MB read limit, md5 checked.
+
+Eyes on the final film:
+- Photo eye on the same six frames: old film 45.4, new film 58.5. Twelve frames across all shots: 62.4.
+- Flicker steady in shots 1 to 5. Shot 6 drops 0.08 in brightness over frames 334 to 336, where the chase camera leaves the smoke cloud: real, but the smoke clears in two frames.
+- My own look: the car, road and smoke read as a high-end game render, not as a photograph.
+
+Still off: trees read as dark cut-outs against the sky; grass on the banks is flat; the headlight is a flat white strip; smoke speckles a little at 16 samples; close pass-by frames in the turn-in shot are very blurred; the dirt bank is plain beige; the car still reads as a muscle coupe with slab sides; only a 1K HDRI (Poly Haven was blocked from the cloud), so reflections are soft.
+
+Files: `/mnt/project-files/open-blend-eye/car_photoreal/` (car_photoreal_final.mp4, contact_sheet_final.png, car_photoreal_final.blend, REFERENCE.md, glimpse/, eye_checks/ with the rounds board, raw stills and photo_eye_report.json). Lessons 249 to 258.
