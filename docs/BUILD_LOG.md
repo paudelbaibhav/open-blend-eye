@@ -2568,3 +2568,13 @@ Eyes on the final film:
 Still off: trees read as dark cut-outs against the sky; grass on the banks is flat; the headlight is a flat white strip; smoke speckles a little at 16 samples; close pass-by frames in the turn-in shot are very blurred; the dirt bank is plain beige; the car still reads as a muscle coupe with slab sides; only a 1K HDRI (Poly Haven was blocked from the cloud), so reflections are soft.
 
 Files: `/mnt/project-files/open-blend-eye/car_photoreal/` (car_photoreal_final.mp4, contact_sheet_final.png, car_photoreal_final.blend, REFERENCE.md, glimpse/, eye_checks/ with the rounds board, raw stills and photo_eye_report.json). Lessons 249 to 258.
+
+## Step 54: realism and Blender pro study (Dec 18)
+
+Baibhav asked me to learn the free web the way a new animator would: free beginner-to-pro Blender courses, transcripts, tutorials, GitHub lists, open-licence textbooks and research papers on realism, then turn it into reusable skills and must-do rules. Research only: no renders, no installs on his devices, no film changes.
+
+What was made:
+- `docs/REALISM_GUIDE.md`: same text as the Claude Doc "Realism and Blender pro study guide". What realism is (perception research), a 9-stage beginner-to-pro path, rules by skill (modelling, materials, lighting, camera, animation, effects, compositing and grade, editing), 5 animation styles, 8 research papers in plain words, free books and add-on lists, 13 checks the eyes could learn, and the sites I could not reach.
+- `skills/`: 10 reusable skills, one `SKILL.md` each: realism-core-rules (18 must-do rules, including his add-on-first rule), modelling-for-realism, pbr-materials, photoreal-lighting, camera-and-lens, animation-timing, animation-styles, effects, compositing-and-grade, film-editing. Each starts with "free generator add-on first, no asset packs" and ends with checks for the eyes. Same files at `/mnt/project-files/open-blend-eye/skills/`.
+
+Not reached: YouTube (blocked from the cloud, so no transcripts), the Blender Manual (docs.blender.org refuses automated reading), Wikibooks Blender 3D Noob to Pro, some paper PDFs (abstracts only). The add-on count for the car film lives in its own task, not here.
