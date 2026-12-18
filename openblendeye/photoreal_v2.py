@@ -384,9 +384,10 @@ def exposure_v2(cams, v2):
     vs = bpy.context.scene.view_settings
     out = {}
     for ob, f0, f1 in cams:
-        name = next((k for k in ev if k in ob.name), None)
-        if name is None:
+        hits = [k for k in ev if k in ob.name]
+        if not hits:
             continue
+        name = max(hits, key=len)  # exit_chase, not chase
         vs.exposure = ev[name]
         vs.keyframe_insert("exposure", frame=f0)
         out[name] = ev[name]

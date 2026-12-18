@@ -846,8 +846,8 @@
   },
   "ev": {
    "drone_chase": -0.1,
-   "chase": -0.3,
-   "turn_in": -0.2,
+   "chase": -0.6,
+   "turn_in": -0.4,
    "inside_track": 0.6,
    "high_wide": -0.1,
    "exit_chase": -0.1

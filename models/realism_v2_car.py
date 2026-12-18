@@ -36,6 +36,7 @@ def args():
     ap.add_argument("--nograss", action="store_true")
     ap.add_argument("--notrees", action="store_true")
     ap.add_argument("--nosmoke", action="store_true", help="keep the step 53 volume smoke, no Mantaflow")
+    ap.add_argument("--smoke_res", type=int, default=0, help="override the smoke domain resolution (quick tests)")
     ap.add_argument("--bake", action="store_true", help="bake the Mantaflow smoke (cache next to --out)")
     ap.add_argument("--trees_obj", default=None, help="load generated tree protos from this folder instead of the add-on")
     ap.add_argument("--load", default=None, help="open a saved v2.blend instead of building")
@@ -82,6 +83,8 @@ def build(a, plan):
         rep["trees"] = trees_v2.apply(plan, a.trees_obj)
     if not a.nosmoke:
         from openblendeye import smoke_v2
+        if a.smoke_res:
+            plan["v2"]["smoke"]["resolution"] = a.smoke_res
         rep["smoke"] = smoke_v2.apply(plan, run, os.path.join(os.path.dirname(os.path.abspath(a.out)), "smoke_cache"), bake=a.bake)
     sc = bpy.context.scene
     sc["obe_cams"] = json.dumps([(ob.name, f0, f1) for ob, f0, f1 in cams])
