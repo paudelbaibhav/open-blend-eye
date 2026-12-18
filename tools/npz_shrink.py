@@ -2,7 +2,8 @@
 python npz_shrink.py in.npz out.npz   (numpy only; Blender's Python works)"""
 import sys
 import numpy as np
-d = np.load(sys.argv[1])
+A = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+d = np.load(A[0])
 o = {}
 for k in d.files:
     a = d[k]
@@ -12,4 +13,4 @@ for k in d.files:
         o[k[:-2] + "_di"] = np.diff(a, prepend=0).astype(np.int32)
     else:
         o[k] = a
-np.savez_compressed(sys.argv[2], **o)
+np.savez_compressed(A[1], **o)

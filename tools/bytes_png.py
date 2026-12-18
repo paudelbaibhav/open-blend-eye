@@ -98,7 +98,7 @@ def unpack(out_dir, pngs):
 
 
 if __name__ == "__main__":
-    cmd, dst, *src = sys.argv[1:]
+    cmd, dst, *src = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     if cmd == "pack":
         paths, man = pack(dst, src)
         print(json.dumps({"pngs": paths, "files": man["files"]}))
