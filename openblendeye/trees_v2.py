@@ -179,12 +179,17 @@ def apply(plan, obj_path):
             v.co.x = (v.co.x - cx) * s
             v.co.y = (v.co.y - cy) * s
             v.co.z = (v.co.z - z0) * s
+        # read the needle flags first: clearing the slots also wipes the face material indices
+        import numpy as np
+        mi = np.zeros(len(me.polygons), np.int32)
+        me.polygons.foreach_get("material_index", mi)
+        leafy = np.array([1 if (m and ("eedle" in m.name or "eaf" in m.name)) else 0
+                          for m in src.data.materials] or [0], np.int32)
+        flags = leafy[np.clip(mi, 0, len(leafy) - 1)]
         me.materials.clear()
         me.materials.append(bark)
         me.materials.append(needles)
-        for p in me.polygons:
-            name = src.data.materials[p.material_index].name if p.material_index < len(src.data.materials) and src.data.materials[p.material_index] else ""
-            p.material_index = 1 if "eedle" in name or "eaf" in name else 0
+        me.polygons.foreach_set("material_index", flags)
         for p in me.polygons:
             p.use_smooth = True
         old = pr.data
