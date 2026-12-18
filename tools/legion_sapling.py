@@ -69,33 +69,34 @@ for spec in specs:
         bpy.ops.curve.tree_add(**d)
     new = [o for o in bpy.data.objects if o not in before]
     log(f"{name} seed {sd}: {len(new)} objects {[(o.name, o.type) for o in new]} {time.time()-t:.1f}s {bad}")
-    # convert curves to mesh, give materials, join
-    parts = []
+    # bake each generated mesh (with its modifiers) into a plain mesh, give materials, join
+    dg = bpy.context.evaluated_depsgraph_get()
+    meshes = []
     for o in new:
-        if o.type not in {"CURVE", "MESH"}:
+        if o.type != "MESH":
+            continue  # tree_curves (hair curves) and the pruning envelope are helpers
+        is_leaf = o.name.lower().startswith("lea")
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        if not len(me.polygons):
             continue
-        bpy.ops.object.select_all(action="DESELECT")
-        o.select_set(True)
-        bpy.context.view_layer.objects.active = o
-        is_leaf = o.type == "MESH" and ("eaf" in o.name or "eaves" in o.name or len(o.data.polygons) and o.parent is not None)
-        if o.type == "CURVE":
-            bpy.ops.object.convert(target="MESH")
-            o = bpy.context.view_layer.objects.active
-        o.data.materials.clear()
-        o.data.materials.append(needles if is_leaf else bark)
-        parts.append((o, is_leaf))
-    meshes = [o for o, _ in parts]
+        me.materials.clear()
+        me.materials.append(needles if is_leaf else bark)
+        for p in me.polygons:
+            p.material_index = 0
+        ob = bpy.data.objects.new(o.name + "_baked", me)
+        ob.matrix_world = o.matrix_world.copy()
+        bpy.context.scene.collection.objects.link(ob)
+        meshes.append(ob)
+    for o in new:
+        if o.name in bpy.data.objects:
+            bpy.data.objects.remove(o)
     bpy.ops.object.select_all(action="DESELECT")
     for o in meshes:
         o.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
-    bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
     bpy.ops.object.join()
     tree = bpy.context.view_layer.objects.active
-    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-    for o in list(bpy.data.objects):
-        if o in new and o != tree and o.name in bpy.data.objects:
-            bpy.data.objects.remove(o)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     tree.name = f"Sapling_{name}_{sd}"
     dims = list(tree.dimensions)
     tree.location = (x, 0, 0)
