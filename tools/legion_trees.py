@@ -2,11 +2,18 @@
 import sys, os, json, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bpy
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o)
 from openblendeye import trees_v2
 out = sys.argv[sys.argv.index("--") + 1]
-bpy.ops.wm.read_factory_settings(use_empty=True)
 t = time.time()
-rep = trees_v2.generate(os.path.join(out, "mtree_pines.obj"))
+args = sys.argv[sys.argv.index("--") + 2:]
+seeds = tuple(int(x) for x in args[0].split(",")) if args else (11,)
+dens = float(args[1]) if len(args) > 1 else 60.0
+def log(m):
+    print(m, flush=True)
+    open(os.path.join(out, "progress.txt"), "a").write(m + "\n")
+rep = trees_v2.generate(os.path.join(out, "mtree_pines.obj"), seeds=seeds, density=dens, log=log)
 json.dump({"report": rep, "seconds": round(time.time() - t, 1)}, open(os.path.join(out, "mtree_report.json"), "w"), indent=1)
 # quick look: the trees in a row against a grey sky
 sc = bpy.context.scene

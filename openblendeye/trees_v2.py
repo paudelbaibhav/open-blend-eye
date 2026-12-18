@@ -23,70 +23,91 @@ def _leaf_faces(ob):
             me.materials.append(None)
 
 
-def generate(out_obj, seeds=(11, 23, 37, 52), preset="PINE", leaf_keep=1.0, max_tris=60000):
-    """Grow one MTree per seed and save them all in out_obj. Returns a report."""
+def _grow(sd, preset, radial, smooth):
+    """One MTree tree, the way the add-on's Quick Generate grows it, with a lighter mesher."""
+    import importlib
+    mod = photoreal_v2.addon_on("modular_tree")
+    ops = importlib.import_module(mod + ".python_classes.operators")
+    m_tree = ops.m_tree
+    tree = m_tree.Tree()
+    trunk = m_tree.TrunkFunction()
+    trunk.seed = sd
+    ops.apply_trunk_preset(trunk, preset)
+    br = m_tree.BranchFunction()
+    br.seed = sd + 1
+    ops.apply_preset(br, preset)
+    pr = ops.TREE_PRESETS.get(preset)
+    if pr and pr.sub_branches:
+        sub = m_tree.BranchFunction()
+        sub.seed = sd + 2
+        ops.apply_sub_branch_preset(sub, preset)
+        br.add_child(sub)
+    trunk.add_child(br)
+    tree.set_trunk_function(trunk)
+    tree.execute_functions()
+    mesher = m_tree.ManifoldMesher()
+    mesher.radial_n_points = radial
+    mesher.smooth_iterations = smooth
+    cpp = mesher.mesh_tree(tree)
+    me = bpy.data.meshes.new(f"MTree_{sd}")
+    ob = bpy.data.objects.new(f"MTree_{sd}", me)
+    bpy.context.collection.objects.link(ob)
+    ops.create_mesh_from_cpp(me, cpp)
+    return ob, ops, pr
+
+
+def generate(out_obj, seeds=(11, 23, 37, 52), preset="PINE", radial=8, smooth=2, density=60.0,
+             leaf_scale=None, log=print):
+    """Grow one MTree per seed (bark + the add-on's own needle sprays) and save them in out_obj."""
+    import time
     if not photoreal_v2.addon_on("modular_tree"):
         raise RuntimeError("Modular Tree add-on not available")
     rep = []
-    col = bpy.data.collections.new("OBE_MTree_Gen")
-    bpy.context.scene.collection.children.link(col)
-    lay = bpy.context.view_layer.layer_collection.children[col.name]
-    bpy.context.view_layer.active_layer_collection = lay
     made = []
+    bark = bpy.data.materials.new("OBE_MTree_Bark")
+    leafm = bpy.data.materials.new("OBE_MTree_Needles")
     for k, sd in enumerate(seeds):
-        before = set(bpy.data.objects)
-        r = bpy.ops.mtree.quick_generate(seed=sd, preset=preset, add_leaves=True)
-        new = [o for o in bpy.data.objects if o not in before]
-        trunk = [o for o in new if o.name.startswith("Tree_")]
-        if not trunk:
-            rep.append({"seed": sd, "result": str(r), "error": "no tree object"})
-            continue
-        tr = trunk[0]
-        bark_n = len(tr.data.polygons)
-        # make every leaf real geometry on the trunk object (the add-on instances them)
+        t = time.time()
+        ob, ops, pr = _grow(sd, preset, radial, smooth)
+        bark_n = len(ob.data.polygons)
+        log(f"tree {sd} bark faces {bark_n} {time.time() - t:.1f}s")
+        bpy.context.view_layer.objects.active = ob
+        ob.select_set(True)
+        leaf = ops.QuickGenerateTree._create_leaf_for_preset(type("S", (), {"preset": preset, "_TREE_TO_LEAF_PRESET": ops.QuickGenerateTree._TREE_TO_LEAF_PRESET})(), sd)
+        kw = dict(pr.leaf_params) if pr and pr.leaf_params else {}
+        kw["density"] = density
+        if leaf_scale:
+            kw["scale"] = leaf_scale
+        from importlib import import_module
+        ng = import_module(ops.__name__.rsplit(".", 1)[0] + ".resources.node_groups")
+        ng.distribute_leaves(ob, leaf_object=leaf, **kw)
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = ob.evaluated_get(dg)
+        inst = sum(1 for _ in dg.object_instances) 
+        log(f"tree {sd} leaves on, depsgraph instances {inst} {time.time() - t:.1f}s")
         bpy.ops.object.select_all(action="DESELECT")
-        tr.select_set(True)
-        bpy.context.view_layer.objects.active = tr
-        for m in tr.data.materials:
-            pass
+        ob.select_set(True)
+        bpy.context.view_layer.objects.active = ob
         bpy.ops.object.convert(target="MESH")
-        tr = bpy.context.view_layer.objects.active
-        me = tr.data
-        # bark keeps slot 0; everything added after the bark faces is leaves -> slot 1
-        while len(me.materials) < 2:
-            me.materials.append(None)
+        ob = bpy.context.view_layer.objects.active
+        me = ob.data
+        me.materials.clear()
+        me.materials.append(bark)
+        me.materials.append(leafm)
         for p in me.polygons:
             p.material_index = 0 if p.index < bark_n else 1
-        leaf_n = len(me.polygons) - bark_n
-        if len(me.polygons) > max_tris:
-            # thin the bark only (leaf cards would tear); the bark has 32 sides per ring
-            dm = tr.modifiers.new("thin", "DECIMATE")
-            dm.ratio = max(0.08, min(1.0, (max_tris - leaf_n) / max(bark_n, 1)))
-            dm.use_symmetry = False
-            dm.vertex_group_factor = 1.0
-            # decimate only bark: put leaves in no group, bark in a group
-            vg = tr.vertex_groups.new(name="bark")
-            vg.add([v for p in me.polygons if p.material_index == 0 for v in p.vertices], 1.0, "REPLACE")
-            dm.vertex_group = "bark"
-            bpy.ops.object.modifier_apply(modifier=dm.name)
-        tr.name = f"Tree_{k}"
-        tr.data.name = f"Tree_{k}"
-        tr.location = (k * 15.0, 0, 0)
-        made.append(tr)
-        rep.append({"seed": sd, "bark_faces": bark_n, "leaf_faces": leaf_n,
-                    "faces": len(tr.data.polygons), "size": [round(d, 2) for d in tr.dimensions]})
-        for o in new:
-            if o != tr and o.name in bpy.data.objects and o.type == "MESH" and o.users_collection and o.name.startswith("Tree_") is False:
-                o.hide_render = True
-    # name the two slots so the OBJ keeps them apart
-    bark = bpy.data.materials.get("OBE_MTree_Bark") or bpy.data.materials.new("OBE_MTree_Bark")
-    leaf = bpy.data.materials.get("OBE_MTree_Needles") or bpy.data.materials.new("OBE_MTree_Needles")
-    for tr in made:
-        tr.data.materials[0] = bark
-        tr.data.materials[1] = leaf
+        ob.name = me.name = f"Tree_{k}"
+        ob.location = (k * 15.0, 0, 0)
+        made.append(ob)
+        r = {"seed": sd, "bark_faces": bark_n, "faces": len(me.polygons),
+             "size": [round(d, 2) for d in ob.dimensions], "s": round(time.time() - t, 1)}
+        rep.append(r)
+        log(f"tree {sd} done {r}")
+        if leaf and leaf.name in bpy.data.objects:
+            leaf.hide_render = True
     bpy.ops.object.select_all(action="DESELECT")
-    for tr in made:
-        tr.select_set(True)
+    for ob in made:
+        ob.select_set(True)
     os.makedirs(os.path.dirname(os.path.abspath(out_obj)), exist_ok=True)
     bpy.ops.wm.obj_export(filepath=out_obj, export_selected_objects=True, export_materials=True,
                           export_uv=True, export_normals=True, apply_modifiers=True,
