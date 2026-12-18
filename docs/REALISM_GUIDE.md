@@ -164,6 +164,13 @@ Thirteen lessons above can become automatic checks, so the eyes catch them befor
 
 The setup, scale, bevel, albedo, roughness and twins checks read the Blender file directly, so they cost no render. The others need a quick low-resolution snapshot.
 
+## Proved on the car film (Dec 18)
+
+The same car drift film was rebuilt with these rules and free add-ons (build log step 56). On the same six frames the photo eye went from 56.9 (last film) to 72.2.
+- What made the biggest difference: real trees from Sapling instead of cone silhouettes, a low side-back sun from Sun Position, sunlit grass, and backlit tyre smoke.
+- What the rules did not fix: bare cut slopes on the hillsides, a pale sky, and a faint smoke trail in the high wide shot. These need a terrain material pass, a sky with real cloud detail, and denser smoke in the wide.
+- Grade: one split tone over the whole joined film (warm highlights, slightly cool shadows), no added contrast.
+
 ## Sites I could not reach
 
 These stopped me; I did not go around any of them. Granting access to the first two would add the most.

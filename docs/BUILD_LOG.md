@@ -2578,3 +2578,31 @@ What was made:
 - `skills/`: 10 reusable skills, one `SKILL.md` each: realism-core-rules (18 must-do rules, including his add-on-first rule), modelling-for-realism, pbr-materials, photoreal-lighting, camera-and-lens, animation-timing, animation-styles, effects, compositing-and-grade, film-editing. Each starts with "free generator add-on first, no asset packs" and ends with checks for the eyes. Same files at `/mnt/project-files/open-blend-eye/skills/`.
 
 Not reached: YouTube (blocked from the cloud, so no transcripts), the Blender Manual (docs.blender.org refuses automated reading), Wikibooks Blender 3D Noob to Pro, some paper PDFs (abstracts only). The add-on count for the car film lives in its own task, not here.
+
+## Step 56: the car drift film again, with the realism rules and free add-ons (Dec 18)
+
+Baibhav gave me the Legion and asked me to prove the realism study on the same car drift film. Our own car, paint, road and fog stayed; the weak parts were rebuilt with free generator add-ons, the rules from `skills/realism-core-rules` were applied, and the film was rendered on all three machines.
+
+Add-ons used (all free, all on Blender 5.3.1 on the Legion):
+- Sun Position 4.4.0: real sun height and direction for 5:48 PM, low side-back light at 285°.
+- Sapling Tree Gen 1.3.4: balsam firs (4 seeds), packed as a compact npz so the cloud and Acer, which don't have the add-on, get the same trees.
+- Camera Shakify 0.5.1: handheld and drone shake, baked once into `assets/cams/car_v2_cams.json` so every machine renders the same moves.
+- Mantaflow (built in): tyre smoke from the rear tyres when the slip passes 0.15; the first bake filled the hairpin with fog, so it was thinned to clear in about 1.5 s.
+- Engine Sound Generator (MIT, built on the cloud): engine and tyre sound driven by the car's speed and slip.
+- Modular Tree 5.6.0 loaded but was dropped: its trees were too heavy for the scene.
+- No add-on failed on 5.3.1. extensions.blender.org is blocked from the cloud, so every add-on came from the Legion.
+
+Render: 1920x1080, 48 samples, AgX, 180° shutter, 384 frames.
+- Legion RTX 3060 (OptiX): 355 frames, 21 to 29 s a frame on the charger. On battery it fell to 117 s a frame, so the render paused until he plugged it in and a watcher restarted it.
+- Cloud CPU: 19 frames (1 to 19), about 10 minutes a frame.
+- Acer: 10 frames (41 to 50) on its processor, about 14 minutes a frame; the scene did not fit in the MX130's 2 GB.
+- Hand-over frames (19/20, 40/41, 50/51) checked side by side: same light, grain and trees.
+- Each machine's frames were encoded to one near-lossless mp4 (`tools/frames_to_mp4.py`), carried over with `tools/bytes_png.py`, joined on the cloud, graded once (split tone) and given the sound track.
+
+Eyes (photo eye, the same six frames 30, 90, 150, 210, 290, 350, all read from the finished mp4s):
+- First car film (Dec 17): 45.4. Last film (step 53, car_photoreal): 56.9. This film: 72.2.
+- Weakest frame is 350 (55.6): the trees at the end are in deep shade.
+
+Still weak, seen with my own eyes: bare grey cut slopes on the hillsides, a pale washed sky in the chase shots, the smoke trail in the high wide shot is fainter than in the last film, and some car softness in fast moves.
+
+Files: `/mnt/project-files/open-blend-eye/car_realism_v2/` (car_drift_v2.mp4 with sound, old_vs_new.mp4 side by side with the last film, old_vs_new_stills.jpg, photo_eye_new.txt). Lessons 259 to 265.

@@ -800,3 +800,10 @@ marks, and shape.json records it. A new long dragon starts from the storm dragon
 256. On the Acer at 1080p a second frame in the same Blender run, and even some single frames, passed the 3 GB guard; one Blender run per frame with 512 px tiles and persistent data off brought the peak to about 2.8 GB at the same speed.
 257. The Desktop Commander read breaks the connection above about 7.2 MB (7.45 and 7.97 MB tiles failed, 7.0 and 7.2 MB passed). Lossless WebP tiles are about a quarter smaller than PNG and split back to the same pixels, and the pack script drops frames from a tile until it fits.
 258. The cloud machine restarts now and then without warning, and a restart kills a long render chain in the middle. One render run per frame in a loop that skips frames already on disk survives it: after a restart the same loop is started again and goes on from the first missing frame.
+259. A generator add-on beats a hand-built stand-in fast: Sapling firs replaced black cone silhouettes in one step, and it was the biggest visible jump in the car film.
+260. Bake anything random once (Shakify shake, Sapling seeds) and ship the result as data; then three machines render the same film.
+261. A Mantaflow smoke tuned by eye on one still can still fill the whole valley later in the shot. Check a snapshot at the start, middle and end of the effect before the full render.
+262. A laptop on battery quietly cuts the GPU to a quarter of its power. Check the charger before a long render and pause on battery instead of grinding on.
+263. Moving finished frames as PNG costs 1.4 GB; one near-lossless mp4 per machine costs about 40 MB and keeps the look within one or two grey levels. Send every piece through the same encode so the hand-overs match.
+264. Warm highlights and slightly cool shadows read as late sun; adding contrast on top of AgX crushes the shadows.
+265. A faint smoke trail in the wide shot loses the story of the drift even when every close shot is better; judge the wides on their own.
