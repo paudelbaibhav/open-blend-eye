@@ -372,7 +372,35 @@ def apply(plan, cams):
     car_wear()
     shutter_keys(cams, v2)
     rep["shakify"] = shakify(cams, v2)
+    rep["exposure"] = exposure_v2(cams, v2)
     return rep
+
+
+def exposure_v2(cams, v2):
+    """Re-meter each shot for the real sun: the step 53 exposures were set for a flat, dim light."""
+    ev = v2.get("ev")
+    if not ev:
+        return None
+    vs = bpy.context.scene.view_settings
+    out = {}
+    for ob, f0, f1 in cams:
+        name = next((k for k in ev if k in ob.name), None)
+        if name is None:
+            continue
+        vs.exposure = ev[name]
+        vs.keyframe_insert("exposure", frame=f0)
+        out[name] = ev[name]
+    act = bpy.context.scene.animation_data.action if bpy.context.scene.animation_data else None
+    if act:
+        curves = list(getattr(act, "fcurves", []) or [])
+        for ly in getattr(act, "layers", []):
+            for st in ly.strips:
+                for cb in getattr(st, "channelbags", []):
+                    curves += list(cb.fcurves)
+        for fc in curves:
+            for k in fc.keyframe_points:
+                k.interpolation = "CONSTANT"
+    return out
 
 
 # ------------------------------------------------------------------ farm hand-off

@@ -124,7 +124,9 @@ def load_npz(path):
     bk = bpy.data.materials.get("OBE_Sapling_Bark") or bpy.data.materials.new("OBE_Sapling_Bark")
     obs = []
     for k, nm in enumerate(names):
-        v, ix, n, leaf = d[f"t{k}_v"], d[f"t{k}_i"], d[f"t{k}_n"].astype(np.int32), d[f"t{k}_leaf"]
+        v = d[f"t{k}_v"] if f"t{k}_v" in d.files else d[f"t{k}_v16"].astype(np.float32)
+        ix = d[f"t{k}_i"] if f"t{k}_i" in d.files else np.cumsum(d[f"t{k}_di"]).astype(np.int32)
+        n, leaf = d[f"t{k}_n"].astype(np.int32), d[f"t{k}_leaf"]
         me = bpy.data.meshes.new(nm)
         me.vertices.add(len(v))
         me.vertices.foreach_set("co", v.ravel())
