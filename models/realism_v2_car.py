@@ -60,11 +60,23 @@ def devices(kind):
 
 def build(a, plan):
     carmod.clean_scene()
+    v2 = plan.get("v2", {})
+    got = photoreal_v2.addon_sun(v2)
+    if got:
+        plan["road"]["sun_elevation"] = got[0]
+        v2["sun_place"]["time"] = got[1]
+        sun_note = {"sun_from": "Sun Position add-on", "elevation": got[0], "local_time": got[1]}
+    elif "sun_addon_el" in v2:
+        plan["road"]["sun_elevation"] = v2["sun_addon_el"]
+        sun_note = {"sun_from": "Sun Position numbers saved in the plan", "elevation": v2["sun_addon_el"]}
+    else:
+        sun_note = {"sun_from": "plan numbers"}
     road = road_set.build(plan)
     root, shell, wheels, L = carmod.build(plan)
     run, cams = drift.build(plan, road, root, wheels)
     rep = {"v1": photoreal.apply(plan, road, cams, grass_on=not a.nograss)}
     rep["v2"] = photoreal_v2.apply(plan, cams)
+    rep["sun_note"] = sun_note
     if not a.notrees:
         from openblendeye import trees_v2
         rep["trees"] = trees_v2.apply(plan, a.trees_obj)

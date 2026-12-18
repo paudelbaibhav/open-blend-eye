@@ -130,67 +130,48 @@ def world_v2(p, clouds=True):
     return w
 
 
+def addon_sun(v2):
+    """Ask the Sun Position add-on when, on the plan's day at the plan's place, the sun stands at
+    the golden-hour height we want (evening side). Returns (elevation, local time) or None."""
+    mod = addon_on("sun_position")
+    place = v2.get("sun_place")
+    if not mod or not place:
+        return None
+    import importlib
+    sun_calc = importlib.import_module(mod + ".sun_calc")
+    sp = bpy.context.scene.sun_pos_properties
+    sp.use_refraction = True
+    want = place.get("elevation", 11.0)
+
+    def el_at(t):
+        loc = sun_calc.get_sun_coordinates(t, place["lat"], place["lon"], place["utc"],
+                                           place["date"][1], place["date"][2], place["date"][0])
+        e = loc.elevation if hasattr(loc, "elevation") else loc[1]
+        return math.degrees(e)
+    # afternoon: the sun only sinks, so a simple bisection finds the time
+    a, b = 12.0, 21.0
+    if el_at(a) < want:
+        return None
+    for _ in range(40):
+        m = (a + b) / 2
+        if el_at(m) > want:
+            a = m
+        else:
+            b = m
+    t = (a + b) / 2
+    return round(el_at(t), 3), round(t, 3)
+
+
 def sun_from_place(p, v2):
-    """Place the sun with the free Sun Position add-on: a real latitude, date and local time that
-    give our golden-hour elevation, turned (north offset) so it comes from the plan's azimuth.
-    Falls back to the plan's numbers when the add-on is missing. Returns what was used."""
+    """The sun lamp: a real sun's size (1.6 degrees with haze, not a pin point) and its own light
+    group. Its height came from the Sun Position add-on before the set was built (addon_sun)."""
     sun = bpy.data.objects.get("Set_Sun")
     sun.data.angle = math.radians(v2.get("sun_angle_deg", 1.6))
     if hasattr(sun, "lightgroup"):
         sun.lightgroup = "sun"
-    mod = addon_on("sun_position")
-    if not mod:
-        return {"sun": "plan numbers (Sun Position add-on not found)"}
-    sc = bpy.context.scene
-    sp = sc.sun_pos_properties
-    place = v2["sun_place"]
-    sp.usage_mode = "NORMAL"
-    sp.use_daylight_savings = False
-    sp.latitude = place["lat"]
-    sp.longitude = place["lon"]
-    sp.UTC_zone = place["utc"]
-    sp.year, sp.month, sp.day = place["date"]
-    sp.time = place["time"]
-    sp.sun_object = sun
-    sp.sun_distance = 200.0
-    if hasattr(sp, "sky_texture"):
-        sp.sky_texture = "OBE_Sky"
-    if hasattr(sp, "world"):
-        sp.world = bpy.context.scene.world
-    # first pass to read where the add-on puts the sun, then turn north so the azimuth matches
-    sp.north_offset = 0.0
-    bpy.context.view_layer.update()
-    try:
-        from sun_position import sun_calc  # legacy name
-    except ImportError:
-        import importlib
-        sun_calc = importlib.import_module(mod + ".sun_calc")
-    loc = sun_calc.get_sun_coordinates(sp.time, sp.latitude, sp.longitude, sp.UTC_zone,
-                                       sp.month, sp.day, sp.year)
-    if hasattr(loc, "azimuth"):
-        az_add, el_add = math.degrees(loc.azimuth), math.degrees(loc.elevation)
-    elif isinstance(loc, (tuple, list)) and len(loc) >= 2:
-        az_add, el_add = math.degrees(loc[0]), math.degrees(loc[1])
-    else:
-        az_add = el_add = None
-    # Sun Position puts azimuth 0 at north = +Y and turns clockwise; our plan has x = cos a, y = sin a
-    if az_add is not None:
-        want = p["sun_azimuth"]
-        compass_want = (90.0 - want) % 360.0
-        sp.north_offset = math.radians(((az_add - compass_want + 180.0) % 360.0) - 180.0)
-    sun_calc_update = getattr(sun_calc, "update_time", None)
-    if sun_calc_update:
-        try:
-            sun_calc_update(bpy.context)
-        except Exception as e:  # noqa: BLE001
-            print("sun update", e, flush=True)
-    bpy.context.view_layer.update()
-    d = sun.matrix_world.to_quaternion() @ Vector((0, 0, -1))
-    d = -d
-    got_az = math.degrees(math.atan2(d.y, d.x)) % 360
-    got_el = math.degrees(math.asin(max(-1, min(1, d.z))))
-    return {"sun": f"Sun Position add-on: {place['name']} {place['date']} {place['time']:.2f} h",
-            "addon_az": az_add, "addon_el": el_add, "lamp_az": round(got_az, 1), "lamp_el": round(got_el, 1)}
+    d = sun.matrix_world.to_quaternion() @ Vector((0, 0, 1))
+    return {"lamp_az": round(math.degrees(math.atan2(d.y, d.x)) % 360, 1),
+            "lamp_el": round(math.degrees(math.asin(max(-1, min(1, d.z)))), 1)}
 
 
 # ------------------------------------------------------------------ camera
