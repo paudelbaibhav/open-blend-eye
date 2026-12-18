@@ -41,6 +41,9 @@ def args():
     ap.add_argument("--load", default=None, help="open a saved v2.blend instead of building")
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--tile", type=int, default=0)
+    ap.add_argument("--cams_out", default=None, help="write the baked camera moves (with Shakify) here")
+    ap.add_argument("--cams_in", default=None, help="use baked camera moves from this file")
+    ap.add_argument("--report", default=None, help="write the build report JSON here")
     ap.add_argument("--jpeg", type=int, default=0, help="save frames as JPEG at this quality (snapshots)")
     return ap.parse_args(argv)
 
@@ -88,6 +91,12 @@ def main():
         cams, rep = build(a, plan)
         print("v2 built", json.dumps(rep, default=str), round(time.time() - t0, 1), "s", flush=True)
     sc = bpy.context.scene
+    if a.cams_in:
+        print("cams loaded", photoreal_v2.load_cams(cams, a.cams_in), flush=True)
+    if a.cams_out:
+        print("cams baked", photoreal_v2.bake_cams(cams, a.cams_out), flush=True)
+    if a.report and not a.load:
+        open(a.report, "w").write(json.dumps(rep, default=str, indent=1))
     photoreal.render(a.size, a.samples, a.threshold, "CPU" if a.device == "CPU" else "GPU")
     photoreal_v2.compositor(sc, plan["v2"], os.path.abspath(a.exr) + os.sep if a.exr else None)
     st = sc.render.image_settings

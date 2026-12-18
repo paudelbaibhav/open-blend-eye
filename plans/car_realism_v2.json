@@ -695,11 +695,11 @@
    "seconds": 2.04,
    "kind": "fixed",
    "pos": [
-    17.0,
-    -5.0,
-    0.9
+    15.0,
+    -4.5,
+    2.6
    ],
-   "lens": 40,
+   "lens": 45,
    "aim_offset": [
     0,
     0,
@@ -771,10 +771,10 @@
     9,
     20
    ],
-   "time": 18.0
+   "time": 16.75
   },
   "sun_angle_deg": 1.6,
-  "v2_sky_light": 1.25,
+  "v2_sky_light": 1.0,
   "shutter": {
    "turn_in": 0.25
   },
@@ -785,12 +785,12 @@
     1.0
    ],
    "chase": [
-    "INVESTIGATION",
-    0.8,
+    "OUT_CAR_WINDOW",
+    0.6,
     1.0
    ],
    "turn_in": [
-    "INVESTIGATION",
+    "THE_CLOSEUP",
     0.5,
     1.0
    ],
@@ -805,8 +805,8 @@
     1.0
    ],
    "exit_chase": [
-    "INVESTIGATION",
-    0.8,
+    "OUT_CAR_WINDOW",
+    0.6,
     1.0
    ]
   },
@@ -820,6 +820,28 @@
    "vignette": 0.35,
    "grain": 0.35
   },
-  "note": "turn_in moved from [10,-2,0.7] 24 mm to [17,-5,0.9] 40 mm with a 90 degree shutter (comparison change 1). Own noise shake replaced by Camera Shakify; own_shake keeps the old numbers."
+  "note": "turn_in moved from [10,-2,0.7] 24 mm to [17,-5,0.9] 40 mm with a 90 degree shutter (comparison change 1). Own noise shake replaced by Camera Shakify; own_shake keeps the old numbers.",
+  "smoke": {
+   "resolution": 160,
+   "emit_r": 0.3,
+   "surface_distance": 0.6,
+   "density": 1.0,
+   "temperature": 0.6,
+   "throw_k": 0.5,
+   "margin": 7.0,
+   "height": 9.0,
+   "alpha": 0.25,
+   "beta": 0.6,
+   "vorticity": 0.25,
+   "dissolve": 90,
+   "noise": true,
+   "noise_scale": 2,
+   "noise_strength": 1.2,
+   "wind": [
+    0.25,
+    0.55
+   ],
+   "shade_density": 3.0
+  }
  }
 }

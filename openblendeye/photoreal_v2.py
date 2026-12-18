@@ -16,6 +16,7 @@ What changes over photoreal.py (skills/realism-core-rules + docs/ANIMATOR_PIPELI
 Trees (free MTree add-on) and tyre smoke (Blender's built-in Mantaflow) live in their own modules,
 because they run only where the add-on and the bake are (the Legion), see trees_v2.py, smoke_v2.py.
 """
+import json
 import math
 import os
 
@@ -166,8 +167,12 @@ def sun_from_place(p, v2):
         sun_calc = importlib.import_module(mod + ".sun_calc")
     loc = sun_calc.get_sun_coordinates(sp.time, sp.latitude, sp.longitude, sp.UTC_zone,
                                        sp.month, sp.day, sp.year)
-    az_add = math.degrees(loc.azimuth) if hasattr(loc, "azimuth") else None
-    el_add = math.degrees(loc.elevation) if hasattr(loc, "elevation") else None
+    if hasattr(loc, "azimuth"):
+        az_add, el_add = math.degrees(loc.azimuth), math.degrees(loc.elevation)
+    elif isinstance(loc, (tuple, list)) and len(loc) >= 2:
+        az_add, el_add = math.degrees(loc[0]), math.degrees(loc[1])
+    else:
+        az_add = el_add = None
     # Sun Position puts azimuth 0 at north = +Y and turns clockwise; our plan has x = cos a, y = sin a
     if az_add is not None:
         want = p["sun_azimuth"]
@@ -387,3 +392,58 @@ def apply(plan, cams):
     shutter_keys(cams, v2)
     rep["shakify"] = shakify(cams, v2)
     return rep
+
+
+# ------------------------------------------------------------------ farm hand-off
+
+def bake_cams(cams, path):
+    """Write every shot camera's world matrix and lens for every frame of its shot, so machines
+    without Camera Shakify render the very same hand-held moves."""
+    sc = bpy.context.scene
+    data = {}
+    for ob, f0, f1 in cams:
+        rows = []
+        for f in range(f0, f1 + 1):
+            sc.frame_set(f)
+            m = ob.matrix_world
+            rows.append([f, [round(v, 6) for r in m for v in r], round(ob.data.lens, 4),
+                         round(ob.data.dof.focus_distance, 4)])
+        data[ob.name] = rows
+    with open(path, "w") as fh:
+        json.dump(data, fh)
+    return len(data)
+
+
+def load_cams(cams, path):
+    """Put the baked camera moves back as plain keyframes (no add-on needed)."""
+    from mathutils import Matrix
+    data = json.load(open(path))
+    n = 0
+    for ob, f0, f1 in cams:
+        rows = data.get(ob.name)
+        if not rows:
+            continue
+        if hasattr(ob, "camera_shakes"):
+            ob.camera_shakes.clear()
+        ob.animation_data_clear()
+        ob.parent = None
+        ob.constraints.clear()
+        ob.delta_location = (0, 0, 0)
+        ob.delta_rotation_euler = (0, 0, 0)
+        ob.rotation_mode = "XYZ"
+        prev = None
+        for f, m, lens, fd in rows:
+            M = Matrix([m[0:4], m[4:8], m[8:12], m[12:16]])
+            loc, rot, _ = M.decompose()
+            ob.location = loc
+            e = rot.to_euler("XYZ", prev) if prev is not None else rot.to_euler("XYZ")
+            ob.rotation_euler = e
+            prev = e
+            ob.keyframe_insert("location", frame=f)
+            ob.keyframe_insert("rotation_euler", frame=f)
+            ob.data.lens = lens
+            ob.data.keyframe_insert("lens", frame=f)
+            ob.data.dof.focus_distance = fd
+            ob.data.dof.keyframe_insert("focus_distance", frame=f)
+        n += 1
+    return n
