@@ -2695,3 +2695,12 @@ Our cloud machine has no GPU and Baibhav decided all work runs there. He saved h
 
 Checked Dec 19 with two runs, no GPU used: the `KAGGLE_API` secret signs in (a KGAT_ token), the Blender 5.3.1 Linux build is downloadable (387 MB), and his notebook "Claude" is private, set to GPU T4 x2 with internet on, and holds Kaggle's 17-line starter cell (kagglehub, numpy, pandas), no Blender yet.
 
+
+
+## Step 61: the video model notebook "animation" on Kaggle (Dec 19)
+
+For the series channel's mythology reels, Baibhav asked for a new Kaggle notebook named "animation" to run the video model that turns grey Blender animatics into the final look. Built on `claude/kaggle-animation-notebook`, nothing on `main`, his "Open Blend Eye" notebook untouched:
+- `tools/kaggle/animation_template.py`: the notebook cell. Installs ComfyUI and ComfyUI-GGUF, downloads Wan 2.2 VACE-Fun A14B Q4_K_M GGUF (high and low noise, 10.8 GB each, QuantStack), the Wan 2.2 Lightning 4-step T2V LoRAs v1.1, umt5 fp8 and the Wan 2.1 VAE (Comfy-Org), makes a control clip and runs ComfyUI headless.
+- `drive.py`: job fields `notebook_slug`, `notebook_title`, `template`, `create_new`; prints the kernel's logs (and small result clips) into the workflow log, because our cloud box can't download artifacts.
+
+Test run 2 (run 1 stopped on a missing `torchsde`): 256x448, 33 frames, 4 steps (2 high + 2 low), shift 5, cfg 1. Worked; the figure follows the control clip. Times: install 44 s, model download 158 s, ComfyUI start 30 s, generation 162 s (both experts fit fully on one T4, about 10 s per step at this size), whole session 6.8 min. The install and download (about 4 min) repeat every session, so all clips of a reel should run in one session.
