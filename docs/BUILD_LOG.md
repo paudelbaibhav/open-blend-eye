@@ -2684,3 +2684,16 @@ What was done, with no renders, Blender runs or installs:
 - `claude/project-thread-e5fsbd` now starts from the newest branch (step 57) and merges the only three branches whose work was not already inside it: the tool research note (`docs/TOOL_RESEARCH.md`), step 48 (`docs/FIGHT_STYLE_GUIDE.md`) and step 55 (`docs/ANIMATOR_PIPELINE_COMPARE.md`). Their BUILD_LOG sections were put back in step order. The step 48 taste eye and its test were kept at the newer step 50 version, which already held them.
 - Checked after the merge: every commit of every side branch is in this branch, and every file that exists on any branch exists here.
 - `START_HERE.md` at the root (linked from the README): what OpenBlendEye is, the rule that the eyes are Claude's own self-check tools, what to read before Blender work, the owner's working rules, a repo map, how to run things and a branch map. `main` and the old branches are unchanged.
+
+## Step 59: grey Blender animatic for the Vishnu vs Madhu and Kaitabha reel (Dec 19)
+
+Baibhav's rule for this job: Blender is only for the fight animation, camera movement and direction, not for better models, animation polish, effects or shading; as basic and fast as possible, but exact enough that the directed blocking, timing and camera hold. The video model (Wan 2.2 with VACE) supplies the look.
+
+Built on the cloud CPU with Blender 4.0 from Ubuntu's own packages (no add-on needed: primitives, the built-in Ocean modifier, Workbench). `models/vishnu_reel/`:
+- `rig.py`: blocky proxies with object-level joints (Vishnu with four separated arms holding chakra, conch, mace and lotus; Madhu broad with tusks, beard, topknot and the spiked mace from his new sheet; Kaitabha tall and lean with topknot, straps and gauntlets), Shesha with seven hoods under his feet, the chakra as a free disc, limb poses as directions, reach and look helpers, cameras by position and target.
+- `clips.py`: the 11 generation clips and shot 6, each blocked to the plan's start pose, end pose, path, lens and timing; screen direction kept (Madhu left, Kaitabha right), Vishnu's growth fully animated (1 to 12 times over 3 s, seated, demons laid on his thighs).
+- `build.py`: Workbench control renders, 480 x 832, plus a depth pass with a fixed range per clip. `assemble.py`: cuts the 51.4 s animatic from the plan's edit list and encodes control videos at 24 fps and at 16 fps with 81 frames for Wan.
+
+Eyes: low-resolution snapshots of every clip at its key moments, looked at and fixed in rounds (shot 1 camera inside the mace path, shot 3 losing Madhu, shot 12 eye line, shot 15 arm hiding Madhu's face, the falling heads parented wrong, the chakra scaling wrong in the growth). Shadows were dropped from the control renders: 5x faster on CPU, and the depth pass carries the depth. The whole set renders in about 6 minutes.
+
+Files: `/mnt/project-files/series/animatic/` (animatic mp4, contact sheet, edit list, control videos, .blend per clip).
