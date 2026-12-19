@@ -10,8 +10,9 @@ works, limits and gotchas: `skills/kaggle-gpu-render/SKILL.md`. The Kaggle key i
 | Field | What it does |
 | --- | --- |
 | `id` | Any name for the job; shows in the result. Change it each time so every push is a real change. |
-| `mode` | `auth-check` (sign in only, no GPU), `inspect` (find one of your notebooks by title and describe its settings and code, runs nothing), `render` (run `command` on the GPU), `fetch` (bring back the output of the last render kernel, for a run that outlived the workflow) |
-| `notebook` | For `inspect`: the notebook's title, default `Claude` |
+| `mode` | `auth-check` (sign in only, no GPU), `inspect` (find one of your notebooks by title and describe its settings and code, runs nothing), `rename` (new title for a notebook, saved without running), `render` (run `command` on the GPU), `fetch` (bring back the output of the last render kernel, for a run that outlived the workflow) |
+| `notebook` | For `inspect` and `rename`: the notebook's title (default `Open Blend Eye`) |
+| `new_title` | For `rename`: the new title, at least 5 characters |
 | `blender` | Official Blender Linux build to download on Kaggle, default `5.3.1` |
 | `accelerator` | Kaggle machine, default `NvidiaTeslaT4` (2 x T4) |
 | `command` | Shell command run from the repo root at the pushed commit. `$BLENDER` is Blender, `$OUT` the folder that comes back, `$OBE_GPU` the script that puts Cycles on the GPUs |

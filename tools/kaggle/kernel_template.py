@@ -1,7 +1,7 @@
 """OpenBlendEye render job, run on a Kaggle GPU machine.
 
-tools/kaggle/drive.py fills in JOB, REPO and SHA and pushes this file to Kaggle
-as a private script kernel. It never holds a key. Steps on Kaggle:
+tools/kaggle/drive.py fills in JOB, REPO and SHA and puts this file into his private
+notebook "Open Blend Eye" as one cell. It never holds a key. Steps on Kaggle:
 
 1. show the GPUs (nvidia-smi),
 2. download the official Blender Linux build and check its sha256,
@@ -19,7 +19,6 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 import threading
 import time
 import urllib.request
@@ -162,4 +161,3 @@ finally:
     json.dump(RESULT, open(os.path.join(OUT, "result.json"), "w"), indent=2)
     log("result: " + ("ok" if RESULT["ok"] else "failed"))
     LOG.close()
-    sys.exit(0)

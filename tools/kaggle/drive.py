@@ -8,10 +8,13 @@ KAGGLE_API_TOKEN, a legacy kaggle.json goes to ~/.kaggle/kaggle.json.
 
 Modes (the "mode" field of the job file):
   auth-check  sign in to Kaggle and make one read-only call. No GPU, no kernel.
-  render      push tools/kaggle/kernel_template.py as a private GPU kernel,
+  render      put tools/kaggle/kernel_template.py into his notebook
+              "Open Blend Eye" as one cell and run it on the GPU,
               wait for it, download its output to --out.
   fetch       download the latest output of the render kernel to --out
               (for a run that outlived the workflow's time limit).
+  rename      give one of his notebooks (job field "notebook") a new title
+              ("new_title"), saved without running, so no GPU session starts.
   inspect     find one of his own notebooks by title (job field "notebook"),
               read its settings and describe its code. Runs nothing on Kaggle.
               The code itself is not printed or uploaded: the repo is public,
@@ -30,8 +33,9 @@ import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KERNEL_SLUG = "obe-render"
-KERNEL_TITLE = "OBE Render"
+# His notebook "Claude", renamed for us on Dec 19. Renders run inside it.
+KERNEL_SLUG = "open-blend-eye"
+KERNEL_TITLE = "Open Blend Eye"
 
 
 def gh(kind, msg):
@@ -147,8 +151,8 @@ def describe_code(text, is_notebook):
     }
 
 
-def inspect(api, user, job, out):
-    want = (job.get("notebook") or "Claude").strip().lower()
+def find_notebook(api, title):
+    want = title.strip().lower()
     mine = []
     for page in range(1, 6):
         batch = api.kernels_list(mine=True, page=page, page_size=100) or []
@@ -159,10 +163,16 @@ def inspect(api, user, job, out):
     found = exact or [k for k in mine if want in k.title.lower() or want in k.slug.lower()]
     print(f"Your Kaggle notebooks: {len(mine)}; matching {want!r}: {len(found)}", flush=True)
     if not found:
-        gh("error", f"No notebook of yours has {want!r} in its title. Check the name in the job's notebook field.")
-        return 1
+        return None, None
     k = found[0]
-    slug = (k.slug or k.ref or "").rstrip("/").split("/")[-1]  # the API may give "owner/slug" here
+    return k, (k.slug or k.ref or "").rstrip("/").split("/")[-1]  # the API may give "owner/slug" here
+
+
+def inspect(api, user, job, out):
+    k, slug = find_notebook(api, job.get("notebook") or KERNEL_TITLE)
+    if not k:
+        gh("error", f"No notebook of yours matches {job.get('notebook')!r}. Check the job's notebook field.")
+        return 1
     ref = f"{user}/{slug}"
     with tempfile.TemporaryDirectory() as tmp:
         api.kernels_pull(ref, tmp, metadata=True, quiet=True)
@@ -201,6 +211,41 @@ def inspect(api, user, job, out):
     return 0
 
 
+def rename(api, user, job, out):
+    """Give one of his notebooks a new title, saved without running (Quick Save: no GPU session)."""
+    old, new = job.get("notebook"), job.get("new_title")
+    if not old or not new or len(new) < 5:
+        gh("error", "rename needs notebook (the current title) and new_title (at least 5 characters).")
+        return 2
+    k, slug = find_notebook(api, old)
+    if not k or k.title.strip().lower() != old.strip().lower():
+        gh("error", f"No notebook of yours is titled exactly {old!r}; nothing renamed.")
+        return 1
+    with tempfile.TemporaryDirectory() as tmp:
+        api.kernels_pull(f"{user}/{slug}", tmp, metadata=True, quiet=True)
+        mf = pathlib.Path(tmp, "kernel-metadata.json")
+        meta = json.loads(mf.read_text())
+        meta["title"] = new
+        if getattr(k, "id", None):
+            meta["id_no"] = k.id
+        mf.write_text(json.dumps(meta))
+        resp = api.kernels_push(tmp, no_run=True)
+    if resp is None or resp.error:
+        gh("error", f"Kaggle refused the rename: {getattr(resp, 'error', 'no response')}")
+        return 1
+    k2, slug2 = find_notebook(api, new)
+    title2 = getattr(k2, "title", None)
+    (out / "result.json").write_text(json.dumps({"ok": bool(k2), "mode": "rename", "old_title": k.title,
+                                                  "new_title": title2, "new_slug": slug2}, indent=2))
+    summary(["## Kaggle notebook rename", "", f"- {k.title} -> {title2} (address slug: {slug2})",
+             "- Saved without running: no GPU session started."])
+    if not k2:
+        gh("warning", f"Kaggle accepted the save but no notebook titled {new!r} shows yet.")
+        return 1
+    gh("notice", f"Renamed '{k.title}' to '{title2}' (slug {slug2}), saved without running. No GPU used.")
+    return 0
+
+
 def build_kernel(user, job, folder):
     repo = os.environ.get("GITHUB_REPOSITORY", "paudelbaibhav/open-blend-eye")
     sha = os.environ.get("GITHUB_SHA") or os.popen("git -C %s rev-parse HEAD" % ROOT).read().strip()
@@ -209,13 +254,16 @@ def build_kernel(user, job, folder):
               .replace("__REPO__", json.dumps(repo))
               .replace("__SHA__", json.dumps(sha)))
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "obe_render.py").write_text(src)
+    nb = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": src}],
+          "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
+          "nbformat": 4, "nbformat_minor": 4}
+    (folder / "open_blend_eye.ipynb").write_text(json.dumps(nb))
     meta = {
         "id": f"{user}/{KERNEL_SLUG}",
         "title": KERNEL_TITLE,
-        "code_file": "obe_render.py",
+        "code_file": "open_blend_eye.ipynb",
         "language": "python",
-        "kernel_type": "script",
+        "kernel_type": "notebook",
         "is_private": "true",
         "enable_gpu": "true",
         "enable_internet": "true",
@@ -312,12 +360,14 @@ def main():
     out = pathlib.Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     mode = job.get("mode")
-    if mode not in ("auth-check", "inspect", "render", "fetch"):
-        gh("error", f"Unknown mode {mode!r} in {a.job}; use auth-check, inspect, render or fetch.")
+    if mode not in ("auth-check", "inspect", "rename", "render", "fetch"):
+        gh("error", f"Unknown mode {mode!r} in {a.job}; use auth-check, inspect, rename, render or fetch.")
         return 2
     api, user, kind = sign_in()
     if mode == "auth-check":
         return auth_check(api, kind, job, out)
+    if mode == "rename":
+        return rename(api, user, job, out)
     if mode == "inspect":
         auth_check(api, kind, job, out)
         return inspect(api, user, job, out)
