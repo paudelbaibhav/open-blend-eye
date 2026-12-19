@@ -22,6 +22,7 @@ works, limits and gotchas: `skills/kaggle-gpu-render/SKILL.md`. The Kaggle key i
 | `template` | For `render`: the script that becomes the notebook cell, in `tools/kaggle/`. Default `kernel_template.py` (Blender); `animation_template.py` runs ComfyUI with Wan 2.2 VACE |
 | `quant`, `test`, `generate_minutes` | For `animation_template.py`: GGUF size (default `Q4_K_M`), the test clip (width, height, frames, fps, seed, shift, prompt, negative) and the generation time limit |
 | `wait_minutes` | How long the workflow waits for Kaggle (at most 330); the kernel keeps running after that |
+| `stages`, `inputs_file`, `hard_minutes` | For `vishnu_sound_template.py` (sound for the Vishnu reel): which of `voices`, `music`, `foley`, `stingers` to run, the sealed inputs file in `kaggle/private/`, and the time limit. `only` picks clip ids for `foley`. A ready job is `kaggle/sound-job.json`: copy it over `job.json` to start it. See `tools/kaggle/sound/README.md` |
 
 ## Examples
 

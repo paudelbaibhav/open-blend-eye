@@ -310,7 +310,10 @@ def download(api, ref, out):
 
 def show_tails(out):
     """Print the end of the kernel's own logs into the workflow log (artifacts can't be read from our cloud box)."""
-    for name, n in (("result.json", 80), ("run.log", 80), ("comfyui.log", 80), ("comfyui_gpu0.log", 40), ("comfyui_gpu1.log", 40)):
+    for name, n in (("result.json", 80), ("run.log", 80), ("comfyui.log", 80), ("comfyui_gpu0.log", 40), ("comfyui_gpu1.log", 40),
+                    ("setup_voices.log", 25), ("setup_music.log", 25), ("setup_foley.log", 25),
+                    ("voices_gpu0.log", 40), ("music_gpu1.log", 40), ("music_gpu0.log", 40),
+                    ("foley_gpu0.log", 40), ("foley_gpu1.log", 40)):
         f = out / "out" / name
         if f.exists():
             lines = f.read_text(errors="replace").splitlines()
