@@ -2693,3 +2693,5 @@ Our cloud machine has no GPU and Baibhav decided all work runs there. He saved h
 - `tools/kaggle/drive.py` with modes auth-check, inspect, render and fetch; `tools/kaggle/kernel_template.py`, the script that runs Blender on the Kaggle GPU; `tools/kaggle/use_gpu.py`, which puts Cycles on every GPU.
 - New skill `skills/kaggle-gpu-render`. No render or GPU run was started; that waits for his yes.
 
+Checked Dec 19 with two runs, no GPU used: the `KAGGLE_API` secret signs in (a KGAT_ token), the Blender 5.3.1 Linux build is downloadable (387 MB), and his notebook "Claude" is private, set to GPU T4 x2 with internet on, and holds Kaggle's 17-line starter cell (kagglehub, numpy, pandas), no Blender yet.
+

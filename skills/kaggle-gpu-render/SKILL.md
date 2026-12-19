@@ -25,6 +25,7 @@ Our cloud machine has no GPU, and Baibhav's laptops are not reachable from it. K
 - The repo is public, so Actions logs and artifacts are readable by others. Never print the key, his notebook code or private data; `inspect` reports only the shape of the code.
 - `workflow_dispatch` needs the workflow file on `main`, which we never touch, so jobs start from a push instead.
 - From our cloud machine, the Actions API lets us read runs and jobs, but not secrets or settings; nobody can read a secret's value.
+- `kernels_list` gives a notebook's slug as `owner/slug`; take the last part before building a ref.
 - Kaggle Python packages: pin `kaggle==2.2.5` and add `six` (2.2.5 imports it without listing it).
 - Kaggle kernels need internet on (phone-verified account) to fetch Blender and the repo.
 - EEVEE on Kaggle is untested (no display); Cycles with OptiX is the path.
