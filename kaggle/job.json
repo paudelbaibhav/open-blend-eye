@@ -1,26 +1,46 @@
 {
-  "id": "2026-12-19-vishnu-reel-11-clips",
+  "id": "2026-12-19-vishnu-reel-v2-pilot",
   "mode": "render",
   "notebook_slug": "animation",
   "notebook_title": "animation",
-  "template": "tools/kaggle/vishnu_reel_template.py",
+  "template": "tools/kaggle/vishnu_reel_v2_template.py",
   "accelerator": "NvidiaTeslaT4",
-  "quant": "Q4_K_M",
+  "quant": "Q5_K_M",
   "private_inputs": true,
   "output_public_key": "595fd13cbf832d5ad0bfb2e42307b0d78fa1a47fc9d88eee1b27a638c52d524c",
   "max_gpus": 2,
+  "only": [
+    "07",
+    "06"
+  ],
   "gen": {
     "res": [
       480,
       832
     ],
     "low_res": [
-      368,
-      640
+      480,
+      832
     ],
-    "budget_minutes": 70,
-    "hard_minutes": 85,
-    "shift": 5.0
+    "budget_minutes": 600,
+    "hard_minutes": 90,
+    "shift": 5.0,
+    "sampler": {
+      "steps": 8,
+      "split": [
+        2,
+        4
+      ],
+      "cfg_high": 3.5
+    }
+  },
+  "upscale": {
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+    "size": [
+      1080,
+      1920
+    ],
+    "crf": 20
   },
   "wait_minutes": 150
 }

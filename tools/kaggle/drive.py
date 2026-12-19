@@ -321,7 +321,7 @@ def show_tails(out):
     import base64
     for name in ("test_clip.mp4", "test_side_by_side.mp4", "test_middle_frame.png", "outputs.bin"):
         f = out / "out" / name
-        cap = 80 * 2**20 if name == "outputs.bin" else 3 * 2**20  # outputs.bin is sealed (unreadable without our key)
+        cap = 200 * 2**20 if name == "outputs.bin" else 3 * 2**20  # outputs.bin is sealed (unreadable without our key)
         if f.exists() and f.stat().st_size < cap:
             print(f"----- BASE64 {name} {f.stat().st_size} -----", flush=True)
             data = base64.b64encode(f.read_bytes()).decode()
