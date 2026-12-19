@@ -34,6 +34,7 @@ import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+INPUT_KEY = ""  # derived from the KAGGLE_API secret in main(); opens kaggle/private/*.bin on Kaggle
 # His notebook "Claude", renamed for us on Dec 19. Renders run inside it.
 KERNEL_SLUG = "open-blend-eye"
 KERNEL_TITLE = "Open Blend Eye"
@@ -265,7 +266,8 @@ def build_kernel(user, job, folder):
     src = (ROOT / template).read_text()
     src = (src.replace("__JOB__", json.dumps(json.dumps(job)))
               .replace("__REPO__", json.dumps(repo))
-              .replace("__SHA__", json.dumps(sha)))
+              .replace("__SHA__", json.dumps(sha))
+              .replace("__INPUT_KEY__", json.dumps(INPUT_KEY if job.get("private_inputs") else "")))
     folder.mkdir(parents=True, exist_ok=True)
     nb = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": src}],
           "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
@@ -317,14 +319,27 @@ def show_tails(out):
     # Small result clips, base64 in the log, so the series channel can keep a copy
     # (our cloud box can read run logs but not artifacts). Only files the job itself made.
     import base64
-    for name in ("test_clip.mp4", "test_side_by_side.mp4", "test_middle_frame.png"):
+    for name in ("test_clip.mp4", "test_side_by_side.mp4", "test_middle_frame.png", "outputs.bin"):
         f = out / "out" / name
-        if f.exists() and f.stat().st_size < 3 * 2**20:
+        cap = 80 * 2**20 if name == "outputs.bin" else 3 * 2**20  # outputs.bin is sealed (unreadable without our key)
+        if f.exists() and f.stat().st_size < cap:
             print(f"----- BASE64 {name} {f.stat().st_size} -----", flush=True)
             data = base64.b64encode(f.read_bytes()).decode()
             for i in range(0, len(data), 4000):
                 print(data[i:i + 4000], flush=True)
             print(f"----- END {name} -----", flush=True)
+
+
+def scrub(out):
+    """The private notebook holds INPUT_KEY in its code. Make sure no downloaded file carries it,
+    since everything in --out is printed or uploaded where the public can read it."""
+    if not INPUT_KEY:
+        return
+    needle = INPUT_KEY.encode()
+    for f in list(out.rglob("*")):
+        if f.is_file() and (f.suffix in (".ipynb", ".html", ".py") or needle in f.read_bytes()):
+            f.unlink()
+            print(f"(removed {f.name} from the output: it could hold private notebook code)", flush=True)
 
 
 def finish(out, label):
@@ -385,6 +400,7 @@ def render(api, user, job, out, wait_minutes):
         time.sleep(60)
     files = download(api, ref, out)
     print(f"Downloaded {len(files)} output files.")
+    scrub(out)
     rc = finish(out, "Render")
     if state != "COMPLETE":
         gh("error", f"Kaggle ended the kernel with status {state}" + (f": {msg}" if msg else ""))
@@ -402,6 +418,14 @@ def main():
     out = pathlib.Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     mode = job.get("mode")
+    global INPUT_KEY
+    if mode == "pubkey" or job.get("private_inputs"):
+        sys.path.insert(0, str(ROOT / "tools" / "kaggle"))
+        import seal
+        INPUT_KEY = seal.derived_private_hex(os.environ.get("KAGGLE_SECRET", "").strip())
+        if mode == "pubkey":  # public half only; private inputs are sealed to it (see seal.py)
+            print(f"PRIVATE_INPUTS_PUBLIC_KEY {seal.public_hex(INPUT_KEY)}", flush=True)
+            return 0
     if mode not in ("auth-check", "inspect", "rename", "render", "fetch"):
         gh("error", f"Unknown mode {mode!r} in {a.job}; use auth-check, inspect, rename, render or fetch.")
         return 2
@@ -420,6 +444,7 @@ def main():
         if state != "COMPLETE":
             gh("warning", f"Kernel is {state}" + (f" ({msg})" if msg else "") + "; fetched whatever output exists.")
         download(api, ref, out)
+        scrub(out)
         return finish(out, "Fetch")
     return render(api, user, job, out, min(a.wait_minutes, float(job.get("wait_minutes", a.wait_minutes))))
 

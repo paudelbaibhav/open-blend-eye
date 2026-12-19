@@ -62,7 +62,7 @@ jobs:
 
       - name: Install the Kaggle CLI
         if: steps.gate.outputs.run == 'true'
-        run: pip install --quiet "kaggle==2.2.5" six
+        run: pip install --quiet "kaggle==2.2.5" six cryptography
 
       - name: Run the job on Kaggle
         if: steps.gate.outputs.run == 'true'
