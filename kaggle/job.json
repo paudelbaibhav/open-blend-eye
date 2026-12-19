@@ -1,21 +1,4 @@
 {
-  "id": "2026-12-19-animation-wan-vace-test-2",
-  "mode": "render",
-  "notebook_slug": "animation",
-  "notebook_title": "animation",
-  "template": "tools/kaggle/animation_template.py",
-  "accelerator": "NvidiaTeslaT4",
-  "quant": "Q4_K_M",
-  "generate_minutes": 45,
-  "wait_minutes": 120,
-  "test": {
-    "width": 256,
-    "height": 448,
-    "frames": 33,
-    "fps": 16,
-    "seed": 20261219,
-    "shift": 5.0,
-    "prompt": "A tall warrior in shining golden armour walks along a stormy ocean shore at dusk, heavy rain, sea mist, dramatic clouds, cinematic lighting, realistic film still, smooth natural motion.",
-    "negative": "blurry, low quality, distorted body, extra limbs, deformed face, static frame, text, watermark, cartoon"
-  }
+  "id": "2026-12-19-pubkey",
+  "mode": "pubkey"
 }
