@@ -254,6 +254,12 @@ def build_prompt(info, names, c, cid, w, h, seed, shift, prefix):
         "17": ("VAEDecode", {"samples": ["16", 0], "vae": ["10", 0]}),
         "18": ("SaveImage", {"images": ["17", 0], "filename_prefix": prefix}),
     }
+    if not c.get("control"):
+        del p["11"], p["12"]
+        del p["13"][1]["control_video"]
+    if S["split"][0] == S["split"][1]:
+        del p["21"], p["3"], p["5"]
+        p["15"][1]["latent_image"] = ["14", 0]
     if c.get("ref"):
         p["19"] = ("LoadImage", {"image": c["ref"]})
         p["13"][1]["reference_image"] = ["19", 0]
@@ -337,6 +343,7 @@ def main():
             if f.endswith((".mp4", ".png")):
                 shutil.copy(os.path.join(root, f), os.path.join(inp, f))
 
+    run(f"fallocate -l 40G {work}/swapfile && chmod 600 {work}/swapfile && mkswap {work}/swapfile && swapon {work}/swapfile; free -g", check=False)
     with timed("start ComfyUI"):
         n_gpu = max(1, min(len(gpus), int(JOB.get("max_gpus", 2))))
         servers = {}
@@ -469,21 +476,40 @@ def main():
                     state["times"].append((dt, c["frames"], res))
                     state["done"][cid] = {"gpu": g, "seconds": round(dt, 1), "res": list(res), "frames": len(frames)}
                 log(f"clip {cid}: {len(frames)} frames at {res[0]}x{res[1]} on GPU {g} in {dt:.0f} s")
+                run("free -g | head -2", check=False, quiet=True)
             except Exception as e:
                 log(f"clip {cid} on GPU {g} failed after {time.time() - t:.0f} s: {e}")
+                alive = srv.poll() is None
+                if alive:
+                    try:
+                        http(f"http://127.0.0.1:{port}/object_info", timeout=20)
+                    except Exception:
+                        alive = False
                 with lock:
-                    retry = cid not in state["failed"]
-                    state["failed"][cid] = str(e)[:300]
+                    if alive:
+                        retry = cid not in state["failed"]
+                        state["failed"][cid] = str(e)[:300]
+                    else:
+                        retry = True
+                        state["failed"][cid] = "server died: " + str(e)[:280]
                     if retry:
                         queue.insert(0, cid)
-                if srv.poll() is not None:
-                    if restarts >= 1:
-                        log(f"GPU {g}: server died twice, worker stops")
+                if not alive:
+                    run("free -g; dmesg 2>/dev/null | tail -5", check=False)
+                    try:
+                        srv.kill()
+                        srv.wait(timeout=60)
+                    except Exception:
+                        pass
+                    if restarts >= 3:
+                        log(f"GPU {g}: server died {restarts + 1} times, worker stops")
                         return
                     restarts += 1
+                    time.sleep(20)
                     try:
                         srv, inf = start_server(comfy, g, port, od)
                         servers[g][0] = srv
+                        log(f"GPU {g}: ComfyUI restarted ({restarts})")
                     except Exception as e2:
                         log(f"GPU {g}: restart failed: {e2}")
                         return

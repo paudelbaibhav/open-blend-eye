@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-19-vishnu-reel-v2-all",
+  "id": "2026-12-19-vishnu-reel-v2-run2",
   "mode": "render",
   "notebook_slug": "animation",
   "notebook_title": "animation",
@@ -20,13 +20,13 @@
       832
     ],
     "budget_minutes": 600,
-    "hard_minutes": 300,
+    "hard_minutes": 320,
     "shift": 5.0,
     "sampler": {
       "steps": 8,
       "split": [
-        2,
-        4
+        3,
+        3
       ],
       "cfg_high": 3.5
     }
