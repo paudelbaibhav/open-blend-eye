@@ -2704,3 +2704,12 @@ For the series channel's mythology reels, Baibhav asked for a new Kaggle noteboo
 - `drive.py`: job fields `notebook_slug`, `notebook_title`, `template`, `create_new`; prints the kernel's logs (and small result clips) into the workflow log, because our cloud box can't download artifacts.
 
 Test run 2 (run 1 stopped on a missing `torchsde`): 256x448, 33 frames, 4 steps (2 high + 2 low), shift 5, cfg 1. Worked; the figure follows the control clip. Times: install 44 s, model download 158 s, ComfyUI start 30 s, generation 162 s (both experts fit fully on one T4, about 10 s per step at this size), whole session 6.8 min. The install and download (about 4 min) repeat every session, so all clips of a reel should run in one session.
+
+## Step 62: first full reel through Wan 2.2 VACE on both T4s (Dec 19)
+
+Branch `claude/vishnu-reel-wan`. The repo is public, so its run logs and artifacts are too; private reel inputs and outputs now cross it sealed:
+- `tools/kaggle/seal.py`: X25519 + AES-GCM sealed files. Job mode `pubkey` prints the public half of a key the workflow derives from the `KAGGLE_API` secret; inputs sealed to it go in `kaggle/private/inputs.bin`, and `drive.py` writes the private half only into the private notebook. Outputs are sealed to `output_public_key` (private half kept off GitHub) and come back as base64 of `out/outputs.bin` in the run log. `drive.py` deletes any downloaded file that could hold the notebook code.
+- `tools/kaggle/vishnu_reel_template.py`: one ComfyUI per T4 (`--cuda-device`), a shared queue of clips, depth control video + one reference image per clip, 4 steps (2 high + 2 low), shift 5, cfg 1. Starts at 480x832 and drops to 368x640 when the projected time passes the budget; a hard limit stops new clips.
+
+Result: 11 clips in one session of 66 min (setup 4 min, generation 61 min, no crash with two ComfyUIs on 31 GB RAM). Per 81-frame clip: 480x832 took 940 s (close-up) and 1470 s (busy wide); 368x640 took 450 to 630 s. So 480x832 for 11 clips needs about 2.5 h on two T4s; 368x640 fits in about 1 h.
+Lessons: blurred depth at strength 0.55 frees the face but loses the framing (clip 7 jumped from close-up to medium with a visible cut-out); blocky box torsos at strength 0.8 leak into the image as grey slabs; with the 4-step LoRA at cfg 1 the negative prompt does nothing.
