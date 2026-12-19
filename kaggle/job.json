@@ -1,4 +1,26 @@
 {
-  "id": "2026-12-19-pubkey",
-  "mode": "pubkey"
+  "id": "2026-12-19-vishnu-reel-11-clips",
+  "mode": "render",
+  "notebook_slug": "animation",
+  "notebook_title": "animation",
+  "template": "tools/kaggle/vishnu_reel_template.py",
+  "accelerator": "NvidiaTeslaT4",
+  "quant": "Q4_K_M",
+  "private_inputs": true,
+  "output_public_key": "595fd13cbf832d5ad0bfb2e42307b0d78fa1a47fc9d88eee1b27a638c52d524c",
+  "max_gpus": 2,
+  "gen": {
+    "res": [
+      480,
+      832
+    ],
+    "low_res": [
+      368,
+      640
+    ],
+    "budget_minutes": 70,
+    "hard_minutes": 85,
+    "shift": 5.0
+  },
+  "wait_minutes": 150
 }
