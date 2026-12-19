@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-19-vishnu-reel-v2-run2",
+  "id": "2026-12-19-vishnu-v2-clip01",
   "mode": "render",
   "notebook_slug": "animation",
   "notebook_title": "animation",
@@ -9,7 +9,10 @@
   "private_inputs": true,
   "output_public_key": "595fd13cbf832d5ad0bfb2e42307b0d78fa1a47fc9d88eee1b27a638c52d524c",
   "max_gpus": 2,
-  "only": null,
+  "only": [
+    "01",
+    "01b"
+  ],
   "gen": {
     "res": [
       480,
@@ -20,7 +23,7 @@
       832
     ],
     "budget_minutes": 600,
-    "hard_minutes": 320,
+    "hard_minutes": 100,
     "shift": 5.0,
     "sampler": {
       "steps": 8,
@@ -39,5 +42,5 @@
     ],
     "crf": 20
   },
-  "wait_minutes": 340
+  "wait_minutes": 150
 }

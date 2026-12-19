@@ -411,7 +411,7 @@ def main():
             try:
                 if srv.poll() is not None:
                     raise RuntimeError("server down")
-                prompt = build_prompt(inf, names, c, cid, res[0], res[1], seed, shift, prefix)
+                prompt = build_prompt(inf, names, c, cid, res[0], res[1], int(c.get("seed", seed)), shift, prefix)
                 pid = http(f"http://127.0.0.1:{port}/prompt", {"prompt": prompt, "client_id": f"gpu{g}"})["prompt_id"]
                 hist = None
                 while time.time() - t < 3600:
