@@ -162,7 +162,8 @@ def inspect(api, user, job, out):
         gh("error", f"No notebook of yours has {want!r} in its title. Check the name in the job's notebook field.")
         return 1
     k = found[0]
-    ref = f"{user}/{k.slug}"
+    slug = (k.slug or k.ref or "").rstrip("/").split("/")[-1]  # the API may give "owner/slug" here
+    ref = f"{user}/{slug}"
     with tempfile.TemporaryDirectory() as tmp:
         api.kernels_pull(ref, tmp, metadata=True, quiet=True)
         meta = json.loads(pathlib.Path(tmp, "kernel-metadata.json").read_text())
@@ -174,7 +175,7 @@ def inspect(api, user, job, out):
         state, msg = f"unknown ({type(e).__name__})", None
     info = {
         "title": k.title,
-        "slug": k.slug,
+        "slug": slug,
         "kernel_type": meta.get("kernel_type"),
         "language": meta.get("language"),
         "is_private": meta.get("is_private"),
