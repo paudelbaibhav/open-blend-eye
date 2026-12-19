@@ -1,0 +1,80 @@
+# Runs an OpenBlendEye job on Kaggle's free GPU and brings the output back.
+#
+# How to start a job: edit kaggle/job.json on a claude/... branch and push
+# (the GitHub web editor works too). The job runs only when that push changes
+# kaggle/job.json; a new branch, or a push that leaves the file alone, starts
+# nothing. workflow_dispatch is not used because it needs this file on main,
+# which we never touch.
+#
+# The Kaggle key is the repo secret named KAGGLE_API. It is handed to
+# tools/kaggle/drive.py as an environment variable and never printed.
+# See skills/kaggle-gpu-render/SKILL.md.
+
+name: Kaggle GPU render
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["kaggle/job.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-gpu        # one Kaggle job at a time; later pushes wait their turn
+  cancel-in-progress: false
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Start only when this push changed kaggle/job.json
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          CREATED: ${{ github.event.created }}
+        run: |
+          if [ "$CREATED" = "true" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "::notice::New branch: no job started. Change kaggle/job.json in a later push to start one."
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          changed=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.files[].filename' | grep -cx 'kaggle/job.json' || true)
+          if [ "$changed" = "0" ]; then
+            echo "::notice::kaggle/job.json did not change in this push: no job started."
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          sparse-checkout: |
+            kaggle
+            tools/kaggle
+          sparse-checkout-cone-mode: true
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install the Kaggle CLI
+        if: steps.gate.outputs.run == 'true'
+        run: pip install --quiet "kaggle==2.2.5" six
+
+      - name: Run the job on Kaggle
+        if: steps.gate.outputs.run == 'true'
+        env:
+          KAGGLE_SECRET: ${{ secrets.KAGGLE_API }}
+        run: python tools/kaggle/drive.py --job kaggle/job.json --out kaggle_out --wait-minutes 330
+
+      - name: Upload what came back
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-output-${{ github.run_number }}
+          path: kaggle_out
+          if-no-files-found: warn
+          retention-days: 14

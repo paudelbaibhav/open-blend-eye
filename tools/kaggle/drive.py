@@ -1,0 +1,335 @@
+"""Run an OpenBlendEye job on Kaggle from GitHub Actions (or any shell).
+
+    python tools/kaggle/drive.py --job kaggle/job.json --out kaggle_out
+
+The Kaggle key comes from the KAGGLE_SECRET environment variable (the repo
+secret named KAGGLE_API). It is never printed: a KGAT_ token goes to
+KAGGLE_API_TOKEN, a legacy kaggle.json goes to ~/.kaggle/kaggle.json.
+
+Modes (the "mode" field of the job file):
+  auth-check  sign in to Kaggle and make one read-only call. No GPU, no kernel.
+  render      push tools/kaggle/kernel_template.py as a private GPU kernel,
+              wait for it, download its output to --out.
+  fetch       download the latest output of the render kernel to --out
+              (for a run that outlived the workflow's time limit).
+  inspect     find one of his own notebooks by title (job field "notebook"),
+              read its settings and describe its code. Runs nothing on Kaggle.
+              The code itself is not printed or uploaded: the repo is public,
+              so its logs and artifacts are too.
+"""
+
+import argparse
+import ast
+import re
+import tempfile
+import json
+import os
+import pathlib
+import sys
+import time
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+KERNEL_SLUG = "obe-render"
+KERNEL_TITLE = "OBE Render"
+
+
+def gh(kind, msg):
+    """GitHub Actions annotation (::notice:: / ::error::); plain text elsewhere."""
+    print(f"::{kind}::{msg}" if os.environ.get("GITHUB_ACTIONS") else f"{kind.upper()}: {msg}", flush=True)
+
+
+def summary(lines):
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a") as f:
+            f.write("\n".join(lines) + "\n")
+
+
+def load_credentials():
+    secret = os.environ.pop("KAGGLE_SECRET", "").strip()
+    if not secret:
+        gh("error", "The repo secret KAGGLE_API is missing or empty. Save the Kaggle API token as an Actions secret named KAGGLE_API.")
+        sys.exit(2)
+    if secret.startswith("{"):
+        try:
+            data = json.loads(secret)
+        except ValueError:
+            gh("error", "The API secret starts like a kaggle.json file but is not valid JSON.")
+            sys.exit(2)
+        cfg = pathlib.Path.home() / ".kaggle"
+        cfg.mkdir(mode=0o700, exist_ok=True)
+        f = cfg / "kaggle.json"
+        f.write_text(json.dumps(data))
+        f.chmod(0o600)
+        return "legacy kaggle.json"
+    os.environ["KAGGLE_API_TOKEN"] = secret
+    return "API token" + (" (KGAT_)" if secret.startswith("KGAT_") else "")
+
+
+def sign_in():
+    kind = load_credentials()
+    from kaggle.api.kaggle_api_extended import KaggleApi  # import after the key is in place
+
+    api = KaggleApi()
+    try:
+        api.authenticate()
+    except (Exception, SystemExit) as e:
+        gh("error", f"Kaggle refused the KAGGLE_API secret ({type(e).__name__}). Make a new token and save it again as the secret KAGGLE_API.")
+        sys.exit(3)
+    user = api.get_config_value("username")
+    if not user:
+        gh("error", "Kaggle accepted the key but returned no username.")
+        sys.exit(3)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::add-mask::{user}", flush=True)  # keep the Kaggle username out of the public log
+    return api, user, kind
+
+
+def blender_url(version):
+    mm = ".".join(version.split(".")[:2])
+    return f"https://download.blender.org/release/Blender{mm}/blender-{version}-linux-x64.tar.xz"
+
+
+def url_ok(url):
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "openblendeye-kaggle"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200, r.headers.get("Content-Length")
+    except Exception as e:
+        return False, str(e)
+
+
+def auth_check(api, kind, job, out):
+    api.kernels_list(mine=True, page_size=1)  # one read-only call that needs a working key
+    gh("notice", f"Kaggle sign-in works with the KAGGLE_API secret ({kind}). No kernel was started and no GPU time was used.")
+    ok, size = url_ok(blender_url(job.get("blender", "5.3.1")))
+    if ok:
+        gh("notice", f"Blender {job.get('blender', '5.3.1')} Linux build is downloadable ({int(size or 0) // 2**20} MB).")
+    else:
+        gh("warning", f"Blender {job.get('blender', '5.3.1')} Linux build not found at {blender_url(job.get('blender', '5.3.1'))}: {size}")
+    result = {"ok": True, "mode": "auth-check", "credential": kind, "blender_url_ok": ok}
+    (out / "result.json").write_text(json.dumps(result, indent=2))
+    summary(["## Kaggle auth check", "", f"- Sign-in: works ({kind})", f"- Blender build reachable: {ok}", "- GPU used: none"])
+    return 0
+
+
+def describe_code(text, is_notebook):
+    """Shape of the code without the code: cells, lines, imports, Blender use."""
+    cells = []
+    if is_notebook:
+        try:
+            nb = json.loads(text)
+            for c in nb.get("cells", []):
+                src = c.get("source", "")
+                cells.append((c.get("cell_type"), src if isinstance(src, str) else "".join(src)))
+        except ValueError:
+            cells = [("code", text)]
+    else:
+        cells = [("code", text)]
+    code = "\n".join(src for kind, src in cells if kind == "code")
+    imports = set()
+    for line in code.splitlines():
+        m = re.match(r"\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", line)
+        if m:
+            for name in (m.group(1) or m.group(2)).split(","):
+                imports.add(name.strip().split(".")[0].split(" ")[0])
+    low = code.lower()
+    return {
+        "cells": len(cells),
+        "code_cells": sum(1 for k, _ in cells if k == "code"),
+        "markdown_cells": sum(1 for k, _ in cells if k == "markdown"),
+        "code_lines": sum(1 for l in code.splitlines() if l.strip()),
+        "imports": sorted(i for i in imports if i),
+        "shell_lines": sum(1 for l in code.splitlines() if l.strip().startswith("!")),
+        "mentions_blender": "blender" in low or "bpy" in imports,
+        "mentions_gpu": any(w in low for w in ("cuda", "optix", "nvidia-smi", "torch.cuda", "gpu")),
+    }
+
+
+def inspect(api, user, job, out):
+    want = (job.get("notebook") or "Claude").strip().lower()
+    mine = []
+    for page in range(1, 6):
+        batch = api.kernels_list(mine=True, page=page, page_size=100) or []
+        mine += [k for k in batch if k]
+        if len(batch) < 100:
+            break
+    exact = [k for k in mine if k.title.strip().lower() == want or k.slug.lower() == want]
+    found = exact or [k for k in mine if want in k.title.lower() or want in k.slug.lower()]
+    print(f"Your Kaggle notebooks: {len(mine)}; matching {want!r}: {len(found)}", flush=True)
+    if not found:
+        gh("error", f"No notebook of yours has {want!r} in its title. Check the name in the job's notebook field.")
+        return 1
+    k = found[0]
+    ref = f"{user}/{k.slug}"
+    with tempfile.TemporaryDirectory() as tmp:
+        api.kernels_pull(ref, tmp, metadata=True, quiet=True)
+        meta = json.loads(pathlib.Path(tmp, "kernel-metadata.json").read_text())
+        code_path = pathlib.Path(tmp, meta.get("code_file", ""))
+        text = code_path.read_text(errors="replace") if code_path.is_file() else ""
+    try:
+        state, msg = status_of(api, ref)
+    except Exception as e:
+        state, msg = f"unknown ({type(e).__name__})", None
+    info = {
+        "title": k.title,
+        "slug": k.slug,
+        "kernel_type": meta.get("kernel_type"),
+        "language": meta.get("language"),
+        "is_private": meta.get("is_private"),
+        "enable_gpu": meta.get("enable_gpu"),
+        "enable_internet": meta.get("enable_internet"),
+        "machine_shape": meta.get("machine_shape") or "(none set)",
+        "dataset_sources": len(meta.get("dataset_sources") or []),
+        "model_sources": len(meta.get("model_sources") or []),
+        "last_run_status": state + (f" ({msg})" if msg else ""),
+        "code": describe_code(text, meta.get("kernel_type") == "notebook"),
+    }
+    print(json.dumps(info, indent=2), flush=True)
+    (out / "result.json").write_text(json.dumps({"ok": True, "mode": "inspect", "notebook": info}, indent=2))
+    c = info["code"]
+    summary(["## Kaggle notebook check", "",
+             f"- Notebook: {k.title} ({info['kernel_type']}, {info['language']}, private: {info['is_private']})",
+             f"- Accelerator: {info['machine_shape']}, GPU on: {info['enable_gpu']}, internet on: {info['enable_internet']}",
+             f"- Last run: {info['last_run_status']}",
+             f"- Code: {c['code_cells']} code cells, {c['markdown_cells']} text cells, {c['code_lines']} lines, imports {', '.join(c['imports']) or 'none'}",
+             "- Nothing was run or changed on Kaggle; the code itself is not copied here."])
+    gh("notice", f"Found notebook '{k.title}': accelerator {info['machine_shape']}, GPU on {info['enable_gpu']}, "
+                 f"last run {info['last_run_status']}, {c['code_lines']} code lines. Nothing was run.")
+    return 0
+
+
+def build_kernel(user, job, folder):
+    repo = os.environ.get("GITHUB_REPOSITORY", "paudelbaibhav/open-blend-eye")
+    sha = os.environ.get("GITHUB_SHA") or os.popen("git -C %s rev-parse HEAD" % ROOT).read().strip()
+    src = (ROOT / "tools/kaggle/kernel_template.py").read_text()
+    src = (src.replace("__JOB__", json.dumps(json.dumps(job)))
+              .replace("__REPO__", json.dumps(repo))
+              .replace("__SHA__", json.dumps(sha)))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "obe_render.py").write_text(src)
+    meta = {
+        "id": f"{user}/{KERNEL_SLUG}",
+        "title": KERNEL_TITLE,
+        "code_file": "obe_render.py",
+        "language": "python",
+        "kernel_type": "script",
+        "is_private": "true",
+        "enable_gpu": "true",
+        "enable_internet": "true",
+        "machine_shape": job.get("accelerator", "NvidiaTeslaT4"),
+        "dataset_sources": [],
+        "competition_sources": [],
+        "kernel_sources": [],
+        "model_sources": [],
+    }
+    (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
+    return sha
+
+
+def status_of(api, ref):
+    s = api.kernels_status(ref)
+    name = getattr(s.status, "name", str(s.status)).upper()
+    return name, getattr(s, "failure_message", None)
+
+
+def download(api, ref, out):
+    files, _ = api.kernels_output(ref, str(out), force=True, quiet=True, page_size=200)
+    try:
+        (out / "kaggle_kernel.log").write_text(api.kernels_logs(ref) or "")
+    except Exception as e:
+        print(f"(could not read the kernel log: {type(e).__name__})")
+    return files
+
+
+def finish(out, label):
+    res_file = out / "out" / "result.json"
+    if not res_file.exists():
+        gh("error", f"{label}: the kernel left no result.json; see kaggle_kernel.log in the artifact.")
+        return 1
+    res = json.loads(res_file.read_text())
+    gpu = res.get("gpu") or {}
+    lines = [f"## Kaggle render: {'done' if res.get('ok') else 'failed'}", "",
+             f"- Job: {res.get('job_id')}", f"- Commit: {res.get('sha')}",
+             f"- GPU: {gpu.get('kind')} on {', '.join(gpu.get('devices', [])) or 'none'}",
+             f"- Command time: {res.get('command_seconds')} s, whole run {res.get('seconds')} s",
+             f"- Files: {len(res.get('files', []))}"]
+    if not res.get("ok"):
+        lines.append(f"- Stopped at: {res.get('stage')}: {res.get('error')}")
+    summary(lines)
+    if res.get("ok"):
+        gh("notice", f"{label}: done on {gpu.get('kind')} ({', '.join(gpu.get('devices', []))}) in {res.get('seconds')} s.")
+        return 0
+    gh("error", f"{label}: failed at {res.get('stage')}: {res.get('error')}")
+    return 1
+
+
+def render(api, user, job, out, wait_minutes):
+    folder = out.parent / "kernel_src"
+    sha = build_kernel(user, job, folder)
+    ref = f"{user}/{KERNEL_SLUG}"
+    resp = api.kernels_push(str(folder), acc=job.get("accelerator", "NvidiaTeslaT4"))
+    if resp is None or resp.error:
+        gh("error", f"Kaggle refused the kernel push: {getattr(resp, 'error', 'no response')}")
+        return 1
+    print(f"Pushed kernel version {resp.version_number} for commit {sha[:10]}; waiting for Kaggle.", flush=True)
+    deadline = time.time() + wait_minutes * 60
+    last = None
+    time.sleep(30)
+    while True:
+        try:
+            state, msg = status_of(api, ref)
+        except Exception as e:
+            state, msg = "UNKNOWN", f"{type(e).__name__}"
+        if state != last:
+            print(f"[{time.strftime('%H:%M:%S')}] kernel status: {state}" + (f" ({msg})" if msg else ""), flush=True)
+            last = state
+        if state in ("COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"):
+            break
+        if time.time() > deadline:
+            gh("warning", f"Still {state} after {wait_minutes} min. The kernel keeps running on Kaggle; "
+                          "commit kaggle/job.json with mode fetch later to bring the output back.")
+            return 1
+        time.sleep(60)
+    files = download(api, ref, out)
+    print(f"Downloaded {len(files)} output files.")
+    rc = finish(out, "Render")
+    if state != "COMPLETE":
+        gh("error", f"Kaggle ended the kernel with status {state}" + (f": {msg}" if msg else ""))
+        return 1
+    return rc
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--job", default=str(ROOT / "kaggle/job.json"))
+    ap.add_argument("--out", default="kaggle_out")
+    ap.add_argument("--wait-minutes", type=float, default=330)
+    a = ap.parse_args()
+    job = json.loads(pathlib.Path(a.job).read_text())
+    out = pathlib.Path(a.out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    mode = job.get("mode")
+    if mode not in ("auth-check", "inspect", "render", "fetch"):
+        gh("error", f"Unknown mode {mode!r} in {a.job}; use auth-check, inspect, render or fetch.")
+        return 2
+    api, user, kind = sign_in()
+    if mode == "auth-check":
+        return auth_check(api, kind, job, out)
+    if mode == "inspect":
+        auth_check(api, kind, job, out)
+        return inspect(api, user, job, out)
+    if mode == "fetch":
+        ref = f"{user}/{KERNEL_SLUG}"
+        state, msg = status_of(api, ref)
+        print(f"kernel status: {state}")
+        if state != "COMPLETE":
+            gh("warning", f"Kernel is {state}" + (f" ({msg})" if msg else "") + "; fetched whatever output exists.")
+        download(api, ref, out)
+        return finish(out, "Fetch")
+    return render(api, user, job, out, min(a.wait_minutes, float(job.get("wait_minutes", a.wait_minutes))))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

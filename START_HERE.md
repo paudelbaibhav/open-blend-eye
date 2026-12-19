@@ -29,7 +29,7 @@ When your own look sees a mistake the eyes missed, teach the eyes a new check fo
 
 1. [skills/realism-core-rules/SKILL.md](skills/realism-core-rules/SKILL.md): the must-do rules. Read it every time.
 2. [docs/REALISM_GUIDE.md](docs/REALISM_GUIDE.md): what makes a render read as real, with sources.
-3. The skill for the stage you are on, in [skills/](skills/): `modelling-for-realism`, `pbr-materials`, `photoreal-lighting`, `camera-and-lens`, `animation-timing`, `animation-styles`, `effects`, `weather-and-atmosphere`, `water-and-wet-light`, `procedural-trees`, `car-realism`, `compositing-and-grade`, `film-editing`, `render-across-machines`.
+3. The skill for the stage you are on, in [skills/](skills/): `modelling-for-realism`, `pbr-materials`, `photoreal-lighting`, `camera-and-lens`, `animation-timing`, `animation-styles`, `effects`, `weather-and-atmosphere`, `water-and-wet-light`, `procedural-trees`, `car-realism`, `compositing-and-grade`, `film-editing`, `render-across-machines`, `kaggle-gpu-render`.
 4. The newest steps of [docs/BUILD_LOG.md](docs/BUILD_LOG.md), to see where the work stands.
 
 What you learn goes back into these same places: rules into `realism-core-rules`, method into the matching skill or a new one in `skills/<name>/SKILL.md`, findings into `docs/REALISM_GUIDE.md`, and one BUILD_LOG step per piece of work. Keep learning in these fixed places so nothing is lost.

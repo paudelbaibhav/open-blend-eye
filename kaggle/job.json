@@ -1,0 +1,8 @@
+{
+  "id": "setup",
+  "mode": "inspect",
+  "notebook": "Claude",
+  "blender": "5.3.1",
+  "accelerator": "NvidiaTeslaT4",
+  "command": ""
+}

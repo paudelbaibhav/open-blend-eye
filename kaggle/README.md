@@ -1,0 +1,43 @@
+# Kaggle GPU jobs
+
+`job.json` here starts a job on Kaggle's free GPU (2 x T4) through
+`.github/workflows/kaggle-render.yml`. Change the file on a `claude/...` branch
+and push: the workflow runs only when a push changes this file. How it all
+works, limits and gotchas: `skills/kaggle-gpu-render/SKILL.md`. The Kaggle key is the repo secret `KAGGLE_API`.
+
+## Fields
+
+| Field | What it does |
+| --- | --- |
+| `id` | Any name for the job; shows in the result. Change it each time so every push is a real change. |
+| `mode` | `auth-check` (sign in only, no GPU), `inspect` (find one of your notebooks by title and describe its settings and code, runs nothing), `render` (run `command` on the GPU), `fetch` (bring back the output of the last render kernel, for a run that outlived the workflow) |
+| `notebook` | For `inspect`: the notebook's title, default `Claude` |
+| `blender` | Official Blender Linux build to download on Kaggle, default `5.3.1` |
+| `accelerator` | Kaggle machine, default `NvidiaTeslaT4` (2 x T4) |
+| `command` | Shell command run from the repo root at the pushed commit. `$BLENDER` is Blender, `$OUT` the folder that comes back, `$OBE_GPU` the script that puts Cycles on the GPUs |
+| `max_hours` | Kill the command after this long on Kaggle (default 11; Kaggle stops a GPU session at 12) |
+| `wait_minutes` | How long the workflow waits for Kaggle (at most 330); the kernel keeps running after that |
+
+## Examples
+
+One frame of a saved scene:
+
+```json
+{
+  "id": "street-f1-test",
+  "mode": "render",
+  "command": "\"$BLENDER\" -b scenes/street.blend -P \"$OBE_GPU\" -o \"$OUT/frame_####\" -F PNG -f 1"
+}
+```
+
+A model script that builds its own scene (it already takes `--device OPTIX`; not yet tried on Kaggle):
+
+```json
+{
+  "id": "car-v2-frames-1-24",
+  "mode": "render",
+  "command": "\"$BLENDER\" -b --factory-startup -P \"$OBE_GPU\" --python models/realism_v2_car.py -- plans/car_realism_v2.json --out \"$OUT/v2.blend\" --range 1 24 1 --dir \"$OUT/frames\" --size 960 --samples 32 --device OPTIX"
+}
+```
+
+Note the quotes around `$BLENDER`, `$OUT` and `$OBE_GPU`, escaped as `\"` inside JSON.

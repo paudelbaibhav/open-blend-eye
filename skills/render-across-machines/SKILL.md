@@ -5,6 +5,8 @@ description: How to split one Blender film render across the Legion GPU, the Ace
 
 # Render across machines
 
+Since Dec 19 all work runs on the cloud machine; for GPU frames use Kaggle through GitHub Actions (`skills/kaggle-gpu-render`). The Legion notes below are history.
+
 ## Before you start
 - Build the scene once per machine from the same plan file and the same commit; never hand-edit a .blend on one machine only.
 - Bake anything random or simulated on one machine and ship the result, not the settings: camera shake (Camera Shakify) goes into `cams.json` with `--cams_out`, then every other machine reads it with `--cams_in`. Check the md5 matches.

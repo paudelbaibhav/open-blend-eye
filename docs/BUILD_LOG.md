@@ -2684,3 +2684,12 @@ What was done, with no renders, Blender runs or installs:
 - `claude/project-thread-e5fsbd` now starts from the newest branch (step 57) and merges the only three branches whose work was not already inside it: the tool research note (`docs/TOOL_RESEARCH.md`), step 48 (`docs/FIGHT_STYLE_GUIDE.md`) and step 55 (`docs/ANIMATOR_PIPELINE_COMPARE.md`). Their BUILD_LOG sections were put back in step order. The step 48 taste eye and its test were kept at the newer step 50 version, which already held them.
 - Checked after the merge: every commit of every side branch is in this branch, and every file that exists on any branch exists here.
 - `START_HERE.md` at the root (linked from the README): what OpenBlendEye is, the rule that the eyes are Claude's own self-check tools, what to read before Blender work, the owner's working rules, a repo map, how to run things and a branch map. `main` and the old branches are unchanged.
+
+
+## Step 59: a GitHub Actions path to Kaggle's free GPU (Dec 19)
+
+Our cloud machine has no GPU and Baibhav decided all work runs there. He saved his Kaggle key as the repo secret `KAGGLE_API` and asked for a workflow that uses it, so the key never goes through the chat. Built on `claude/kaggle-gpu-workflow`, nothing on `main`:
+- `.github/workflows/kaggle-render.yml`, started by a push that changes `kaggle/job.json` on a `claude/...` branch (workflow_dispatch would need `main`).
+- `tools/kaggle/drive.py` with modes auth-check, inspect, render and fetch; `tools/kaggle/kernel_template.py`, the script that runs Blender on the Kaggle GPU; `tools/kaggle/use_gpu.py`, which puts Cycles on every GPU.
+- New skill `skills/kaggle-gpu-render`. No render or GPU run was started; that waits for his yes.
+
