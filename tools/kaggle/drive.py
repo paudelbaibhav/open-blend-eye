@@ -8,8 +8,9 @@ KAGGLE_API_TOKEN, a legacy kaggle.json goes to ~/.kaggle/kaggle.json.
 
 Modes (the "mode" field of the job file):
   auth-check  sign in to Kaggle and make one read-only call. No GPU, no kernel.
-  render      put tools/kaggle/kernel_template.py into his notebook
-              "Open Blend Eye" as one cell and run it on the GPU,
+  render      put tools/kaggle/kernel_template.py (or the job's "template")
+              into his notebook "Open Blend Eye" (or the job's
+              "notebook_slug"/"notebook_title") as one cell and run it on the GPU,
               wait for it, download its output to --out.
   fetch       download the latest output of the render kernel to --out
               (for a run that outlived the workflow's time limit).
@@ -246,10 +247,22 @@ def rename(api, user, job, out):
     return 0
 
 
+def target(job):
+    """Which notebook a render or fetch uses: "Open Blend Eye" unless the job names another
+    (job fields notebook_slug and notebook_title, e.g. "animation" for the video model)."""
+    slug = job.get("notebook_slug") or KERNEL_SLUG
+    title = job.get("notebook_title") or (KERNEL_TITLE if slug == KERNEL_SLUG else slug)
+    return slug, title
+
+
 def build_kernel(user, job, folder):
     repo = os.environ.get("GITHUB_REPOSITORY", "paudelbaibhav/open-blend-eye")
     sha = os.environ.get("GITHUB_SHA") or os.popen("git -C %s rev-parse HEAD" % ROOT).read().strip()
-    src = (ROOT / "tools/kaggle/kernel_template.py").read_text()
+    slug, title = target(job)
+    template = job.get("template") or "tools/kaggle/kernel_template.py"
+    if not template.startswith("tools/kaggle/") or ".." in template:
+        raise SystemExit(f"template must be a file in tools/kaggle/, got {template!r}")
+    src = (ROOT / template).read_text()
     src = (src.replace("__JOB__", json.dumps(json.dumps(job)))
               .replace("__REPO__", json.dumps(repo))
               .replace("__SHA__", json.dumps(sha)))
@@ -257,11 +270,12 @@ def build_kernel(user, job, folder):
     nb = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": src}],
           "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
           "nbformat": 4, "nbformat_minor": 4}
-    (folder / "open_blend_eye.ipynb").write_text(json.dumps(nb))
+    code_file = slug.replace("-", "_") + ".ipynb"
+    (folder / code_file).write_text(json.dumps(nb))
     meta = {
-        "id": f"{user}/{KERNEL_SLUG}",
-        "title": KERNEL_TITLE,
-        "code_file": "open_blend_eye.ipynb",
+        "id": f"{user}/{slug}",
+        "title": title,
+        "code_file": code_file,
         "language": "python",
         "kernel_type": "notebook",
         "is_private": "true",
@@ -315,9 +329,15 @@ def finish(out, label):
 
 
 def render(api, user, job, out, wait_minutes):
+    slug, title = target(job)
+    if job.get("create_new"):
+        k, _ = find_notebook(api, title)
+        if k and (k.title.strip().lower() == title.lower() or (k.slug or "").split("/")[-1] == slug):
+            gh("error", f"A notebook titled {k.title!r} already exists; create_new refuses to overwrite it.")
+            return 1
     folder = out.parent / "kernel_src"
     sha = build_kernel(user, job, folder)
-    ref = f"{user}/{KERNEL_SLUG}"
+    ref = f"{user}/{slug}"
     resp = api.kernels_push(str(folder), acc=job.get("accelerator", "NvidiaTeslaT4"))
     if resp is None or resp.error:
         gh("error", f"Kaggle refused the kernel push: {getattr(resp, 'error', 'no response')}")
@@ -372,7 +392,7 @@ def main():
         auth_check(api, kind, job, out)
         return inspect(api, user, job, out)
     if mode == "fetch":
-        ref = f"{user}/{KERNEL_SLUG}"
+        ref = f"{user}/{target(job)[0]}"
         state, msg = status_of(api, ref)
         print(f"kernel status: {state}")
         if state != "COMPLETE":

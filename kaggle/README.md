@@ -17,6 +17,10 @@ works, limits and gotchas: `skills/kaggle-gpu-render/SKILL.md`. The Kaggle key i
 | `accelerator` | Kaggle machine, default `NvidiaTeslaT4` (2 x T4) |
 | `command` | Shell command run from the repo root at the pushed commit. `$BLENDER` is Blender, `$OUT` the folder that comes back, `$OBE_GPU` the script that puts Cycles on the GPUs |
 | `max_hours` | Kill the command after this long on Kaggle (default 11; Kaggle stops a GPU session at 12) |
+| `notebook_slug`, `notebook_title` | For `render` and `fetch`: which notebook runs the job. Default `open-blend-eye` / `Open Blend Eye`; the video model uses `animation` |
+| `create_new` | For `render`: refuse to run if a notebook with that title already exists (used once, to create a new notebook safely) |
+| `template` | For `render`: the script that becomes the notebook cell, in `tools/kaggle/`. Default `kernel_template.py` (Blender); `animation_template.py` runs ComfyUI with Wan 2.2 VACE |
+| `quant`, `test`, `generate_minutes` | For `animation_template.py`: GGUF size (default `Q4_K_M`), the test clip (width, height, frames, fps, seed, shift, prompt, negative) and the generation time limit |
 | `wait_minutes` | How long the workflow waits for Kaggle (at most 330); the kernel keeps running after that |
 
 ## Examples

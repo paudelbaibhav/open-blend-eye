@@ -30,3 +30,6 @@ Our cloud machine has no GPU, and Baibhav's laptops are not reachable from it. K
 - Kaggle Python packages: pin `kaggle==2.2.5` and add `six` (2.2.5 imports it without listing it).
 - Kaggle kernels need internet on (phone-verified account) to fetch Blender and the repo.
 - EEVEE on Kaggle is untested (no display); Cycles with OptiX is the path.
+
+## The video model notebook "animation" (Dec 19)
+Baibhav asked for a new notebook called "animation" for the video model of the mythology reels (series channel). Job fields `notebook_slug: animation`, `template: tools/kaggle/animation_template.py` (see `kaggle/README.md`). The cell installs ComfyUI and ComfyUI-GGUF from GitHub, finds and downloads Wan 2.2 VACE-Fun A14B GGUF (high and low noise), the Wan 2.2 Lightning 4-step T2V LoRAs, the umt5 fp8 text encoder and the Wan 2.1 VAE from Hugging Face, makes a control clip and runs ComfyUI headless (API workflow saved as `workflow_api.json` in the output, node inputs as `node_inputs.json`). Models download again in every session (no persistent disk). Keep his character sheets and Blender clips out of these runs unless he says so: the repo is public, so artifacts are too.
