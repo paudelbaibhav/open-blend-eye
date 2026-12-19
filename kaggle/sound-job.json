@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-19-vishnu-sound-voices-music",
+  "id": "2026-12-19-vishnu-sound-music-stingers",
   "mode": "render",
   "notebook_slug": "animation-sound",
   "notebook_title": "animation-sound",
@@ -10,7 +10,10 @@
   "inputs_file": "kaggle/private/sound_inputs.bin",
   "output_public_key": "595fd13cbf832d5ad0bfb2e42307b0d78fa1a47fc9d88eee1b27a638c52d524c",
   "max_gpus": 2,
-  "stages": ["voices", "music"],
-  "hard_minutes": 75,
-  "wait_minutes": 100
+  "stages": [
+    "music",
+    "stingers"
+  ],
+  "hard_minutes": 45,
+  "wait_minutes": 70
 }

@@ -205,8 +205,9 @@ def main():
         lanes[1 % n_gpu].append(("music", None))
     if foley_on:
         for g in range(n_gpu):
-            if halves[g] or (g == n_gpu - 1 and "stingers" in stages):
-                lanes[g].append(("foley", (halves[g], "stingers" in stages and g == n_gpu - 1)))
+            sting_gpu = 0 if "voices" not in stages else n_gpu - 1  # stingers go to the less busy GPU
+            if halves[g] or (g == sting_gpu and "stingers" in stages):
+                lanes[g].append(("foley", (halves[g], "stingers" in stages and g == sting_gpu)))
     log(f"plan: {lanes}")
 
     # Set up every tool once, in parallel (downloads overlap), before any GPU work starts.
