@@ -2693,5 +2693,28 @@ Our cloud machine has no GPU and Baibhav decided all work runs there. He saved h
 - `tools/kaggle/drive.py` with modes auth-check, inspect, render and fetch; `tools/kaggle/kernel_template.py`, the script that runs Blender on the Kaggle GPU; `tools/kaggle/use_gpu.py`, which puts Cycles on every GPU.
 - New skill `skills/kaggle-gpu-render`. No render or GPU run was started; that waits for his yes.
 
-Checked Dec 19 with two runs, no GPU used: the `KAGGLE_API` secret signs in (a KGAT_ token), the Blender 5.3.1 Linux build is downloadable (387 MB), and his notebook "Claude" is private, set to GPU T4 x2 with internet on, and holds Kaggle's 17-line starter cell (kagglehub, numpy, pandas), no Blender yet.
+Checked Dec 19 with two runs, no GPU used. Later on Dec 19 Baibhav decided not to render on Kaggle at all: its T4s are about as fast as his Legion and he keeps the Kaggle GPU for other work. The workflow stays for later; his notebook "Claude" was renamed "Open Blend Eye" for us. What the first checks found: the `KAGGLE_API` secret signs in (a KGAT_ token), the Blender 5.3.1 Linux build is downloadable (387 MB), and his notebook "Claude" is private, set to GPU T4 x2 with internet on, and holds Kaggle's 17-line starter cell (kagglehub, numpy, pandas), no Blender yet.
+
+
+## Step 60: the car made of real parts, on the same drift film (Dec 19)
+
+Baibhav said the step 56 film was good enough and asked for small changes a person can see, from his Dec 18 feedback: a detailed car ("doors, windows, and everything"), "glossy, sexy, slick and sporty", one rough marker line round the car "like a kid ran a marker", and Rigacar for the physics. He then stopped the work at the car ("Finish the car"), with no Kaggle render; he renders on his Legion later. Built on the cloud CPU, no GPU, on `claude/car-v3-detail`.
+
+What changed:
+- `plans/car_v3.json`: the step 56 film with a sleeker body: roof 1.25 m (was 1.30), lower nose and bonnet, a coke-bottle waist with wider rear haunches (rear track 1.60), glossier coat (coat roughness 0.015, base 0.26), polished window surrounds, cognac seats, the marker line.
+- `openblendeye/car_detail.py` (new, `--detail` in `models/realism_v2_car.py`): the shell is cut into real parts with straight seams (each seam bisected twice 4.5 mm apart, the strip removed): two doors, bonnet and boot as their own objects, with sheet thickness, dark jambs and a rolled, shadowed panel edge (`edge_d`) so a 4.5 mm shut line reads from across the road. Real 4 mm glass with a black frit edge set into the openings; the openings turn see-through by the smooth glass field (cut faces gave stair-stepped edges). A B pillar splits door glass from quarter glass. Lamps pressed in as housings under thick lenses whose outline comes from the field. Flush chrome handles, parked wipers, tapered mirrors, two bucket seats, dashboard, console and steering wheel, and his marker line: one continuous hand-drawn stroke round the body.
+- `addons/obe_rigacar/`: Rigacar 7.1 (GPL-3.0, David Gayerie) ported to Blender 5.3.1: headless rig generation, bone groups and layers moved to bone collections, driver modifiers, layered actions (channelbags), and a bake that samples the rig itself (Blender 5's nla.bake no longer sees script-selected bones). Tested: it rigs a car and bakes wheel spin from each wheel's own travel (59.7 rad against 58.6 expected over 20 m). It is not yet driving the film's wheels; that waits for his word.
+
+Eyes:
+- car_eye: C1 proportion 100, C2 silhouette 100 (the first v3 roof was too narrow, 0.524 of the width against 0.56 to 0.68; widened).
+- New check, `car_look --parts`: projects the door shut lines and B pillars into the 3/4, side and rear 3/4 views and measures each line against the paint beside it. Added because Baibhav saw a car whose doors and windows did not read and the eyes had not caught it. The first car_detail car failed it (rear shut line 0.03, B pillar 0.05 where 0.08 is readable); the finished car passes all three views at 960 px (side: front shut line 0.12, rear 0.35, B pillar 0.34).
+- New close views in car_look: `door`, `door_rear`, `lamp`, `cabin`.
+
+Not done (his call, Dec 19): Rigacar on the film, cinematic focus and pulls, the wheel close-up, and the four step 56 weak spots (hills, sky, smoke, car softness). The scene builds and renders on the cloud with `--detail` (frames 150 and 210 checked at low resolution).
+
+How to render it on the Legion (same as step 56, plus `--detail` and the v3 plan):
+
+    blender -b --python models/realism_v2_car.py -- plans/car_v3.json --detail --out v3.blend --bake --trees_obj assets/trees/balsam_firs.npz --cams_in assets/cams/car_v2_cams.json --range 1 384 1 --dir frames --size 1920 --samples 48 --device OPTIX
+
+Then encode with `tools/frames_to_mp4.py`, grade once with the split tone in `skills/compositing-and-grade`, and add the sound from `tools/film_sound.py`, as in step 56. Example sheet: `examples/car_v3/car_v3_sheet.jpg`.
 

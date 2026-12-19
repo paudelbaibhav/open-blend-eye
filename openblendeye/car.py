@@ -449,11 +449,13 @@ def body_material(spec):
     plastic_col = t.mixc(holes, (0.0005, 0.0005, 0.0005, 1), (0.012, 0.012, 0.013, 1))
 
     col = t.mixc(groove, flake_col, (0.004, 0.004, 0.005, 1))
-    for k, c in (("black", plastic_col), ("trim", (0.006, 0.006, 0.007, 1)), ("glass", (0.004, 0.006, 0.008, 1)),
+    bright = spec.get("dlo_trim") == "bright"   # step 60: polished window surrounds so the windows read
+    trim_col = (0.62, 0.63, 0.65, 1) if bright else (0.006, 0.006, 0.007, 1)
+    for k, c in (("black", plastic_col), ("trim", trim_col), ("glass", (0.004, 0.006, 0.008, 1)),
                  ("head", (0.55, 0.56, 0.58, 1)), ("tail", (0.10, 0.0, 0.002, 1))):
         col = t.mixc(m[k], col, c)
-    met, rough, coat = t.val(0.55), t.val(0.34), t.math("SUBTRACT", 1.0, t.math("MULTIPLY", groove, 0.9))
-    for k, (mv, rv, cv) in (("black", (0.0, 0.45, 0.0)), ("trim", (0.0, 0.12, 0.6)), ("glass", (0.0, 0.015, 0.0)),
+    met, rough, coat = t.val(0.55), t.val(spec.get("paint_roughness", 0.34)), t.math("SUBTRACT", 1.0, t.math("MULTIPLY", groove, 0.9))
+    for k, (mv, rv, cv) in (("black", (0.0, 0.45, 0.0)), ("trim", (1.0, 0.16, 0.0) if bright else (0.0, 0.12, 0.6)), ("glass", (0.0, 0.015, 0.0)),
                             ("head", (1.0, 0.12, 1.0)), ("tail", (0.0, 0.08, 1.0))):
         met = t.mixf(m[k], met, mv)
         rough = t.mixf(m[k], rough, rv)
@@ -472,7 +474,8 @@ def body_material(spec):
     e_head = t.math("MULTIPLY", t.math("MULTIPLY", ring, drl.outputs[0]), m["head"])
     e_tail = t.math("MULTIPLY", t.math("MULTIPLY", t.math("ADD", t.math("MULTIPLY", bar, 3.0), 0.25), brake.outputs[0]), m["tail"])
     e_col = t.mixc(m["tail"], (1.0, 0.95, 0.88, 1), (1.0, 0.02, 0.01, 1))
-    b = t.bsdf(Base_Color=col, Metallic=met, Roughness=rough, Coat_Weight=coat, Coat_Roughness=0.025, Coat_IOR=1.5,
+    b = t.bsdf(Base_Color=col, Metallic=met, Roughness=rough, Coat_Weight=coat,
+               Coat_Roughness=spec.get("coat_roughness", 0.025), Coat_IOR=1.5,
                Emission_Color=e_col, Emission_Strength=t.math("ADD", e_head, e_tail))
     t.link(groove_bump.outputs["Normal"], b.inputs["Normal"])
     t.link(b.outputs[0], out.inputs["Surface"])
@@ -484,7 +487,8 @@ def paint_material(spec):
     mat = bpy.data.materials.new("OBE_Car_Paint")
     t = NT(mat)
     out = t.new("ShaderNodeOutputMaterial")
-    b = t.bsdf(Base_Color=srgb(spec["paint"]), Metallic=0.55, Roughness=0.34, Coat_Weight=1.0, Coat_Roughness=0.025)
+    b = t.bsdf(Base_Color=srgb(spec["paint"]), Metallic=0.55, Roughness=spec.get("paint_roughness", 0.34), Coat_Weight=1.0,
+               Coat_Roughness=spec.get("coat_roughness", 0.025))
     t.link(b.outputs[0], out.inputs["Surface"])
     return mat
 

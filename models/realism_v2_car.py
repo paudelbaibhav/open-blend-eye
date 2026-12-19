@@ -46,6 +46,7 @@ def args():
     ap.add_argument("--cams_in", default=None, help="use baked camera moves from this file")
     ap.add_argument("--report", default=None, help="write the build report JSON here")
     ap.add_argument("--jpeg", type=int, default=0, help="save frames as JPEG at this quality (snapshots)")
+    ap.add_argument("--detail", action="store_true", help="step 60: the car made of real parts (openblendeye/car_detail.py)")
     return ap.parse_args(argv)
 
 
@@ -74,10 +75,16 @@ def build(a, plan):
         sun_note = {"sun_from": "plan numbers"}
     road = road_set.build(plan)
     root, shell, wheels, L = carmod.build(plan)
+    detail_rep = None
+    if a.detail:
+        from openblendeye import car_detail
+        detail_rep = car_detail.apply(plan, root, shell, wheels, L)
     run, cams = drift.build(plan, road, root, wheels)
     rep = {"v1": photoreal.apply(plan, road, cams, grass_on=not a.nograss)}
     rep["v2"] = photoreal_v2.apply(plan, cams)
     rep["sun_note"] = sun_note
+    if detail_rep:
+        rep["car_detail"] = detail_rep
     if not a.notrees:
         from openblendeye import trees_v2
         rep["trees"] = trees_v2.apply(plan, a.trees_obj)

@@ -24,7 +24,13 @@ VIEWS = {
     "front": (0, 4, 9.0, 50, 0.55, 0.0),
     "top": (90, 88, 11.0, 50, 0.4, 0.0),
     "wheel": (70, 2, 2.4, 50, 0.33, 1.28),
+    # step 60 detail views (not in the default sheet): door gap, headlight, cabin through the glass
+    "door": (75, 6, 2.6, 50, 0.55, 0.15),
+    "lamp": (28, 4, 1.9, 50, 0.60, 1.85),
+    "cabin": (62, 22, 3.2, 50, 0.85, -0.15),
+    "door_rear": (88, 4, 2.2, 50, 0.55, -0.55),
 }
+DEFAULT_VIEWS = ("front34", "side", "rear34", "front", "top", "wheel")
 
 
 def look_at(cam, target):
@@ -119,7 +125,7 @@ def setup_render(size, samples):
     sc.render.image_settings.file_format = "PNG"
 
 
-def shoot(out_dir, views, centre=(0, 0, 0)):
+def shoot(out_dir, views, centre=(0, 0, 0), parts=False, report=None):
     sc = bpy.context.scene
     cam_d = bpy.data.cameras.new("Look_Cam")
     cam = bpy.data.objects.new("Look_Cam", cam_d)
@@ -137,7 +143,69 @@ def shoot(out_dir, views, centre=(0, 0, 0)):
         sc.render.filepath = p
         bpy.ops.render.render(write_still=True)
         paths.append(p)
+        if parts and name in ("front34", "side", "rear34"):
+            r = parts_check(p, name, cam)
+            print("parts", name, r, flush=True)
+            if report is not None:
+                report[name] = r
     return paths
+
+
+def parts_check(view_png, view_name, cam_obj=None):
+    """Step 60 eye check, added after Baibhav saw a car whose doors and windows did not read: project the
+    door shut lines and B pillars into a rendered view and measure how much each line stands out from the
+    paint right beside it. A line a viewer can see differs by at least ~8% in brightness from its sides."""
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    from PIL import Image
+    sc = bpy.context.scene
+    body = bpy.data.objects.get("Car_Body")
+    if not body or "obe_parts_lines" not in body:
+        return {"parts": "no part lines on this car (not a car_detail car)"}
+    lines = json.loads(body["obe_parts_lines"])
+    im = Image.open(view_png).convert("L")
+    W, H = im.size
+    px = im.load()
+    cam = cam_obj or sc.camera
+    res = {}
+    for name, pts in lines.items():
+        P = [body.matrix_world @ Vector(p) for p in pts]
+        uv = [world_to_camera_view(sc, cam, p) for p in P]
+        vis = [(u.x * W, (1 - u.y) * H) for u in uv if 0 < u.x < 1 and 0 < u.y < 1 and u.z > 0]
+        if len(vis) < 3:
+            continue
+        # facing test: skip lines on the far side of the car
+        n_side = 1 if name.endswith("L") else -1
+        to_cam = (cam.matrix_world.translation - body.matrix_world.translation)
+        side_axis = body.matrix_world.to_3x3() @ Vector((0, 1, 0))
+        if to_cam.dot(side_axis) * n_side < 0:
+            continue
+        diffs = []
+        for (ax, ay), (bx, by) in zip(vis[:-1], vis[1:]):
+            dx, dy = bx - ax, by - ay
+            ln = math.hypot(dx, dy) or 1
+            nx, ny = -dy / ln, dx / ln
+            for t in (0.25, 0.5, 0.75):
+                cx, cy = ax + dx * t, ay + dy * t
+                def lum(x, y):
+                    x, y = int(round(x)), int(round(y))
+                    return px[min(max(x, 0), W - 1), min(max(y, 0), H - 1)] / 255.0
+                on = min(lum(cx + nx * k, cy + ny * k) for k in (-1, 0, 1))
+                off = 0.5 * (lum(cx + nx * 5, cy + ny * 5) + lum(cx - nx * 5, cy - ny * 5))
+                diffs.append(abs(off - on) / max(off, 0.05))
+        c = sorted(diffs)[len(diffs) // 2]
+        res[name] = {"contrast": round(c, 3), "readable": c >= 0.08}
+    # a viewer reads a door from one clear shut line (plus its handle); a shut line seen edge-on, at the
+    # far end of a 3/4 view, is invisible on real cars too. So: every visible door needs one readable
+    # shut line, and the B pillar must read.
+    ok = bool(res)
+    for nm in ("L", "R"):
+        seams = [res[k]["readable"] for k in (f"door_front_{nm}", f"door_rear_{nm}") if k in res]
+        if seams:
+            ok = ok and any(seams)
+        if f"b_pillar_{nm}" in res:
+            ok = ok and res[f"b_pillar_{nm}"]["readable"]
+    return {"view": view_name, "lines": res, "pass": ok}
 
 
 def sheet(paths, out, cols=3):
@@ -163,13 +231,19 @@ def main():
         return argv[argv.index(k) + 1] if k in argv else d
     os.makedirs(out_dir, exist_ok=True)
     zebra = "--zebra" in argv
+    parts = "--parts" in argv
     views = (arg("--views") or ("front34,side,rear34" if zebra else "front34,side,rear34,front,top,wheel")).split(",")
     bpy.ops.wm.open_mainfile(filepath=blend)
     studio(zebra=zebra)
     if zebra:
         zebra_paint()
     setup_render(int(arg("--size", 480)), int(arg("--samples", 16)))
-    paths = shoot(out_dir, views)
+    rep = {}
+    paths = shoot(out_dir, views, parts=parts, report=rep)
+    if parts:
+        import json
+        with open(os.path.join(out_dir, "parts_check.json"), "w") as f:
+            json.dump(rep, f, indent=1)
     if zebra:
         for p in paths:
             os.replace(p, p.replace("look_", "zebra_"))

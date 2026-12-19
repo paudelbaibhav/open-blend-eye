@@ -7,6 +7,9 @@ description: How to run Blender renders on Kaggle's free GPU (2 x T4) from GitHu
 
 Our cloud machine has no GPU, and Baibhav's laptops are not reachable from it. Kaggle gives a free GPU (2 x T4, 16 GB each) to a phone-verified account. GitHub Actions can drive Kaggle through its API, using the key saved as the repo secret `KAGGLE_API`, so the key never passes through the chat or through us.
 
+## His decision (Dec 19)
+He decided not to render on Kaggle: its T4s are about as fast as his Legion, and he keeps the Kaggle GPU for other work. Don't start Kaggle renders unless he asks again. His notebook "Claude" was renamed "Open Blend Eye" for us.
+
 ## The pieces
 - `kaggle/job.json`: the job. Push a change to it on a `claude/...` branch to start it. Fields in `kaggle/README.md`.
 - `.github/workflows/kaggle-render.yml`: starts on a push to `claude/**` that changes `kaggle/job.json`. A new branch, or a push that leaves the file alone, starts nothing (checked with the compare API), so branching off never repeats an old job. One Kaggle job at a time (concurrency group).

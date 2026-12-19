@@ -35,6 +35,14 @@ No free generator makes a detailed car body, so the body is modelled from bluepr
 ## Rules: shots
 - Load `camera-and-lens` (cinematic focus, subject or speed). Design shots: long lens, shallow focus, details (badge, light, wheel, mirror, handle, exhaust). Speed shots: camera travels with the car, motion blur on, low near the road.
 
+## Real parts on a lofted body (step 60)
+- Keep the lofted shell as the design, then cut it: a seam is two plane bisects 4 to 5 mm apart with the strip removed. Booleans with thin cutter walls left stray faces; face-by-face cuts gave stair-stepped edges.
+- A 4.5 mm gap is invisible from across the road on its own. Give every panel a rolled edge that falls into shadow over its last centimetre (bump plus darkening from the distance to the open edge), dark jambs behind, and a handle on each door.
+- Windows read through their frame and pillars, not the glass: a B pillar between door and quarter glass, a bright or black surround, 4 mm glass with a black frit border, and a cabin behind it. Make openings see-through by the smooth glass field, not by deleting faces.
+- Lamps: press the region in as a housing and lay a thick lens over it whose outline comes from the field.
+- Check with `car_look --parts` (door shut lines and B pillars readable from 3/4 and side) and close views `door`, `door_rear`, `lamp`, `cabin`.
+- Rigacar is in `addons/obe_rigacar` (ported to 5.3.1). It expects the car facing -Y with objects named Body, Wheel.Ft.L and so on; bake wheel spin with `anim.car_wheels_rotation_bake(frame_start, frame_end)`.
+
 ## Check with the eyes
 The eyes are your tools, not workers. After each change take a quick low-resolution snapshot, look at it yourself, run the matching OpenBlendEye checks, and fix obvious mistakes before he sees anything. One full render only at the end of a stage.
 
