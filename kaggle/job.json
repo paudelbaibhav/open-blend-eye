@@ -1,18 +1,15 @@
 {
-  "id": "2026-12-19-vishnu-reel-v2-pilot",
+  "id": "2026-12-19-vishnu-reel-v2-all",
   "mode": "render",
   "notebook_slug": "animation",
   "notebook_title": "animation",
   "template": "tools/kaggle/vishnu_reel_v2_template.py",
   "accelerator": "NvidiaTeslaT4",
-  "quant": "Q5_K_M",
+  "quant": "Q4_K_M",
   "private_inputs": true,
   "output_public_key": "595fd13cbf832d5ad0bfb2e42307b0d78fa1a47fc9d88eee1b27a638c52d524c",
   "max_gpus": 2,
-  "only": [
-    "07",
-    "06"
-  ],
+  "only": null,
   "gen": {
     "res": [
       480,
@@ -23,7 +20,7 @@
       832
     ],
     "budget_minutes": 600,
-    "hard_minutes": 90,
+    "hard_minutes": 300,
     "shift": 5.0,
     "sampler": {
       "steps": 8,
@@ -42,5 +39,5 @@
     ],
     "crf": 20
   },
-  "wait_minutes": 150
+  "wait_minutes": 340
 }
