@@ -97,7 +97,11 @@ clips["07n"] = dict(clips["07"], control=None, synth=None)
 for k in ("04", "07"):
     subprocess.run(["python3", "/home/claude/work2/closeup_depth.py", f"{O}/control/clip{k}_depth.mp4", clips[k]["synth"]], check=True)
 order = ["04", "07", "04n", "07n", "09", "01", "02", "06", "05", "08", "10", "11"]
-clips["01b"] = dict(clips["01"], seed=7771)
-order = ["01", "01b"] + order
+# clip 1 second try: at strength 0.8 the blocky left proxy (body + arm) split into two demons; looser control, softer edges
+clips["01a"] = dict(clips["01"], strength=0.55, control="clip01s_depth.mp4")
+clips["01b"] = dict(clips["01"], strength=0.68, control="clip01s_depth.mp4", seed=7771)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{O}/control/clip01_depth.mp4", "-vf", "gblur=sigma=2.5", "-c:v", "libx264",
+                "-crf", "12", "-pix_fmt", "yuv420p", f"{O}/control/clip01s_depth.mp4"], check=True)
+order = ["01a", "01b"]
 json.dump({"order": order, "clips": clips, "seed": 20261219, "fps": 16}, open(f"{O}/clips.json", "w"), indent=1, ensure_ascii=False)
 print("ok")

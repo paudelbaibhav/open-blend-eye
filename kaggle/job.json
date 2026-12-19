@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-19-vishnu-v2-clip01",
+  "id": "2026-12-19-vishnu-v2-clip01-try2",
   "mode": "render",
   "notebook_slug": "animation",
   "notebook_title": "animation",
@@ -10,7 +10,7 @@
   "output_public_key": "595fd13cbf832d5ad0bfb2e42307b0d78fa1a47fc9d88eee1b27a638c52d524c",
   "max_gpus": 2,
   "only": [
-    "01",
+    "01a",
     "01b"
   ],
   "gen": {
