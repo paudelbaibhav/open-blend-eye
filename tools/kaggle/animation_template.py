@@ -291,8 +291,9 @@ def main():
              os.path.join(comfy, "custom_nodes", "ComfyUI-GGUF")])
         RESULT["comfyui_commit"] = subprocess.run(["git", "-C", comfy, "rev-parse", "HEAD"], capture_output=True,
                                                   text=True).stdout.strip()
-        req = [l for l in open(os.path.join(comfy, "requirements.txt"))
-               if not l.strip().lower().startswith(("torch", "torchvision", "torchaudio"))]  # keep Kaggle's CUDA torch
+        import re
+        req = [l for l in open(os.path.join(comfy, "requirements.txt"))  # keep Kaggle's CUDA torch (torchsde stays)
+               if re.split(r"[<>=!~\[;\s]", l.strip().lower(), 1)[0] not in ("torch", "torchvision", "torchaudio")]
         open(os.path.join(work, "comfy_req.txt"), "w").writelines(req)
         run(["pip", "install", "-q", "-r", os.path.join(work, "comfy_req.txt"), "gguf>=0.13", "hf_transfer"], quiet=True)
         run("python -c \"import torch;print('torch', torch.__version__, 'cuda', torch.version.cuda, torch.cuda.device_count(), 'GPUs')\"", check=False)

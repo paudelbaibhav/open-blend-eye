@@ -314,6 +314,17 @@ def show_tails(out):
             lines = f.read_text(errors="replace").splitlines()
             print(f"----- {name} (last {min(n, len(lines))} of {len(lines)} lines) -----", flush=True)
             print("\n".join(lines[-n:]), flush=True)
+    # Small result clips, base64 in the log, so the series channel can keep a copy
+    # (our cloud box can read run logs but not artifacts). Only files the job itself made.
+    import base64
+    for name in ("test_clip.mp4", "test_side_by_side.mp4", "test_middle_frame.png"):
+        f = out / "out" / name
+        if f.exists() and f.stat().st_size < 3 * 2**20:
+            print(f"----- BASE64 {name} {f.stat().st_size} -----", flush=True)
+            data = base64.b64encode(f.read_bytes()).decode()
+            for i in range(0, len(data), 4000):
+                print(data[i:i + 4000], flush=True)
+            print(f"----- END {name} -----", flush=True)
 
 
 def finish(out, label):
