@@ -2713,3 +2713,11 @@ Branch `claude/vishnu-reel-wan`. The repo is public, so its run logs and artifac
 
 Result: 11 clips in one session of 66 min (setup 4 min, generation 61 min, no crash with two ComfyUIs on 31 GB RAM). Per 81-frame clip: 480x832 took 940 s (close-up) and 1470 s (busy wide); 368x640 took 450 to 630 s. So 480x832 for 11 clips needs about 2.5 h on two T4s; 368x640 fits in about 1 h.
 Lessons: blurred depth at strength 0.55 frees the face but loses the framing (clip 7 jumped from close-up to medium with a visible cut-out); blocky box torsos at strength 0.8 leak into the image as grey slabs; with the 4-step LoRA at cfg 1 the negative prompt does nothing.
+
+## Step 63: Vishnu reel v2, quality pass (Dec 19)
+
+Baibhav asked for a much better second version, slower is fine. Lessons so far (template `tools/kaggle/vishnu_reel_v2_template.py`, scripts in `models/vishnu_reel/wan/`):
+- On two T4s, full 20-step sampling at cfg 3.5 without the speed LoRA is about 2 h per 5-second clip at 480x832; not workable. Used: 8 steps, the first 3 on the high-noise expert WITHOUT the speed LoRA at cfg 3.5 (so the negative prompt works and motion is less stiff), the rest on the low-noise expert with the LoRA at cfg 1. About 35 min per clip at 480x832, plus about 6 min for a Real-ESRGAN x2plus upscale to 1080x1920 on the same GPU.
+- Q5_K_M with one ComfyUI per GPU runs out of the 31 GB RAM at the expert switch; Q4_K_M works.
+- Close-ups: the Blender egg head on a cylinder neck at control strength 0.75-0.8 renders as a mask on a pedestal. Now a soft synthetic bust depth (`closeup_depth.py`) at 0.45, or no control video at all.
+- A dead ComfyUI could drain the whole queue; now it is restarted and the clip requeued. Still, he asked to work one clip at a time so nothing is lost: each Kaggle run makes one clip (two takes, one per GPU).
