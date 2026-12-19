@@ -306,7 +306,18 @@ def download(api, ref, out):
     return files
 
 
+def show_tails(out):
+    """Print the end of the kernel's own logs into the workflow log (artifacts can't be read from our cloud box)."""
+    for name, n in (("result.json", 80), ("run.log", 60), ("comfyui.log", 80)):
+        f = out / "out" / name
+        if f.exists():
+            lines = f.read_text(errors="replace").splitlines()
+            print(f"----- {name} (last {min(n, len(lines))} of {len(lines)} lines) -----", flush=True)
+            print("\n".join(lines[-n:]), flush=True)
+
+
 def finish(out, label):
+    show_tails(out)
     res_file = out / "out" / "result.json"
     if not res_file.exists():
         gh("error", f"{label}: the kernel left no result.json; see kaggle_kernel.log in the artifact.")
