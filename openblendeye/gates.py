@@ -182,10 +182,10 @@ def look_shape(w, B, pictures=True):
         if q['name'] not in have: F.append(dict(id='part_' + q['name'], say=f'{q["name"]} ({q["what"]}) is not in the file'))
     if not pictures: return dict(faults=F, said=said)
     d = folder(w, 'shape'); os.makedirs(d, exist_ok=True); grey(sc); big = max(s) * 1.12; r = max(s) * 6; views = [('front', 0, 0), ('right side', 90, 0), ('back', 180, 0), ('from above', 0, 89.9), ('front corner', 35, 20), ('back corner', 215, 20)]; fs = []
-    for n, az, up in views: c = camera(sc, around(mid, r, az, up), mid, big); fs.append(shot(sc, os.path.join(d, n.replace(' ', '_') + '.png'), 560, 560))
+    for n, az, up in views: c = camera(sc, around(mid, r, az, up), mid, big * (1.2 if up == 20 else 1)); fs.append(shot(sc, os.path.join(d, n.replace(' ', '_') + '.png'), 560, 560))
     P = [sheet(fs, os.path.join(d, 'look_all_sides.png'), 3, [v[0] for v in views])]
     grey(sc, 'outline'); fs = []
-    for n, az, up in views[:2] + views[4:5]: camera(sc, around(mid, r, az, up), mid, big); fs.append(shot(sc, os.path.join(d, 'o_' + n.replace(' ', '_') + '.png'), 560, 560))
+    for n, az, up in views[:2] + views[4:5]: camera(sc, around(mid, r, az, up), mid, big * (1.2 if up == 20 else 1)); fs.append(shot(sc, os.path.join(d, 'o_' + n.replace(' ', '_') + '.png'), 560, 560))
     P.append(sheet(fs, os.path.join(d, 'look_outline_only.png'), 3, ['outline, ' + v[0] for v in views[:2] + views[4:5]])); return dict(faults=F, said=said, pictures=P)
 
 def look_parts(w, B, pictures=True):
@@ -238,7 +238,7 @@ def look_parts(w, B, pictures=True):
         d = folder(w, 'parts'); os.makedirs(d, exist_ok=True); lo, hi = box(objs, dg); mid = (lo + hi) / 2; s = hi - lo; grey(sc); fs, ws = [], []; n = 4
         for k in range(n):      # close by, from the ground up, each band from another side
             z = lo[2] + s[2] * (k + .5) / n
-            for az in (25 + 40 * k, 205 + 40 * k): to = (mid[0], mid[1], z); camera(sc, around(to, max(s) * 5, az, 16), to, max(s[2] / n * 1.35, .02) if s[2] > max(s[:2]) * .6 else max(s) / 2); fs.append(shot(sc, os.path.join(d, f'c{k}_{az}.png'), 620, 620)); ws.append(f'height {z * 100:.0f} cm, from {az % 360} degrees')
+            for az in (25 + 40 * k, 205 + 40 * k): to = (mid[0], mid[1], z); camera(sc, around(to, max(s) * 5, az, 16), to, max(s[2] / n * 1.35, max(s[:2]) * .7) if s[2] > max(s[:2]) * .6 else max(s) / 2); fs.append(shot(sc, os.path.join(d, f'c{k}_{az}.png'), 620, 620)); ws.append(f'height {z * 100:.0f} cm, from {az % 360} degrees')
         P.append(sheet(fs, os.path.join(d, 'look_close.png'), 4, ws))
         grey(sc, 'wrong side'); fs = []
         for az, up in ((30, 15), (210, 15), (30, -30)): camera(sc, around(mid, max(s) * 6, az, up), mid, max(s) * 1.1); fs.append(shot(sc, os.path.join(d, f'b{az}_{up}.png'), 560, 560))
@@ -301,7 +301,7 @@ def look_movement(w, B, pictures=True):
                     if frozenset((a, b)) in fixed or box_gap(wa, wb) > .002: continue
                     z = pair(wa, wb)[0] - base[a, b]
                     if z > .0006 and z > worst.get((a, b), (0,))[0]: worst[a, b] = (z, v)
-            if pictures and k in (0, 3, 6): camera(sc, around(mid, s * 6, 35, 15), mid, s * 1.7); fs.append(shot(sc, os.path.join(d, f'm{len(fs)}.png'), 460, 460)); ws.append(f'{mv["part"]} at {v:g}')
+            if pictures and k in (0, 3, 6): camera(sc, around(mid, s * 6, 35, 15), mid, s * 2.2); fs.append(shot(sc, os.path.join(d, f'm{len(fs)}.png'), 460, 460)); ws.append(f'{mv["part"]} at {v:g}')
         for n in go: by[n].matrix_world = rest[n]
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); said.append(f'{mv["part"]}: {mv["kind"]} from {mv["from"]} to {mv["to"]}')
         for (a, b), (z, v) in worst.items(): F.append(dict(id=f'hits_{a}_{b}', say=f'{a} goes {z * 1000:.1f} mm into {b} at {v:g}'))
