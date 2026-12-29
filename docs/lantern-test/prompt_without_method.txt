@@ -1,0 +1,19 @@
+Your work folder is /home/fir
+
+Make one hurricane oil lantern in Blender, with Python code, so real that a person would take the finished pictures for photographs.
+
+What it is: the old tubular kind that hangs in sheds and on carts, with an oil tank at the bottom, a burner with a flat wick, a glass globe with guard wires round it, two side tubes that carry the air, a hood on top, a wire handle and a lever that lifts the globe. It has been used for years: worn paint or bare metal, some rust, some soot. It is lit, with a small steady flame. It is your own design: no real maker's name or logo.
+
+What to hand over, in your work folder:
+- build.py: makes the whole lantern from nothing and saves model.blend
+- model.blend: everything in one collection called LANTERN. Real size in metres, standing on z = 0, its middle at x = y = 0, its front towards -Y, the handle standing up. No table, ground, camera or room light in it. The flame and the light it gives belong to the lantern.
+
+Rules:
+- Everything is made by your own code. No downloaded models, textures, pictures or add-ons in it.
+- Python with Blender 5.3.1 is /home/user/lab/env/bin/python (import bpy; numpy, scipy and Pillow are there too). There is no screen and no graphics card, so draw with Cycles on the processor. Install nothing.
+- The finished pictures are taken by final.py in your folder: same table, light and cameras every time. Don't change it. "python final.py model.blend /tmp/fir/look --quick" gives you two small quick ones whenever you want to look; without --quick it takes several minutes.
+- Work only inside your work folder and /tmp/fir. Don't read any other folder on this computer, and use no skills, no memory and no other projects. You may search and read the web.
+- No calls to any tool that sends messages, and nothing on GitHub.
+- Take the time you need, up to about 120 steps. Stop earlier when you are satisfied that it is as good as you can make it.
+
+When you are done, answer in a few lines: what you made, how many times you looked at pictures, and what you are not happy with.
